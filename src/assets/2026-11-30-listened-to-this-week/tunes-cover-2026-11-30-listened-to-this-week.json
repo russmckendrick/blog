@@ -1,0 +1,91 @@
+{
+  "version": 2,
+  "date": "2026-11-30",
+  "type": "cover",
+  "lane": null,
+  "setting": "interior",
+  "lighting": "noon window light",
+  "composition": "eye-level three-quarter portrait",
+  "cast": [
+    1
+  ],
+  "closeUps": [
+    {
+      "source": 1,
+      "reference": 2
+    }
+  ],
+  "castCrops": [],
+  "peopleAudit": {
+    "expected": 1,
+    "counted": 1,
+    "retried": false
+  },
+  "shootDirection": null,
+  "colourTreatment": null,
+  "concept": "Bowed portrait at a white rehearsal wall",
+  "medium": "editorial location photography",
+  "creativeDirection": "Editorial location photography in a real spare interior, using the cast portrait as the clear subject and carrying the sleeve’s graphic accents into the room as physical painted details.",
+  "scene": "A sparse white-walled rehearsal room or backstage practice space with clean floors, one large side window throwing bright noon daylight across the room, and a painted block of stacked purple and red rectangles high on the wall near the subject.",
+  "elements": [
+    {
+      "source": 1,
+      "role": "lead",
+      "element": "the bowed black-and-white portrait of the man, restaged full-size in the room with dark pinstriped jacket and light shirt"
+    }
+  ],
+  "palette": [
+    "white",
+    "black",
+    "grey",
+    "purple",
+    "red"
+  ],
+  "mood": "quiet, introspective, crisp",
+  "coverSummaries": [
+    {
+      "source": 1,
+      "filename": "Shaking-The-Tree-Twelve-Golden-Greats.jpg",
+      "album": "Shaking The Tree Twelve Golden Greats",
+      "artist": "Peter Gabriel",
+      "description": "A mostly white cover with a centered square black-and-white portrait of one man in a dark pinstriped jacket and light shirt, shown from the chest up with his head bowed and eyes cast downward against a dark background. In the upper right corner, three stacked coloured rectangular blocks overlap the white border area.",
+      "signatureMotif": "the bowed black-and-white portrait of a man in a dark suit",
+      "medium": "photograph",
+      "people": "one man in a chest-up portrait with head bowed, wearing a dark jacket and light shirt",
+      "place": "",
+      "moderationRisk": "",
+      "peopleBox": [
+        0.21,
+        0.34,
+        0.71,
+        0.87
+      ],
+      "faceHeight": 0.19,
+      "faceBoxes": [
+        [
+          0.37,
+          0.34,
+          0.61,
+          0.53
+        ]
+      ],
+      "peopleCount": 1,
+      "minors": false,
+      "strength": 4,
+      "palette": [
+        "white",
+        "black",
+        "grey",
+        "purple",
+        "red"
+      ]
+    }
+  ],
+  "hint": null,
+  "composeBackend": "gpt-image-2-6",
+  "model": "openai/gpt-image-2.6/sunburst/edit",
+  "prompt": "A sparse white rehearsal-room interior seen at eye level in a three-quarter portrait framing; the man from reference image 1 stands in the near-middle ground, properly lit by strong clean noon window light from the side. Keep his bowed head, downward gaze, dark pinstriped jacket, light shirt, and calm introspective pose recognisable from reference image 1, with no other people present. High on the white wall behind him, include a small stack of overlapping purple and red rectangular paint blocks as part of the room’s own decoration, not as text or a poster. Clean editorial location photography, physically plausible and realistic. Compose the figure off-centre with open white space around him, camera close enough to read his face clearly, crisp focus and sharp surfaces. Bright but controlled interior daylight, soft shadow falloff, clear tonal contrast. Palette of white, black, grey with restrained purple and red accents; quiet, austere, reflective mood. Reference map for people (the album images are attached in this numbered order): reference image 1 shows one man in a chest-up portrait with head bowed, wearing a dark jacket and light shirt, and reference image 2 is an enlarged close-up of those same people - take their faces from reference image 2. Copy each of these faces directly from that numbered reference image - same face, bone structure, hair, expression, and styling - rather than drawing a new person from the description. Hard constraints (override any conflicting source material): Create a single cohesive 16:9 image, not a grid, contact sheet, row of covers, or collage of separate panels. Do not reproduce the album sleeves as framed thumbnails, posters, record covers, or pictures on a screen, monitor, or television. A sleeve's abstract graphics, shapes, patterns, and colours may be painted onto the walls, doors, floor, or objects of the place as part of its decoration, without any lettering. Show no sleeve's faces, heads, or figures as a picture, mural, display, sign, relief, or silhouette anywhere; transform the sleeves' non-text visual motifs into one original composition. Include no readable text or lettering of any kind: no words, letters, numbers, code, glyphs, captions, titles, logos, watermarks, labels, or signage. Feature only adults and avoid gore, wounds, body horror, medical or anatomical imagery, blank or milky eyes, nudity, sexual content, weapons, and hate symbols; reinterpret any sensitive source motif abstractly. When a source includes a person, closely match their visible appearance and likeness to the reference image, preserving recognisable facial features, hair, skin tone, clothing, and styling, and their apparent age: every person is shown as the adult they are on the sleeve, never younger, smoothed, or more boyish or girlish. Keep each reference person in the pose, expression, and gaze the sleeve shows, and keep every identifiable face sharp, lit, unobscured, and in focus: no motion blur, long-exposure smearing, steam, fog, shadow, crowding, or shallow depth of field over a reference person's face. Expose the image cleanly whatever the light: every person's face well lit and readable, shadows that hold detail, and clear colour, with no murky underexposure, crushed blacks, heavy film grain, digital noise, or dust-and-scratches texture. Add no incidental plants: no flowers, potted plants, planters, climbing vines, ivy, hanging foliage, hedges, lawns, flower beds, or greenery framing the edges or carpeting the floor, unless the description above explicitly asks for that plant as part of a source motif or the year treatment. Dress the scene with the materials of the place itself - stone, metal, concrete, wood, fabric, glass, water, equipment - rather than vegetation. Everyone in the picture is photographed in the same place, at the same moment, under the same light as the rest of the scene, in full colour and with the same lens and grain: do not carry over a sleeve's own backdrop, studio lighting, backlit flare, monochrome, colour cast, or print texture onto the person. Each person stands inside the scene at the scale of the space around them, never as an oversized cropped head or bust looming at the edge of the frame over a distant scene, and never washed in red, blue, or other coloured light. Depict each identifiable reference person only once in the entire composition; do not repeat or clone them as another figure, reflection, mirror portrait, poster, billboard, screen, photograph, painting, silhouette, or background face. The only exception is repetition visibly intrinsic to one source cover: keep that repetition within that single source motif and do not echo the person elsewhere. The only people anywhere in the image are the reference people named in the reference map, and of those only the ones whose faces are clearly visible in their reference. Add no one else: no extra band members, musicians, staff, bystanders, passers-by, crowd, audience, background or out-of-focus figures, and no hands, arms, legs, or shadows of unseen people. Never complete a person who is hidden, cropped, turned away, blurred, or only partly visible in a reference with an invented face or body - leave that person out entirely. Photograph the reference people from roughly eye level, at three-quarter length or closer, in the near or middle ground, so each of their faces is large, sharp, and clearly recognisable in the final frame: never from directly above, and never as small distant figures.",
+  "inputs": [
+    "Shaking-The-Tree-Twelve-Golden-Greats.jpg"
+  ]
+}

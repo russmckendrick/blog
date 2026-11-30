@@ -1,0 +1,68 @@
+{
+  "version": 2,
+  "date": "2026-11-30",
+  "type": "artist",
+  "lane": null,
+  "lighting": null,
+  "shootDirection": null,
+  "colourTreatment": null,
+  "concept": "High-contrast studio stillness",
+  "creativeDirection": "A tight, photoreal studio portrait in the same bare seamless space, using the original stark key light and a calm, self-possessed pose.",
+  "scene": "In a plain white seamless studio, bring the camera in for a medium-close 16:9 portrait, keeping the space minimal and empty so the subject and the stark light define the frame.",
+  "locationSource": 1,
+  "locationSetting": "Plain light studio backdrop with no visible furniture, fixtures, or environmental details.",
+  "locationEvidence": "The only visible setting is a plain white studio backdrop with no furniture or environmental details, establishing a minimal studio portrait space.",
+  "locationReference": 2,
+  "locationInput": "Peter-Gabriel.jpg",
+  "cast": [
+    {
+      "source": 1,
+      "person": "Light-skinned adult man with short dark tousled hair, thick eyebrows, clean-shaven face, and a dark high-collared jacket.",
+      "placement": "Centered slightly right of frame, upper body angled a little to the viewer's left, shoulders relaxed, leaning subtly into the frame; his existing neutral gaze lands toward the camera."
+    }
+  ],
+  "selection": [
+    1
+  ],
+  "palette": [
+    "white",
+    "black",
+    "charcoal",
+    "soft skin tones"
+  ],
+  "mood": "quiet, serious, iconic",
+  "artistSummaries": [
+    {
+      "source": 1,
+      "filename": "Peter-Gabriel.jpg",
+      "artist": "Peter Gabriel",
+      "faceHeight": 0.31,
+      "subjectBox": [
+        0.22,
+        0.02,
+        0.96,
+        0.93
+      ],
+      "description": "Black-and-white studio portrait of one adult man shown from the chest up against a plain white background. He has light skin, dark tousled short hair, thick eyebrows, no visible facial hair, and no eyewear. He faces slightly to the viewer's left while looking toward the camera with a neutral, serious expression. The lighting is high-contrast, creating deep shadow across one side of his face and dark tonal separation in the clothing.",
+      "primarySubject": "The single adult man centered in the frame with light skin, short dark messy hair, thick eyebrows, a clean-shaven face, and a dark high-collared jacket, shown in a close chest-up portrait.",
+      "visiblePeople": [
+        "1 adult man with light skin, short dark tousled hair, thick eyebrows, clean-shaven face, and no eyewear"
+      ],
+      "wardrobe": "Dark high-collared jacket or coat over a dark top.",
+      "photoStyle": "Black-and-white, close studio portrait, high-contrast lighting, tightly framed.",
+      "setting": "Plain light studio backdrop with no visible furniture, fixtures, or environmental details.",
+      "settingStrength": "weak"
+    }
+  ],
+  "hint": null,
+  "composeBackend": "gpt-image-2-6",
+  "model": "openai/gpt-image-2.6/sunburst/edit",
+  "prompt": "LOCATION ANCHOR — HIGHEST PRIORITY: Attached reference image 2, the last one, is the sole authority for the physical setting: Plain light studio backdrop with no visible furniture, fixtures, or environmental details.. It is a setting reference only: the one cast member from that photo has their own cast reference above, and nobody else visible in it appears. Recreate that recognisable location faithfully and stage every selected person there. Preserve its visible architecture, spatial layout, surfaces, fixtures, furniture or landscape, ambient conditions, and lighting logic. Extend only what would plausibly continue immediately beyond the photographed frame. Do not invent, replace, genericise, relocate, or combine this setting with any other reference location. Ignore any conflicting location in the creative direction. Take the place from it, not its camera distance: if it is a wide, distant, or aerial view, move the camera in within that same place. A photorealistic 16:9 medium-close portrait in a plain white seamless studio, with no furniture or props visible; one light-skinned adult man with short dark tousled hair, thick eyebrows, a clean-shaven face, and a dark high-collared jacket stands centered slightly right of frame, upper body turned a little to the viewer's left, shoulders relaxed, leaning subtly into the frame, holding his neutral serious expression and looking toward the camera. Tight editorial composition with negative space around him, natural proportions, shot at portrait distance with an 85mm lens look and shallow-to-moderate depth of field. Use a single strong studio key light from one side to create crisp high-contrast modeling and deep shadow across one side of his face and dark clothing, with the white backdrop staying clean and bright. Colour treatment should feel restrained and nearly monochrome, with black, white, charcoal, and soft skin tones, creating a quiet, iconic mood. Attached cast plan: Attached reference image 1: portray only Light-skinned adult man with short dark tousled hair, thick eyebrows, clean-shaven face, and a dark high-collared jacket.; Centered slightly right of frame, upper body angled a little to the viewer's left, shoulders relaxed, leaning subtly into the frame; his existing neutral gaze lands toward the camera.. Hard constraints (override any conflicting creative direction): Create one cohesive photorealistic 16:9 group photograph in a single real-world scene, not a grid, contact sheet, row, montage, or collection of separate panels. Portray exactly one adult from each attached cast reference image and no one else; when a cast reference shows more than one person, use only the one specifically described cast member. The setting reference contributes the place only and never a person. Depict each selected person exactly once in the entire composition. Never duplicate or clone anyone as another figure, reflection, mirror portrait, poster, billboard, screen, photograph, painting, silhouette, or background face. Keep every selected person closely recognisable and faithful to their reference photo, preserving facial features, skin tone, hair, facial hair, eyewear, clothing, styling, and overall likeness. FACE LOCK: copy each person's face from their reference as photographed - the same expression, mouth, eyes, eyewear, and head angle, turned by no more than a few degrees. Never invent a smile, grin, laugh, open mouth, squint, raised brow, or new head tilt that the reference does not show. A neutral or serious reference face stays neutral or serious. A cast reference fixes the face, not the light or the grade. Never carry over a reference's lighting direction, coloured or stage light, colour cast, black-and-white treatment, contrast, grain, sharpness, background fragments, or cut-out edges. Render the photograph in full natural colour, always - including when the setting reference or any cast reference is black-and-white, monochrome, or tinted. Take the place and the faces from such references and supply true-to-life colour for both. This is one photograph taken in one exposure through one lens. Light every person with the single light of the location: the same direction, softness, colour temperature, and shadow density on every face, with the location's bounce and reflections on skin, hair, and clothing. Give everyone the same colour grade, grain, perspective, and depth of field, sized by their distance from the camera. Unify the group through bodies and placement, not faces: stand or sit them shoulder to shoulder, overlapping and partly occluding one another, leaning on each other or on the same surface, with contact shadows and real weight on the ground. Turn and place each body so that the gaze their reference already has lands on the camera or on another person. Do not average, beautify, de-age, substitute, invent, merge, blend, morph, or distort faces or bodies, and do not add a background crowd, extra limbs, or deformed hands. Frame the group close or medium-close so every face is large, sharp, unobstructed, and richly detailed. Allow natural, source-grounded readable text or logos on clothing, screens, signs, labels, instruments, or props. Do not add editorial captions, titles, credits, borders, or watermarks. This generation has 1 attached cast reference image (image 1) followed by one setting reference, and the final image must contain exactly 1 visible adult total, no more and no fewer. Omit any person described in the creative direction who does not have an attached cast reference.",
+  "reuseWeeks": 6,
+  "reuseBlocked": [],
+  "reuseRelaxed": [],
+  "inputs": [
+    "Peter-Gabriel.jpg"
+  ],
+  "closeUps": {}
+}
