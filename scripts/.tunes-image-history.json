@@ -1030,169 +1030,6 @@
     },
     {
       "version": 2,
-      "date": "2026-06-08",
-      "type": "cover",
-      "lane": null,
-      "lighting": "hard midday sun",
-      "shootDirection": null,
-      "colourTreatment": null,
-      "concept": "Handshake in a sunstruck industrial courtyard",
-      "medium": "daylight location photography",
-      "creativeDirection": "Daylight location photography stages the sleeve portraits and collage motifs as real objects in a crisp industrial yard, using hard midday sun to keep the image bright, graphic, and physically plausible.",
-      "scene": "A wide 16:9 view into a clean concrete industrial courtyard bordered by pale walls and exposed steel structures, photographed from slightly below eye level so the foreground figures feel monumental while the surrounding objects and architectural details spread outward in clear space.",
-      "elements": [
-        {
-          "source": 1,
-          "element": "The woman from reference image 1 is the primary foreground subject, framed from the chest up and facing the camera in her light blue halter top with the same direct pose, short dark hair, and expression; the two men from reference image 1 stand behind her in softer but still readable focus, one to the left in his multicolored top with the small topknot and one to the right in a blue shirt holding a large angular grey object."
-        },
-        {
-          "source": 2,
-          "element": "The two men from reference image 2 appear midground at one side of the courtyard, locked in their handshake in dark suits, with one man visibly edged with controlled flame; the off-white collage field becomes the pale courtyard walls, while supporting details are transformed into real environmental features: rainbow safety stripes painted across a low barrier, a green waveform line as a painted conduit or mural, a blue circular skylight-like sign with clouds, a framed desert billboard with pyramids and a tiny pink pig balloon above it, a pink marbled disc mounted on a wall, red rubble and smokestack forms beyond the yard, and blue angular beam structures integrated into the architecture."
-        }
-      ],
-      "palette": [
-        "sky blue",
-        "off-white",
-        "concrete grey",
-        "signal red",
-        "rainbow accents",
-        "acid green"
-      ],
-      "mood": "bright, strange, editorial, sharply composed",
-      "coverSummaries": [
-        {
-          "source": 1,
-          "filename": "Becoming-X.jpg",
-          "album": "Becoming X",
-          "artist": "",
-          "description": "A soft-focus photographic portrait of three people against a smooth blue background. In the foreground, a woman with very short dark hair and dark lipstick faces the camera, wearing a light blue halter-style top. Behind her are two men, both slightly blurred; one stands to the right in a blue shirt holding a large angular grey object, and the other stands to the left in a multicolored top with a small topknot or tuft of hair. The composition centers on the woman’s face and shoulders, with the other two figures receding into the background.",
-          "signatureMotif": "close-up of a short-haired woman in a blue halter top",
-          "medium": "soft-focus color photograph",
-          "people": "three people: one woman in front facing the camera, with two men blurred behind her",
-          "palette": [
-            "blue",
-            "cyan",
-            "pale yellow",
-            "grey",
-            "red"
-          ]
-        },
-        {
-          "source": 2,
-          "filename": "8-Tracks.jpg",
-          "album": "8 Tracks",
-          "artist": "",
-          "description": "A collage-style image on an off-white background combining multiple cutout pictures and graphic shapes. Near the bottom center, two men in suits shake hands, one figure appearing partially engulfed in flames. Along the lower area is a red-toned industrial scene with rubble and smokestacks, overlaid by horizontal rainbow bands and green heartbeat-like waveform lines. Elsewhere are a blue circular sky image with clouds, a framed desert scene with pyramids and a small pink pig floating above it, a pink circular marbled image, and a blue-toned architectural or industrial structure made of angular beams and repeating columns. The elements are scattered across the page with ample empty space between them.",
-          "signatureMotif": "two suited men shaking hands, one on fire",
-          "medium": "mixed-media collage with photographic cutouts and graphic overlays",
-          "people": "two men in suits shaking hands",
-          "palette": [
-            "off-white",
-            "red",
-            "blue",
-            "pink",
-            "green"
-          ]
-        }
-      ],
-      "hint": null,
-      "composeBackend": "gpt-image-2-5",
-      "model": "openai/gpt-image-2.5/sunburst/edit",
-      "prompt": "A wide industrial courtyard under hard midday sun, viewed slightly below eye level with crisp shadows and clear open space; the woman from reference image 1 dominates the foreground, framed chest-up and facing the camera exactly as in her source portrait, wearing the same light blue halter top with the same short dark hair, dark lipstick, direct gaze, and calm expression, while the two men from reference image 1 stand behind her in the same relative arrangement, one at left in his multicolored top with the small topknot and one at right in a blue shirt holding a large angular grey object. At midground to one side, the two men from reference image 2 perform their handshake in dark suits, one partially engulfed in believable controlled flames. Integrate the rest of reference image 2 into the location as real features: pale off-white courtyard walls, blue angular steel beams and repeating industrial columns, a low red rubble zone and distant smokestacks beyond the yard, horizontal rainbow bands painted across a barrier, a green heartbeat waveform as a wall graphic or conduit line, a circular sky sign showing blue sky and clouds, a framed desert billboard with pyramids and a small pink pig balloon floating above it, and a mounted pink marbled disc. Daylight location photography, clean realistic editorial treatment, sharp detail, no collage look, no haze, no rain, no glossy reflections. Strong visual hierarchy with the woman from reference image 1 as the anchor, the handshake from reference image 2 as the secondary focal point, and the remaining motifs distributed as supporting architectural details. Saturated blues, off-white, concrete grey, red industrial accents, rainbow stripes, and touches of green and pink; bright, surreal, confident mood. Reference map for people (the album images are attached in this numbered order): reference image 1 shows three people: one woman in front facing the camera, with two men blurred behind her; reference image 2 shows two men in suits shaking hands. Copy each of these faces directly from that numbered reference image - same face, hair, expression, and styling - rather than drawing a new person from the description. Hard constraints (override any conflicting source material): Create a single cohesive 16:9 image, not a grid, contact sheet, row of covers, or collage of separate panels. Do not reproduce the album sleeves as framed thumbnails; transform their non-text visual motifs into one original composition. Include no readable text or lettering of any kind: no words, letters, numbers, code, glyphs, captions, titles, logos, watermarks, labels, or signage. Feature only adults and avoid gore, wounds, body horror, medical or anatomical imagery, blank or milky eyes, nudity, sexual content, weapons, and hate symbols; reinterpret any sensitive source motif abstractly. When a source includes a person, closely match their visible appearance and likeness to the reference image, preserving recognisable facial features, hair, skin tone, clothing, and styling. Keep each reference person in the pose, expression, and gaze the sleeve shows, and keep every identifiable face sharp, lit, unobscured, and in focus: no motion blur, long-exposure smearing, steam, fog, shadow, crowding, or shallow depth of field over a reference person's face. Expose the image brightly and cleanly: open, readable shadows and clear colour, with no murky underexposure, crushed blacks, heavy film grain, digital noise, or dust-and-scratches texture. Depict each identifiable reference person only once in the entire composition; do not repeat or clone them as another figure, reflection, mirror portrait, poster, billboard, screen, photograph, painting, silhouette, or background face. The only exception is repetition visibly intrinsic to one source cover: keep that repetition within that single source motif and do not echo the person elsewhere.",
-      "inputs": [
-        "Becoming-X.jpg",
-        "8-Tracks.jpg"
-      ]
-    },
-    {
-      "version": 2,
-      "date": "2026-06-08",
-      "type": "artist",
-      "lane": null,
-      "lighting": null,
-      "shootDirection": null,
-      "colourTreatment": null,
-      "concept": "Offset pause before the glass ribs",
-      "creativeDirection": "A low-angle outdoor editorial portrait that keeps the conservatory dominant while staging an intimate, asymmetrical two-person pause.",
-      "scene": "Outside the ribbed glass conservatory dome, on the immediate paved area at its base, with the white metal ribs sweeping upward behind them into blue sky.",
-      "locationSource": 2,
-      "locationSetting": "Outdoor location in front of a large glass-and-metal domed structure with repeating white ribs, likely a conservatory or greenhouse roof. The sky is blue with light cloud, and the architecture fills most of the background, creating a strong symmetrical backdrop.",
-      "locationEvidence": "A large ribbed glass-and-metal dome fills the background, with repeating white structural ribs, visible glazed panels, and open blue sky clearly establishing an outdoor conservatory setting.",
-      "locationReference": 1,
-      "locationInput": "Pink-Floyd.jpg",
-      "cast": [
-        {
-          "source": 2,
-          "person": "light-skinned man with shoulder-length wavy dark hair, clean-shaven, long face, wearing a dark turtleneck",
-          "placement": "front right, closest to camera, turned slightly toward the other person while holding the frame with a steady expression"
-        },
-        {
-          "source": 1,
-          "person": "light-skinned woman with long dark hair partly pulled back, dark lipstick, heavy eyeliner, and a long cross earring",
-          "placement": "left midground, a step farther back, head tilted toward camera while glancing past him"
-        }
-      ],
-      "selection": [
-        2,
-        1
-      ],
-      "palette": [
-        "powder blue",
-        "white ribs",
-        "charcoal black",
-        "deep red accent",
-        "soft skin tones"
-      ],
-      "mood": "cool, intimate, quietly magnetic",
-      "artistSummaries": [
-        {
-          "source": 1,
-          "filename": "Sneaker-Pimps.jpg",
-          "artist": "Sneaker Pimps",
-          "description": "Three adults are shown in a soft, hazy studio portrait with strong backlighting and lens flare. A light-skinned woman in the left foreground is the clearest face, with long dark hair styled partly back, dark lipstick, pronounced eyeliner, and a long cross earring. Behind her stands a tall light-skinned man with short hair, shown from the chest up in partial profile, with tattooing visible across his upper chest. On the right is another light-skinned adult with long straight hair, shown mostly in side profile and more obscured by flare and haze. Bare shoulders and upper chest are visible on the woman and the right figure, suggesting off-shoulder or minimal styling.",
-          "primarySubject": "The light-skinned woman at left foreground with long dark hair, dark lipstick, heavy eyeliner, and a long cross earring, facing the camera with her head slightly tilted.",
-          "visiblePeople": [
-            "Left foreground: light-skinned woman, long dark hair pulled partly back, dark lipstick, heavy eyeliner, cross earring, calm direct expression.",
-            "Center rear: tall light-skinned man, short hair, clean-shaven, upper chest tattoo visible, looking off to the side.",
-            "Right foreground: light-skinned long-haired adult in side profile, face partly obscured by haze and flare, wearing a short necklace."
-          ],
-          "wardrobe": "Bare shoulders or off-shoulder/minimal tops are visible; the woman wears a cross earring, the right figure wears a short necklace, and the center man has exposed tattooed chest.",
-          "photoStyle": "Soft-focus, high-key, backlit portrait with heavy haze, rim light, and multicolored lens flare; intimate editorial studio treatment.",
-          "setting": "Background is mostly dark and obscured by misty light effects, with no distinct room features or location details visible.",
-          "settingStrength": "weak"
-        },
-        {
-          "source": 2,
-          "filename": "Pink-Floyd.jpg",
-          "artist": "Pink Floyd",
-          "description": "Four light-skinned adult men pose outdoors in front of a large ribbed glass-and-metal dome or conservatory structure under a blue sky. The most prominent man stands in the right foreground, with shoulder-length wavy dark hair, a long face, and a dark turtleneck sweater, looking directly toward the camera. At left foreground is a man in a wide-brim black hat with medium-length dark hair, a thick moustache, and a red knit scarf over a teal jacket. In the middle is a man slightly behind them with medium-length hair, a full beard, and a red scarf. At the top center, a taller man stands above the others in a dark double-breasted coat with large lapels and an orange patterned scarf. The composition uses a low angle that emphasizes the domed structure rising behind them.",
-          "primarySubject": "The man in the right foreground with shoulder-length wavy dark hair, light skin, and a dark turtleneck, closest to the camera and looking forward.",
-          "visiblePeople": [
-            "Right foreground: light-skinned man, shoulder-length wavy dark hair, clean-shaven, long face, wearing a dark turtleneck, facing camera.",
-            "Left foreground: light-skinned man, medium-length dark hair, thick moustache, wide-brim black hat, red knit scarf, teal jacket, facing camera.",
-            "Center middle: light-skinned man, medium-length hair, full beard, partially behind the front two, wearing a red scarf.",
-            "Top center rear: tall light-skinned man, straight medium-length hair, clean-shaven, wearing a dark double-breasted coat and orange patterned scarf, standing above the group."
-          ],
-          "wardrobe": "Dark turtleneck sweater; wide-brim black hat; red knit scarves; teal jacket; dark double-breasted coat with large buttons and broad collar.",
-          "photoStyle": "Color outdoor band portrait with low-angle framing, crisp daylight, and a slightly vintage editorial look.",
-          "setting": "Outdoor location in front of a large glass-and-metal domed structure with repeating white ribs, likely a conservatory or greenhouse roof. The sky is blue with light cloud, and the architecture fills most of the background, creating a strong symmetrical backdrop.",
-          "settingStrength": "strong"
-        }
-      ],
-      "hint": null,
-      "composeBackend": "nano-banana-pro",
-      "model": "fal-ai/nano-banana-pro/edit",
-      "prompt": "LOCATION ANCHOR — HIGHEST PRIORITY: Attached reference image 1 is the sole authority for the physical setting: Outdoor location in front of a large glass-and-metal domed structure with repeating white ribs, likely a conservatory or greenhouse roof. The sky is blue with light cloud, and the architecture fills most of the background, creating a strong symmetrical backdrop.. Recreate that recognisable location faithfully and stage every selected person there. Preserve its visible architecture, spatial layout, surfaces, fixtures, furniture or landscape, ambient conditions, and lighting logic. Extend only what would plausibly continue immediately beyond the photographed frame. Do not invent, replace, genericise, relocate, or combine this setting with any other reference location. Ignore any conflicting location in the creative direction. Photorealistic 16:9 group portrait outdoors on the paved area directly at the base of a large ribbed glass-and-metal conservatory dome, shot from a slightly low angle so the white structural ribs and glazed panels rise dramatically behind the subjects into a blue sky with light cloud; two adults share a quiet asymmetrical moment, a light-skinned man with shoulder-length wavy dark hair and a long clean-shaven face in a dark turtleneck stands closest at front right, body angled slightly left, while a light-skinned woman with long dark hair partly pulled back, dark lipstick, pronounced eyeliner, and a long cross earring stands left and a step behind, head gently tilted toward camera and gaze drifting past him, their spacing intimate but not touching; avoid a lineup, give them varied depth and posture with negative space between them and the dome’s centered sweep behind; use a moderately wide editorial lens with crisp detail and shallow-to-moderate depth, keeping both faces clear while the upper dome softens slightly; natural daylight with the same lighting logic as the reference location, cool open-sky illumination with gentle warmth on skin and subtle architectural contrast; color treatment slightly vintage but clean, powder blue and white architecture against charcoal clothing with a restrained red accent, mood cool, poised, and quietly magnetic. Attached cast plan: Attached reference image 1: portray only light-skinned man with shoulder-length wavy dark hair, clean-shaven, long face, wearing a dark turtleneck; front right, closest to camera, turned slightly toward the other person while holding the frame with a steady expression. Attached reference image 2: portray only light-skinned woman with long dark hair partly pulled back, dark lipstick, heavy eyeliner, and a long cross earring; left midground, a step farther back, head tilted toward camera while glancing past him. Hard constraints (override any conflicting creative direction): Create one cohesive photorealistic 16:9 group photograph in a single real-world scene, not a grid, contact sheet, row, montage, or collection of separate panels. Portray exactly one adult from each attached reference image and no one else; when a reference shows a band, use only the one specifically described cast member. Depict each selected person exactly once in the entire composition. Never duplicate or clone anyone as another figure, reflection, mirror portrait, poster, billboard, screen, photograph, painting, silhouette, or background face. Keep every selected person closely recognisable and faithful to their reference photo, preserving facial features, skin tone, hair, facial hair, eyewear, clothing, styling, and overall likeness. Do not average, beautify, de-age, substitute, invent, merge, blend, morph, or distort faces or bodies, and do not add a background crowd, extra limbs, or deformed hands. Frame the group close or medium-close so every face is large, sharp, unobstructed, and richly detailed. Allow natural, source-grounded readable text or logos on clothing, screens, signs, labels, instruments, or props. Do not add editorial captions, titles, credits, borders, or watermarks. This generation has 2 attached cast reference images and the final image must contain exactly 2 visible adults total, no more and no fewer. Omit any person described in the creative direction who does not have an attached reference.",
-      "reuseWeeks": 6,
-      "reuseBlocked": [],
-      "reuseRelaxed": [],
-      "inputs": [
-        "Pink-Floyd.jpg",
-        "Sneaker-Pimps.jpg"
-      ]
-    },
-    {
-      "version": 2,
       "date": "2026-06-15",
       "type": "cover",
       "lane": null,
@@ -14240,6 +14077,519 @@
         "Peter-Gabriel.jpg"
       ],
       "closeUps": {}
+    },
+    {
+      "version": 2,
+      "date": "2026-12-07",
+      "type": "cover",
+      "lane": null,
+      "setting": "studio",
+      "lighting": "hard spot and fill",
+      "composition": "face-on medium two-shot",
+      "cast": [
+        2
+      ],
+      "closeUps": [],
+      "castCrops": [],
+      "peopleAudit": {
+        "expected": 2,
+        "counted": 2,
+        "retried": false
+      },
+      "shootDirection": null,
+      "colourTreatment": null,
+      "concept": "Split portrait under spiral cyclorama",
+      "medium": "studio location photography",
+      "creativeDirection": "Studio location photography: build one crisp, physically plausible editorial set where the strongest cast portrait is staged against a real painted spiral cyclorama, with other sleeves reduced to a few tangible studio details.",
+      "scene": "A purpose-built photo studio set with a curved cyclorama wall painted in sweeping black, white, and red spiral bands. In front of it stand the two adults from source 2, close together and front-facing, as if paused between takes on a fashion shoot. The room is otherwise sparse and real: a worn pale side wall with a mounted surveillance camera, a dark floor, and a few small pop-colour objects near the edge of frame.",
+      "elements": [
+        {
+          "source": 2,
+          "role": "lead",
+          "element": "the woman on the left and the man on the right from the split close-up, standing front-facing together with a narrow black divider panel between them and a small lightning-bolt pin at the center line"
+        },
+        {
+          "source": 3,
+          "role": "lead",
+          "element": "the studio cyclorama painted with bold black, white, and red spiral bands curving inward behind the cast"
+        },
+        {
+          "source": 6,
+          "role": "support",
+          "element": "a real surveillance camera mounted high on the worn pale side wall of the studio"
+        },
+        {
+          "source": 1,
+          "role": "support",
+          "element": "a smartphone held up by the man from reference image 2 so its screen shows a single close-up eye aligned near his face"
+        },
+        {
+          "source": 4,
+          "role": "support",
+          "element": "a white embellished jumpsuit trouser leg hanging on a studio wardrobe rack at the far edge of the set"
+        },
+        {
+          "source": 5,
+          "role": "support",
+          "element": "a vivid multicoloured paint-splash spill across a black studio apple box on the floor near the foreground"
+        }
+      ],
+      "palette": [
+        "black",
+        "white",
+        "red",
+        "orange",
+        "purple",
+        "beige"
+      ],
+      "mood": "graphic, controlled, slightly uncanny",
+      "coverSummaries": [
+        {
+          "source": 1,
+          "filename": "o-i-Dark-Side-Mixes.jpg",
+          "album": "o i Dark Side Mixes",
+          "artist": "Peter Gabriel",
+          "description": "A black-and-white portrait of an older bald man with a short white beard seen through a translucent curtain or mesh. He holds a smartphone up in front of one eye, and the phone screen displays a close-up eye image aligned with his face. The scene is moody and layered, with soft shadows and a narrow strip of rainbow colour blocks along the far left edge.",
+          "signatureMotif": "smartphone showing an eye held over a man's face",
+          "medium": "black-and-white photography",
+          "people": "one older man holding a phone in front of his face",
+          "place": "an indoor room seen through a sheer curtain, with soft window-like light and a dark plain background.",
+          "moderationRisk": "",
+          "peopleBox": [
+            0.12,
+            0.08,
+            0.88,
+            0.95
+          ],
+          "faceHeight": 0.53,
+          "faceBoxes": [
+            [
+              0.34,
+              0.1,
+              0.86,
+              0.63
+            ]
+          ],
+          "peopleCount": 1,
+          "minors": false,
+          "strength": 5,
+          "palette": [
+            "black",
+            "grey",
+            "white",
+            "dark charcoal"
+          ]
+        },
+        {
+          "source": 2,
+          "filename": "Legacy.jpg",
+          "album": "Legacy",
+          "artist": "David Bowie",
+          "description": "A split close-up portrait shows two different adult faces cropped vertically at the edges, with a red-tinted woman on the left and a more natural-toned man on the right. A black vertical band runs down the center, and a small lightning-bolt shape overlays the middle. The composition is stark and graphic, dominated by face fragments and strong contrast.",
+          "signatureMotif": "split close-up of two faces divided by a central black band",
+          "medium": "photography with graphic overlay",
+          "people": "two adults shown in extreme close-up, one woman on the left and one man on the right",
+          "place": "",
+          "moderationRisk": "",
+          "peopleBox": [
+            0,
+            0,
+            1,
+            0.95
+          ],
+          "faceHeight": 0.95,
+          "faceBoxes": [
+            [
+              0,
+              0,
+              0.48,
+              0.95
+            ],
+            [
+              0.56,
+              0,
+              1,
+              0.95
+            ]
+          ],
+          "peopleCount": 2,
+          "minors": false,
+          "strength": 4,
+          "palette": [
+            "red",
+            "black",
+            "white",
+            "orange",
+            "flesh tone"
+          ]
+        },
+        {
+          "source": 3,
+          "filename": "Figure-8.jpg",
+          "album": "Figure 8",
+          "artist": "Elliott Smith",
+          "description": "A single adult man stands in front of a bold black, white, and red spiral mural that curves inward behind him. He wears dark clothing over a lighter shirt and looks off to one side with hands near his pockets. The graphic background dominates the square composition and frames the figure near the lower center.",
+          "signatureMotif": "black-and-white spiral mural with red bands",
+          "medium": "photography",
+          "people": "one adult man standing against a mural, looking to the side",
+          "place": "an outdoor wall painted with sweeping black, white, and red curved stripes, photographed frontally in even light.",
+          "moderationRisk": "",
+          "peopleBox": [
+            0.34,
+            0.5,
+            0.57,
+            0.95
+          ],
+          "faceHeight": 0.11,
+          "faceBoxes": [
+            [
+              0.39,
+              0.5,
+              0.5,
+              0.61
+            ]
+          ],
+          "peopleCount": 1,
+          "minors": false,
+          "strength": 4,
+          "palette": [
+            "white",
+            "black",
+            "red",
+            "grey"
+          ]
+        },
+        {
+          "source": 4,
+          "filename": "Never-Loved-Elvis.jpg",
+          "album": "Never Loved Elvis",
+          "artist": "The Wonder Stuff",
+          "description": "A busy pop-art collage combines the lower half of a performer in a white embellished jumpsuit with floating objects and cutout figures. Around the central legs are a green police car, vinyl records, pills, clouds, a burger with a seated pin-up style woman, purple city skyline silhouettes, and a small group of dancing or posing figures on a tilted platform. The background is orange with horizontal bands and star patterns, creating a loud retro montage.",
+          "signatureMotif": "white jumpsuited performer legs in a surreal pop-art collage",
+          "medium": "illustrated collage",
+          "people": "none",
+          "place": "",
+          "moderationRisk": "",
+          "peopleBox": null,
+          "faceHeight": null,
+          "faceBoxes": [],
+          "peopleCount": null,
+          "minors": false,
+          "strength": 5,
+          "palette": [
+            "orange",
+            "yellow",
+            "purple",
+            "white",
+            "black"
+          ]
+        },
+        {
+          "source": 5,
+          "filename": "In-Rainbows.jpg",
+          "album": "In Rainbows",
+          "artist": "Radiohead",
+          "description": "An abstract cover filled with splattered and pooled paint-like forms in bright rainbow colours over a black background. A large glowing orange and pink central blotch is surrounded by speckles, drips, and curved blue edging, creating a cosmic or liquid effect. The image is dense and energetic with layered colour across the whole frame.",
+          "signatureMotif": "bright multicoloured paint-splash cloud on black",
+          "medium": "abstract digital or painted graphic design",
+          "people": "none",
+          "place": "",
+          "moderationRisk": "",
+          "peopleBox": null,
+          "faceHeight": null,
+          "faceBoxes": [],
+          "peopleCount": null,
+          "minors": false,
+          "strength": 4,
+          "palette": [
+            "black",
+            "orange",
+            "pink",
+            "yellow",
+            "blue"
+          ]
+        },
+        {
+          "source": 6,
+          "filename": "Sound-of-Silver.jpg",
+          "album": "Sound of Silver",
+          "artist": "LCD Soundsystem",
+          "description": "A surveillance camera is mounted high on a pale, worn wall, angled outward from the upper left. The rest of the image is mostly empty textured wall surface with faint marks and scratches, giving a minimal industrial feel. The composition is sparse and off-center.",
+          "signatureMotif": "wall-mounted surveillance camera",
+          "medium": "photography",
+          "people": "none",
+          "place": "a bare light-coloured wall with rough texture and stains, likely in an indoor or sheltered urban setting.",
+          "moderationRisk": "",
+          "peopleBox": null,
+          "faceHeight": null,
+          "faceBoxes": [],
+          "peopleCount": null,
+          "minors": false,
+          "strength": 3,
+          "palette": [
+            "off-white",
+            "beige",
+            "grey",
+            "black"
+          ]
+        }
+      ],
+      "hint": null,
+      "composeBackend": "gpt-image-2-6",
+      "model": "openai/gpt-image-2.6/sunburst/edit",
+      "prompt": "A crisp photographic studio set shot, face-on in a medium two-shot at eye level, inside a real photo studio with a curved cyclorama wall painted in sweeping black, white, and red spiral bands that curve inward behind the subjects; the woman from reference image 2 and the man from reference image 2 stand close together front-facing at three-quarter length, properly lit, their pose and gaze direct and still, with a narrow matte-black divider panel running vertically between them and a small lightning-bolt pin fixed at its center; the man from reference image 2 holds a smartphone up near his face and the phone screen displays a single close-up eye aligned with him, echoing reference image 1; high on a worn pale side wall at frame left, mount a real surveillance camera from reference image 6; at the far edge of the set place a wardrobe rack with a white embellished jumpsuit trouser leg visible as a subtle nod to reference image 4; on the dark studio floor in the foreground place a black apple box marked by a vivid multicoloured paint-splash spill inspired by reference image 5; clean editorial photography, physically plausible set build, sharp detail, no extra people, no text; strong hard spotlight on the cast with softer fill to keep both faces fully readable, even illumination across the spiral wall, deep clean blacks and clear whites; palette of black, white, red, flesh tones, beige, with small hits of orange, purple, pink, and blue; mood graphic, tense, modern, and slightly uncanny. Reference map for people (the album images are attached in this numbered order): reference image 2 shows two adults shown in extreme close-up, one woman on the left and one man on the right. Copy each of these faces directly from that numbered reference image - same face, bone structure, hair, expression, and styling - rather than drawing a new person from the description. Nobody from reference images 1, 3 appears in the picture: use those images only for colour, setting, and objects, and add no figures, faces, or silhouettes from them. Hard constraints (override any conflicting source material): Create a single cohesive 16:9 image, not a grid, contact sheet, row of covers, or collage of separate panels. Do not reproduce the album sleeves as framed thumbnails, posters, record covers, or pictures on a screen, monitor, or television. A sleeve's abstract graphics, shapes, patterns, and colours may be painted onto the walls, doors, floor, or objects of the place as part of its decoration, without any lettering. Show no sleeve's faces, heads, or figures as a picture, mural, display, sign, relief, or silhouette anywhere; transform the sleeves' non-text visual motifs into one original composition. Include no readable text or lettering of any kind: no words, letters, numbers, code, glyphs, captions, titles, logos, watermarks, labels, or signage. Feature only adults and avoid gore, wounds, body horror, medical or anatomical imagery, blank or milky eyes, nudity, sexual content, weapons, and hate symbols; reinterpret any sensitive source motif abstractly. When a source includes a person, closely match their visible appearance and likeness to the reference image, preserving recognisable facial features, hair, skin tone, clothing, and styling, and their apparent age: every person is shown as the adult they are on the sleeve, never younger, smoothed, or more boyish or girlish. Keep each reference person in the pose, expression, and gaze the sleeve shows, and keep every identifiable face sharp, lit, unobscured, and in focus: no motion blur, long-exposure smearing, steam, fog, shadow, crowding, or shallow depth of field over a reference person's face. Expose the image cleanly whatever the light: every person's face well lit and readable, shadows that hold detail, and clear colour, with no murky underexposure, crushed blacks, heavy film grain, digital noise, or dust-and-scratches texture. Add no incidental plants: no flowers, potted plants, planters, climbing vines, ivy, hanging foliage, hedges, lawns, flower beds, or greenery framing the edges or carpeting the floor, unless the description above explicitly asks for that plant as part of a source motif or the year treatment. Dress the scene with the materials of the place itself - stone, metal, concrete, wood, fabric, glass, water, equipment - rather than vegetation. Everyone in the picture is photographed in the same place, at the same moment, under the same light as the rest of the scene, in full colour and with the same lens and grain: do not carry over a sleeve's own backdrop, studio lighting, backlit flare, monochrome, colour cast, or print texture onto the person. Each person stands inside the scene at the scale of the space around them, never as an oversized cropped head or bust looming at the edge of the frame over a distant scene, and never washed in red, blue, or other coloured light. Depict each identifiable reference person only once in the entire composition; do not repeat or clone them as another figure, reflection, mirror portrait, poster, billboard, screen, photograph, painting, silhouette, or background face. The only exception is repetition visibly intrinsic to one source cover: keep that repetition within that single source motif and do not echo the person elsewhere. The only people anywhere in the image are the reference people named in the reference map, and of those only the ones whose faces are clearly visible in their reference. Add no one else: no extra band members, musicians, staff, bystanders, passers-by, crowd, audience, background or out-of-focus figures, and no hands, arms, legs, or shadows of unseen people. Never complete a person who is hidden, cropped, turned away, blurred, or only partly visible in a reference with an invented face or body - leave that person out entirely. Photograph the reference people from roughly eye level, at three-quarter length or closer, in the near or middle ground, so each of their faces is large, sharp, and clearly recognisable in the final frame: never from directly above, and never as small distant figures.",
+      "inputs": [
+        "o-i-Dark-Side-Mixes.jpg",
+        "Legacy.jpg",
+        "Figure-8.jpg",
+        "Never-Loved-Elvis.jpg",
+        "In-Rainbows.jpg",
+        "Sound-of-Silver.jpg"
+      ]
+    },
+    {
+      "version": 2,
+      "date": "2026-12-07",
+      "type": "artist",
+      "lane": null,
+      "lighting": null,
+      "shootDirection": null,
+      "colourTreatment": null,
+      "concept": "Tour bus side gather",
+      "creativeDirection": "A medium-close outdoor ensemble portrait pressed against the parked bus, using natural daylight and layered body placement to make six fixed expressions feel like one quiet in-between moment.",
+      "scene": "A 16:9 group portrait made outdoors beside the side of a parked dark tour bus with bold yellow horizontal striping, shot closer than the reference so the people fill the frame while the bus panels and stripes remain clearly recognizable behind them.",
+      "locationSource": 3,
+      "locationSetting": "Parked large dark vehicle or tour bus filling the background, marked by broad yellow horizontal stripes and dark panel seams; figures stand directly in front of it.",
+      "locationEvidence": "The photo clearly shows the side of a large parked dark tour bus with broad horizontal yellow stripes, visible panel seams, and the group standing directly beside it outdoors in natural daylight.",
+      "locationReference": 7,
+      "locationInput": "The-Wonder-Stuff.jpg",
+      "cast": [
+        {
+          "source": 1,
+          "person": "light-skinned man with swept voluminous light brown-blond hair, pale eyes, angular face, light stubble, and a dark high-collared top",
+          "placement": "Left of center, standing slightly forward with one shoulder angled toward the group, upper body turned a little left while his direct gaze lands on the camera."
+        },
+        {
+          "source": 2,
+          "person": "light-skinned man with medium-length dark hair over his forehead, a narrow face, a small soul patch, and a dark raglan shirt",
+          "placement": "At the far left, standing close to the others with relaxed shoulders, body mostly front-facing, subdued gaze landing straight to camera."
+        },
+        {
+          "source": 3,
+          "person": "tall slim light-skinned man with shoulder-length wavy dark hair, a long face, and a dark shirt covered in large yellow smiley-face graphics",
+          "placement": "At the far right, slightly behind the front plane, standing upright against the bus side so his direct gaze meets the camera."
+        },
+        {
+          "source": 4,
+          "person": "light-skinned man with short spiky dark hair, clean-shaven face, and a black long-sleeved shirt",
+          "placement": "Near the center, a half-step forward with folded arms and body in profile, his existing sideward gaze landing toward the man at right."
+        },
+        {
+          "source": 5,
+          "person": "light-skinned man with messy spiked salt-and-pepper hair, blue-green eyes, short gray beard stubble, and a pale tie-dye V-neck T-shirt",
+          "placement": "Front center, leaning slightly toward the lens from the waist so he anchors the group, direct gaze into the camera."
+        },
+        {
+          "source": 6,
+          "person": "light-skinned man with long voluminous dark hair, clean-shaven face, and a dark jacket over a patterned V-neck top",
+          "placement": "Just right of center, seated or perched slightly lower than the standing figures and overlapping the front cluster, direct gaze to camera."
+        }
+      ],
+      "selection": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "palette": [
+        "charcoal",
+        "mustard yellow",
+        "faded denim blue",
+        "black",
+        "pale skin tones",
+        "soft overcast gray"
+      ],
+      "mood": "quiet, intimate, road-worn, observational",
+      "artistSummaries": [
+        {
+          "source": 1,
+          "filename": "David-Bowie.jpg",
+          "artist": "David Bowie",
+          "faceHeight": 0.47,
+          "subjectBox": [
+            0.16,
+            0.02,
+            0.98,
+            0.99
+          ],
+          "description": "Color studio portrait of one light-skinned adult man shown from the chest up, turned slightly to his left and looking directly at the camera. He has angular features, pale blue eyes, no eyewear, and light facial stubble. His thick light brown to blond hair is voluminous and swept dramatically to one side. He wears a dark open-collared shirt or jacket with a high collar and a thin necklace. Strong directional light casts a sharp shadow of his head onto a plain light wall behind him.",
+          "primarySubject": "Light-skinned adult man with swept voluminous light brown-blond hair, pale eyes, angular face, and light stubble, wearing a dark high-collared top.",
+          "visiblePeople": [
+            "1 adult man: light skin, swept voluminous hair, light stubble, direct gaze"
+          ],
+          "wardrobe": "Dark open-collared top or jacket with raised collar; thin necklace visible.",
+          "photoStyle": "Color close portrait, studio-lit, sharp focus, dramatic side shadow.",
+          "setting": "Plain light-colored studio wall with the subject's shadow falling across it; no furniture or other objects visible.",
+          "settingStrength": "weak"
+        },
+        {
+          "source": 2,
+          "filename": "Elliott-Smith.jpg",
+          "artist": "Elliott Smith",
+          "faceHeight": 0.31,
+          "subjectBox": [
+            0.23,
+            0.12,
+            0.78,
+            0.98
+          ],
+          "description": "Black-and-white portrait of one light-skinned adult man standing against a plain white wall, framed from about mid-torso up. He has straight dark medium-length hair falling over his forehead and ears, a narrow face, no eyewear, and a small patch of facial hair under the lower lip. He faces forward with a subdued expression. He wears a dark long-sleeved raglan-style shirt with a large faded graphic across the chest. Soft even lighting and minimal background detail give it a simple documentary portrait feel.",
+          "primarySubject": "Light-skinned adult man with medium-length dark hair hanging over his forehead, a small soul patch, and a dark raglan shirt, facing forward.",
+          "visiblePeople": [
+            "1 adult man: light skin, medium dark hair over forehead, small patch of facial hair under lower lip"
+          ],
+          "wardrobe": "Dark raglan-style long-sleeved shirt with a faded chest graphic.",
+          "photoStyle": "Black-and-white mid portrait, simple frontal pose, soft even light.",
+          "setting": "Plain white wall background with no visible furniture or location details.",
+          "settingStrength": "weak"
+        },
+        {
+          "source": 3,
+          "filename": "The-Wonder-Stuff.jpg",
+          "artist": "The Wonder Stuff",
+          "faceHeight": 0.2,
+          "subjectBox": [
+            0.62,
+            0.05,
+            0.99,
+            1
+          ],
+          "description": "Color group photo of four light-skinned adult men standing closely together outdoors in front of a large dark vehicle with bold horizontal yellow striping. The most prominent figure stands at far right, tall and slim with shoulder-length wavy dark hair, a long face, and a direct look toward the camera. At far left, another man with shoulder-length straight light brown hair wears a light graphic T-shirt tucked into jeans and lifts a hand to his hair. Behind center-left stands a man with long curly blond hair in layered denim and a dark jacket. Center-right is a man with long dark hair under a red bandana, wearing a sleeveless dark shirt and stacked bracelets. The lighting appears natural daylight.",
+          "primarySubject": "Tall slim light-skinned man at far right with shoulder-length wavy dark hair, long face, and a dark long-sleeved shirt covered in large yellow smiley-face graphics.",
+          "visiblePeople": [
+            "1 adult man at far left: light skin, shoulder-length straight light brown hair, slim build",
+            "1 adult man center-left: light skin, long curly blond hair, slim build",
+            "1 adult man center-right: light skin, long dark hair under a bandana, sleeveless shirt, bracelets",
+            "1 adult man at far right: light skin, shoulder-length wavy dark hair, tall slim build"
+          ],
+          "wardrobe": "Casual band-style clothing: light graphic T-shirt with jeans and belt; layered denim jacket over dark shirt; sleeveless dark graphic shirt with bandana and bracelets; dark long-sleeved shirt with large yellow smiley-face graphics and jeans.",
+          "photoStyle": "Color outdoor group portrait, candid standing pose, natural light.",
+          "setting": "Parked large dark vehicle or tour bus filling the background, marked by broad yellow horizontal stripes and dark panel seams; figures stand directly in front of it.",
+          "settingStrength": "moderate"
+        },
+        {
+          "source": 4,
+          "filename": "Radiohead.jpg",
+          "artist": "Radiohead",
+          "faceHeight": 0.2,
+          "subjectBox": [
+            0.22,
+            0.08,
+            0.74,
+            0.99
+          ],
+          "description": "Color group portrait of five light-skinned adult men against a plain yellow-green studio backdrop. The central foreground figure is most prominent, shown in side-facing pose with short spiky dark hair, clean-shaven face, and black long-sleeved shirt, arms folded. To his left stand two men in darker clothing, one with short dark hair and light facial hair and one bald in a dark jacket. To his right are two more men, one with short dark hair in a dark V-neck and one with longer dark hair partly covering his forehead in a light T-shirt. The image has soft focus and greenish-yellow tinted lighting.",
+          "primarySubject": "Light-skinned adult man in the foreground with short spiky dark hair, clean-shaven face, and a black long-sleeved shirt, posed in profile with folded arms.",
+          "visiblePeople": [
+            "1 adult man far left: light skin, short dark hair, slight facial hair, dark shirt",
+            "1 adult man left-center: light skin, bald, dark jacket",
+            "1 adult man center foreground: light skin, short spiky dark hair, clean-shaven, black shirt",
+            "1 adult man right-center: light skin, short dark hair, clean-shaven, dark V-neck",
+            "1 adult man far right: light skin, longer dark hair over forehead, light T-shirt"
+          ],
+          "wardrobe": "Mostly dark casual tops and jackets; foreground subject in black long sleeves; far-right subject in a light T-shirt.",
+          "photoStyle": "Color studio group portrait with tinted yellow-green lighting and slightly soft photographic treatment.",
+          "setting": "Plain studio backdrop with smooth yellow-green background and no visible furniture or architectural details.",
+          "settingStrength": "weak"
+        },
+        {
+          "source": 5,
+          "filename": "LCD-Soundsystem.jpg",
+          "artist": "LCD Soundsystem",
+          "faceHeight": 0.38,
+          "subjectBox": [
+            0.08,
+            0.02,
+            0.92,
+            0.97
+          ],
+          "description": "Color close portrait of one light-skinned adult man leaning slightly forward toward the camera. He has messy upright salt-and-pepper hair, blue-green eyes, and short gray beard stubble along the jaw and chin. He wears a pale tie-dye V-neck T-shirt. The frame is tight on his head and upper torso, with a softly blurred pale background and natural-looking diffuse light.",
+          "primarySubject": "Light-skinned adult man with messy spiked salt-and-pepper hair, blue-green eyes, and short gray beard stubble, wearing a pale tie-dye V-neck T-shirt.",
+          "visiblePeople": [
+            "1 adult man: light skin, messy salt-and-pepper hair, short gray beard stubble, direct gaze"
+          ],
+          "wardrobe": "Pale tie-dye V-neck T-shirt.",
+          "photoStyle": "Color close portrait with shallow depth of field and soft natural light.",
+          "setting": "Soft pale blurred background with no distinct room or outdoor details visible.",
+          "settingStrength": "weak"
+        },
+        {
+          "source": 6,
+          "filename": "Queen.jpg",
+          "artist": "Queen",
+          "faceHeight": 0.24,
+          "subjectBox": [
+            0.57,
+            0.08,
+            0.98,
+            1
+          ],
+          "description": "Black-and-white studio group portrait of four light-skinned adult men arranged in a layered pose against a dark-to-light gradient background. The most prominent figure stands at right in front, with long voluminous dark hair, an oval face, no facial hair, and a dark jacket over a patterned V-neck top, looking directly at the camera. In front center sits or leans another man with medium-length curly dark hair, a dark satin-like shirt, and a necklace. At left is a blond man with shoulder-length feathered hair wearing a patterned jacket. Behind center is a man with curly dark hair and a necklace. Lighting is soft and directional, with a classic studio portrait look.",
+          "primarySubject": "Light-skinned adult man at right front with long voluminous dark hair, clean-shaven face, and a dark jacket over a patterned V-neck top.",
+          "visiblePeople": [
+            "1 adult man at left: light skin, shoulder-length feathered blond hair, patterned jacket",
+            "1 adult man front center: light skin, medium-length curly dark hair, dark satin-like shirt, necklace",
+            "1 adult man rear center: light skin, curly dark hair, necklace",
+            "1 adult man at right front: light skin, long voluminous dark hair, dark jacket"
+          ],
+          "wardrobe": "Dark studio-era clothing including a patterned jacket, satin-like shirt, necklaces, and a dark jacket over a patterned V-neck top.",
+          "photoStyle": "Black-and-white formal studio group portrait with soft directional lighting.",
+          "setting": "Plain studio backdrop with smooth tonal gradient and no visible furniture or architectural elements.",
+          "settingStrength": "weak"
+        }
+      ],
+      "hint": null,
+      "composeBackend": "gpt-image-2-6",
+      "model": "openai/gpt-image-2.6/sunburst/edit",
+      "prompt": "LOCATION ANCHOR — HIGHEST PRIORITY: Attached reference image 7, the last one, is the sole authority for the physical setting: Parked large dark vehicle or tour bus filling the background, marked by broad yellow horizontal stripes and dark panel seams; figures stand directly in front of it.. It is a setting reference only: the one cast member from that photo has their own cast reference above, and nobody else visible in it appears. Recreate that recognisable location faithfully and stage every selected person there. Preserve its visible architecture, spatial layout, surfaces, fixtures, furniture or landscape, ambient conditions, and lighting logic. Extend only what would plausibly continue immediately beyond the photographed frame. Do not invent, replace, genericise, relocate, or combine this setting with any other reference location. Ignore any conflicting location in the creative direction. Take the place from it, not its camera distance: if it is a wide, distant, or aerial view, move the camera in within that same place. Medium-close 16:9 group portrait outdoors beside the side of a parked dark tour bus with broad yellow horizontal stripes and visible panel seams, camera brought in close so the six adults fill the frame while the bus side remains clearly recognizable behind them. A light-skinned man with messy spiked salt-and-pepper hair, blue-green eyes, gray beard stubble, and a pale tie-dye V-neck leans slightly toward the lens at front center; near the center a light-skinned man with short spiky dark hair in a black long-sleeved shirt stands a half-step forward with folded arms in profile, his gaze landing toward the man at right; left of center a light-skinned man with swept voluminous light brown-blond hair, pale eyes, light stubble, and a dark high-collared top stands angled slightly left with direct gaze to camera; at far left a light-skinned man with medium dark hair over his forehead, a narrow face, a small soul patch, and a dark raglan shirt stands front-facing with subdued gaze to camera; just right of center a light-skinned man with long voluminous dark hair, clean-shaven face, and a dark jacket over a patterned V-neck sits or perches slightly lower, overlapping the front cluster and looking directly at camera; at far right a tall slim light-skinned man with shoulder-length wavy dark hair and a dark shirt with large yellow smiley faces stands upright against the bus side, looking directly at camera. Arrange them shoulder to shoulder with overlap and staggered depth, not a straight lineup, as one quiet pause beside the vehicle. Shoot at eye level with a normal lens around 50mm, medium-close framing, crisp facial detail, natural proportions, and enough depth of field to keep every face sharp. Use the single soft daylight source of the outdoor setting, diffused across the bus side and falling evenly over all six people with gentle shadowing. Natural color treatment with slightly muted tones, charcoal and denim against mustard yellow bus stripes, calm candid mood. Attached cast plan: Attached reference image 1: portray only light-skinned man with swept voluminous light brown-blond hair, pale eyes, angular face, light stubble, and a dark high-collared top; Left of center, standing slightly forward with one shoulder angled toward the group, upper body turned a little left while his direct gaze lands on the camera.. Attached reference image 2: portray only light-skinned man with medium-length dark hair over his forehead, a narrow face, a small soul patch, and a dark raglan shirt; At the far left, standing close to the others with relaxed shoulders, body mostly front-facing, subdued gaze landing straight to camera.. Attached reference image 3: portray only tall slim light-skinned man with shoulder-length wavy dark hair, a long face, and a dark shirt covered in large yellow smiley-face graphics; At the far right, slightly behind the front plane, standing upright against the bus side so his direct gaze meets the camera.. Attached reference image 4: portray only light-skinned man with short spiky dark hair, clean-shaven face, and a black long-sleeved shirt; Near the center, a half-step forward with folded arms and body in profile, his existing sideward gaze landing toward the man at right.. Attached reference image 5: portray only light-skinned man with messy spiked salt-and-pepper hair, blue-green eyes, short gray beard stubble, and a pale tie-dye V-neck T-shirt; Front center, leaning slightly toward the lens from the waist so he anchors the group, direct gaze into the camera.. Attached reference image 6: portray only light-skinned man with long voluminous dark hair, clean-shaven face, and a dark jacket over a patterned V-neck top; Just right of center, seated or perched slightly lower than the standing figures and overlapping the front cluster, direct gaze to camera.. Hard constraints (override any conflicting creative direction): Create one cohesive photorealistic 16:9 group photograph in a single real-world scene, not a grid, contact sheet, row, montage, or collection of separate panels. Portray exactly one adult from each attached cast reference image and no one else; when a cast reference shows more than one person, use only the one specifically described cast member. The setting reference contributes the place only and never a person. Depict each selected person exactly once in the entire composition. Never duplicate or clone anyone as another figure, reflection, mirror portrait, poster, billboard, screen, photograph, painting, silhouette, or background face. Keep every selected person closely recognisable and faithful to their reference photo, preserving facial features, skin tone, hair, facial hair, eyewear, clothing, styling, and overall likeness. FACE LOCK: copy each person's face from their reference as photographed - the same expression, mouth, eyes, eyewear, and head angle, turned by no more than a few degrees. Never invent a smile, grin, laugh, open mouth, squint, raised brow, or new head tilt that the reference does not show. A neutral or serious reference face stays neutral or serious. A cast reference fixes the face, not the light or the grade. Never carry over a reference's lighting direction, coloured or stage light, colour cast, black-and-white treatment, contrast, grain, sharpness, background fragments, or cut-out edges. Render the photograph in full natural colour, always - including when the setting reference or any cast reference is black-and-white, monochrome, or tinted. Take the place and the faces from such references and supply true-to-life colour for both. This is one photograph taken in one exposure through one lens. Light every person with the single light of the location: the same direction, softness, colour temperature, and shadow density on every face, with the location's bounce and reflections on skin, hair, and clothing. Give everyone the same colour grade, grain, perspective, and depth of field, sized by their distance from the camera. Unify the group through bodies and placement, not faces: stand or sit them shoulder to shoulder, overlapping and partly occluding one another, leaning on each other or on the same surface, with contact shadows and real weight on the ground. Turn and place each body so that the gaze their reference already has lands on the camera or on another person. Do not average, beautify, de-age, substitute, invent, merge, blend, morph, or distort faces or bodies, and do not add a background crowd, extra limbs, or deformed hands. Frame the group close or medium-close so every face is large, sharp, unobstructed, and richly detailed. Allow natural, source-grounded readable text or logos on clothing, screens, signs, labels, instruments, or props. Do not add editorial captions, titles, credits, borders, or watermarks. This generation has 6 attached cast reference images (images 1 to 6) followed by one setting reference, and the final image must contain exactly 6 visible adults total, no more and no fewer. Omit any person described in the creative direction who does not have an attached cast reference.",
+      "reuseWeeks": 6,
+      "reuseBlocked": [
+        {
+          "artist": "Peter Gabriel",
+          "lastUsed": "2026-11-30"
+        }
+      ],
+      "reuseRelaxed": [],
+      "inputs": [
+        "David-Bowie.jpg",
+        "Elliott-Smith.jpg",
+        "The-Wonder-Stuff.jpg",
+        "Radiohead.jpg",
+        "LCD-Soundsystem.jpg",
+        "Queen.jpg"
+      ],
+      "closeUps": {
+        "The-Wonder-Stuff.jpg": [
+          0.565,
+          0,
+          1,
+          1
+        ],
+        "Radiohead.jpg": [
+          0.142,
+          0,
+          0.818,
+          1
+        ],
+        "Queen.jpg": [
+          0.508,
+          0,
+          1,
+          1
+        ]
+      }
     },
     {
       "version": 2,
