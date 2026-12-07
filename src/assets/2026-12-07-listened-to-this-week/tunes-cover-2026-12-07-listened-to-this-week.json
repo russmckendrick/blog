@@ -1,0 +1,269 @@
+{
+  "version": 2,
+  "date": "2026-12-07",
+  "type": "cover",
+  "lane": null,
+  "setting": "studio",
+  "lighting": "hard spot and fill",
+  "composition": "face-on medium two-shot",
+  "cast": [
+    2
+  ],
+  "closeUps": [],
+  "castCrops": [],
+  "peopleAudit": {
+    "expected": 2,
+    "counted": 2,
+    "retried": false
+  },
+  "shootDirection": null,
+  "colourTreatment": null,
+  "concept": "Split portrait under spiral cyclorama",
+  "medium": "studio location photography",
+  "creativeDirection": "Studio location photography: build one crisp, physically plausible editorial set where the strongest cast portrait is staged against a real painted spiral cyclorama, with other sleeves reduced to a few tangible studio details.",
+  "scene": "A purpose-built photo studio set with a curved cyclorama wall painted in sweeping black, white, and red spiral bands. In front of it stand the two adults from source 2, close together and front-facing, as if paused between takes on a fashion shoot. The room is otherwise sparse and real: a worn pale side wall with a mounted surveillance camera, a dark floor, and a few small pop-colour objects near the edge of frame.",
+  "elements": [
+    {
+      "source": 2,
+      "role": "lead",
+      "element": "the woman on the left and the man on the right from the split close-up, standing front-facing together with a narrow black divider panel between them and a small lightning-bolt pin at the center line"
+    },
+    {
+      "source": 3,
+      "role": "lead",
+      "element": "the studio cyclorama painted with bold black, white, and red spiral bands curving inward behind the cast"
+    },
+    {
+      "source": 6,
+      "role": "support",
+      "element": "a real surveillance camera mounted high on the worn pale side wall of the studio"
+    },
+    {
+      "source": 1,
+      "role": "support",
+      "element": "a smartphone held up by the man from reference image 2 so its screen shows a single close-up eye aligned near his face"
+    },
+    {
+      "source": 4,
+      "role": "support",
+      "element": "a white embellished jumpsuit trouser leg hanging on a studio wardrobe rack at the far edge of the set"
+    },
+    {
+      "source": 5,
+      "role": "support",
+      "element": "a vivid multicoloured paint-splash spill across a black studio apple box on the floor near the foreground"
+    }
+  ],
+  "palette": [
+    "black",
+    "white",
+    "red",
+    "orange",
+    "purple",
+    "beige"
+  ],
+  "mood": "graphic, controlled, slightly uncanny",
+  "coverSummaries": [
+    {
+      "source": 1,
+      "filename": "o-i-Dark-Side-Mixes.jpg",
+      "album": "o i Dark Side Mixes",
+      "artist": "Peter Gabriel",
+      "description": "A black-and-white portrait of an older bald man with a short white beard seen through a translucent curtain or mesh. He holds a smartphone up in front of one eye, and the phone screen displays a close-up eye image aligned with his face. The scene is moody and layered, with soft shadows and a narrow strip of rainbow colour blocks along the far left edge.",
+      "signatureMotif": "smartphone showing an eye held over a man's face",
+      "medium": "black-and-white photography",
+      "people": "one older man holding a phone in front of his face",
+      "place": "an indoor room seen through a sheer curtain, with soft window-like light and a dark plain background.",
+      "moderationRisk": "",
+      "peopleBox": [
+        0.12,
+        0.08,
+        0.88,
+        0.95
+      ],
+      "faceHeight": 0.53,
+      "faceBoxes": [
+        [
+          0.34,
+          0.1,
+          0.86,
+          0.63
+        ]
+      ],
+      "peopleCount": 1,
+      "minors": false,
+      "strength": 5,
+      "palette": [
+        "black",
+        "grey",
+        "white",
+        "dark charcoal"
+      ]
+    },
+    {
+      "source": 2,
+      "filename": "Legacy.jpg",
+      "album": "Legacy",
+      "artist": "David Bowie",
+      "description": "A split close-up portrait shows two different adult faces cropped vertically at the edges, with a red-tinted woman on the left and a more natural-toned man on the right. A black vertical band runs down the center, and a small lightning-bolt shape overlays the middle. The composition is stark and graphic, dominated by face fragments and strong contrast.",
+      "signatureMotif": "split close-up of two faces divided by a central black band",
+      "medium": "photography with graphic overlay",
+      "people": "two adults shown in extreme close-up, one woman on the left and one man on the right",
+      "place": "",
+      "moderationRisk": "",
+      "peopleBox": [
+        0,
+        0,
+        1,
+        0.95
+      ],
+      "faceHeight": 0.95,
+      "faceBoxes": [
+        [
+          0,
+          0,
+          0.48,
+          0.95
+        ],
+        [
+          0.56,
+          0,
+          1,
+          0.95
+        ]
+      ],
+      "peopleCount": 2,
+      "minors": false,
+      "strength": 4,
+      "palette": [
+        "red",
+        "black",
+        "white",
+        "orange",
+        "flesh tone"
+      ]
+    },
+    {
+      "source": 3,
+      "filename": "Figure-8.jpg",
+      "album": "Figure 8",
+      "artist": "Elliott Smith",
+      "description": "A single adult man stands in front of a bold black, white, and red spiral mural that curves inward behind him. He wears dark clothing over a lighter shirt and looks off to one side with hands near his pockets. The graphic background dominates the square composition and frames the figure near the lower center.",
+      "signatureMotif": "black-and-white spiral mural with red bands",
+      "medium": "photography",
+      "people": "one adult man standing against a mural, looking to the side",
+      "place": "an outdoor wall painted with sweeping black, white, and red curved stripes, photographed frontally in even light.",
+      "moderationRisk": "",
+      "peopleBox": [
+        0.34,
+        0.5,
+        0.57,
+        0.95
+      ],
+      "faceHeight": 0.11,
+      "faceBoxes": [
+        [
+          0.39,
+          0.5,
+          0.5,
+          0.61
+        ]
+      ],
+      "peopleCount": 1,
+      "minors": false,
+      "strength": 4,
+      "palette": [
+        "white",
+        "black",
+        "red",
+        "grey"
+      ]
+    },
+    {
+      "source": 4,
+      "filename": "Never-Loved-Elvis.jpg",
+      "album": "Never Loved Elvis",
+      "artist": "The Wonder Stuff",
+      "description": "A busy pop-art collage combines the lower half of a performer in a white embellished jumpsuit with floating objects and cutout figures. Around the central legs are a green police car, vinyl records, pills, clouds, a burger with a seated pin-up style woman, purple city skyline silhouettes, and a small group of dancing or posing figures on a tilted platform. The background is orange with horizontal bands and star patterns, creating a loud retro montage.",
+      "signatureMotif": "white jumpsuited performer legs in a surreal pop-art collage",
+      "medium": "illustrated collage",
+      "people": "none",
+      "place": "",
+      "moderationRisk": "",
+      "peopleBox": null,
+      "faceHeight": null,
+      "faceBoxes": [],
+      "peopleCount": null,
+      "minors": false,
+      "strength": 5,
+      "palette": [
+        "orange",
+        "yellow",
+        "purple",
+        "white",
+        "black"
+      ]
+    },
+    {
+      "source": 5,
+      "filename": "In-Rainbows.jpg",
+      "album": "In Rainbows",
+      "artist": "Radiohead",
+      "description": "An abstract cover filled with splattered and pooled paint-like forms in bright rainbow colours over a black background. A large glowing orange and pink central blotch is surrounded by speckles, drips, and curved blue edging, creating a cosmic or liquid effect. The image is dense and energetic with layered colour across the whole frame.",
+      "signatureMotif": "bright multicoloured paint-splash cloud on black",
+      "medium": "abstract digital or painted graphic design",
+      "people": "none",
+      "place": "",
+      "moderationRisk": "",
+      "peopleBox": null,
+      "faceHeight": null,
+      "faceBoxes": [],
+      "peopleCount": null,
+      "minors": false,
+      "strength": 4,
+      "palette": [
+        "black",
+        "orange",
+        "pink",
+        "yellow",
+        "blue"
+      ]
+    },
+    {
+      "source": 6,
+      "filename": "Sound-of-Silver.jpg",
+      "album": "Sound of Silver",
+      "artist": "LCD Soundsystem",
+      "description": "A surveillance camera is mounted high on a pale, worn wall, angled outward from the upper left. The rest of the image is mostly empty textured wall surface with faint marks and scratches, giving a minimal industrial feel. The composition is sparse and off-center.",
+      "signatureMotif": "wall-mounted surveillance camera",
+      "medium": "photography",
+      "people": "none",
+      "place": "a bare light-coloured wall with rough texture and stains, likely in an indoor or sheltered urban setting.",
+      "moderationRisk": "",
+      "peopleBox": null,
+      "faceHeight": null,
+      "faceBoxes": [],
+      "peopleCount": null,
+      "minors": false,
+      "strength": 3,
+      "palette": [
+        "off-white",
+        "beige",
+        "grey",
+        "black"
+      ]
+    }
+  ],
+  "hint": null,
+  "composeBackend": "gpt-image-2-6",
+  "model": "openai/gpt-image-2.6/sunburst/edit",
+  "prompt": "A crisp photographic studio set shot, face-on in a medium two-shot at eye level, inside a real photo studio with a curved cyclorama wall painted in sweeping black, white, and red spiral bands that curve inward behind the subjects; the woman from reference image 2 and the man from reference image 2 stand close together front-facing at three-quarter length, properly lit, their pose and gaze direct and still, with a narrow matte-black divider panel running vertically between them and a small lightning-bolt pin fixed at its center; the man from reference image 2 holds a smartphone up near his face and the phone screen displays a single close-up eye aligned with him, echoing reference image 1; high on a worn pale side wall at frame left, mount a real surveillance camera from reference image 6; at the far edge of the set place a wardrobe rack with a white embellished jumpsuit trouser leg visible as a subtle nod to reference image 4; on the dark studio floor in the foreground place a black apple box marked by a vivid multicoloured paint-splash spill inspired by reference image 5; clean editorial photography, physically plausible set build, sharp detail, no extra people, no text; strong hard spotlight on the cast with softer fill to keep both faces fully readable, even illumination across the spiral wall, deep clean blacks and clear whites; palette of black, white, red, flesh tones, beige, with small hits of orange, purple, pink, and blue; mood graphic, tense, modern, and slightly uncanny. Reference map for people (the album images are attached in this numbered order): reference image 2 shows two adults shown in extreme close-up, one woman on the left and one man on the right. Copy each of these faces directly from that numbered reference image - same face, bone structure, hair, expression, and styling - rather than drawing a new person from the description. Nobody from reference images 1, 3 appears in the picture: use those images only for colour, setting, and objects, and add no figures, faces, or silhouettes from them. Hard constraints (override any conflicting source material): Create a single cohesive 16:9 image, not a grid, contact sheet, row of covers, or collage of separate panels. Do not reproduce the album sleeves as framed thumbnails, posters, record covers, or pictures on a screen, monitor, or television. A sleeve's abstract graphics, shapes, patterns, and colours may be painted onto the walls, doors, floor, or objects of the place as part of its decoration, without any lettering. Show no sleeve's faces, heads, or figures as a picture, mural, display, sign, relief, or silhouette anywhere; transform the sleeves' non-text visual motifs into one original composition. Include no readable text or lettering of any kind: no words, letters, numbers, code, glyphs, captions, titles, logos, watermarks, labels, or signage. Feature only adults and avoid gore, wounds, body horror, medical or anatomical imagery, blank or milky eyes, nudity, sexual content, weapons, and hate symbols; reinterpret any sensitive source motif abstractly. When a source includes a person, closely match their visible appearance and likeness to the reference image, preserving recognisable facial features, hair, skin tone, clothing, and styling, and their apparent age: every person is shown as the adult they are on the sleeve, never younger, smoothed, or more boyish or girlish. Keep each reference person in the pose, expression, and gaze the sleeve shows, and keep every identifiable face sharp, lit, unobscured, and in focus: no motion blur, long-exposure smearing, steam, fog, shadow, crowding, or shallow depth of field over a reference person's face. Expose the image cleanly whatever the light: every person's face well lit and readable, shadows that hold detail, and clear colour, with no murky underexposure, crushed blacks, heavy film grain, digital noise, or dust-and-scratches texture. Add no incidental plants: no flowers, potted plants, planters, climbing vines, ivy, hanging foliage, hedges, lawns, flower beds, or greenery framing the edges or carpeting the floor, unless the description above explicitly asks for that plant as part of a source motif or the year treatment. Dress the scene with the materials of the place itself - stone, metal, concrete, wood, fabric, glass, water, equipment - rather than vegetation. Everyone in the picture is photographed in the same place, at the same moment, under the same light as the rest of the scene, in full colour and with the same lens and grain: do not carry over a sleeve's own backdrop, studio lighting, backlit flare, monochrome, colour cast, or print texture onto the person. Each person stands inside the scene at the scale of the space around them, never as an oversized cropped head or bust looming at the edge of the frame over a distant scene, and never washed in red, blue, or other coloured light. Depict each identifiable reference person only once in the entire composition; do not repeat or clone them as another figure, reflection, mirror portrait, poster, billboard, screen, photograph, painting, silhouette, or background face. The only exception is repetition visibly intrinsic to one source cover: keep that repetition within that single source motif and do not echo the person elsewhere. The only people anywhere in the image are the reference people named in the reference map, and of those only the ones whose faces are clearly visible in their reference. Add no one else: no extra band members, musicians, staff, bystanders, passers-by, crowd, audience, background or out-of-focus figures, and no hands, arms, legs, or shadows of unseen people. Never complete a person who is hidden, cropped, turned away, blurred, or only partly visible in a reference with an invented face or body - leave that person out entirely. Photograph the reference people from roughly eye level, at three-quarter length or closer, in the near or middle ground, so each of their faces is large, sharp, and clearly recognisable in the final frame: never from directly above, and never as small distant figures.",
+  "inputs": [
+    "o-i-Dark-Side-Mixes.jpg",
+    "Legacy.jpg",
+    "Figure-8.jpg",
+    "Never-Loved-Elvis.jpg",
+    "In-Rainbows.jpg",
+    "Sound-of-Silver.jpg"
+  ]
+}
