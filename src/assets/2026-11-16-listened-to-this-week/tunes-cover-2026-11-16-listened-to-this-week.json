@@ -4,14 +4,14 @@
   "type": "cover",
   "lane": null,
   "setting": "interior",
-  "lighting": "evening sconces and fireplace",
+  "lighting": "evening practicals and bounced flash",
   "composition": "eye-level medium close portrait",
   "cast": [
-    1
+    2
   ],
   "closeUps": [
     {
-      "source": 1,
+      "source": 2,
       "reference": 9
     }
   ],
@@ -23,86 +23,118 @@
   },
   "shootDirection": null,
   "colourTreatment": null,
-  "concept": "Cocktail toast in a surreal parlour",
-  "medium": "location photography",
-  "creativeDirection": "Location photography in a real domestic interior, using a recognisable living-room place restaged with a few surreal physical objects and one sharply lit cast portrait.",
-  "scene": "A warmly lit old living room at nightfall, viewed from eye level at conversational distance. The room has pale wooden floorboards, a sofa, a fireplace, a television set, framed pictures, and bay windows gone dark outside. In the near middle ground stands the man from source 1, in his suit, smiling and raising a cocktail glass toward the camera as if making a toast. Around him, the room itself carries the week’s other motifs as plausible objects: a freestanding door standing oddly near the fireplace, a swallow ornament in flight, a large framed eye on the wall, and a sepia world-map design painted directly onto part of the floorboards like an old decorative floorcloth.",
+  "concept": "Chalkroom toast in a borrowed lounge",
+  "medium": "location flash photography",
+  "creativeDirection": "Location flash photography in a real domestic room, rebuilding the chalk-covered interior as a believable editorial portrait setting and anchoring it with one cast figure.",
+  "scene": "A cluttered old living room at night, viewed at eye level from a few steps inside the room. The black chalk-marked wall has taken over one side of the space like painted panels in a music flat, while the rest of the room keeps bay windows, floorboards, fireplace and scattered instruments from a lived-in lounge. One suited man leans back near the fireplace and raises a cocktail glass toward the camera, properly lit by the room's warm lamps and soft bounced flash.",
   "elements": [
     {
-      "source": 1,
+      "source": 2,
       "role": "lead",
-      "element": "the suited man raising a cocktail glass"
+      "element": "the man in a suit holding up a cocktail glass, with the dense black wall covered in white chalk-style drawings behind him"
     },
     {
       "source": 4,
       "role": "lead",
-      "element": "the sunlit-style domestic living room rebuilt as the location, with sofa, fireplace, television, bay windows, framed pictures, wooden floorboards, and scattered glassware"
+      "element": "the domestic living room itself: bay windows, wooden floorboards, fireplace, shelves, scattered guitars and glasses"
     },
     {
       "source": 5,
       "role": "support",
-      "element": "a freestanding interior door placed near the fireplace"
-    },
-    {
-      "source": 5,
-      "role": "support",
-      "element": "a large framed eye hung among the room’s pictures"
-    },
-    {
-      "source": 5,
-      "role": "support",
-      "element": "a swallow ornament suspended or mounted near the ceiling line"
+      "element": "a freestanding plain brown interior door standing oddly ajar near the chalk wall"
     },
     {
       "source": 6,
       "role": "support",
-      "element": "a sepia world-map floorcloth or painted map section across part of the wooden floor"
+      "element": "a large faded world map spread loosely on the floorboards as a rug-like sheet near the subject's feet"
     },
     {
-      "source": 2,
+      "source": 1,
       "role": "colour",
-      "element": "small accents of black, white, and muted pink in upholstery and trim"
+      "element": "blown pale peach and orange skin warmth in the flash-lit highlights"
     },
     {
       "source": 3,
       "role": "colour",
-      "element": "blue-grey night tones at the windows"
+      "element": "black-and-white contrast with warm pink-beige undertones"
+    },
+    {
+      "source": 8,
+      "role": "colour",
+      "element": "broad white negative space from the pale wall and window area"
     }
   ],
   "palette": [
     "black",
     "white",
     "cream",
-    "beige",
-    "sepia",
-    "blue-grey"
+    "warm peach",
+    "pale blue",
+    "brown"
   ],
-  "mood": "wry, intimate, slightly surreal",
+  "mood": "wry, intimate, slightly surreal but grounded",
   "coverSummaries": [
     {
       "source": 1,
-      "filename": "20th-Century-Paddy-The-Songs-Of-Shane-MacGowan.jpg",
-      "album": "20th Century Paddy The Songs Of Shane MacGowan",
-      "artist": "",
-      "description": "A black-and-white portrait of a man in a suit occupies the lower center, smiling and holding up a cocktail glass toward the viewer. Behind him is a dense collage of white chalk-like drawings, handwritten scrawls, cartoon figures, symbols, faces, objects, and doodles on a black background.",
-      "signatureMotif": "man in a suit raising a cocktail glass before a wall of doodles",
-      "medium": "photograph with drawn collage background",
-      "people": "one man in a suit holding up a cocktail glass",
-      "place": "A dark interior-like backdrop completely covered with chalk-style drawings and scribbles, with no clear architectural features visible.",
+      "filename": "The-Bends.jpg",
+      "album": "The Bends",
+      "artist": "Radiohead",
+      "description": "A close-up, high-contrast photograph shows the head, neck, and upper chest of a man against a black background, his eyes closed and mouth open as if unconscious or reacting. Two round medical electrode pads are attached to his chest. The skin tones are blown out into pale peach, pink, and orange.",
+      "signatureMotif": "close-up of a man's face and chest with medical electrodes",
+      "medium": "photograph",
+      "people": "one man shown in extreme close-up with eyes closed",
+      "place": "A blacked-out clinical or studio-like backdrop with no visible room details.",
       "moderationRisk": "",
       "peopleBox": [
-        0.25,
-        0.46,
-        0.76,
-        0.99
+        0.18,
+        0,
+        0.95,
+        0.78
       ],
-      "faceHeight": 0.16,
+      "faceHeight": 0.53,
       "faceBoxes": [
         [
-          0.34,
-          0.47,
-          0.5,
-          0.63
+          0.28,
+          0,
+          0.95,
+          0.53
+        ]
+      ],
+      "peopleCount": 1,
+      "minors": false,
+      "strength": 5,
+      "palette": [
+        "black",
+        "pale peach",
+        "pink",
+        "orange",
+        "red"
+      ]
+    },
+    {
+      "source": 2,
+      "filename": "20th-Century-Paddy-The-Songs-Of-Shane-MacGowan.jpg",
+      "album": "20th Century Paddy The Songs Of Shane MacGowan",
+      "artist": "Various Artists",
+      "description": "A black-and-white portrait shows one man in a suit reclining or leaning back while holding up a stemmed cocktail glass toward the camera. Behind him is a dense collage-like wall of black panels covered in white chalk-style drawings, doodles, symbols, figures, and handwritten scrawls. Small touches of metallic gold highlight some jewelry and details.",
+      "signatureMotif": "man in a suit holding up a cocktail glass before a wall of chalk drawings",
+      "medium": "photograph with drawn background elements",
+      "people": "one man in a suit leaning back and raising a cocktail glass",
+      "place": "An interior-like collage backdrop of black panels densely covered with white chalk-style drawings and symbols.",
+      "moderationRisk": "",
+      "peopleBox": [
+        0.23,
+        0.48,
+        0.84,
+        1
+      ],
+      "faceHeight": 0.18,
+      "faceBoxes": [
+        [
+          0.35,
+          0.49,
+          0.56,
+          0.67
         ]
       ],
       "peopleCount": 1,
@@ -112,25 +144,25 @@
         "black",
         "white",
         "grey",
-        "beige"
+        "gold"
       ]
     },
     {
-      "source": 2,
+      "source": 3,
       "filename": "Sublime.jpg",
       "album": "Sublime",
-      "artist": "",
-      "description": "A close rear view of a shirtless person shows their bare back and neck centered in the frame, with a large tattoo across the shoulders. The image is bordered by ornate black-and-white illustrated flowers and roses.",
+      "artist": "Sublime",
+      "description": "A close cropped photograph shows the bare back and neck of a person facing away from the camera, with large tattooed lettering across the shoulders. The image is framed by ornate black-and-white illustrated flowers and roses around all sides. The skin is warm pink-beige and the hair at the nape is short and reddish.",
       "signatureMotif": "bare back with large shoulder tattoo framed by flowers",
       "medium": "photograph with illustrated border",
-      "people": "one person seen from behind with a bare back and short dyed hair",
-      "place": "",
+      "people": "one person seen from behind with a bare back and neck",
+      "place": "A tight outdoor or neutral background crop with no clear location details.",
       "moderationRisk": "",
       "peopleBox": [
-        0.28,
-        0.05,
-        0.72,
-        0.78
+        0.24,
+        0.06,
+        0.76,
+        0.86
       ],
       "faceHeight": null,
       "faceBoxes": [],
@@ -138,101 +170,64 @@
       "minors": false,
       "strength": 4,
       "palette": [
-        "skin tone",
+        "pink-beige",
         "black",
         "white",
-        "pink",
-        "green"
-      ]
-    },
-    {
-      "source": 3,
-      "filename": "The-Sound-Of-McAlmont-Butler.jpg",
-      "album": "The Sound Of McAlmont Butler",
-      "artist": "",
-      "description": "A soft outdoor portrait shows two men from the chest up against a blurred blue-grey background. The man on the left wears round glasses and a dark green shirt, facing sideways; the man on the right wears a dark open-collar shirt and looks slightly upward.",
-      "signatureMotif": "two men posed against a blurred sky-like background",
-      "medium": "photograph",
-      "people": "two men standing side by side, one in glasses looking left and one looking upward",
-      "place": "An outdoor setting with a softly blurred blue-grey background suggesting open air and distant landscape or sky.",
-      "moderationRisk": "",
-      "peopleBox": [
-        0.05,
-        0.43,
-        0.84,
-        0.98
-      ],
-      "faceHeight": 0.18,
-      "faceBoxes": [
-        [
-          0.06,
-          0.48,
-          0.24,
-          0.66
-        ],
-        [
-          0.56,
-          0.45,
-          0.76,
-          0.63
-        ]
-      ],
-      "peopleCount": 2,
-      "minors": false,
-      "strength": 4,
-      "palette": [
-        "white",
-        "blue-grey",
-        "dark green",
-        "navy",
-        "brown"
+        "grey",
+        "red-brown"
       ]
     },
     {
       "source": 4,
       "filename": "Definitely-Maybe.jpg",
       "album": "Definitely Maybe",
-      "artist": "",
-      "description": "A bright living room scene shows five young men arranged casually among furniture and objects. One sits on a sofa holding an acoustic guitar, one reclines on the wooden floor in the foreground, one sits near a television, and two stand or lean near the back windows; the room contains framed pictures, wine glasses, bottles, a fireplace, plants, and guitars.",
-      "signatureMotif": "man lying on the floor in a living room with bandmates around him",
+      "artist": "Oasis",
+      "description": "A bright living room scene contains five men arranged casually: one lies on the wooden floor in the foreground, one sits with an acoustic guitar on a sofa, one sits in a chair, one stands by the back windows, and one sits on the floor facing a television. The room includes pale walls, bay windows, a fireplace, shelves, framed pictures, plants, a globe-like hanging object, glasses of red drink, and guitars leaning around the room. The image has a cool pastel cast with cream, blue, and peach tones.",
+      "signatureMotif": "five men posed around a cluttered living room",
       "medium": "photograph",
-      "people": "five men posed around a living room, one lying on the floor and one holding a guitar",
-      "place": "A sunlit domestic living room with pale wooden floorboards, bay windows, a sofa, fireplace, television, plants, framed pictures, and scattered drinks and instruments.",
+      "people": "five men lounging and standing around a living room, one lying on the floor and one holding a guitar",
+      "place": "A sunlit domestic living room with wooden floorboards, bay windows, a fireplace, shelves, plants, framed pictures, and scattered drinks and instruments.",
       "moderationRisk": "",
       "peopleBox": [
-        0.13,
-        0.33,
-        0.8,
-        0.97
+        0.16,
+        0.3,
+        0.79,
+        0.98
       ],
-      "faceHeight": 0.09,
+      "faceHeight": 0.08,
       "faceBoxes": [
         [
-          0.15,
-          0.43,
-          0.24,
-          0.52
+          0.16,
+          0.4,
+          0.27,
+          0.48
         ],
         [
           0.34,
-          0.45,
-          0.4,
-          0.53
+          0.42,
+          0.41,
+          0.49
         ],
         [
-          0.48,
-          0.39,
-          0.55,
-          0.47
+          0.46,
+          0.35,
+          0.54,
+          0.43
+        ],
+        [
+          0.56,
+          0.53,
+          0.64,
+          0.61
         ]
       ],
       "peopleCount": 5,
       "minors": false,
       "strength": 5,
       "palette": [
-        "pale blue",
         "cream",
-        "beige",
+        "pale blue",
+        "peach",
         "brown",
         "black"
       ]
@@ -241,8 +236,8 @@
       "source": 5,
       "filename": "we-are-unpeople.jpg",
       "album": "we are unpeople",
-      "artist": "",
-      "description": "A surreal painted scene combines many symbolic objects in a pale mountain landscape under a cloudy sky. At the center floats a large yellow horned face with a moustache above a freestanding door; around it are a flying swallow, a giant eye in a jeweled frame, a red clawed hand, a skeletal hand, an hourglass, a shell, a playing card, a blue goat-like figure carrying a bundle, a small dog, and a balloon basket hanging from a human head partly hidden by clouds.",
+      "artist": "Unpeople",
+      "description": "A surreal painted scene is filled with floating and symbolic objects: a large yellow horned face hovers above a freestanding brown door, surrounded by clouds, a flying swallow, a giant eye in a pearl-like frame, a severed-looking red clawed arm, a skeletal hand, an hourglass, a shell, a playing card, a blue goat-like figure carrying a red bundle, and a small hot-air balloon basket hanging from a human head. Pale mountains and grassy ledges form the background under a blue-green sky.",
       "signatureMotif": "large yellow horned face floating above a door",
       "medium": "painting",
       "people": "none",
@@ -255,54 +250,54 @@
       "minors": false,
       "strength": 5,
       "palette": [
-        "pale green",
         "yellow",
+        "sky blue",
         "white",
-        "red",
-        "blue"
+        "green",
+        "red"
       ]
     },
     {
       "source": 6,
       "filename": "The-World-According-To-Clash.jpg",
       "album": "The World According To Clash",
-      "artist": "",
-      "description": "A sepia-toned composite image shows four young men standing in a row on top of a world map with latitude and longitude lines, beneath a cloudy sky. The figures wear dark, slim-fitting clothes; one has a wide-brim hat, one a beret and scarf, and their long shadows stretch across the map surface.",
+      "artist": "The Clash",
+      "description": "A stylised band portrait shows four men standing across the lower half of the image on top of a world map with curved latitude-like lines, beneath a cloudy sky. The figures are dressed in dark and light contrasting clothes, with one in a wide-brim hat and another in a beret, and long shadows stretch behind them. The overall image is tinted in sepia, cream, black, and muted yellow.",
       "signatureMotif": "four men standing on a world map",
       "medium": "photographic collage",
-      "people": "four men standing in a row in dark clothing",
-      "place": "A stylised map-like ground plane with continents and grid lines under a cloudy sky creates an unreal composite setting rather than a real location.",
+      "people": "four men standing in a line in contrasting dark clothing",
+      "place": "A composite scene of a map-like ground plane under a cloudy sky rather than a real location.",
       "moderationRisk": "",
       "peopleBox": [
-        0.31,
+        0.29,
         0.39,
-        0.89,
-        0.92
+        0.91,
+        0.93
       ],
       "faceHeight": 0.08,
       "faceBoxes": [
         [
-          0.39,
+          0.37,
           0.42,
-          0.47,
+          0.45,
           0.5
         ],
         [
-          0.56,
+          0.55,
           0.42,
           0.63,
           0.5
         ],
         [
-          0.69,
+          0.71,
           0.43,
-          0.76,
+          0.79,
           0.51
         ],
         [
-          0.82,
+          0.84,
           0.42,
-          0.89,
+          0.92,
           0.5
         ]
       ],
@@ -310,109 +305,120 @@
       "minors": false,
       "strength": 4,
       "palette": [
-        "sepia",
-        "black",
         "cream",
-        "grey",
-        "red"
+        "black",
+        "sepia",
+        "muted yellow",
+        "grey"
       ]
     },
     {
       "source": 7,
-      "filename": "The-Bends.jpg",
-      "album": "The Bends",
-      "artist": "",
-      "description": "A close-up, high-contrast image of a mannequin or medical dummy fills the frame against a black background. The head is tilted back with eyes closed and mouth open, and two round electrode pads are attached to the bare chest.",
-      "signatureMotif": "tilted-back mannequin face with electrode pads",
-      "medium": "photograph",
-      "people": "none",
-      "place": "",
+      "filename": "Beautiful-Freak.jpg",
+      "album": "Beautiful Freak",
+      "artist": "Eels",
+      "description": "A stark white cover features a black-and-white image of a young girl crawling forward on her hands and knees, facing the camera. Her eyes are enlarged unnaturally, and a flower lies beneath or beside her hands. The composition is minimal with the figure isolated against white space.",
+      "signatureMotif": "young girl with oversized eyes crawling on a white background",
+      "medium": "photograph with digital manipulation",
+      "people": "one young girl crawling forward and looking at the camera",
+      "place": "A seamless white studio backdrop with no visible room details.",
       "moderationRisk": "",
-      "peopleBox": null,
-      "faceHeight": null,
-      "faceBoxes": [],
-      "peopleCount": null,
-      "minors": false,
-      "strength": 4,
+      "peopleBox": [
+        0.49,
+        0.24,
+        0.93,
+        0.98
+      ],
+      "faceHeight": 0.29,
+      "faceBoxes": [
+        [
+          0.56,
+          0.28,
+          0.82,
+          0.57
+        ]
+      ],
+      "peopleCount": 1,
+      "minors": true,
+      "strength": 5,
       "palette": [
+        "white",
+        "grey",
         "black",
-        "peach",
-        "pink",
-        "cream",
-        "red"
+        "pale blue"
       ]
     },
     {
       "source": 8,
       "filename": "Lets-Face-It.jpg",
       "album": "Lets Face It",
-      "artist": "",
-      "description": "A mostly white studio-style cover places a group of eight men clustered in the lower right, photographed from a slightly elevated angle. They wear suits and ties in dark tones, with one in a hat and one with long dreadlocks, and they look upward toward the camera.",
+      "artist": "The Mighty Mighty Bosstones",
+      "description": "A mostly white cover shows a group of eight men in suits clustered in the lower right corner, photographed from a slightly elevated angle as they look upward. Their outfits are mostly dark with ties, one man wears a hat, and one has long dreadlocks. The rest of the image is largely empty white space.",
       "signatureMotif": "eight suited men grouped in the lower right on a white background",
-      "medium": "photograph",
+      "medium": "studio photograph",
       "people": "eight men in suits standing together and looking up",
-      "place": "A seamless white studio backdrop and floor with no visible furniture or architectural features.",
+      "place": "A seamless white studio backdrop and floor with no visible furnishings.",
       "moderationRisk": "",
       "peopleBox": [
         0.52,
-        0.55,
-        0.98,
+        0.5,
+        0.96,
         0.98
       ],
       "faceHeight": 0.07,
       "faceBoxes": [
         [
-          0.56,
-          0.61,
-          0.62,
-          0.68
-        ],
-        [
-          0.63,
-          0.55,
-          0.69,
-          0.62
-        ],
-        [
-          0.74,
-          0.57,
-          0.8,
-          0.64
-        ],
-        [
-          0.84,
-          0.56,
-          0.91,
+          0.58,
+          0.58,
+          0.64,
           0.65
         ],
         [
-          0.58,
-          0.69,
-          0.64,
-          0.76
-        ],
-        [
-          0.7,
+          0.61,
+          0.5,
           0.67,
-          0.76,
-          0.74
+          0.57
         ],
         [
-          0.79,
           0.7,
-          0.85,
-          0.77
+          0.52,
+          0.76,
+          0.59
         ],
         [
-          0.91,
+          0.76,
+          0.54,
+          0.82,
+          0.61
+        ],
+        [
+          0.84,
+          0.52,
+          0.9,
+          0.6
+        ],
+        [
           0.66,
-          0.98,
-          0.74
+          0.63,
+          0.72,
+          0.7
+        ],
+        [
+          0.76,
+          0.64,
+          0.82,
+          0.71
+        ],
+        [
+          0.89,
+          0.6,
+          0.95,
+          0.68
         ]
       ],
       "peopleCount": 8,
       "minors": false,
-      "strength": 4,
+      "strength": 3,
       "palette": [
         "white",
         "red",
@@ -423,17 +429,17 @@
     }
   ],
   "hint": null,
-  "composeBackend": "gpt-image-2-6",
-  "model": "openai/gpt-image-2.6/sunburst/edit",
-  "prompt": "An old domestic living room at nightfall, photographed at eye level from conversational distance, medium close environmental portrait in a 16:9 frame. In the near middle ground stands the man from reference image 1, three-quarter length, front-on, in his suit, smiling and raising a cocktail glass toward the viewer, sharply lit and clearly recognisable. The room is the rebuilt place from reference image 4: pale wooden floorboards, sofa, fireplace, television, bay windows with darkness outside, framed pictures, and a few drinks on surfaces, with nobody else present. Add support details from reference image 5 as real objects in the room: a freestanding interior door standing oddly near the fireplace, a large framed eye hanging on the wall among the pictures, and a swallow ornament mounted or suspended near the upper wall. Add a support detail from reference image 6 as a sepia world-map floorcloth or painted map section laid across part of the wooden floor, subtle but recognisable. No lettering anywhere, no tattoo imagery, no extra people, no posters or album covers. Photographic realism, crisp editorial location photography. Warm evening wall sconces and fireplace glow light the room, with soft fill keeping the cast face bright and readable; clean shadows, no haze. Palette of cream, beige, black, white, sepia, and blue-grey window darkness; intimate, witty, gently surreal mood. Reference map for people (the album images are attached in this numbered order): reference image 1 shows one man in a suit holding up a cocktail glass, and reference image 9 is an enlarged close-up of those same people - take their faces from reference image 9. Copy each of these faces directly from that numbered reference image - same face, bone structure, hair, expression, and styling - rather than drawing a new person from the description. Nobody from reference images 2, 3, 4, 6, 8 appears in the picture: use those images only for colour, setting, and objects, and add no figures, faces, or silhouettes from them. Hard constraints (override any conflicting source material): Create a single cohesive 16:9 image, not a grid, contact sheet, row of covers, or collage of separate panels. Do not reproduce the album sleeves as framed thumbnails, posters, record covers, or pictures on a screen, monitor, or television. A sleeve's abstract graphics, shapes, patterns, and colours may be painted onto the walls, doors, floor, or objects of the place as part of its decoration, without any lettering. Show no sleeve's faces, heads, or figures as a picture, mural, display, sign, relief, or silhouette anywhere; transform the sleeves' non-text visual motifs into one original composition. Include no readable text or lettering of any kind: no words, letters, numbers, code, glyphs, captions, titles, logos, watermarks, labels, or signage. Feature only adults and avoid gore, wounds, body horror, medical or anatomical imagery, blank or milky eyes, nudity, sexual content, weapons, and hate symbols; reinterpret any sensitive source motif abstractly. When a source includes a person, closely match their visible appearance and likeness to the reference image, preserving recognisable facial features, hair, skin tone, clothing, and styling, and their apparent age: every person is shown as the adult they are on the sleeve, never younger, smoothed, or more boyish or girlish. Keep each reference person in the pose, expression, and gaze the sleeve shows, and keep every identifiable face sharp, lit, unobscured, and in focus: no motion blur, long-exposure smearing, steam, fog, shadow, crowding, or shallow depth of field over a reference person's face. Expose the image cleanly whatever the light: every person's face well lit and readable, shadows that hold detail, and clear colour, with no murky underexposure, crushed blacks, heavy film grain, digital noise, or dust-and-scratches texture. Add no incidental plants: no flowers, potted plants, planters, climbing vines, ivy, hanging foliage, hedges, lawns, flower beds, or greenery framing the edges or carpeting the floor, unless the description above explicitly asks for that plant as part of a source motif or the year treatment. Dress the scene with the materials of the place itself - stone, metal, concrete, wood, fabric, glass, water, equipment - rather than vegetation. Everyone in the picture is photographed in the same place, at the same moment, under the same light as the rest of the scene, in full colour and with the same lens and grain: do not carry over a sleeve's own backdrop, studio lighting, backlit flare, monochrome, colour cast, or print texture onto the person. Each person stands inside the scene at the scale of the space around them, never as an oversized cropped head or bust looming at the edge of the frame over a distant scene, and never washed in red, blue, or other coloured light. Depict each identifiable reference person only once in the entire composition; do not repeat or clone them as another figure, reflection, mirror portrait, poster, billboard, screen, photograph, painting, silhouette, or background face. The only exception is repetition visibly intrinsic to one source cover: keep that repetition within that single source motif and do not echo the person elsewhere. The only people anywhere in the image are the reference people named in the reference map, and of those only the ones whose faces are clearly visible in their reference. Add no one else: no extra band members, musicians, staff, bystanders, passers-by, crowd, audience, background or out-of-focus figures, and no hands, arms, legs, or shadows of unseen people. Never complete a person who is hidden, cropped, turned away, blurred, or only partly visible in a reference with an invented face or body - leave that person out entirely. Photograph the reference people from roughly eye level, at three-quarter length or closer, in the near or middle ground, so each of their faces is large, sharp, and clearly recognisable in the final frame: never from directly above, and never as small distant figures.",
+  "composeBackend": "nano-banana-3",
+  "model": "google/nano-banana-3/edit",
+  "prompt": "An old domestic living room at night, seen at eye level in a medium-close environmental portrait, camera a few steps into the room with bay windows and pale wall space falling away to one side; the primary subject is the man from reference image 2, standing at real scale near the fireplace, leaning back and raising a stemmed cocktail glass toward the camera, wearing his suit, pose and expression recognisably as in the reference, his face clearly lit and front-readable. Rebuild the room from reference image 4 as the location: wooden floorboards, fireplace, shelves, a few guitars leaning naturally, a couple of glasses left around, lived-in but not crowded, and on one wall dense black panels covered in white chalk-style drawings and symbols from reference image 2 integrated as the room's own decoration, with no lettering copied. Add a plain freestanding brown door from reference image 5 standing slightly ajar near the chalk wall, and a large faded world map from reference image 6 lying across the floorboards like a loose rug near his feet. Keep all other sources to palette only: pale peach and orange flash warmth from reference image 1, pink-beige undertones from reference image 3, and broad white negative space from reference image 8 in the window and wall area. Photographic realism, crisp location flash photography, no collage look, no extra people anywhere. Compose as a cohesive single moment, subject dominant and close enough for facial recognition, room wrapped around him. Light with warm evening practical lamps in the room plus soft bounced flash for clean faces and readable detail. Palette of black, white, cream, warm peach, pale blue, brown, and tiny gold accents; mood intimate, witty, slightly surreal but believable. Reference map for people (the album images are attached in this numbered order): reference image 2 shows one man in a suit leaning back and raising a cocktail glass, and reference image 9 is an enlarged close-up of those same people - take their faces from reference image 9. Copy each of these faces directly from that numbered reference image - same face, bone structure, hair, expression, and styling - rather than drawing a new person from the description. Nobody from reference images 1, 3, 4, 6, 7, 8 appears in the picture: use those images only for colour, setting, and objects, and add no figures, faces, or silhouettes from them. Hard constraints (override any conflicting source material): Create a single cohesive 16:9 image, not a grid, contact sheet, row of covers, or collage of separate panels. Do not reproduce the album sleeves as framed thumbnails, posters, record covers, or pictures on a screen, monitor, or television. A sleeve's abstract graphics, shapes, patterns, and colours may be painted onto the walls, doors, floor, or objects of the place as part of its decoration, without any lettering. Show no sleeve's faces, heads, or figures as a picture, mural, display, sign, relief, or silhouette anywhere; transform the sleeves' non-text visual motifs into one original composition. Include no readable text or lettering of any kind: no words, letters, numbers, code, glyphs, captions, titles, logos, watermarks, labels, or signage. Feature only adults and avoid gore, wounds, body horror, medical or anatomical imagery, blank or milky eyes, nudity, sexual content, weapons, and hate symbols; reinterpret any sensitive source motif abstractly. When a source includes a person, closely match their visible appearance and likeness to the reference image, preserving recognisable facial features, hair, skin tone, clothing, and styling, and their apparent age: every person is shown as the adult they are on the sleeve, never younger, smoothed, or more boyish or girlish. Keep each reference person in the pose, expression, and gaze the sleeve shows, and keep every identifiable face sharp, lit, unobscured, and in focus: no motion blur, long-exposure smearing, steam, fog, shadow, crowding, or shallow depth of field over a reference person's face. Expose the image cleanly whatever the light: every person's face well lit and readable, shadows that hold detail, and clear colour, with no murky underexposure, crushed blacks, heavy film grain, digital noise, or dust-and-scratches texture. Add no incidental plants: no flowers, potted plants, planters, climbing vines, ivy, hanging foliage, hedges, lawns, flower beds, or greenery framing the edges or carpeting the floor, unless the description above explicitly asks for that plant as part of a source motif or the year treatment. Dress the scene with the materials of the place itself - stone, metal, concrete, wood, fabric, glass, water, equipment - rather than vegetation. Everyone in the picture is photographed in the same place, at the same moment, under the same light as the rest of the scene, in full colour and with the same lens and grain: do not carry over a sleeve's own backdrop, studio lighting, backlit flare, monochrome, colour cast, or print texture onto the person. Each person stands inside the scene at the scale of the space around them, never as an oversized cropped head or bust looming at the edge of the frame over a distant scene, and never washed in red, blue, or other coloured light. Depict each identifiable reference person only once in the entire composition; do not repeat or clone them as another figure, reflection, mirror portrait, poster, billboard, screen, photograph, painting, silhouette, or background face. The only exception is repetition visibly intrinsic to one source cover: keep that repetition within that single source motif and do not echo the person elsewhere. The only people anywhere in the image are the reference people named in the reference map, and of those only the ones whose faces are clearly visible in their reference. Add no one else: no extra band members, musicians, staff, bystanders, passers-by, crowd, audience, background or out-of-focus figures, and no hands, arms, legs, or shadows of unseen people. Never complete a person who is hidden, cropped, turned away, blurred, or only partly visible in a reference with an invented face or body - leave that person out entirely. Photograph the reference people from roughly eye level, at three-quarter length or closer, in the near or middle ground, so each of their faces is large, sharp, and clearly recognisable in the final frame: never from directly above, and never as small distant figures.",
   "inputs": [
+    "The-Bends.jpg",
     "20th-Century-Paddy-The-Songs-Of-Shane-MacGowan.jpg",
     "Sublime.jpg",
-    "The-Sound-Of-McAlmont-Butler.jpg",
     "Definitely-Maybe.jpg",
     "we-are-unpeople.jpg",
     "The-World-According-To-Clash.jpg",
-    "The-Bends.jpg",
+    "Beautiful-Freak.jpg",
     "Lets-Face-It.jpg"
   ]
 }

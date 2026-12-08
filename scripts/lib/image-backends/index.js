@@ -6,6 +6,7 @@
 // pass, which reliably degraded the album motifs.
 import * as nanoBanana from './nano-banana.js'
 import * as nanoBananaPro from './nano-banana-pro.js'
+import * as nanoBanana3 from './nano-banana-3.js'
 import * as gptImage2 from './gpt-image-2.js'
 import * as gptImage25 from './gpt-image-2-5.js'
 import * as gptImage26 from './gpt-image-2-6.js'
@@ -13,6 +14,7 @@ import * as gptImage26 from './gpt-image-2-6.js'
 export const BACKENDS = {
   [nanoBanana.id]: nanoBanana,
   [nanoBananaPro.id]: nanoBananaPro,
+  [nanoBanana3.id]: nanoBanana3,
   [gptImage2.id]: gptImage2,
   [gptImage25.id]: gptImage25,
   [gptImage26.id]: gptImage26
@@ -28,6 +30,7 @@ export function normalizeBackendId(value) {
     if (key.includes('25')) return gptImage25.id
     return gptImage2.id
   }
+  if (key.includes('nanobanana3') || key === 'nb3') return nanoBanana3.id
   if (key.startsWith('nanobananapro') || key === 'nbpro') return nanoBananaPro.id
   if (key.startsWith('nano')) return nanoBanana.id
   return value || ''

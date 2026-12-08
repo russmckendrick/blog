@@ -4,90 +4,96 @@
   "type": "cover",
   "lane": null,
   "setting": "exterior",
-  "lighting": "overcast coastal daylight",
-  "composition": "low angle, layered foreground portrait",
+  "lighting": "overcast noon by the sea",
+  "composition": "low angle, stacked layers",
   "cast": [
     1
   ],
   "closeUps": [],
   "castCrops": [],
   "peopleAudit": {
-    "expected": 1,
+    "expected": 2,
     "counted": 1,
     "retried": false
   },
   "shootDirection": null,
   "colourTreatment": null,
-  "concept": "Windshield portrait beside a seaside machine",
+  "concept": "Harbor portrait by a scrapyard mirror",
   "medium": "daylight location photography",
-  "creativeDirection": "Daylight location photography in a real coastal pull-off, using the surreal beach-and-machine sleeve as a plausible built structure and staging one cast portrait close to camera for recognisable presence.",
-  "scene": "A real seafront turnout beside a weathered concrete building that has been made to resemble a towering rusted mechanical face, its single round porthole eye and huge circular mouth built into the facade like industrial architecture. Parked diagonally in the foreground is a red car, shot from a low angle near the front quarter panel so the windshield and side windows stack with the building behind. The cast man stands outside the car close to camera, turned in profile toward the driver's side window so his face nearly meets his own reflection in the glass. The sea and pale sky open out beyond the building, with no other people present.",
+  "creativeDirection": "Daylight location photography in a real coastal yard, using one cast portrait and a physically plausible arrangement of industrial and decorative sleeve motifs within a single outdoor scene.",
+  "scene": "An overcast coastal salvage yard at the edge of the sea, with a freestanding mirror propped among rusted industrial scrap and a parked red car, the shoreline visible beyond.",
   "elements": [
-    {
-      "source": 2,
-      "role": "lead",
-      "element": "the coastal location and the towering rusted mechanical-face building with one circular eye, open ringed mouth, tiled concrete details, and a lone chair near the wall"
-    },
     {
       "source": 1,
       "role": "lead",
-      "element": "the man from reference image 1 in his tight profile pose, facing his reflection in the car window"
+      "element": "the man in profile facing his reflection in a freestanding mirror"
     },
     {
-      "source": 7,
-      "role": "support",
-      "element": "a red car parked in the foreground, with a small pair of dice hanging inside near the windshield"
+      "source": 2,
+      "role": "lead",
+      "element": "a towering rusted metal sculpture with a screaming face-like open mouth and circular eye, set in the salvage yard near the shore"
     },
     {
-      "source": 5,
+      "source": 6,
       "role": "support",
-      "element": "a circular stained-glass medallion panel set into the building wall beside the mouth, echoing the blue multi-armed figure in orange and yellow glass"
+      "element": "a parked red car with a gold fringe trim detail and hanging dice visible in the front window"
     },
     {
       "source": 4,
       "role": "support",
-      "element": "a crown-like spiked metal headpiece mounted high on the roofline with a controlled gas flame burning beside it"
+      "element": "a spiked Liberty-crown-like metal fragment mounted among the scrap beside a controlled industrial flame flare"
+    },
+    {
+      "source": 7,
+      "role": "support",
+      "element": "a small round stained-glass medallion with a blue multi-armed figure fitted into the red car's side window"
     },
     {
       "source": 8,
-      "role": "support",
-      "element": "two pink open window frames fixed to the exterior wall as sculptural architectural features"
+      "role": "colour",
+      "element": "lavender and soft purple notes in fabric tied inside the car and faint cool-mauve accents in the scene"
     }
   ],
   "palette": [
     "rust brown",
-    "sea blue",
+    "slate blue",
+    "black",
     "cream",
     "red",
-    "black",
-    "yellow-orange"
+    "gold"
   ],
-  "mood": "strange, crisp, solitary",
+  "mood": "strange, poised, industrial, coastal",
   "coverSummaries": [
     {
       "source": 1,
       "filename": "Whispering-Jack.jpg",
       "album": "Whispering Jack",
       "artist": "John Farnham",
-      "description": "A high-contrast black-and-white close portrait of one man in profile facing his own reflection or a mirror image. The composition is tightly cropped around two near-touching faces, surrounded by dark shadow and a white border.",
-      "signatureMotif": "close profile face meeting its reflection",
+      "description": "A high-contrast black-and-white close-up portrait shows one man in profile facing his own reflection in a mirror. His light hair is brightly lit, and the dark background makes the two faces and hair stand out strongly within a white border.",
+      "signatureMotif": "man facing his reflection in a mirror",
       "medium": "photograph",
-      "people": "one man shown close-up beside his reflection",
-      "place": "",
+      "people": "one man in close profile facing a mirror reflection",
+      "place": "A dark interior or studio-like space with a mirror, shown in a very tight crop.",
       "moderationRisk": "",
       "peopleBox": [
-        0.03,
-        0.3,
-        0.97,
-        0.98
+        0,
+        0.22,
+        0.98,
+        0.94
       ],
-      "faceHeight": 0.42,
+      "faceHeight": 0.43,
       "faceBoxes": [
         [
-          0.36,
-          0.33,
-          0.82,
-          0.75
+          0,
+          0.35,
+          0.27,
+          0.82
+        ],
+        [
+          0.38,
+          0.24,
+          0.88,
+          0.67
         ]
       ],
       "peopleCount": 1,
@@ -104,17 +110,17 @@
       "filename": "Laughing-On-Judgement-Day.jpg",
       "album": "Laughing On Judgement Day",
       "artist": "Thunder",
-      "description": "A surreal composite scene centered on a towering rusted mechanical face or totem with one glowing circular eye and a huge open mouth filled with teeth and nested rings. To the left is a seashore with a blurred walking figure and a yellow sun-like shape; to the right is an interior wall with faint clockwork imagery, a wall clock, a chair, and tiled floor panels.",
-      "signatureMotif": "towering rusted mechanical face with a huge open mouth",
+      "description": "A surreal composite scene centers on a tall rusted mechanical sculpture shaped like a screaming face with a huge open mouth full of teeth and a circular eye. To the left is a blue seascape with a blurred human figure near the shore and a yellow sun-like disk; to the right is an interior with patterned wallpaper, a chair, a wall clock, and floor tiles.",
+      "signatureMotif": "towering rusted screaming face sculpture",
       "medium": "photographic composite",
-      "people": "one blurred person walking near the shore",
-      "place": "A surreal split setting combining a beach with sea and sky on one side and a sparse tiled room with patterned wall, chair, and clock on the other.",
+      "people": "one blurred person standing near the water in the background",
+      "place": "A surreal split setting combining a seaside shoreline on one side and a tiled room with wallpaper, chair, and wall clock on the other.",
       "moderationRisk": "",
       "peopleBox": [
-        0.03,
-        0.5,
-        0.16,
-        0.76
+        0.06,
+        0.56,
+        0.17,
+        0.83
       ],
       "faceHeight": null,
       "faceBoxes": [],
@@ -134,25 +140,25 @@
       "filename": "Modern-Classics-The-Greatest-Hits.jpg",
       "album": "Modern Classics The Greatest Hits",
       "artist": "Paul Weller",
-      "description": "A low-angle colour photograph of one man standing outdoors beneath a deep blue sky with white clouds. He wears a dark floral-patterned jacket and is strongly shadowed, with tall grass or plant stems rising at the lower edges of the frame.",
-      "signatureMotif": "low-angle portrait against a blue sky",
+      "description": "A low-angle colour photograph shows one man standing outdoors against a deep blue sky with scattered white clouds. He wears a patterned floral jacket, and tall grass or reeds curve up from the lower edges. The composition leaves a large expanse of sky above him, with his face partly in shadow.",
+      "signatureMotif": "one man in a floral jacket against a vivid blue sky",
       "medium": "photograph",
-      "people": "one man standing outdoors in a floral jacket",
+      "people": "one man standing and looking down toward the camera",
       "place": "An outdoor open area under a bright sky with scattered clouds and tall grasses at the edges.",
       "moderationRisk": "",
       "peopleBox": [
-        0.28,
-        0.52,
-        0.72,
+        0.27,
+        0.46,
+        0.67,
         0.98
       ],
       "faceHeight": 0.16,
       "faceBoxes": [
         [
-          0.39,
-          0.52,
-          0.61,
-          0.68
+          0.37,
+          0.47,
+          0.57,
+          0.63
         ]
       ],
       "peopleCount": 1,
@@ -162,7 +168,7 @@
         "deep blue",
         "white",
         "black",
-        "brown",
+        "red",
         "cream"
       ]
     },
@@ -171,8 +177,8 @@
       "filename": "Times-Up.jpg",
       "album": "Times Up",
       "artist": "Living Colour",
-      "description": "A dense collage of graphic and photographic elements including a large flame, a spiked statue head resembling a liberty crown, painted masks or carved faces, a small rocket or missile-like object, angular black shapes, and bright cutout panels layered across the image.",
-      "signatureMotif": "large flame over a spiked statue head",
+      "description": "A dense collage-style image combines a large yellow-orange flame, a spiked Statue of Liberty head, angular black shapes, a rocket or missile, painted masks or carved faces, and bright abstract cutout elements. The layout is busy and layered, with metallic, painted, and photographic textures mixed together.",
+      "signatureMotif": "large flame beside a spiked Liberty head",
       "medium": "collage",
       "people": "none",
       "place": "",
@@ -186,43 +192,18 @@
       "palette": [
         "yellow",
         "orange",
-        "red",
         "black",
-        "grey"
+        "red",
+        "green"
       ]
     },
     {
       "source": 5,
-      "filename": "Second-Light.jpg",
-      "album": "Second Light",
-      "artist": "Dreadzone",
-      "description": "A stained-glass style image with a central blue multi-armed dancing figure inside a circular medallion, surrounded by flame-like orange and yellow shapes and green curved forms. The border contains pale blue panes and circular emblems in the corners.",
-      "signatureMotif": "blue dancing figure in a stained-glass medallion",
-      "medium": "illustration",
-      "people": "none",
-      "place": "",
-      "moderationRisk": "",
-      "peopleBox": null,
-      "faceHeight": null,
-      "faceBoxes": [],
-      "peopleCount": null,
-      "minors": false,
-      "strength": 5,
-      "palette": [
-        "blue",
-        "orange",
-        "yellow",
-        "green",
-        "black"
-      ]
-    },
-    {
-      "source": 6,
       "filename": "Tom-Tom-Club.jpg",
       "album": "Tom Tom Club",
       "artist": "Tom Tom Club",
-      "description": "A busy hand-drawn cartoon scene of a pop band performing, with several stylized figures singing, playing keyboard, drums, percussion, and bass. The white background is filled with stars, hearts, musical notes, flying saucers, fish, palm trees, confetti-like marks, and many small doodles in bright colours.",
-      "signatureMotif": "cartoon band performing amid dense doodles",
+      "description": "A lively childlike drawing depicts a colorful band performance with several cartoon musicians, singers, instruments, stars, hearts, musical notes, palm trees, fish, flying saucers, and many doodled decorative elements scattered across a white background. The composition is crowded and playful, with figures spread across the whole image.",
+      "signatureMotif": "childlike cartoon band scene packed with doodles",
       "medium": "illustration",
       "people": "none",
       "place": "",
@@ -242,12 +223,12 @@
       ]
     },
     {
-      "source": 7,
+      "source": 6,
       "filename": "Together-Alone.jpg",
       "album": "Together Alone",
       "artist": "Crowded House",
-      "description": "A handmade-looking assemblage or photographed sculpture of a red car shown side-on against a black background. Inside the windows are mixed figures and objects: a curtain and arm at left, a gold Buddha-like statue in the middle, and a bearded male figure at right with a pair of dice hanging near him.",
-      "signatureMotif": "red car with mixed figures in the windows",
+      "description": "A handcrafted image on a black background shows a red car in side view with three window compartments. Inside are assorted figures and objects: a curtain and arm in one window, a gold statue-like figure in the middle, and a bearded male figure in profile with hanging dice in the front window. A gold fringe-like roof detail runs along the top of the car.",
+      "signatureMotif": "red car filled with mixed figures and objects",
       "medium": "mixed-media assemblage",
       "people": "none",
       "place": "",
@@ -267,13 +248,13 @@
       ]
     },
     {
-      "source": 8,
-      "filename": "Duke.jpg",
-      "album": "Duke",
-      "artist": "Genesis",
-      "description": "A simple cartoon drawing on a white background showing a headless figure in a loose green suit and yellow shoes, seen from behind, facing a blue rectangular night sky with a small yellow moon. Two pink open window frames stand on either side.",
-      "signatureMotif": "headless figure facing an open window and moon",
-      "medium": "illustration",
+      "source": 7,
+      "filename": "Second-Light.jpg",
+      "album": "Second Light",
+      "artist": "Dreadzone",
+      "description": "A stained-glass style image is arranged like a window panel with thick black leading. At the center is a blue multi-armed figure inside a circular medallion, surrounded by flame-like orange and yellow shapes, green curved forms, and pale blue corner roundels containing symbols.",
+      "signatureMotif": "central blue multi-armed figure in a stained-glass medallion",
+      "medium": "stained glass illustration",
       "people": "none",
       "place": "",
       "moderationRisk": "",
@@ -284,26 +265,64 @@
       "minors": false,
       "strength": 4,
       "palette": [
-        "white",
         "blue",
+        "orange",
+        "yellow",
         "green",
-        "pink",
-        "yellow"
+        "black"
       ]
+    },
+    {
+      "source": 8,
+      "filename": "Hounds-of-Love.jpg",
+      "album": "Hounds of Love",
+      "artist": "Kate Bush",
+      "description": "A soft-focus colour portrait shows one woman reclining in translucent lavender fabric with two large dogs pressed against her. Her dark hair spreads out around her head, and the whole image has a dreamy purple haze with gentle lighting.",
+      "signatureMotif": "woman reclining with two dogs in purple haze",
+      "medium": "photograph",
+      "people": "one woman reclining with two dogs",
+      "place": "A soft studio-like setting with draped translucent fabric and diffuse purple lighting.",
+      "moderationRisk": "",
+      "peopleBox": [
+        0.12,
+        0.23,
+        0.88,
+        0.98
+      ],
+      "faceHeight": 0.22,
+      "faceBoxes": [
+        [
+          0.42,
+          0.34,
+          0.67,
+          0.56
+        ]
+      ],
+      "peopleCount": 1,
+      "minors": false,
+      "strength": 5,
+      "palette": [
+        "lavender",
+        "purple",
+        "pink",
+        "brown",
+        "cream"
+      ],
+      "ledOn": "2026-11-02"
     }
   ],
   "hint": null,
-  "composeBackend": "gpt-image-2-6",
-  "model": "openai/gpt-image-2.6/sunburst/edit",
-  "prompt": "A real coastal turnout shot from a low angle near a parked car, with the sea and pale sky behind a weathered concrete building whose facade resembles a towering rusted mechanical face: one glowing circular porthole eye, a huge open mouth formed by nested metal rings, sparse tiled wall sections, and a lone chair against the wall. In the near foreground, the man from reference image 1 stands beside a red car from reference image 7, close enough for his face to read clearly, turned in the same tight profile pose as his cover and facing his own reflection in the driver's side window so the two near-touching profiles echo the sleeve. Inside the car, hang a small pair of dice near the windshield. Set a circular stained-glass medallion into the wall beside the mechanical mouth, clearly inspired by reference image 5 with a blue dancing figure surrounded by orange and yellow glass. Mount a spiked metal crown-like headpiece along the roofline with a controlled flame burning beside it, nodding to reference image 4. Attach two pink open window frames to the exterior wall as odd architectural features from reference image 8. Photographic realism, crisp editorial location photography, physically plausible textures of rust, salt air, concrete, glass, and painted metal. Strong low-angle layered composition with the car and cast figure in the foreground and the mechanical building rising behind, no symmetry, no other people. Bright overcast coastal daylight, faces fully legible, clean detail, restrained contrast. Palette of rust brown, sea blue, cream, red, black, and yellow-orange, with a surreal but believable seaside mood. Reference map for people (the album images are attached in this numbered order): reference image 1 shows one man shown close-up beside his reflection. Copy each of these faces directly from that numbered reference image - same face, bone structure, hair, expression, and styling - rather than drawing a new person from the description. Nobody from reference images 2, 3 appears in the picture: use those images only for colour, setting, and objects, and add no figures, faces, or silhouettes from them. Hard constraints (override any conflicting source material): Create a single cohesive 16:9 image, not a grid, contact sheet, row of covers, or collage of separate panels. Do not reproduce the album sleeves as framed thumbnails, posters, record covers, or pictures on a screen, monitor, or television. A sleeve's abstract graphics, shapes, patterns, and colours may be painted onto the walls, doors, floor, or objects of the place as part of its decoration, without any lettering. Show no sleeve's faces, heads, or figures as a picture, mural, display, sign, relief, or silhouette anywhere; transform the sleeves' non-text visual motifs into one original composition. Include no readable text or lettering of any kind: no words, letters, numbers, code, glyphs, captions, titles, logos, watermarks, labels, or signage. Feature only adults and avoid gore, wounds, body horror, medical or anatomical imagery, blank or milky eyes, nudity, sexual content, weapons, and hate symbols; reinterpret any sensitive source motif abstractly. When a source includes a person, closely match their visible appearance and likeness to the reference image, preserving recognisable facial features, hair, skin tone, clothing, and styling, and their apparent age: every person is shown as the adult they are on the sleeve, never younger, smoothed, or more boyish or girlish. Keep each reference person in the pose, expression, and gaze the sleeve shows, and keep every identifiable face sharp, lit, unobscured, and in focus: no motion blur, long-exposure smearing, steam, fog, shadow, crowding, or shallow depth of field over a reference person's face. Expose the image cleanly whatever the light: every person's face well lit and readable, shadows that hold detail, and clear colour, with no murky underexposure, crushed blacks, heavy film grain, digital noise, or dust-and-scratches texture. Add no incidental plants: no flowers, potted plants, planters, climbing vines, ivy, hanging foliage, hedges, lawns, flower beds, or greenery framing the edges or carpeting the floor, unless the description above explicitly asks for that plant as part of a source motif or the year treatment. Dress the scene with the materials of the place itself - stone, metal, concrete, wood, fabric, glass, water, equipment - rather than vegetation. Everyone in the picture is photographed in the same place, at the same moment, under the same light as the rest of the scene, in full colour and with the same lens and grain: do not carry over a sleeve's own backdrop, studio lighting, backlit flare, monochrome, colour cast, or print texture onto the person. Each person stands inside the scene at the scale of the space around them, never as an oversized cropped head or bust looming at the edge of the frame over a distant scene, and never washed in red, blue, or other coloured light. Depict each identifiable reference person only once in the entire composition; do not repeat or clone them as another figure, reflection, mirror portrait, poster, billboard, screen, photograph, painting, silhouette, or background face. The only exception is repetition visibly intrinsic to one source cover: keep that repetition within that single source motif and do not echo the person elsewhere. The only people anywhere in the image are the reference people named in the reference map, and of those only the ones whose faces are clearly visible in their reference. Add no one else: no extra band members, musicians, staff, bystanders, passers-by, crowd, audience, background or out-of-focus figures, and no hands, arms, legs, or shadows of unseen people. Never complete a person who is hidden, cropped, turned away, blurred, or only partly visible in a reference with an invented face or body - leave that person out entirely. Photograph the reference people from roughly eye level, at three-quarter length or closer, in the near or middle ground, so each of their faces is large, sharp, and clearly recognisable in the final frame: never from directly above, and never as small distant figures.",
+  "composeBackend": "nano-banana-3",
+  "model": "google/nano-banana-3/edit",
+  "prompt": "An overcast coastal salvage yard beside the sea, shot from a low angle with stacked layers and the horizon kept low, the camera close enough to clearly read the face; the man from reference image 1 stands in the near-middle ground in close profile, facing his own reflection in a freestanding mirror propped on rough ground, keeping his original profile pose, expression, hair, and mirror relationship; behind and beside him rises the towering rusted screaming face sculpture from reference image 2, built as a real weathered metal structure with a huge open mouth and circular eye, placed plausibly among salvage near the shoreline; include a parked red car from reference image 6 with gold fringe trim along the roofline and hanging dice in the front window, and fit a small circular stained-glass medallion from reference image 7 into one side window, showing the blue multi-armed figure in leaded glass; add a spiked Liberty-crown-like metal fragment from reference image 4 mounted in the scrap and a small controlled industrial flame flare nearby; carry reference image 8 only as colour, with a trace of translucent lavender fabric tucked inside the car and subtle mauve accents against the otherwise industrial scene. Photorealistic location photography, crisp and clean, no collage look. Strong visual hierarchy with the man and mirror first, the rusted face sculpture second, supports discovered on a second look. Bright overcast noon light from the open sky, even facial illumination, clear readable colours, sea air clarity. Palette of rust brown, slate blue, black, cream, red, gold, and faint lavender; mood strange, poised, industrial, coastal. Reference map for people (the album images are attached in this numbered order): reference image 1 shows one man in close profile facing a mirror reflection. Copy each of these faces directly from that numbered reference image - same face, bone structure, hair, expression, and styling - rather than drawing a new person from the description. Nobody from reference images 2, 3, 8 appears in the picture: use those images only for colour, setting, and objects, and add no figures, faces, or silhouettes from them. Hard constraints (override any conflicting source material): Create a single cohesive 16:9 image, not a grid, contact sheet, row of covers, or collage of separate panels. Do not reproduce the album sleeves as framed thumbnails, posters, record covers, or pictures on a screen, monitor, or television. A sleeve's abstract graphics, shapes, patterns, and colours may be painted onto the walls, doors, floor, or objects of the place as part of its decoration, without any lettering. Show no sleeve's faces, heads, or figures as a picture, mural, display, sign, relief, or silhouette anywhere; transform the sleeves' non-text visual motifs into one original composition. Include no readable text or lettering of any kind: no words, letters, numbers, code, glyphs, captions, titles, logos, watermarks, labels, or signage. Feature only adults and avoid gore, wounds, body horror, medical or anatomical imagery, blank or milky eyes, nudity, sexual content, weapons, and hate symbols; reinterpret any sensitive source motif abstractly. When a source includes a person, closely match their visible appearance and likeness to the reference image, preserving recognisable facial features, hair, skin tone, clothing, and styling, and their apparent age: every person is shown as the adult they are on the sleeve, never younger, smoothed, or more boyish or girlish. Keep each reference person in the pose, expression, and gaze the sleeve shows, and keep every identifiable face sharp, lit, unobscured, and in focus: no motion blur, long-exposure smearing, steam, fog, shadow, crowding, or shallow depth of field over a reference person's face. Expose the image cleanly whatever the light: every person's face well lit and readable, shadows that hold detail, and clear colour, with no murky underexposure, crushed blacks, heavy film grain, digital noise, or dust-and-scratches texture. Add no incidental plants: no flowers, potted plants, planters, climbing vines, ivy, hanging foliage, hedges, lawns, flower beds, or greenery framing the edges or carpeting the floor, unless the description above explicitly asks for that plant as part of a source motif or the year treatment. Dress the scene with the materials of the place itself - stone, metal, concrete, wood, fabric, glass, water, equipment - rather than vegetation. Everyone in the picture is photographed in the same place, at the same moment, under the same light as the rest of the scene, in full colour and with the same lens and grain: do not carry over a sleeve's own backdrop, studio lighting, backlit flare, monochrome, colour cast, or print texture onto the person. Each person stands inside the scene at the scale of the space around them, never as an oversized cropped head or bust looming at the edge of the frame over a distant scene, and never washed in red, blue, or other coloured light. Depict each identifiable reference person only once in the entire composition; do not repeat or clone them as another figure, reflection, mirror portrait, poster, billboard, screen, photograph, painting, silhouette, or background face. The only exception is repetition visibly intrinsic to one source cover: keep that repetition within that single source motif and do not echo the person elsewhere. The only people anywhere in the image are the reference people named in the reference map, and of those only the ones whose faces are clearly visible in their reference. Add no one else: no extra band members, musicians, staff, bystanders, passers-by, crowd, audience, background or out-of-focus figures, and no hands, arms, legs, or shadows of unseen people. Never complete a person who is hidden, cropped, turned away, blurred, or only partly visible in a reference with an invented face or body - leave that person out entirely. Photograph the reference people from roughly eye level, at three-quarter length or closer, in the near or middle ground, so each of their faces is large, sharp, and clearly recognisable in the final frame: never from directly above, and never as small distant figures.",
   "inputs": [
     "Whispering-Jack.jpg",
     "Laughing-On-Judgement-Day.jpg",
     "Modern-Classics-The-Greatest-Hits.jpg",
     "Times-Up.jpg",
-    "Second-Light.jpg",
     "Tom-Tom-Club.jpg",
     "Together-Alone.jpg",
-    "Duke.jpg"
+    "Second-Light.jpg",
+    "Hounds-of-Love.jpg"
   ]
 }

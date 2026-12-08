@@ -2,6 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { BACKENDS, getBackend, normalizeBackendId } from '../lib/image-backends/index.js'
 import { buildInput } from '../lib/image-backends/nano-banana-pro.js'
+import { buildInput as buildNanoBanana3Input } from '../lib/image-backends/nano-banana-3.js'
 import { buildInput as buildGptImage25Input } from '../lib/image-backends/gpt-image-2-5.js'
 import { buildInput as buildGptImage26Input } from '../lib/image-backends/gpt-image-2-6.js'
 
@@ -102,5 +103,56 @@ test('builds a 16:9 GPT Image 2.6 edit request and only sends reasoning effort w
   } finally {
     if (previous === undefined) delete process.env.GPT_IMAGE_2_6_REASONING_EFFORT
     else process.env.GPT_IMAGE_2_6_REASONING_EFFORT = previous
+  }
+})
+
+test('registers Nano Banana 3 separately from Nano Banana 2 and Pro', () => {
+  assert.equal(BACKENDS['nano-banana-3'].label, 'Nano Banana 3')
+  assert.equal(normalizeBackendId('nano-banana-3'), 'nano-banana-3')
+  assert.equal(normalizeBackendId('Nano Banana 3 Edit'), 'nano-banana-3')
+  assert.equal(normalizeBackendId('google/nano-banana-3/edit'), 'nano-banana-3')
+  assert.equal(normalizeBackendId('nb3'), 'nano-banana-3')
+  assert.equal(normalizeBackendId('nano-banana-pro'), 'nano-banana-pro')
+  assert.equal(getBackend('nano banana').id, 'nano-banana')
+})
+
+test('builds a 16:9 Nano Banana 3 edit request with high thinking level by default', () => {
+  const previousThinking = process.env.NANO_BANANA_3_THINKING_LEVEL
+  const previousResolution = process.env.NANO_BANANA_3_RESOLUTION
+  const previousSafety = process.env.NANO_BANANA_3_SAFETY_TOLERANCE
+  delete process.env.NANO_BANANA_3_THINKING_LEVEL
+  delete process.env.NANO_BANANA_3_RESOLUTION
+  delete process.env.NANO_BANANA_3_SAFETY_TOLERANCE
+  try {
+    assert.deepEqual(buildNanoBanana3Input({
+      imageUrls: ['https://example.com/album.png'],
+      prompt: 'A rooftop at noon',
+      seed: 1234
+    }), {
+      prompt: 'A rooftop at noon',
+      image_urls: ['https://example.com/album.png'],
+      aspect_ratio: '16:9',
+      resolution: '2K',
+      output_format: 'png',
+      num_images: 1,
+      safety_tolerance: '5',
+      limit_generations: true,
+      enable_web_search: false,
+      enable_image_search: false,
+      thinking_level: 'high',
+      seed: 1234
+    })
+    assert.equal(buildNanoBanana3Input({ imageUrls: [], prompt: 'x', seed: 1, thinkingLevel: 'medium' }).thinking_level, 'medium')
+    assert.equal(buildNanoBanana3Input({ imageUrls: [], prompt: 'x', seed: 1, thinkingLevel: 'extreme' }).thinking_level, 'high')
+    assert.equal(buildNanoBanana3Input({ imageUrls: [], prompt: 'x', seed: 1, resolution: '4K' }).resolution, '4K')
+    assert.equal(buildNanoBanana3Input({ imageUrls: [], prompt: 'x', seed: 1, resolution: '99K' }).resolution, '2K')
+    assert.equal(buildNanoBanana3Input({ imageUrls: [], prompt: 'x', seed: 1, safetyTolerance: 99 }).safety_tolerance, '5')
+  } finally {
+    if (previousThinking === undefined) delete process.env.NANO_BANANA_3_THINKING_LEVEL
+    else process.env.NANO_BANANA_3_THINKING_LEVEL = previousThinking
+    if (previousResolution === undefined) delete process.env.NANO_BANANA_3_RESOLUTION
+    else process.env.NANO_BANANA_3_RESOLUTION = previousResolution
+    if (previousSafety === undefined) delete process.env.NANO_BANANA_3_SAFETY_TOLERANCE
+    else process.env.NANO_BANANA_3_SAFETY_TOLERANCE = previousSafety
   }
 })
