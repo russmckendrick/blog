@@ -4,7 +4,7 @@
   "type": "cover",
   "lane": null,
   "setting": "studio",
-  "lighting": "softbox and gridded spot",
+  "lighting": "spotlight and bounce fill",
   "composition": "eye-level close portrait, off-centre",
   "cast": [
     1
@@ -19,9 +19,9 @@
     {
       "source": 1,
       "box": [
-        0.114,
-        0.124,
-        0.626,
+        0.049,
+        0.096,
+        0.721,
         1
       ]
     }
@@ -33,81 +33,76 @@
   },
   "shootDirection": null,
   "colourTreatment": null,
-  "concept": "Studio portrait in a feathered map set",
+  "concept": "Gesture portrait on a marked soundstage",
   "medium": "studio location photography",
-  "creativeDirection": "Photographic studio realism suits this set because the strongest usable portrait can be kept recognisable while the graphic sleeves become physical set dressing, painted surfaces, and small objects within one controlled, well-lit scene.",
-  "scene": "A purpose-built studio set suggesting a minimal rehearsal stage crossed with a cartographic backdrop: a young man stands near the left side of frame in a plain open floor space, with a tall dark panel behind him and a painted floor disc that echoes a map or target. Around him, a few carefully chosen objects and surface treatments carry the week's motifs without turning the scene into an exhibition.",
+  "creativeDirection": "Studio location photography: build one plausible soundstage photograph around the cast portrait from source 1, using graphic sleeve motifs as physical set dressing and floor markings rather than pictures.",
+  "scene": "A quiet soundstage with a dark painted floor and a tall matte black flat at frame right, photographed at eye level. The young man from source 1 stands slightly left of center in a three-quarter-length portrait, caught mid-gesture as if addressing an unseen room. Around him, the set is sparse but specific: a real circular floor insert patterned like an aerial coastline, a warm concentric target-like paint treatment on the floor behind him, a freestanding purple ornamental frame panel at the back, and a suspended feathered textile catching the light.",
   "elements": [
     {
       "source": 1,
       "role": "lead",
-      "element": "the young man from reference image 1, kept in his cardigan, collared shirt, and mid-gesture stance, with the tall black panel and hint of rehearsal-stage emptiness from that sleeve forming the main scene"
-    },
-    {
-      "source": 4,
-      "role": "lead",
-      "element": "a large painted circular floor graphic in blue and green angular blocks like an aerial land-and-water map beneath and just behind the figure"
+      "element": "the young man in cardigan mid-gesture, with the tall black panel and partial drum-kit atmosphere of the original rehearsal image rebuilt as the main subject and set"
     },
     {
       "source": 2,
       "role": "support",
-      "element": "a warm concentric-rings motif painted as a studio mark on the black panel, with a bright center but no face"
+      "element": "a circular floor inlay near his feet made as a real terrazzo-like aerial coastline pattern in dark blue and green blocks"
     },
     {
-      "source": 5,
+      "source": 3,
       "role": "support",
-      "element": "a small physical flaming-heart emblem worked as an enamel badge pinned to the cardigan"
+      "element": "warm concentric irregular rings painted on the studio floor behind him, radiating from a bright center without any portrait"
     },
     {
       "source": 6,
       "role": "support",
-      "element": "a fan of real orange, cream, and white feathers resting on a low stool at the edge of the set"
+      "element": "a hanging feather-textured fabric panel in cream, orange, yellow, and muted blue with bold black and olive geometric cut shapes"
     },
     {
       "source": 7,
       "role": "support",
-      "element": "ornate purple scrollwork stencilled faintly along the border of the floor disc and lower backdrop"
+      "element": "a freestanding deep-purple scenic flat with subtle ornate scrollwork edging as part of the set background"
     },
     {
-      "source": 3,
+      "source": 5,
       "role": "colour",
-      "element": "green and yellow accents in the set palette only"
+      "element": "pink, brown, gold, and red accents in the set materials and lighting warmth"
     }
   ],
   "palette": [
     "green",
     "black",
-    "cream",
-    "orange",
     "purple",
-    "blue"
+    "orange",
+    "cream",
+    "brown"
   ],
-  "mood": "poised, graphic, intimate",
+  "mood": "poised, theatrical, graphic",
   "coverSummaries": [
     {
       "source": 1,
       "filename": "London-0-Hull-4.jpg",
       "album": "London 0 Hull 4",
-      "artist": "",
-      "description": "A green-tinted black-and-white photograph of a young man standing and moving as if dancing or performing, wearing a buttoned cardigan over a collared shirt. Part of a drum kit and another partially obscured person appear at the left edge, while a large black vertical panel occupies the right side.",
-      "signatureMotif": "a green-tinted man in a cardigan mid-gesture",
+      "artist": "The Housemartins",
+      "description": "A green-tinted black-and-white photograph of a young man in a cardigan and collared shirt, standing and gesturing with one hand raised as if performing. Part of a drum kit and another partially obscured person appear at the left edge, while a large black vertical panel occupies the right side.",
+      "signatureMotif": "green-tinted man in cardigan mid-gesture",
       "medium": "photograph",
-      "people": "two men, one standing in front mid-gesture and one partially visible seated behind a drum kit",
-      "place": "A simple indoor performance or rehearsal space with plain wall panels and part of a drum kit visible.",
+      "people": "two people, one young man standing in front and one partially visible drummer at left",
+      "place": "An indoor performance or rehearsal space with plain walls and part of a drum kit visible.",
       "moderationRisk": "",
       "peopleBox": [
         0,
-        0.12,
-        0.63,
+        0.08,
+        0.67,
         0.95
       ],
-      "faceHeight": 0.11,
+      "faceHeight": 0.14,
       "faceBoxes": [
         [
-          0.29,
-          0.19,
-          0.45,
-          0.3
+          0.28,
+          0.18,
+          0.49,
+          0.32
         ]
       ],
       "peopleCount": 2,
@@ -122,11 +117,41 @@
     },
     {
       "source": 2,
+      "filename": "Street-Fighting-Years.jpg",
+      "album": "Street Fighting Years",
+      "artist": "Simple Minds",
+      "description": "A collage-like design combining an aerial view of dark blue sea and green land blocks with a circular inset near the upper right showing three silhouetted people standing against a purple-lit background. The land forms have a pixelated stepped edge.",
+      "signatureMotif": "three silhouetted figures inside a circular inset over an aerial map-like landscape",
+      "medium": "graphic collage",
+      "people": "three people standing in silhouette",
+      "place": "Aerial coastal landscape with dark water and green land parcels seen from above.",
+      "moderationRisk": "",
+      "peopleBox": [
+        0.57,
+        0.17,
+        0.86,
+        0.41
+      ],
+      "faceHeight": null,
+      "faceBoxes": [],
+      "peopleCount": 3,
+      "minors": false,
+      "strength": 4,
+      "palette": [
+        "green",
+        "blue",
+        "purple",
+        "red",
+        "white"
+      ]
+    },
+    {
+      "source": 3,
       "filename": "Songs-in-the-Key-of-Life.jpg",
       "album": "Songs in the Key of Life",
-      "artist": "",
-      "description": "A graphic illustration made of concentric irregular rings radiating outward from a bright white center, shifting through cream, yellow, orange, red, and dark brown. In the center is a small line-drawn head wearing round glasses.",
-      "signatureMotif": "concentric warm-colored rings סביב a small central face",
+      "artist": "Stevie Wonder",
+      "description": "A graphic illustration of concentric irregular rings radiating outward from a bright white center, shifting through cream, yellow, orange, red, and dark brown. In the center is a small monochrome drawn head with glasses.",
+      "signatureMotif": "concentric warm-colored rings סביב a small central portrait",
       "medium": "illustration",
       "people": "none",
       "place": "",
@@ -138,47 +163,23 @@
       "minors": false,
       "strength": 4,
       "palette": [
-        "white",
-        "cream",
-        "yellow",
         "orange",
-        "red"
-      ]
-    },
-    {
-      "source": 3,
-      "filename": "Nothing-But-Love-The-Definitive-Best-Of.jpg",
-      "album": "Nothing But Love The Definitive Best Of",
-      "artist": "",
-      "description": "An overhead photograph of a green grass field dotted with small white and yellow flowers. In the center, yellow and purple flowers are arranged into a tall rectangular border containing a stylized upright hand or floral emblem with petal-like shapes above it.",
-      "signatureMotif": "a floral hand-like emblem arranged inside a rectangular flower border on grass",
-      "medium": "photograph",
-      "people": "none",
-      "place": "A grassy lawn seen from directly above, scattered with small blossoms and centered on a flower arrangement.",
-      "moderationRisk": "",
-      "peopleBox": null,
-      "faceHeight": null,
-      "faceBoxes": [],
-      "peopleCount": null,
-      "minors": false,
-      "strength": 4,
-      "palette": [
-        "green",
+        "red",
         "yellow",
-        "white",
-        "purple"
+        "cream",
+        "brown"
       ]
     },
     {
       "source": 4,
-      "filename": "Street-Fighting-Years.jpg",
-      "album": "Street Fighting Years",
-      "artist": "",
-      "description": "A collage-like cover showing an aerial or satellite-style view of blue water and green land in angular blocks. Near the upper right is a circular inset containing three dark human silhouettes standing against a purple-lit background.",
-      "signatureMotif": "three silhouetted figures inside a circular inset over a map-like aerial background",
-      "medium": "collage",
+      "filename": "Nothing-But-Love-The-Definitive-Best-Of.jpg",
+      "album": "Nothing But Love The Definitive Best Of",
+      "artist": "James",
+      "description": "An overhead photograph of a green grass lawn with a rectangular floral border made of yellow flowers. Inside the rectangle, yellow and white flowers form a stylized upright hand or stem shape topped by petal-like clusters, with scattered small white and yellow blossoms across the grass.",
+      "signatureMotif": "flower arrangement forming a stylized hand or floral emblem on grass",
+      "medium": "photograph",
       "people": "none",
-      "place": "",
+      "place": "A neatly cut grassy lawn seen from directly above, scattered with small blossoms.",
       "moderationRisk": "",
       "peopleBox": null,
       "faceHeight": null,
@@ -188,8 +189,7 @@
       "strength": 4,
       "palette": [
         "green",
-        "blue",
-        "red",
+        "yellow",
         "white",
         "purple"
       ]
@@ -198,9 +198,9 @@
       "source": 5,
       "filename": "New-Gold-Dream-81-82-83-84.jpg",
       "album": "New Gold Dream 81 82 83 84",
-      "artist": "",
-      "description": "A stylized graphic design with a large brown cross extending across a marbled pale background. At the center-right of the cross is a red heart containing a small open book and topped with a flame, surrounded by radiating golden lines.",
-      "signatureMotif": "a flaming heart with a book set on a large cross",
+      "artist": "Simple Minds",
+      "description": "A stylized graphic cover with a large brown cross over a marbled pale pink and gray background. At the center of the cross is a red heart containing a small open book and a flame, surrounded by gold radiating lines.",
+      "signatureMotif": "cross with radiant heart and flame at the center",
       "medium": "illustration",
       "people": "none",
       "place": "",
@@ -213,20 +213,20 @@
       "strength": 4,
       "palette": [
         "pink",
-        "lavender",
         "brown",
         "gold",
-        "red"
+        "red",
+        "gray"
       ]
     },
     {
       "source": 6,
       "filename": "The-Joy-Of-Sing-Sing.jpg",
       "album": "The Joy Of Sing Sing",
-      "artist": "",
-      "description": "A soft-focus image of layered feathers fills the frame, with orange, white, tan, and muted green plumes overlapping. Large bold geometric black shapes are overlaid across the center and left side.",
-      "signatureMotif": "soft orange and white feathers behind bold geometric shapes",
-      "medium": "photograph with graphic overlay",
+      "artist": "Sing-Sing",
+      "description": "A soft-focus close-up image of layered feathers in white, orange, yellow, and muted blue, overlaid with large geometric black and olive shapes. The composition is abstract and fills the frame.",
+      "signatureMotif": "close-up feathers behind bold geometric shapes",
+      "medium": "graphic design with photographic background",
       "people": "none",
       "place": "",
       "moderationRisk": "",
@@ -238,9 +238,9 @@
       "strength": 3,
       "palette": [
         "orange",
-        "white",
         "cream",
-        "tan",
+        "white",
+        "black",
         "olive"
       ]
     },
@@ -248,10 +248,10 @@
       "source": 7,
       "filename": "So-Tonight-That-I-Might-See.jpg",
       "album": "So Tonight That I Might See",
-      "artist": "",
-      "description": "A textured purple and black design resembling worn fabric or painted canvas, framed by ornate scrolling floral patterns around the edges. The center is darker and mottled, with the decorative border fading into the background.",
-      "signatureMotif": "ornate purple scrollwork on a distressed dark background",
-      "medium": "illustration or textured graphic design",
+      "artist": "Mazzy Star",
+      "description": "A textured purple cover with distressed dark patches and ornate scrolling floral-like border patterns framing the edges. The image is flat and decorative, with no figures or objects beyond the surface design.",
+      "signatureMotif": "ornate purple scrollwork frame on a distressed textured background",
+      "medium": "graphic design",
       "people": "none",
       "place": "",
       "moderationRisk": "",
@@ -264,21 +264,20 @@
       "palette": [
         "purple",
         "black",
-        "dark brown",
-        "mauve",
+        "lavender",
         "gray"
       ]
     }
   ],
   "hint": null,
-  "composeBackend": "gpt-image-2-6",
-  "model": "openai/gpt-image-2.6/sunburst/edit",
-  "prompt": "Eye-level studio portrait on a purpose-built set, framed in 16:9 with the subject off-centre left and shown three-quarter length, camera close enough for a clearly readable face. The primary subject is the young man from reference image 1, standing in his original cardigan and collared shirt, keeping his recognisable mid-gesture pose and direct performance-like presence, lit cleanly in the studio's own light. Behind him, a tall matte black panel and sparse rehearsal-space emptiness from reference image 1 anchor the scene; beneath and slightly behind him is a large painted circular floor graphic derived from reference image 4, made of angular blue-and-green land-and-water blocks like an aerial map. Add a warm concentric-rings motif from reference image 2 painted onto the black panel as a restrained set marking with a bright center and no face; pin a small enamel flaming heart with book and rays from reference image 5 onto his cardigan; place a low stool at the right edge holding a fan of real orange, cream, and tan feathers from reference image 6; stencil faint ornate purple scrollwork from reference image 7 along the lower backdrop and edge of the floor disc. Use crisp photographic realism, controlled studio set construction, no collage look, no text, no extra people. Light with a large softbox for the face and body plus a gridded spot picking out the panel and floor graphic, keeping the face bright and natural and all colours legible at small size. Clean, modern, graphic palette of green, black, cream, orange, purple, and blue; intimate, poised, artful mood. Reference map for people (the album images are attached in this numbered order): reference image 1 is cropped to the one person on that sleeve whose face is clearly visible - portray only that person and nobody else from it, and reference image 8 is an enlarged close-up of those same people - take their faces from reference image 8. Copy each of these faces directly from that numbered reference image - same face, bone structure, hair, expression, and styling - rather than drawing a new person from the description. Hard constraints (override any conflicting source material): Create a single cohesive 16:9 image, not a grid, contact sheet, row of covers, or collage of separate panels. Do not reproduce the album sleeves as framed thumbnails, posters, record covers, or pictures on a screen, monitor, or television. A sleeve's abstract graphics, shapes, patterns, and colours may be painted onto the walls, doors, floor, or objects of the place as part of its decoration, without any lettering. Show no sleeve's faces, heads, or figures as a picture, mural, display, sign, relief, or silhouette anywhere; transform the sleeves' non-text visual motifs into one original composition. Include no readable text or lettering of any kind: no words, letters, numbers, code, glyphs, captions, titles, logos, watermarks, labels, or signage. Feature only adults and avoid gore, wounds, body horror, medical or anatomical imagery, blank or milky eyes, nudity, sexual content, weapons, and hate symbols; reinterpret any sensitive source motif abstractly. When a source includes a person, closely match their visible appearance and likeness to the reference image, preserving recognisable facial features, hair, skin tone, clothing, and styling, and their apparent age: every person is shown as the adult they are on the sleeve, never younger, smoothed, or more boyish or girlish. Keep each reference person in the pose, expression, and gaze the sleeve shows, and keep every identifiable face sharp, lit, unobscured, and in focus: no motion blur, long-exposure smearing, steam, fog, shadow, crowding, or shallow depth of field over a reference person's face. Expose the image cleanly whatever the light: every person's face well lit and readable, shadows that hold detail, and clear colour, with no murky underexposure, crushed blacks, heavy film grain, digital noise, or dust-and-scratches texture. Add no incidental plants: no flowers, potted plants, planters, climbing vines, ivy, hanging foliage, hedges, lawns, flower beds, or greenery framing the edges or carpeting the floor, unless the description above explicitly asks for that plant as part of a source motif or the year treatment. Dress the scene with the materials of the place itself - stone, metal, concrete, wood, fabric, glass, water, equipment - rather than vegetation. Everyone in the picture is photographed in the same place, at the same moment, under the same light as the rest of the scene, in full colour and with the same lens and grain: do not carry over a sleeve's own backdrop, studio lighting, backlit flare, monochrome, colour cast, or print texture onto the person. Each person stands inside the scene at the scale of the space around them, never as an oversized cropped head or bust looming at the edge of the frame over a distant scene, and never washed in red, blue, or other coloured light. Depict each identifiable reference person only once in the entire composition; do not repeat or clone them as another figure, reflection, mirror portrait, poster, billboard, screen, photograph, painting, silhouette, or background face. The only exception is repetition visibly intrinsic to one source cover: keep that repetition within that single source motif and do not echo the person elsewhere. The only people anywhere in the image are the reference people named in the reference map, and of those only the ones whose faces are clearly visible in their reference. Add no one else: no extra band members, musicians, staff, bystanders, passers-by, crowd, audience, background or out-of-focus figures, and no hands, arms, legs, or shadows of unseen people. Never complete a person who is hidden, cropped, turned away, blurred, or only partly visible in a reference with an invented face or body - leave that person out entirely. Photograph the reference people from roughly eye level, at three-quarter length or closer, in the near or middle ground, so each of their faces is large, sharp, and clearly recognisable in the final frame: never from directly above, and never as small distant figures.",
+  "composeBackend": "nano-banana-3",
+  "model": "google/nano-banana-3/edit",
+  "prompt": "Eye-level studio soundstage portrait in a real photographic set, framed 16:9, with a dark painted floor and a tall matte black flat occupying the right side of the frame; the camera is close enough for a three-quarter-length view, with open negative space to the right and layered set pieces behind. The young man from reference image 1 stands slightly left of center, facing the camera in his original pose and styling, cardigan and collared shirt, one hand raised mid-gesture, properly lit and sharply focused, with no other people present. Rebuild the sparse rehearsal-room feeling from reference image 1 as the lead environment, including a subtle partial drum-kit presence cropped low at the far left edge and the dominant black vertical panel at right. Add a real circular terrazzo-like floor inlay near his feet inspired by reference image 2, patterned like dark blue sea and green land blocks with stepped edges but containing no figures or picture inset. Behind him on the floor, paint irregular concentric rings from reference image 3 in cream, yellow, orange, red, and brown radiating outward from a bright center. At the back of the set place a freestanding deep-purple scenic flat with ornate scrollwork edging inspired by reference image 7. Suspend a feather-textured textile panel from reference image 6 in cream, orange, yellow, muted blue, with bold black and olive geometric shapes cut across it, catching the light at one side. Photograph it as crisp studio location photography, physically plausible and cohesive, not collage, with controlled spotlight and soft bounce fill, clean shadows, clear facial lighting, and no text. Palette of green, black, purple, orange, cream, brown, with a poised theatrical mood. Reference map for people (the album images are attached in this numbered order): reference image 1 is cropped to the one person on that sleeve whose face is clearly visible - portray only that person and nobody else from it, and reference image 8 is an enlarged close-up of those same people - take their faces from reference image 8. Copy each of these faces directly from that numbered reference image - same face, bone structure, hair, expression, and styling - rather than drawing a new person from the description. Nobody from reference image 2 appears in the picture: use those images only for colour, setting, and objects, and add no figures, faces, or silhouettes from them. Hard constraints (override any conflicting source material): Create a single cohesive 16:9 image, not a grid, contact sheet, row of covers, or collage of separate panels. Do not reproduce the album sleeves as framed thumbnails, posters, record covers, or pictures on a screen, monitor, or television. A sleeve's abstract graphics, shapes, patterns, and colours may be painted onto the walls, doors, floor, or objects of the place as part of its decoration, without any lettering. Show no sleeve's faces, heads, or figures as a picture, mural, display, sign, relief, or silhouette anywhere; transform the sleeves' non-text visual motifs into one original composition. Include no readable text or lettering of any kind: no words, letters, numbers, code, glyphs, captions, titles, logos, watermarks, labels, or signage. Feature only adults and avoid gore, wounds, body horror, medical or anatomical imagery, blank or milky eyes, nudity, sexual content, weapons, and hate symbols; reinterpret any sensitive source motif abstractly. When a source includes a person, closely match their visible appearance and likeness to the reference image, preserving recognisable facial features, hair, skin tone, clothing, and styling, and their apparent age: every person is shown as the adult they are on the sleeve, never younger, smoothed, or more boyish or girlish. Keep each reference person in the pose, expression, and gaze the sleeve shows, and keep every identifiable face sharp, lit, unobscured, and in focus: no motion blur, long-exposure smearing, steam, fog, shadow, crowding, or shallow depth of field over a reference person's face. Expose the image cleanly whatever the light: every person's face well lit and readable, shadows that hold detail, and clear colour, with no murky underexposure, crushed blacks, heavy film grain, digital noise, or dust-and-scratches texture. Add no incidental plants: no flowers, potted plants, planters, climbing vines, ivy, hanging foliage, hedges, lawns, flower beds, or greenery framing the edges or carpeting the floor, unless the description above explicitly asks for that plant as part of a source motif or the year treatment. Dress the scene with the materials of the place itself - stone, metal, concrete, wood, fabric, glass, water, equipment - rather than vegetation. Everyone in the picture is photographed in the same place, at the same moment, under the same light as the rest of the scene, in full colour and with the same lens and grain: do not carry over a sleeve's own backdrop, studio lighting, backlit flare, monochrome, colour cast, or print texture onto the person. Each person stands inside the scene at the scale of the space around them, never as an oversized cropped head or bust looming at the edge of the frame over a distant scene, and never washed in red, blue, or other coloured light. Depict each identifiable reference person only once in the entire composition; do not repeat or clone them as another figure, reflection, mirror portrait, poster, billboard, screen, photograph, painting, silhouette, or background face. The only exception is repetition visibly intrinsic to one source cover: keep that repetition within that single source motif and do not echo the person elsewhere. The only people anywhere in the image are the reference people named in the reference map, and of those only the ones whose faces are clearly visible in their reference. Add no one else: no extra band members, musicians, staff, bystanders, passers-by, crowd, audience, background or out-of-focus figures, and no hands, arms, legs, or shadows of unseen people. Never complete a person who is hidden, cropped, turned away, blurred, or only partly visible in a reference with an invented face or body - leave that person out entirely. Photograph the reference people from roughly eye level, at three-quarter length or closer, in the near or middle ground, so each of their faces is large, sharp, and clearly recognisable in the final frame: never from directly above, and never as small distant figures.",
   "inputs": [
     "London-0-Hull-4.jpg",
+    "Street-Fighting-Years.jpg",
     "Songs-in-the-Key-of-Life.jpg",
     "Nothing-But-Love-The-Definitive-Best-Of.jpg",
-    "Street-Fighting-Years.jpg",
     "New-Gold-Dream-81-82-83-84.jpg",
     "The-Joy-Of-Sing-Sing.jpg",
     "So-Tonight-That-I-Might-See.jpg"

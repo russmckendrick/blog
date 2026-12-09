@@ -3,119 +3,114 @@
   "date": "2026-10-12",
   "type": "cover",
   "lane": null,
-  "setting": "night",
-  "lighting": "floodlights and sodium yard lamps",
-  "composition": "eye-level medium-wide group portrait",
+  "setting": "studio",
+  "lighting": "hard spotlight and backlit panels",
+  "composition": "low angle, single figure near-ground",
   "cast": [
-    1
+    4
   ],
-  "closeUps": [],
+  "closeUps": [
+    {
+      "source": 4,
+      "reference": 9
+    }
+  ],
   "castCrops": [],
   "peopleAudit": {
-    "expected": 4,
-    "counted": 4,
+    "expected": 1,
+    "counted": 1,
     "retried": false
   },
   "shootDirection": null,
   "colourTreatment": null,
-  "concept": "Floodlit scrapyard portrait under smoke loop",
-  "medium": "night location photography",
-  "creativeDirection": "Night location photography in a real scrapyard, using one cast portrait group as the anchor and folding the other sleeves into fixtures, paint, and sky details within a single plausible editorial shot.",
-  "scene": "An after-dark industrial scrapyard yard with muddy ground, stacked wrecked cars, scattered scrap, and rough embankments, seen at eye level as a cleanly lit editorial photograph. Four men stand close in the near-middle ground, leaning slightly inward toward the camera as on their sleeve, with a bright looping smoke trail high in the cloudy night sky above them. Around the yard are a few sharp, recognisable details from other sleeves: a painted open-mouth graphic on the side of a dented metal container, a small heraldic shield sign fixed to a fence panel, and a glossy purple biomorphic object resting on a scrap heap.",
+  "concept": "Low-angle studio portrait under flare panels",
+  "medium": "studio photography",
+  "creativeDirection": "Studio photography: build a clean, physically plausible set around one cast portrait, using bold sleeve motifs as real set pieces and projected light rather than collage.",
+  "scene": "A purpose-built studio set with a white floor and tall translucent light panels behind, creating a stark photographic environment. The woman from source 4 stands in the near ground, viewed from a slightly low angle, with the crumpled translucent backdrop expanded into hanging sheeting behind her. The set is cut by three vertical glowing panels that echo sun-flare divisions, while a large suspended blue-purple biomorphic form hangs off to one side. A warm looping light trail arcs high in the background.",
   "elements": [
     {
-      "source": 1,
+      "source": 4,
       "role": "lead",
-      "element": "the four men leaning inward toward the camera, kept recognisable as the group portrait"
-    },
-    {
-      "source": 3,
-      "role": "lead",
-      "element": "the scrapyard-like muddy wrecked street as the main location, with abandoned vehicles, litter, puddled earth, and rough embankments"
-    },
-    {
-      "source": 6,
-      "role": "support",
-      "element": "a bright looping smoke trail arcing across the cloudy sky above the yard"
-    },
-    {
-      "source": 5,
-      "role": "support",
-      "element": "a large painted open mouth graphic on the side of a battered metal skip or container"
-    },
-    {
-      "source": 7,
-      "role": "support",
-      "element": "a small geometric heraldic shield sign bolted to a wire fence"
+      "element": "the woman from the portrait, keeping her upward sidelong gaze and hand behind her neck, in front of hanging crumpled translucent sheeting"
     },
     {
       "source": 8,
       "role": "support",
-      "element": "a smooth glossy purple biomorphic form lying among the scrap"
+      "element": "three tall vertical backlit panels glowing purple-white like segmented sun flare"
     },
     {
-      "source": 4,
-      "role": "colour",
-      "element": "soft monochrome tonal restraint in the portrait lighting"
+      "source": 7,
+      "role": "support",
+      "element": "one large suspended glossy blue-purple biomorphic form hanging diagonally in the set"
     },
     {
-      "source": 2,
+      "source": 5,
+      "role": "support",
+      "element": "a warm oval loop of light arcing across the upper background"
+    },
+    {
+      "source": 6,
       "role": "colour",
-      "element": "subtle yellow-to-red heat in parts of the yard lighting"
+      "element": "small accents of red, orange, and pink in the lighting warmth"
+    },
+    {
+      "source": 1,
+      "role": "colour",
+      "element": "muted green-brown undertones subdued into the shadows"
     }
   ],
   "palette": [
-    "mud brown",
-    "sepia rust",
-    "dark green",
-    "sodium yellow",
-    "red accents",
-    "purple-violet"
+    "white",
+    "grey",
+    "black",
+    "purple",
+    "blue",
+    "warm gold"
   ],
-  "mood": "tense, strange, gritty, sharply observed",
+  "mood": "strange, poised, crisp",
   "coverSummaries": [
     {
       "source": 1,
       "filename": "Rubber-Soul.jpg",
       "album": "Rubber Soul",
-      "artist": "",
-      "description": "A close, slightly distorted colour portrait of four young men with long hair and dark clothing, leaning inward and looking down toward the camera, with dense dark green foliage behind them.",
-      "signatureMotif": "four men leaning over the camera",
+      "artist": "The Beatles",
+      "description": "A close, slightly distorted outdoor group portrait of four young men with similar mop-top hairstyles, leaning into the frame from different angles against dense dark foliage. Their faces dominate the image and the overall colour cast is greenish and earthy.",
+      "signatureMotif": "four close faces leaning into the frame against foliage",
       "medium": "photograph",
-      "people": "four young men leaning over the camera in dark jackets",
-      "place": "An outdoor area beneath dense leafy trees or shrubs, seen from a low angle looking upward.",
+      "people": "four young men in a close outdoor portrait",
+      "place": "an outdoor area with dense leafy greenery filling the background",
       "moderationRisk": "",
       "peopleBox": [
-        0.01,
-        0.03,
+        0,
+        0,
         1,
-        0.99
+        0.98
       ],
-      "faceHeight": 0.32,
+      "faceHeight": 0.28,
       "faceBoxes": [
         [
-          0.01,
-          0.58,
-          0.21,
-          0.95
+          0,
+          0.56,
+          0.18,
+          0.89
         ],
         [
-          0.29,
-          0.37,
-          0.55,
-          0.69
+          0.28,
+          0.39,
+          0.56,
+          0.77
         ],
         [
           0.74,
-          0.06,
-          0.99,
+          0,
+          1,
           0.39
         ],
         [
           0.72,
-          0.39,
+          0.34,
           0.95,
-          0.71
+          0.67
         ]
       ],
       "peopleCount": 4,
@@ -133,26 +128,26 @@
       "source": 2,
       "filename": "Coming-Up.jpg",
       "album": "Coming Up",
-      "artist": "",
-      "description": "A stylised composite image of two human figures draped across a striped mattress against a yellow-to-dark gradient background; one reclining figure is a shirtless pale young adult with dark hair, while the other is rendered in glowing false colours with elongated limbs and hair spilling downward.",
-      "signatureMotif": "two figures on a striped mattress",
-      "medium": "photo-collage",
-      "people": "one shirtless young adult reclining on a mattress; the second figure appears heavily stylised and not clearly a real person",
-      "place": "",
+      "artist": "Suede",
+      "description": "A stylised composite image showing a shirtless reclining young man on a striped mattress, with two brightly coloured semi-transparent human silhouettes layered over him. The background fades from yellow at the top to dark at the bottom, and the mattress is angled in perspective.",
+      "signatureMotif": "a shirtless reclining man overlaid with colourful human silhouettes on a striped mattress",
+      "medium": "photo collage",
+      "people": "one man reclining on a mattress",
+      "place": "a studio-like undefined space with a yellow-to-black gradient backdrop and a single striped mattress",
       "moderationRisk": "",
       "peopleBox": [
         0.24,
-        0.22,
-        0.56,
+        0.24,
+        0.61,
         0.58
       ],
       "faceHeight": 0.12,
       "faceBoxes": [
         [
-          0.34,
-          0.24,
-          0.46,
-          0.36
+          0.37,
+          0.27,
+          0.47,
+          0.39
         ]
       ],
       "peopleCount": 1,
@@ -162,58 +157,58 @@
         "yellow",
         "black",
         "white",
-        "red",
-        "pink"
+        "pink",
+        "blue"
       ]
     },
     {
       "source": 3,
       "filename": "The-Southern-Harmony-and-Musical-Companion.jpg",
       "album": "The Southern Harmony and Musical Companion",
-      "artist": "",
-      "description": "A sepia-toned band photograph showing five long-haired men gathered in the foreground of a muddy debris-strewn street with damaged vehicles, scattered rubbish, and rough embankments behind them.",
-      "signatureMotif": "five men in a wrecked muddy street",
+      "artist": "The Black Crowes",
+      "description": "A sepia-toned band portrait set in a rough debris-strewn alley or lot, with five long-haired men gathered at the bottom foreground while wrecked vehicles, scattered trash, muddy ground, and damaged structures recede behind them. The image has a gritty documentary feel.",
+      "signatureMotif": "five men posed in a wrecked debris-strewn alley",
       "medium": "photograph",
-      "people": "five men standing close together in the foreground of a ruined street",
-      "place": "A muddy urban or industrial backstreet filled with wreckage, abandoned vehicles, puddles, litter, and rough sloping sides, viewed from slightly above.",
+      "people": "five men standing together in a gritty outdoor portrait",
+      "place": "a muddy urban back lot or alley filled with wrecked vehicles, scattered debris, rough ground, and damaged structures",
       "moderationRisk": "",
       "peopleBox": [
-        0.01,
-        0.57,
+        0,
+        0.56,
         1,
         1
       ],
       "faceHeight": 0.16,
       "faceBoxes": [
         [
-          0.01,
-          0.75,
+          0,
+          0.76,
+          0.16,
+          1
+        ],
+        [
           0.18,
-          0.98
-        ],
-        [
-          0.22,
-          0.63,
-          0.37,
-          0.82
-        ],
-        [
-          0.43,
-          0.6,
-          0.61,
-          0.84
-        ],
-        [
           0.66,
-          0.72,
-          0.84,
-          0.93
+          0.36,
+          0.88
         ],
         [
-          0.88,
-          0.67,
+          0.42,
+          0.63,
+          0.64,
+          0.88
+        ],
+        [
+          0.62,
+          0.72,
+          0.82,
+          0.94
+        ],
+        [
+          0.84,
+          0.68,
           1,
-          0.93
+          0.94
         ]
       ],
       "peopleCount": 5,
@@ -222,8 +217,8 @@
       "palette": [
         "sepia",
         "brown",
-        "cream",
         "black",
+        "cream",
         "grey"
       ]
     },
@@ -231,26 +226,26 @@
       "source": 4,
       "filename": "The-Meaning-of-Flowers.jpg",
       "album": "The Meaning of Flowers",
-      "artist": "",
-      "description": "A black-and-white portrait of one woman in a light sleeveless dress, posed from the waist up with one hand behind her neck, standing before a textured backdrop of crumpled translucent material.",
-      "signatureMotif": "woman before crumpled translucent backdrop",
+      "artist": "Agnes Obel",
+      "description": "A black-and-white portrait of one woman in a light sleeveless dress, standing before a textured backdrop of crumpled translucent material. She looks upward to the side with one hand behind her neck, and the composition places her in the lower center beneath the large abstract background texture.",
+      "signatureMotif": "a woman posed before a wall of crumpled translucent material",
       "medium": "photograph",
-      "people": "one woman standing and looking upward to the side",
-      "place": "An indoor studio-like setting with a wall-sized backdrop of layered crumpled translucent fabric or plastic, lit softly in monochrome.",
+      "people": "one woman standing with one hand behind her neck",
+      "place": "an indoor studio-like setting with a backdrop covered in crumpled translucent sheeting and soft even light",
       "moderationRisk": "",
       "peopleBox": [
-        0.29,
-        0.63,
-        0.63,
+        0.31,
+        0.58,
+        0.67,
         0.99
       ],
       "faceHeight": 0.14,
       "faceBoxes": [
         [
-          0.35,
-          0.66,
-          0.5,
-          0.8
+          0.39,
+          0.6,
+          0.56,
+          0.74
         ]
       ],
       "peopleCount": 1,
@@ -264,11 +259,36 @@
     },
     {
       "source": 5,
+      "filename": "Raise.jpg",
+      "album": "Raise",
+      "artist": "Swervedriver",
+      "description": "A dark cover with a central rectangular photograph of a cloudy sky in warm sunset tones, crossed by a large bright looping ring or trail that forms an oval shape. The top and bottom margins are black, making the glowing looped streak the main visual element.",
+      "signatureMotif": "a bright looping ring across a cloudy sky",
+      "medium": "photograph",
+      "people": "none",
+      "place": "an open sky filled with clouds and warm light, with no ground or built features visible",
+      "moderationRisk": "",
+      "peopleBox": null,
+      "faceHeight": null,
+      "faceBoxes": [],
+      "peopleCount": null,
+      "minors": false,
+      "strength": 4,
+      "palette": [
+        "black",
+        "orange",
+        "gold",
+        "cream",
+        "blue-grey"
+      ]
+    },
+    {
+      "source": 6,
       "filename": "Do-Not-Dare-To-Dream.jpg",
       "album": "Do Not Dare To Dream",
-      "artist": "",
-      "description": "A painted graphic of a large open mouth with red lips and yellow teeth surrounding a black interior, with a grey rectangular object and green strip placed inside the mouth, all on a black background with pink flesh-like border shapes.",
-      "signatureMotif": "open mouth with object inside",
+      "artist": "Teenage Fanclub",
+      "description": "A painted graphic image of a large open mouth framed by pink flesh tones on a black background, with red lips, yellow teeth, and a rectangular grey object with a pale green strip suspended inside the dark mouth cavity. Orange handwritten-style marks run vertically along both sides.",
+      "signatureMotif": "a large open mouth containing a rectangular object",
       "medium": "painting",
       "people": "none",
       "place": "",
@@ -278,72 +298,22 @@
       "faceBoxes": [],
       "peopleCount": null,
       "minors": false,
-      "strength": 5,
+      "strength": 4,
       "palette": [
         "black",
         "pink",
         "red",
-        "yellow",
-        "grey"
-      ]
-    },
-    {
-      "source": 6,
-      "filename": "Raise.jpg",
-      "album": "Raise",
-      "artist": "",
-      "description": "A grainy colour photograph of a cloudy sky with a bright looping smoke trail forming a large oval or spiral across the center, framed by black bands at the top and bottom.",
-      "signatureMotif": "looping smoke trail in the sky",
-      "medium": "photograph",
-      "people": "none",
-      "place": "An open sky filled with clouds and warm light, with no ground visible.",
-      "moderationRisk": "",
-      "peopleBox": null,
-      "faceHeight": null,
-      "faceBoxes": [],
-      "peopleCount": null,
-      "minors": false,
-      "strength": 4,
-      "palette": [
-        "black",
-        "cream",
         "orange",
-        "gold",
-        "blue-grey"
+        "yellow"
       ]
     },
     {
       "source": 7,
-      "filename": "Sparkle-in-the-Rain.jpg",
-      "album": "Sparkle in the Rain",
-      "artist": "",
-      "description": "A clean heraldic-style illustration centered on a white background: a shield divided into geometric sections in red, white, and blue, flanked by angular spear-like forms, with decorative gold border elements at the top and bottom.",
-      "signatureMotif": "geometric heraldic shield",
-      "medium": "illustration",
-      "people": "none",
-      "place": "",
-      "moderationRisk": "",
-      "peopleBox": null,
-      "faceHeight": null,
-      "faceBoxes": [],
-      "peopleCount": null,
-      "minors": false,
-      "strength": 4,
-      "palette": [
-        "white",
-        "red",
-        "blue",
-        "black",
-        "gold"
-      ]
-    },
-    {
-      "source": 8,
       "filename": "the-best-of-NewOrder.jpg",
       "album": "the best of NewOrder",
-      "artist": "",
-      "description": "A smooth abstract purple shape with rounded contours floats diagonally on a plain white background, resembling a glossy biomorphic cutout.",
-      "signatureMotif": "abstract purple biomorphic shape",
+      "artist": "New Order",
+      "description": "A clean white background with a single large smooth abstract blue-purple shape floating diagonally across the frame, like a glossy biomorphic cutout or sculpted form.",
+      "signatureMotif": "a large abstract blue-purple biomorphic shape",
       "medium": "graphic design",
       "people": "none",
       "place": "",
@@ -356,23 +326,47 @@
       "strength": 3,
       "palette": [
         "white",
+        "blue",
+        "purple"
+      ]
+    },
+    {
+      "source": 8,
+      "filename": "Amplifier.jpg",
+      "album": "Amplifier",
+      "artist": "Amplifier",
+      "description": "A minimalist design divided into three tall vertical panels showing a hazy purple sky with a bright sun flare and hexagonal lens flare shapes. Wisps of pale cloud or smoke appear near the bottom corners, and black borders separate the panels.",
+      "signatureMotif": "three vertical panels of sun flare in a purple sky",
+      "medium": "photograph",
+      "people": "none",
+      "place": "an open sky with bright sunlight and faint cloud wisps, presented in three cropped vertical sections",
+      "moderationRisk": "",
+      "peopleBox": null,
+      "faceHeight": null,
+      "faceBoxes": [],
+      "peopleCount": null,
+      "minors": false,
+      "strength": 3,
+      "palette": [
         "purple",
-        "blue-violet"
+        "black",
+        "white",
+        "grey"
       ]
     }
   ],
   "hint": null,
-  "composeBackend": "gpt-image-2-6",
-  "model": "openai/gpt-image-2.6/sunburst/edit",
-  "prompt": "After-dark scrapyard yard, eye-level medium-wide view, camera close enough to read faces clearly, muddy ground and rough embankments with stacked wrecked cars and scattered scrap, no other people anywhere. The primary subject is the four men from reference image 1, standing in the near-middle ground and leaning inward toward the camera as in their sleeve, long hair, dark jackets, recognisable faces properly lit, their pose and gaze preserved while placed in this yard. Build the location mainly from reference image 3: a ruined muddy industrial backstreet turned into a real scrapyard with abandoned vehicles, litter, puddled earth, dented metal, and rough sloping sides. Add a bright looping smoke trail from reference image 6 high across the cloudy sky above them; a large painted open-mouth graphic from reference image 5 on the side of a battered metal skip; a small geometric heraldic shield from reference image 7 as a sign bolted to a fence panel; and a smooth glossy purple biomorphic object from reference image 8 lying among the scrap at natural size. Photographic realism, night location photography, crisp editorial detail, physically plausible materials and scale, no collage feel. Compose as an eye-level medium-wide group portrait with the men occupying the lower middle of frame and the yard wrapping around them, layered depth but not a corridor, clean separation of subject and background. Light with floodlights and sodium yard lamps, balanced so every cast face is clear and natural, with the smoke loop and support details still readable. Palette of mud brown, rust, dark green, sepia, sodium yellow, red accents, purple-violet, and clouded blue-grey; mood tense, strange, gritty, and cinematic. Reference map for people (the album images are attached in this numbered order): reference image 1 shows four young men leaning over the camera in dark jackets. Copy each of these faces directly from that numbered reference image - same face, bone structure, hair, expression, and styling - rather than drawing a new person from the description. Nobody from reference images 2, 3, 4 appears in the picture: use those images only for colour, setting, and objects, and add no figures, faces, or silhouettes from them. Hard constraints (override any conflicting source material): Create a single cohesive 16:9 image, not a grid, contact sheet, row of covers, or collage of separate panels. Do not reproduce the album sleeves as framed thumbnails, posters, record covers, or pictures on a screen, monitor, or television. A sleeve's abstract graphics, shapes, patterns, and colours may be painted onto the walls, doors, floor, or objects of the place as part of its decoration, without any lettering. Show no sleeve's faces, heads, or figures as a picture, mural, display, sign, relief, or silhouette anywhere; transform the sleeves' non-text visual motifs into one original composition. Include no readable text or lettering of any kind: no words, letters, numbers, code, glyphs, captions, titles, logos, watermarks, labels, or signage. Feature only adults and avoid gore, wounds, body horror, medical or anatomical imagery, blank or milky eyes, nudity, sexual content, weapons, and hate symbols; reinterpret any sensitive source motif abstractly. When a source includes a person, closely match their visible appearance and likeness to the reference image, preserving recognisable facial features, hair, skin tone, clothing, and styling, and their apparent age: every person is shown as the adult they are on the sleeve, never younger, smoothed, or more boyish or girlish. Keep each reference person in the pose, expression, and gaze the sleeve shows, and keep every identifiable face sharp, lit, unobscured, and in focus: no motion blur, long-exposure smearing, steam, fog, shadow, crowding, or shallow depth of field over a reference person's face. Expose the image cleanly whatever the light: every person's face well lit and readable, shadows that hold detail, and clear colour, with no murky underexposure, crushed blacks, heavy film grain, digital noise, or dust-and-scratches texture. Add no incidental plants: no flowers, potted plants, planters, climbing vines, ivy, hanging foliage, hedges, lawns, flower beds, or greenery framing the edges or carpeting the floor, unless the description above explicitly asks for that plant as part of a source motif or the year treatment. Dress the scene with the materials of the place itself - stone, metal, concrete, wood, fabric, glass, water, equipment - rather than vegetation. Everyone in the picture is photographed in the same place, at the same moment, under the same light as the rest of the scene, in full colour and with the same lens and grain: do not carry over a sleeve's own backdrop, studio lighting, backlit flare, monochrome, colour cast, or print texture onto the person. Each person stands inside the scene at the scale of the space around them, never as an oversized cropped head or bust looming at the edge of the frame over a distant scene, and never washed in red, blue, or other coloured light. Depict each identifiable reference person only once in the entire composition; do not repeat or clone them as another figure, reflection, mirror portrait, poster, billboard, screen, photograph, painting, silhouette, or background face. The only exception is repetition visibly intrinsic to one source cover: keep that repetition within that single source motif and do not echo the person elsewhere. The only people anywhere in the image are the reference people named in the reference map, and of those only the ones whose faces are clearly visible in their reference. Add no one else: no extra band members, musicians, staff, bystanders, passers-by, crowd, audience, background or out-of-focus figures, and no hands, arms, legs, or shadows of unseen people. Never complete a person who is hidden, cropped, turned away, blurred, or only partly visible in a reference with an invented face or body - leave that person out entirely. Photograph the reference people from roughly eye level, at three-quarter length or closer, in the near or middle ground, so each of their faces is large, sharp, and clearly recognisable in the final frame: never from directly above, and never as small distant figures.",
+  "composeBackend": "nano-banana-3",
+  "model": "google/nano-banana-3/edit",
+  "prompt": "A clean photographic studio set, shot from a slightly low angle with the camera close enough for a three-quarter-length portrait; the woman from reference image 4 stands in the near ground, lower centre, keeping her upward sidelong gaze, calm expression, light sleeveless dress, and one hand behind her neck, in front of a wall of hanging crumpled translucent sheeting that catches the light. Behind her, three tall vertical backlit panels divide the background like the segmented purple sun-flare panels of reference image 8, glowing purple-white with subtle lens flare geometry; to one side hangs one large glossy blue-purple biomorphic form from reference image 7, suspended diagonally like a sculptural studio prop; high in the background, a warm oval loop of light echoes the bright ring from reference image 5. No other people. Photographic realism, purpose-built editorial studio set, crisp high-resolution studio photography. Strong hard key light on the woman’s face and dress, controlled backlight through the translucent sheeting and panels, clean shadows, clear separation, bright readable colours. Palette of white, grey, black, blue-purple, and warm gold with faint red-orange warmth in accents; poised, uncanny, modern mood. Reference map for people (the album images are attached in this numbered order): reference image 4 shows one woman standing with one hand behind her neck, and reference image 9 is an enlarged close-up of those same people - take their faces from reference image 9. Copy each of these faces directly from that numbered reference image - same face, bone structure, hair, expression, and styling - rather than drawing a new person from the description. Nobody from reference images 1, 2, 3 appears in the picture: use those images only for colour, setting, and objects, and add no figures, faces, or silhouettes from them. Hard constraints (override any conflicting source material): Create a single cohesive 16:9 image, not a grid, contact sheet, row of covers, or collage of separate panels. Do not reproduce the album sleeves as framed thumbnails, posters, record covers, or pictures on a screen, monitor, or television. A sleeve's abstract graphics, shapes, patterns, and colours may be painted onto the walls, doors, floor, or objects of the place as part of its decoration, without any lettering. Show no sleeve's faces, heads, or figures as a picture, mural, display, sign, relief, or silhouette anywhere; transform the sleeves' non-text visual motifs into one original composition. Include no readable text or lettering of any kind: no words, letters, numbers, code, glyphs, captions, titles, logos, watermarks, labels, or signage. Feature only adults and avoid gore, wounds, body horror, medical or anatomical imagery, blank or milky eyes, nudity, sexual content, weapons, and hate symbols; reinterpret any sensitive source motif abstractly. When a source includes a person, closely match their visible appearance and likeness to the reference image, preserving recognisable facial features, hair, skin tone, clothing, and styling, and their apparent age: every person is shown as the adult they are on the sleeve, never younger, smoothed, or more boyish or girlish. Keep each reference person in the pose, expression, and gaze the sleeve shows, and keep every identifiable face sharp, lit, unobscured, and in focus: no motion blur, long-exposure smearing, steam, fog, shadow, crowding, or shallow depth of field over a reference person's face. Expose the image cleanly whatever the light: every person's face well lit and readable, shadows that hold detail, and clear colour, with no murky underexposure, crushed blacks, heavy film grain, digital noise, or dust-and-scratches texture. Add no incidental plants: no flowers, potted plants, planters, climbing vines, ivy, hanging foliage, hedges, lawns, flower beds, or greenery framing the edges or carpeting the floor, unless the description above explicitly asks for that plant as part of a source motif or the year treatment. Dress the scene with the materials of the place itself - stone, metal, concrete, wood, fabric, glass, water, equipment - rather than vegetation. Everyone in the picture is photographed in the same place, at the same moment, under the same light as the rest of the scene, in full colour and with the same lens and grain: do not carry over a sleeve's own backdrop, studio lighting, backlit flare, monochrome, colour cast, or print texture onto the person. Each person stands inside the scene at the scale of the space around them, never as an oversized cropped head or bust looming at the edge of the frame over a distant scene, and never washed in red, blue, or other coloured light. Depict each identifiable reference person only once in the entire composition; do not repeat or clone them as another figure, reflection, mirror portrait, poster, billboard, screen, photograph, painting, silhouette, or background face. The only exception is repetition visibly intrinsic to one source cover: keep that repetition within that single source motif and do not echo the person elsewhere. The only people anywhere in the image are the reference people named in the reference map, and of those only the ones whose faces are clearly visible in their reference. Add no one else: no extra band members, musicians, staff, bystanders, passers-by, crowd, audience, background or out-of-focus figures, and no hands, arms, legs, or shadows of unseen people. Never complete a person who is hidden, cropped, turned away, blurred, or only partly visible in a reference with an invented face or body - leave that person out entirely. Photograph the reference people from roughly eye level, at three-quarter length or closer, in the near or middle ground, so each of their faces is large, sharp, and clearly recognisable in the final frame: never from directly above, and never as small distant figures.",
   "inputs": [
     "Rubber-Soul.jpg",
     "Coming-Up.jpg",
     "The-Southern-Harmony-and-Musical-Companion.jpg",
     "The-Meaning-of-Flowers.jpg",
-    "Do-Not-Dare-To-Dream.jpg",
     "Raise.jpg",
-    "Sparkle-in-the-Rain.jpg",
-    "the-best-of-NewOrder.jpg"
+    "Do-Not-Dare-To-Dream.jpg",
+    "the-best-of-NewOrder.jpg",
+    "Amplifier.jpg"
   ]
 }

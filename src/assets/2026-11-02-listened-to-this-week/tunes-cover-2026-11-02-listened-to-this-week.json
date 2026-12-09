@@ -4,105 +4,95 @@
   "type": "cover",
   "lane": null,
   "setting": "night",
-  "lighting": "dusk floodlights and cabin glow",
-  "composition": "eye-level medium portrait, side-weighted",
+  "lighting": "night hangar lamps",
+  "composition": "eye-level medium portrait, left-weighted",
   "cast": [
-    1,
-    2
+    1
   ],
   "closeUps": [
     {
       "source": 1,
       "reference": 9
-    },
-    {
-      "source": 2,
-      "reference": 10
     }
   ],
   "castCrops": [],
   "peopleAudit": {
-    "expected": 2,
-    "counted": 2,
+    "expected": 1,
+    "counted": 1,
     "retried": false
   },
   "shootDirection": null,
   "colourTreatment": null,
-  "concept": "Airfield portrait beneath a moored zeppelin",
+  "concept": "Airship hangar portrait with dogs",
   "medium": "night location photography",
-  "creativeDirection": "Night location photography in a real airfield setting, using the zeppelin hangar world as a plausible place and staging the cast portraits there under crisp editorial lighting.",
-  "scene": "On a concrete apron outside an art deco airship terminal at blue hour, a moored zeppelin looms overhead on its mast while warm light spills from the terminal doors and cool floodlights rake across the ground.",
+  "creativeDirection": "Night location photography in a real airship hangar, using a photographic editorial portrait staged around one cast sleeve and one location-led sleeve with a few concrete supporting motifs.",
+  "scene": "Inside an open-sided airship hangar at night, shot from eye level near the concrete floor, with the dark bulk of a moored airship crossing diagonally overhead and the hangar mouth open to black sky. In the near left foreground, the woman from reference image 1 reclines on a low padded tarp draped in translucent lavender fabric, her two large dogs close against her, all lit by crisp industrial lamps. The space around her is spare and real: concrete, steel trusses, ropes, and a parked scooter deeper in the hangar as a secondary detail.",
   "elements": [
-    {
-      "source": 4,
-      "role": "lead",
-      "element": "the real location: an art deco airship terminal with circular window details and a moored zeppelin overhead"
-    },
     {
       "source": 1,
       "role": "lead",
-      "element": "the woman from reference image 1 reclining on a low luggage trolley draped in sheer lavender fabric, with two large dogs pressed close to her"
+      "element": "the woman from reference image 1 reclining with her two dogs on translucent lavender drapery"
+    },
+    {
+      "source": 7,
+      "role": "lead",
+      "element": "the smoky garage-like hangar space with a parked scooter as the location basis"
+    },
+    {
+      "source": 4,
+      "role": "support",
+      "element": "a large black airship moored diagonally overhead"
     },
     {
       "source": 2,
-      "role": "lead",
-      "element": "the man from reference image 2 standing front-facing beside the trolley in his collared shirt and flared trousers"
+      "role": "support",
+      "element": "purple radiating shapes painted on a yellow ground across one hangar door panel"
     },
     {
-      "source": 3,
+      "source": 5,
       "role": "support",
-      "element": "a parked scooter with multiple mirrors and a fur-covered seat near the terminal wall"
-    },
-    {
-      "source": 6,
-      "role": "support",
-      "element": "a hard-edged black-and-white outfit accent on the standing man's styling, especially a sharp suitlike contrast in jacket and shirt"
+      "element": "a section of vertical wood paneling used as a temporary partition wall at the back"
     },
     {
       "source": 8,
       "role": "support",
-      "element": "bold hot-pink and black diagonal safety striping painted on a ground service crate"
-    },
-    {
-      "source": 5,
-      "role": "colour",
-      "element": "pink-purple tint in parts of the ambient light and fabric"
+      "element": "the hat, dark sunglasses, and tie appearing as unattended clothing items on a metal chair"
     }
   ],
   "palette": [
-    "cream",
     "black",
-    "red",
     "lavender",
     "purple",
-    "blue"
+    "yellow",
+    "cream",
+    "grey"
   ],
-  "mood": "grand, strange, romantic",
+  "mood": "dramatic, surreal, intimate",
   "coverSummaries": [
     {
       "source": 1,
       "filename": "Hounds-of-Love.jpg",
       "album": "Hounds of Love",
-      "artist": "",
-      "description": "A soft-focus portrait of one woman reclining amid sheer lavender fabric with two large dogs pressed against her. Her dark hair fans out around her head, and the whole image is bathed in dreamy purple light within a white border.",
-      "signatureMotif": "reclining woman embraced by two large dogs",
+      "artist": "Kate Bush",
+      "description": "A soft, dreamy portrait framed by a white border, showing one woman reclining in translucent lavender fabric with long dark hair spread around her, embraced by two large dogs against a hazy purple background.",
+      "signatureMotif": "reclining woman with two dogs",
       "medium": "photograph",
       "people": "one woman reclining with two dogs",
-      "place": "",
+      "place": "a soft-focus studio setting draped in translucent purple fabric and misty light.",
       "moderationRisk": "",
       "peopleBox": [
         0.18,
-        0.26,
-        0.83,
-        0.92
+        0.22,
+        0.82,
+        0.93
       ],
-      "faceHeight": 0.16,
+      "faceHeight": 0.17,
       "faceBoxes": [
         [
           0.4,
           0.39,
           0.61,
-          0.55
+          0.56
         ]
       ],
       "peopleCount": 1,
@@ -120,26 +110,26 @@
       "source": 2,
       "filename": "Sweet-Inspiration-Guilty-Reggae-Pleasures.jpg",
       "album": "Sweet Inspiration Guilty Reggae Pleasures",
-      "artist": "",
-      "description": "A graphic cover with a cutout full-body photograph of one man standing front-facing in the center, tinted blue, with an afro hairstyle, collared shirt, belt, and flared trousers. Behind him is a symmetrical purple sunburst or splash-like abstract shape on a flat yellow background, with a small circular helmet icon near the top.",
-      "signatureMotif": "blue-tinted standing man in front of a purple sunburst",
-      "medium": "graphic design with cutout photograph and flat illustration",
-      "people": "one man standing front-facing",
+      "artist": "Various Artists",
+      "description": "A bright graphic cover with a full-body blue-toned cutout photograph of one man standing front-facing in flared trousers and an open-collar shirt, centered over a flat yellow background with large purple radiating blob-like shapes behind him.",
+      "signatureMotif": "blue-toned standing man over purple radiating shapes",
+      "medium": "graphic design with cutout photograph",
+      "people": "one man standing front-facing in flared trousers",
       "place": "",
       "moderationRisk": "",
       "peopleBox": [
-        0.35,
-        0.22,
+        0.34,
+        0.18,
         0.66,
-        0.88
+        0.89
       ],
       "faceHeight": 0.12,
       "faceBoxes": [
         [
           0.43,
-          0.22,
+          0.19,
           0.57,
-          0.34
+          0.31
         ]
       ],
       "peopleCount": 1,
@@ -149,45 +139,54 @@
         "yellow",
         "purple",
         "blue",
-        "white",
-        "black"
+        "black",
+        "white"
       ]
     },
     {
       "source": 3,
-      "filename": "Quadrophenia.jpg",
-      "album": "Quadrophenia",
-      "artist": "",
-      "description": "A monochrome smoky studio photograph of a young man seated sideways on a scooter, facing away from the camera. The scooter has multiple mirrors, a rear rack, and a fur-covered seat, while several small reflected faces appear in the mirrors around him.",
-      "signatureMotif": "young man on a scooter surrounded by mirror reflections",
+      "filename": "Betty.jpg",
+      "album": "Betty",
+      "artist": "Helmet",
+      "description": "A warm, slightly faded photograph of a blonde young woman seated on grass outdoors, smiling while holding pale flowers beside a wicker basket filled with blossoms.",
+      "signatureMotif": "woman with wicker basket of flowers",
       "medium": "photograph",
-      "people": "one young man seated on a scooter, with small reflected faces visible in mirrors",
-      "place": "a smoky studio-like space with a plain floor and haze obscuring the background",
+      "people": "one young woman seated on grass holding flowers",
+      "place": "a grassy outdoor lawn in soft daylight with no buildings visible.",
       "moderationRisk": "",
       "peopleBox": [
-        0.36,
-        0.12,
-        0.72,
-        0.86
+        0.28,
+        0.14,
+        0.79,
+        0.83
       ],
-      "faceHeight": null,
-      "faceBoxes": [],
+      "faceHeight": 0.16,
+      "faceBoxes": [
+        [
+          0.43,
+          0.16,
+          0.63,
+          0.32
+        ]
+      ],
       "peopleCount": 1,
       "minors": false,
-      "strength": 5,
+      "strength": 4,
       "palette": [
-        "black",
-        "grey",
-        "white"
+        "green",
+        "cream",
+        "white",
+        "beige",
+        "gold"
       ]
     },
     {
       "source": 4,
       "filename": "Mothership.jpg",
       "album": "Mothership",
-      "artist": "",
-      "description": "A bold poster-like illustration showing a large zeppelin airship sweeping diagonally across the upper half of the image above an ornate symmetrical building with speaker-like circles and theatrical beams of light. The composition is framed by angular border elements and lightning-bolt shapes, using stark black, red, and cream tones.",
-      "signatureMotif": "large zeppelin airship above an art deco building",
+      "artist": "Led Zeppelin",
+      "description": "A bold poster-like illustration showing a large black airship crossing diagonally above an art deco building facade with speaker-like circles, beams of light, arrows, and a cream border on a black and red background.",
+      "signatureMotif": "large diagonal airship",
       "medium": "illustration",
       "people": "none",
       "place": "",
@@ -201,52 +200,80 @@
       "palette": [
         "black",
         "red",
-        "cream",
-        "white"
+        "cream"
       ]
     },
     {
       "source": 5,
-      "filename": "Pretty-on-the-Inside.jpg",
-      "album": "Pretty on the Inside",
-      "artist": "",
-      "description": "A blurred, pink-purple tinted group photograph of four women arranged among dense foliage or plants. One pale blonde woman is close in the foreground at lower right, another brunette is at lower left, and two more women stand behind in softer focus.",
-      "signatureMotif": "four women in a pink-tinted garden-like scene",
+      "filename": "Gold-Against-the-Soul.jpg",
+      "album": "Gold Against the Soul",
+      "artist": "Manic Street Preachers",
+      "description": "A sepia-toned photograph of a nude seated figure curled up with arms wrapped around the body, the head covered by one hand and obscured by three dark roses placed over the face, against a wood-paneled background.",
+      "signatureMotif": "curled nude figure with roses covering the face",
       "medium": "photograph",
-      "people": "four women posed among foliage, with one blonde woman prominent in the foreground",
-      "place": "a dense leafy outdoor setting rendered in heavy pink and purple tones",
+      "people": "one nude seated person curled up with face obscured by roses and hand",
+      "place": "an interior with vertical wood-paneled walls and subdued studio lighting.",
       "moderationRisk": "",
       "peopleBox": [
-        0.1,
-        0.1,
+        0.12,
+        0.03,
         0.88,
         0.95
       ],
-      "faceHeight": 0.16,
+      "faceHeight": null,
+      "faceBoxes": [],
+      "peopleCount": 1,
+      "minors": false,
+      "strength": 5,
+      "palette": [
+        "sepia",
+        "brown",
+        "black",
+        "beige"
+      ]
+    },
+    {
+      "source": 6,
+      "filename": "Pretty-on-the-Inside.jpg",
+      "album": "Pretty on the Inside",
+      "artist": "Hole",
+      "description": "A soft-focus pink and magenta photograph of four women among dense foliage, with one pale blonde woman close in the foreground and three others behind her, all framed by dreamy blurred vegetation.",
+      "signatureMotif": "four women in pink foliage with blonde foreground face",
+      "medium": "photograph",
+      "people": "four women posed among foliage, one close in front and three behind",
+      "place": "a dense garden-like thicket of foliage rendered in soft pink and magenta tones.",
+      "moderationRisk": "",
+      "peopleBox": [
+        0.1,
+        0.08,
+        0.88,
+        0.95
+      ],
+      "faceHeight": 0.18,
       "faceBoxes": [
         [
-          0.62,
-          0.69,
-          0.85,
-          0.85
+          0.56,
+          0.66,
+          0.82,
+          0.84
         ],
         [
           0.12,
           0.72,
           0.31,
-          0.89
+          0.9
         ],
         [
           0.42,
-          0.12,
-          0.62,
+          0.1,
+          0.63,
           0.31
         ],
         [
           0.72,
-          0.39,
+          0.35,
           0.88,
-          0.56
+          0.53
         ]
       ],
       "peopleCount": 4,
@@ -254,42 +281,101 @@
       "strength": 4,
       "palette": [
         "pink",
+        "magenta",
         "purple",
         "yellow",
-        "white",
-        "brown"
+        "white"
       ]
     },
     {
-      "source": 6,
-      "filename": "Discography-The-Complete-Singles-Collection-1985-1991.jpg",
-      "album": "Discography The Complete Singles Collection 1985 1991",
-      "artist": "",
-      "description": "A minimalist black-and-white studio portrait on a mostly white background showing two men from the chest up at the lower right. One wears a light hat, dark sunglasses, and a plaid top; the other wears a dark suit and tie and looks directly at the camera.",
-      "signatureMotif": "two men posed against a mostly white background",
-      "medium": "photograph with minimalist graphic layout",
-      "people": "two men in a studio portrait, one in a hat and sunglasses and one in a suit",
-      "place": "",
+      "source": 7,
+      "filename": "Quadrophenia.jpg",
+      "album": "Quadrophenia",
+      "artist": "The Who",
+      "description": "A black-and-white photograph of a young man seen mostly from behind sitting astride a scooter in a smoky studio-like setting, with several small face images floating to the right like reflections or cutouts.",
+      "signatureMotif": "young man on scooter in smoke",
+      "medium": "photograph",
+      "people": "one young man seated on a scooter seen mostly from behind, plus four small inset male faces",
+      "place": "a smoky dim space with a parked scooter and indistinct floor, like a studio or fog-filled garage.",
       "moderationRisk": "",
       "peopleBox": [
-        0.55,
-        0.39,
-        0.91,
-        0.76
+        0.24,
+        0.1,
+        0.82,
+        0.92
       ],
-      "faceHeight": 0.14,
+      "faceHeight": 0.08,
       "faceBoxes": [
         [
-          0.59,
-          0.41,
-          0.72,
-          0.55
+          0.43,
+          0.12,
+          0.53,
+          0.2
         ],
         [
-          0.77,
-          0.4,
-          0.89,
-          0.54
+          0.66,
+          0.36,
+          0.72,
+          0.43
+        ],
+        [
+          0.72,
+          0.33,
+          0.79,
+          0.4
+        ],
+        [
+          0.71,
+          0.49,
+          0.78,
+          0.56
+        ],
+        [
+          0.67,
+          0.63,
+          0.73,
+          0.69
+        ]
+      ],
+      "peopleCount": 5,
+      "minors": false,
+      "strength": 5,
+      "palette": [
+        "black",
+        "grey",
+        "white"
+      ]
+    },
+    {
+      "source": 8,
+      "filename": "Discography-The-Complete-Singles-Collection-1985-1991.jpg",
+      "album": "Discography The Complete Singles Collection 1985 1991",
+      "artist": "Pet Shop Boys",
+      "description": "A minimalist black-and-white studio portrait on a mostly white field, showing two men cropped at the chest in the lower right; one wears a light hat, dark sunglasses, and a plaid top, the other wears a dark suit and tie.",
+      "signatureMotif": "two men in stark black-and-white portrait",
+      "medium": "photograph with graphic layout",
+      "people": "two men posed side by side, one in hat and sunglasses and one in suit and tie",
+      "place": "a plain white studio backdrop with no visible furnishings.",
+      "moderationRisk": "",
+      "peopleBox": [
+        0.5,
+        0.39,
+        0.88,
+        0.76
+      ],
+      "faceHeight": 0.15,
+      "faceBoxes": [
+        [
+          0.56,
+          0.41,
+          0.7,
+          0.56
+        ],
+        [
+          0.73,
+          0.41,
+          0.85,
+          0.56
         ]
       ],
       "peopleCount": 2,
@@ -301,81 +387,20 @@
         "grey",
         "blue"
       ]
-    },
-    {
-      "source": 7,
-      "filename": "Betty.jpg",
-      "album": "Betty",
-      "artist": "",
-      "description": "A soft, warm-toned outdoor photograph of one blonde girl or young woman seated on grass, smiling slightly and holding pale flowers beside a wicker basket filled with blossoms. She wears a white blouse and has her hair tied back in a ponytail.",
-      "signatureMotif": "girl with a basket of flowers on grass",
-      "medium": "photograph",
-      "people": "one girl or young woman seated on grass with a flower basket",
-      "place": "a grassy outdoor lawn in even daylight with no buildings or furniture visible",
-      "moderationRisk": "",
-      "peopleBox": [
-        0.28,
-        0.14,
-        0.79,
-        0.79
-      ],
-      "faceHeight": 0.16,
-      "faceBoxes": [
-        [
-          0.42,
-          0.14,
-          0.63,
-          0.3
-        ]
-      ],
-      "peopleCount": 1,
-      "minors": true,
-      "strength": 4,
-      "palette": [
-        "green",
-        "cream",
-        "white",
-        "tan",
-        "gold"
-      ]
-    },
-    {
-      "source": 8,
-      "filename": "Evil-Heat.jpg",
-      "album": "Evil Heat",
-      "artist": "",
-      "description": "A rough collage in black, white, and hot pink combining halftone photographs, bold diagonal stripes, and a hand-drawn pig skull-and-crossbones symbol. Partial cropped faces and abstract blocks are layered across the page in a punk zine style.",
-      "signatureMotif": "pig skull-and-crossbones symbol in a halftone collage",
-      "medium": "collage with halftone photography and graphic elements",
-      "people": "none",
-      "place": "",
-      "moderationRisk": "",
-      "peopleBox": null,
-      "faceHeight": null,
-      "faceBoxes": [],
-      "peopleCount": null,
-      "minors": false,
-      "strength": 4,
-      "palette": [
-        "black",
-        "white",
-        "pink",
-        "red"
-      ]
     }
   ],
   "hint": null,
-  "composeBackend": "gpt-image-2-6",
-  "model": "openai/gpt-image-2.6/sunburst/edit",
-  "prompt": "A blue-hour airfield scene on a concrete apron outside an ornate art deco airship terminal, viewed at eye level in a medium environmental portrait with the main subjects weighted to the right and open space to the left; above them, a real zeppelin is moored to its mast, looming diagonally across the sky. The woman from reference image 1 reclines on a low airport luggage trolley draped in sheer lavender fabric, her dark hair spread and her pose, expression, and styling matching the reference, with two large dogs pressed close against her; beside her stands the man from reference image 2, front-facing and still, keeping his afro, collared shirt, belt, flared trousers, and direct stance from the reference. Build the place from reference image 4 as a real terminal facade with circular window details and theatrical art deco geometry; add a parked scooter from reference image 3 with multiple mirrors, rear rack, and a fur-covered seat near the wall; include a ground service crate painted with bold hot-pink and black diagonal striping recalling reference image 8; give the standing man's clothing a crisp black-and-white contrast nodding to reference image 6. Photorealistic night location photography, clean and sharp, no haze, no collage, no painted people, no text. Light the cast with cool airfield floodlights balanced by warm cabin and doorway glow from the terminal so both faces are fully legible and natural, with the zeppelin softly lit above and the concrete holding subtle detail. Palette of cream, black, red, lavender, purple, deep blue, and hot pink accents; mood grand, surreal, and romantic. Reference map for people (the album images are attached in this numbered order): reference image 1 shows one woman reclining with two dogs, and reference image 9 is an enlarged close-up of those same people - take their faces from reference image 9; reference image 2 shows one man standing front-facing, and reference image 10 is an enlarged close-up of those same people - take their faces from reference image 10. Copy each of these faces directly from that numbered reference image - same face, bone structure, hair, expression, and styling - rather than drawing a new person from the description. Nobody from reference images 3, 5, 6, 7 appears in the picture: use those images only for colour, setting, and objects, and add no figures, faces, or silhouettes from them. Hard constraints (override any conflicting source material): Create a single cohesive 16:9 image, not a grid, contact sheet, row of covers, or collage of separate panels. Do not reproduce the album sleeves as framed thumbnails, posters, record covers, or pictures on a screen, monitor, or television. A sleeve's abstract graphics, shapes, patterns, and colours may be painted onto the walls, doors, floor, or objects of the place as part of its decoration, without any lettering. Show no sleeve's faces, heads, or figures as a picture, mural, display, sign, relief, or silhouette anywhere; transform the sleeves' non-text visual motifs into one original composition. Include no readable text or lettering of any kind: no words, letters, numbers, code, glyphs, captions, titles, logos, watermarks, labels, or signage. Feature only adults and avoid gore, wounds, body horror, medical or anatomical imagery, blank or milky eyes, nudity, sexual content, weapons, and hate symbols; reinterpret any sensitive source motif abstractly. When a source includes a person, closely match their visible appearance and likeness to the reference image, preserving recognisable facial features, hair, skin tone, clothing, and styling, and their apparent age: every person is shown as the adult they are on the sleeve, never younger, smoothed, or more boyish or girlish. Keep each reference person in the pose, expression, and gaze the sleeve shows, and keep every identifiable face sharp, lit, unobscured, and in focus: no motion blur, long-exposure smearing, steam, fog, shadow, crowding, or shallow depth of field over a reference person's face. Expose the image cleanly whatever the light: every person's face well lit and readable, shadows that hold detail, and clear colour, with no murky underexposure, crushed blacks, heavy film grain, digital noise, or dust-and-scratches texture. Add no incidental plants: no flowers, potted plants, planters, climbing vines, ivy, hanging foliage, hedges, lawns, flower beds, or greenery framing the edges or carpeting the floor, unless the description above explicitly asks for that plant as part of a source motif or the year treatment. Dress the scene with the materials of the place itself - stone, metal, concrete, wood, fabric, glass, water, equipment - rather than vegetation. Everyone in the picture is photographed in the same place, at the same moment, under the same light as the rest of the scene, in full colour and with the same lens and grain: do not carry over a sleeve's own backdrop, studio lighting, backlit flare, monochrome, colour cast, or print texture onto the person. Each person stands inside the scene at the scale of the space around them, never as an oversized cropped head or bust looming at the edge of the frame over a distant scene, and never washed in red, blue, or other coloured light. Depict each identifiable reference person only once in the entire composition; do not repeat or clone them as another figure, reflection, mirror portrait, poster, billboard, screen, photograph, painting, silhouette, or background face. The only exception is repetition visibly intrinsic to one source cover: keep that repetition within that single source motif and do not echo the person elsewhere. The only people anywhere in the image are the reference people named in the reference map, and of those only the ones whose faces are clearly visible in their reference. Add no one else: no extra band members, musicians, staff, bystanders, passers-by, crowd, audience, background or out-of-focus figures, and no hands, arms, legs, or shadows of unseen people. Never complete a person who is hidden, cropped, turned away, blurred, or only partly visible in a reference with an invented face or body - leave that person out entirely. Photograph the reference people from roughly eye level, at three-quarter length or closer, in the near or middle ground, so each of their faces is large, sharp, and clearly recognisable in the final frame: never from directly above, and never as small distant figures.",
+  "composeBackend": "nano-banana-3",
+  "model": "google/nano-banana-3/edit",
+  "prompt": "An open-sided airship hangar at night, viewed from eye level in a medium environmental portrait with the main subject placed left of frame and real space extending behind her; the woman from reference image 1 reclines on a low padded tarp covered in translucent lavender fabric, her long dark hair spread around her and her two large dogs pressed close beside her, keeping her recognizable pose and calm expression, lit clearly and naturally by the scene's own light; above and behind her, a large black airship from reference image 4 is moored diagonally across the hangar roof space, and deeper in the hangar a parked scooter from reference image 7 sits partly in shadow on the concrete floor, with a temporary partition of vertical wood paneling from reference image 5 at the back and one yellow hangar door panel carrying purple radiating abstract shapes from reference image 2, plus a metal chair holding a light hat, dark sunglasses, and a tie as a quiet nod to reference image 8; photographic realism, night location photography, crisp editorial detail, physically plausible scale and materials, no extra people; eye-level camera, three-quarter-length scale for the cast, clean industrial lamp light with soft falloff into the hangar, faces and dogs properly lit, airship silhouette clearly readable overhead; palette of black, grey, lavender, purple, yellow, and cream, moody but clean, intimate and slightly surreal. Reference map for people (the album images are attached in this numbered order): reference image 1 shows one woman reclining with two dogs, and reference image 9 is an enlarged close-up of those same people - take their faces from reference image 9. Copy each of these faces directly from that numbered reference image - same face, bone structure, hair, expression, and styling - rather than drawing a new person from the description. Nobody from reference images 2, 3, 5, 6, 7, 8 appears in the picture: use those images only for colour, setting, and objects, and add no figures, faces, or silhouettes from them. Hard constraints (override any conflicting source material): Create a single cohesive 16:9 image, not a grid, contact sheet, row of covers, or collage of separate panels. Do not reproduce the album sleeves as framed thumbnails, posters, record covers, or pictures on a screen, monitor, or television. A sleeve's abstract graphics, shapes, patterns, and colours may be painted onto the walls, doors, floor, or objects of the place as part of its decoration, without any lettering. Show no sleeve's faces, heads, or figures as a picture, mural, display, sign, relief, or silhouette anywhere; transform the sleeves' non-text visual motifs into one original composition. Include no readable text or lettering of any kind: no words, letters, numbers, code, glyphs, captions, titles, logos, watermarks, labels, or signage. Feature only adults and avoid gore, wounds, body horror, medical or anatomical imagery, blank or milky eyes, nudity, sexual content, weapons, and hate symbols; reinterpret any sensitive source motif abstractly. When a source includes a person, closely match their visible appearance and likeness to the reference image, preserving recognisable facial features, hair, skin tone, clothing, and styling, and their apparent age: every person is shown as the adult they are on the sleeve, never younger, smoothed, or more boyish or girlish. Keep each reference person in the pose, expression, and gaze the sleeve shows, and keep every identifiable face sharp, lit, unobscured, and in focus: no motion blur, long-exposure smearing, steam, fog, shadow, crowding, or shallow depth of field over a reference person's face. Expose the image cleanly whatever the light: every person's face well lit and readable, shadows that hold detail, and clear colour, with no murky underexposure, crushed blacks, heavy film grain, digital noise, or dust-and-scratches texture. Add no incidental plants: no flowers, potted plants, planters, climbing vines, ivy, hanging foliage, hedges, lawns, flower beds, or greenery framing the edges or carpeting the floor, unless the description above explicitly asks for that plant as part of a source motif or the year treatment. Dress the scene with the materials of the place itself - stone, metal, concrete, wood, fabric, glass, water, equipment - rather than vegetation. Everyone in the picture is photographed in the same place, at the same moment, under the same light as the rest of the scene, in full colour and with the same lens and grain: do not carry over a sleeve's own backdrop, studio lighting, backlit flare, monochrome, colour cast, or print texture onto the person. Each person stands inside the scene at the scale of the space around them, never as an oversized cropped head or bust looming at the edge of the frame over a distant scene, and never washed in red, blue, or other coloured light. Depict each identifiable reference person only once in the entire composition; do not repeat or clone them as another figure, reflection, mirror portrait, poster, billboard, screen, photograph, painting, silhouette, or background face. The only exception is repetition visibly intrinsic to one source cover: keep that repetition within that single source motif and do not echo the person elsewhere. The only people anywhere in the image are the reference people named in the reference map, and of those only the ones whose faces are clearly visible in their reference. Add no one else: no extra band members, musicians, staff, bystanders, passers-by, crowd, audience, background or out-of-focus figures, and no hands, arms, legs, or shadows of unseen people. Never complete a person who is hidden, cropped, turned away, blurred, or only partly visible in a reference with an invented face or body - leave that person out entirely. Photograph the reference people from roughly eye level, at three-quarter length or closer, in the near or middle ground, so each of their faces is large, sharp, and clearly recognisable in the final frame: never from directly above, and never as small distant figures.",
   "inputs": [
     "Hounds-of-Love.jpg",
     "Sweet-Inspiration-Guilty-Reggae-Pleasures.jpg",
-    "Quadrophenia.jpg",
-    "Mothership.jpg",
-    "Pretty-on-the-Inside.jpg",
-    "Discography-The-Complete-Singles-Collection-1985-1991.jpg",
     "Betty.jpg",
-    "Evil-Heat.jpg"
+    "Mothership.jpg",
+    "Gold-Against-the-Soul.jpg",
+    "Pretty-on-the-Inside.jpg",
+    "Quadrophenia.jpg",
+    "Discography-The-Complete-Singles-Collection-1985-1991.jpg"
   ]
 }

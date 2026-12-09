@@ -3,9 +3,9 @@
   "date": "2026-10-05",
   "type": "cover",
   "lane": null,
-  "setting": "interior",
-  "lighting": "stage spill and worklights",
-  "composition": "eye-level medium close portrait",
+  "setting": "night",
+  "lighting": "blue hour floodlit stone hall",
+  "composition": "eye-level close portrait with depth",
   "cast": [
     4
   ],
@@ -18,102 +18,150 @@
   },
   "shootDirection": null,
   "colourTreatment": null,
-  "concept": "Backstage monochrome portrait at a lit stage edge",
-  "medium": "editorial location photography",
-  "creativeDirection": "Editorial location photography in a real backstage theatre space, using one cast portrait anchored by a recognisable concert-stage environment and a few quiet physical motifs from other sleeves.",
-  "scene": "A worn indoor theatre backstage opens directly onto the side edge of a small stage during setup, with cables, mic stands, a floor wedge, a circular wall light, heavy drapery, and a warm red-orange glow spilling from the performance area into a cooler worklit prep space. The black-and-white man from source 4 stands near the stage edge at three-quarter length, posed with the calm, slightly turned close-portrait attitude of his sleeve, his dark clothing crisp against pale painted walls and curtains. Around him, the stage world supplies the main environment, while a large retro desktop computer sits powered off on a road case, a white bird emblem is painted small on a flight case, and a pair of gold lion finials cap two short posts by the drape.",
+  "concept": "Singer in ruined hall with heraldic bird",
+  "medium": "twilight location photography",
+  "creativeDirection": "Twilight location photography in a real ruined castle interior, using one strong cast portrait anchored by recognisable heraldic and stage-derived objects under crisp editorial lighting.",
+  "scene": "Inside the roofless great hall of a ruined stone castle, open to the blue evening sky, one man stands near the broken wall where portable warm floodlights rake across old masonry and fallen stone. The space is empty except for a few plausible objects left in the hall, creating a staged but believable editorial portrait in a historic ruin.",
   "elements": [
-    {
-      "source": 1,
-      "role": "lead",
-      "element": "the indoor concert-stage setting itself: side-stage view with microphones, instruments, circular wall light, coloured spotlights, drapery, and red-magenta performance glow"
-    },
     {
       "source": 4,
       "role": "lead",
-      "element": "the man from reference image 4, standing at three-quarter length with his slightly turned, close-portrait pose and dark clothing"
+      "element": "the man from reference image 4, kept as a close, slightly turned black-clad portrait, standing in the ruined hall"
+    },
+    {
+      "source": 5,
+      "role": "lead",
+      "element": "the roofless interior of an ivy-covered ruined castle or manor, rebuilt as a real stone great hall at blue hour"
+    },
+    {
+      "source": 7,
+      "role": "support",
+      "element": "a large white bird emblem painted directly onto a surviving patch of plaster on the wall"
+    },
+    {
+      "source": 2,
+      "role": "support",
+      "element": "a microphone stand and a couple of stage cables on the stone floor, suggesting a performance space without any other people"
     },
     {
       "source": 8,
       "role": "support",
-      "element": "a retro desktop computer at an angle on a black road case, screen dark and blank"
+      "element": "a retro computer keyboard lying on a fallen stone slab as a small period-tech detail"
     },
     {
-      "source": 7,
+      "source": 3,
       "role": "support",
-      "element": "a small white winged-bird emblem painted on a backstage flight case"
+      "element": "a richly patterned quilt draped over a broken bench along the wall"
     },
     {
-      "source": 7,
-      "role": "support",
-      "element": "two subtle gold lion finials on short stanchions beside the stage drape"
+      "source": 1,
+      "role": "colour",
+      "element": "golden yellow accents in the floodlit stone and warm highlights"
     },
     {
       "source": 6,
       "role": "colour",
-      "element": "amber-brown industrial wear and scuffed collage-like surface tones in the backstage walls and cases"
-    },
-    {
-      "source": 5,
-      "role": "colour",
-      "element": "stone-grey and silver tonal restraint in the room’s surfaces and hardware"
+      "element": "rusty orange-brown warmth in the lit masonry and shadowed recesses"
     }
   ],
   "palette": [
+    "slate blue",
+    "stone grey",
     "black",
-    "white",
-    "grey",
-    "red",
-    "orange",
-    "magenta"
+    "warm amber",
+    "golden yellow",
+    "soft white"
   ],
-  "mood": "poised, theatrical, intimate",
+  "mood": "solemn, theatrical, intimate",
   "coverSummaries": [
     {
       "source": 1,
-      "filename": "MTV-Unplugged.jpg",
-      "album": "MTV Unplugged",
-      "artist": "",
-      "description": "A collage-like live-performance cover combining a large dark side-profile silhouette, three stylised band portraits against a fiery orange-red background, and a stage scene below with seated and standing musicians under bright pink and white spotlights.",
-      "signatureMotif": "large black side-profile silhouette over concert stage",
-      "medium": "photo collage",
-      "people": "at least eight men shown as band portraits and performing on stage",
-      "place": "An indoor concert stage with microphones, instruments, circular wall lights, and strong coloured spotlights, composited with graphic portrait elements.",
+      "filename": "Free-World-The-Best-Of-1979-2000.jpg",
+      "album": "Free World The Best Of 1979 2000",
+      "artist": "Kirsty MacColl",
+      "description": "A soft-focus colour portrait of one woman with long reddish-blonde hair resting her chin on her hand, framed by abundant yellow blossoms and foliage around her head and shoulders.",
+      "signatureMotif": "close portrait framed by yellow flowers",
+      "medium": "photograph",
+      "people": "one woman in a close head-and-shoulders portrait with her chin resting on her hand",
+      "place": "An outdoor garden or shrubbery filled with dense flowering branches and soft natural light.",
       "moderationRisk": "",
       "peopleBox": [
-        0.01,
-        0.02,
-        0.99,
-        0.95
+        0.12,
+        0.18,
+        0.67,
+        0.92
       ],
-      "faceHeight": 0.24,
+      "faceHeight": 0.33,
       "faceBoxes": [
         [
-          0.01,
-          0.17,
-          0.17,
-          0.41
-        ],
-        [
-          0.35,
-          0.2,
-          0.5,
-          0.42
-        ],
-        [
-          0.79,
-          0.25,
-          0.92,
-          0.42
-        ],
-        [
-          0.73,
-          0.58,
-          0.84,
-          0.79
+          0.22,
+          0.28,
+          0.56,
+          0.61
         ]
       ],
-      "peopleCount": 8,
+      "peopleCount": 1,
+      "minors": false,
+      "strength": 4,
+      "palette": [
+        "yellow",
+        "gold",
+        "green",
+        "cream",
+        "light brown"
+      ]
+    },
+    {
+      "source": 2,
+      "filename": "MTV-Unplugged.jpg",
+      "album": "MTV Unplugged",
+      "artist": "Alice in Chains",
+      "description": "A layered concert collage combining large shadowy and posterised band-member portraits at the top with a live stage performance below, including seated and standing musicians, guitars, microphones, drums, and bright pink-purple spotlights against a red-orange background.",
+      "signatureMotif": "live band performance under vivid stage lights",
+      "medium": "photo collage",
+      "people": "five men performing on stage with additional large portrait-like overlays of band members",
+      "place": "A concert stage with microphones, instruments, overhead lighting rigs, and a dark audience-facing performance space.",
+      "moderationRisk": "",
+      "peopleBox": [
+        0.02,
+        0.02,
+        0.98,
+        0.95
+      ],
+      "faceHeight": 0.23,
+      "faceBoxes": [
+        [
+          0.03,
+          0.18,
+          0.18,
+          0.39
+        ],
+        [
+          0.37,
+          0.2,
+          0.52,
+          0.4
+        ],
+        [
+          0.66,
+          0.02,
+          0.9,
+          0.34
+        ],
+        [
+          0.84,
+          0.25,
+          0.97,
+          0.43
+        ],
+        [
+          0.67,
+          0.53,
+          0.79,
+          0.74
+        ]
+      ],
+      "peopleCount": 9,
       "minors": false,
       "strength": 5,
       "palette": [
@@ -125,78 +173,41 @@
       ]
     },
     {
-      "source": 2,
-      "filename": "Free-World-The-Best-Of-1979-2000.jpg",
-      "album": "Free World The Best Of 1979 2000",
-      "artist": "",
-      "description": "A soft-focus colour portrait of one woman with long reddish-blonde hair resting her chin on her hand, framed by abundant yellow blossoms and dark foliage around her head and shoulders.",
-      "signatureMotif": "close-up portrait framed by yellow flowers",
-      "medium": "photograph",
-      "people": "one woman in a close head-and-shoulders portrait among blossoms",
-      "place": "An outdoor garden or wooded area filled with flowering branches and soft natural light.",
-      "moderationRisk": "",
-      "peopleBox": [
-        0.09,
-        0.18,
-        0.67,
-        0.95
-      ],
-      "faceHeight": 0.31,
-      "faceBoxes": [
-        [
-          0.2,
-          0.29,
-          0.53,
-          0.6
-        ]
-      ],
-      "peopleCount": 1,
-      "minors": false,
-      "strength": 4,
-      "palette": [
-        "yellow",
-        "gold",
-        "cream",
-        "brown",
-        "green"
-      ]
-    },
-    {
       "source": 3,
       "filename": "Crowded-House.jpg",
       "album": "Crowded House",
-      "artist": "",
-      "description": "A colourful collage-like scene shows three men arranged around a large metal fan and patterned textiles, including one shirtless winged figure floating horizontally above the others, with painted drapery and decorative symbols in the background.",
-      "signatureMotif": "shirtless winged man floating above two dressed men",
+      "artist": "Crowded House",
+      "description": "A colourful collage-like scene shows three men arranged around a patterned sofa or quilt, with one shirtless winged figure floating horizontally above, another standing with a guitar-shaped object, and a third in a bright red suit beside a large metal fan, all set against painted drapery and decorative symbols.",
+      "signatureMotif": "shirtless winged man floating above a patterned sofa",
       "medium": "photo collage",
-      "people": "three men in a stylised collage, one shirtless with wings and two standing below",
+      "people": "three men: one shirtless with wings floating horizontally, one standing in dark patterned clothing holding a guitar-shaped object, and one in a bright red suit",
       "place": "",
       "moderationRisk": "",
       "peopleBox": [
         0.18,
         0.12,
-        0.95,
-        0.98
+        0.92,
+        0.96
       ],
       "faceHeight": 0.12,
       "faceBoxes": [
         [
-          0.27,
-          0.16,
-          0.43,
+          0.24,
+          0.18,
+          0.4,
           0.35
         ],
         [
-          0.28,
-          0.53,
-          0.42,
-          0.69
+          0.25,
+          0.52,
+          0.39,
+          0.67
         ],
         [
-          0.82,
-          0.54,
-          0.95,
-          0.69
+          0.78,
+          0.53,
+          0.92,
+          0.68
         ]
       ],
       "peopleCount": 3,
@@ -205,34 +216,34 @@
       "palette": [
         "red",
         "orange",
+        "pink",
         "blue",
-        "black",
-        "cream"
+        "black"
       ]
     },
     {
       "source": 4,
       "filename": "So.jpg",
       "album": "So",
-      "artist": "",
-      "description": "A black-and-white close portrait of one man in dark clothing against a white background, cropped at the shoulders with his face turned slightly toward the camera.",
-      "signatureMotif": "black-and-white close-up male portrait",
+      "artist": "Peter Gabriel",
+      "description": "A black-and-white close portrait of one man in dark clothing against a white background, his face turned slightly toward the camera and filling much of the right side of the frame.",
+      "signatureMotif": "black-and-white close portrait of a man",
       "medium": "photograph",
-      "people": "one man in a close portrait wearing dark clothing",
+      "people": "one man in a close black-and-white portrait",
       "place": "",
       "moderationRisk": "",
       "peopleBox": [
         0.34,
         0.02,
-        0.99,
-        0.86
+        0.98,
+        0.92
       ],
-      "faceHeight": 0.42,
+      "faceHeight": 0.43,
       "faceBoxes": [
         [
-          0.46,
-          0.06,
-          0.89,
+          0.48,
+          0.05,
+          0.93,
           0.48
         ]
       ],
@@ -250,17 +261,17 @@
       "source": 5,
       "filename": "The-Unforgettable-Fire.jpg",
       "album": "The Unforgettable Fire",
-      "artist": "",
+      "artist": "U2",
       "description": "A monochrome photograph of a large ivy-covered ruined castle or manor with round towers under dramatic streaked clouds, with two small people standing in the grassy foreground near picnic tables.",
-      "signatureMotif": "ivy-covered ruined castle under dramatic sky",
+      "signatureMotif": "ivy-covered castle ruin under dramatic clouds",
       "medium": "photograph",
       "people": "two small adults standing in front of the ruin",
-      "place": "An open grassy area before a large ruined stone building covered in ivy, beneath a bright cloud-filled sky.",
+      "place": "A grassy field before a large ruined stone castle or manor overgrown with ivy beneath a dramatic cloudy sky.",
       "moderationRisk": "",
       "peopleBox": [
-        0.35,
+        0.34,
         0.63,
-        0.55,
+        0.52,
         0.9
       ],
       "faceHeight": null,
@@ -272,25 +283,24 @@
         "grey",
         "white",
         "black",
-        "silver",
-        "beige"
+        "silver"
       ]
     },
     {
       "source": 6,
       "filename": "Burn-My-Eyes.jpg",
       "album": "Burn My Eyes",
-      "artist": "",
-      "description": "A blurred, high-contrast image of a dark human figure with head thrown back and white streaks over the eyes, set within a distressed industrial-looking orange-brown collage with scratches and abstract blocks.",
-      "signatureMotif": "distorted screaming figure with white eye streaks",
+      "artist": "Machine Head",
+      "description": "A blurred, distressed image of a dark human figure with head thrown back and bright white streaks over the eyes, set against an orange-brown industrial-looking background with layered textures and blocks.",
+      "signatureMotif": "blurred screaming figure with white streaks from the eyes",
       "medium": "photo collage",
-      "people": "one person rendered as a blurred dark figure",
-      "place": "",
+      "people": "one person shown as a blurred dark figure with head tilted back",
+      "place": "An abstracted industrial interior or corridor rendered through heavy blur, overlays, and warm artificial light.",
       "moderationRisk": "",
       "peopleBox": [
-        0.12,
+        0.1,
         0.08,
-        0.66,
+        0.63,
         0.86
       ],
       "faceHeight": null,
@@ -302,17 +312,17 @@
         "orange",
         "brown",
         "black",
-        "amber",
-        "cream"
+        "yellow",
+        "white"
       ]
     },
     {
       "source": 7,
       "filename": "A-Night-at-the-Opera.jpg",
       "album": "A Night at the Opera",
-      "artist": "",
-      "description": "A heraldic illustration on a white background shows a large white winged bird above a central oval crest with flames, flanked by two golden lions and two small fairy-like figures, with pastel rays behind.",
-      "signatureMotif": "ornate crest with white bird and two golden lions",
+      "artist": "Queen",
+      "description": "A pastel heraldic illustration on a white background shows a large white winged bird above a flaming crest, flanked by two golden lions, with two small fairy-like figures beside an oval emblem and radiating pink-and-blue bands behind.",
+      "signatureMotif": "heraldic crest with white bird and two golden lions",
       "medium": "illustration",
       "people": "none",
       "place": "",
@@ -325,9 +335,9 @@
       "strength": 5,
       "palette": [
         "white",
-        "gold",
         "pink",
-        "blue",
+        "light blue",
+        "gold",
         "red"
       ]
     },
@@ -335,9 +345,9 @@
       "source": 8,
       "filename": "Computer-World.jpg",
       "album": "Computer World",
-      "artist": "",
-      "description": "A retro desktop computer is shown at an angle against a bright yellow background, with a monochrome screen displaying four stylised human heads in profile and three-quarter view.",
-      "signatureMotif": "retro computer with four stylised faces on screen",
+      "artist": "Kraftwerk",
+      "description": "A retro desktop computer is shown at an angle against a bright yellow background, with a keyboard and monitor displaying four stylised greenish-yellow profile heads on a black screen.",
+      "signatureMotif": "retro computer displaying four profile heads",
       "medium": "graphic illustration",
       "people": "none",
       "place": "",
@@ -352,18 +362,18 @@
         "yellow",
         "grey",
         "black",
-        "white",
-        "lime"
+        "greenish yellow",
+        "white"
       ]
     }
   ],
   "hint": null,
-  "composeBackend": "gpt-image-2-6",
-  "model": "openai/gpt-image-2.6/sunburst/edit",
-  "prompt": "Eye-level medium-close view in a real indoor theatre backstage beside the edge of a small performance stage, the camera close enough for a clear three-quarter-length portrait, with pale scuffed walls, heavy dark drapery, mic stands, cables, a floor wedge, instruments partly visible, and one circular wall light, the stage beyond spilling warm red, orange, and magenta light into a cooler worklit prep area. The man from reference image 4 is the primary subject, standing at his own scale near the stage edge in dark clothing, shoulders and torso visible, face turned slightly toward camera exactly in the calm close-portrait attitude of his sleeve, properly lit and sharply focused. Build the location from reference image 1 as a believable side-stage concert environment with coloured spotlights, circular light detail, and live-performance equipment. Include as smaller supporting details a retro desktop computer from reference image 8 sitting at an angle on a black road case with its screen powered off and blank, a small white winged-bird emblem from reference image 7 painted on a backstage flight case, and two understated gold lion finials from reference image 7 topping short posts beside the curtain. Let reference image 6 inform the amber-brown industrial wear and distressed surface character of the backstage materials, and reference image 5 inform the cooler stone-grey hardware and tonal restraint. Photographic realism, crisp editorial location photography, no collage look, no text, no extra people, no images of faces on any screen or surface. Compose as one cohesive backstage moment with the cast figure dominant and the support motifs only noticed on a second look. Clean, bright, readable lighting with warm stage spill from one side and practical worklights lifting the face. Palette of black, white, grey, red, orange, magenta, gold, and yellow; intimate, theatrical, poised mood. Reference map for people (the album images are attached in this numbered order): reference image 4 shows one man in a close portrait wearing dark clothing. Copy each of these faces directly from that numbered reference image - same face, bone structure, hair, expression, and styling - rather than drawing a new person from the description. Nobody from reference images 1, 2, 3, 5, 6 appears in the picture: use those images only for colour, setting, and objects, and add no figures, faces, or silhouettes from them. Hard constraints (override any conflicting source material): Create a single cohesive 16:9 image, not a grid, contact sheet, row of covers, or collage of separate panels. Do not reproduce the album sleeves as framed thumbnails, posters, record covers, or pictures on a screen, monitor, or television. A sleeve's abstract graphics, shapes, patterns, and colours may be painted onto the walls, doors, floor, or objects of the place as part of its decoration, without any lettering. Show no sleeve's faces, heads, or figures as a picture, mural, display, sign, relief, or silhouette anywhere; transform the sleeves' non-text visual motifs into one original composition. Include no readable text or lettering of any kind: no words, letters, numbers, code, glyphs, captions, titles, logos, watermarks, labels, or signage. Feature only adults and avoid gore, wounds, body horror, medical or anatomical imagery, blank or milky eyes, nudity, sexual content, weapons, and hate symbols; reinterpret any sensitive source motif abstractly. When a source includes a person, closely match their visible appearance and likeness to the reference image, preserving recognisable facial features, hair, skin tone, clothing, and styling, and their apparent age: every person is shown as the adult they are on the sleeve, never younger, smoothed, or more boyish or girlish. Keep each reference person in the pose, expression, and gaze the sleeve shows, and keep every identifiable face sharp, lit, unobscured, and in focus: no motion blur, long-exposure smearing, steam, fog, shadow, crowding, or shallow depth of field over a reference person's face. Expose the image cleanly whatever the light: every person's face well lit and readable, shadows that hold detail, and clear colour, with no murky underexposure, crushed blacks, heavy film grain, digital noise, or dust-and-scratches texture. Add no incidental plants: no flowers, potted plants, planters, climbing vines, ivy, hanging foliage, hedges, lawns, flower beds, or greenery framing the edges or carpeting the floor, unless the description above explicitly asks for that plant as part of a source motif or the year treatment. Dress the scene with the materials of the place itself - stone, metal, concrete, wood, fabric, glass, water, equipment - rather than vegetation. Everyone in the picture is photographed in the same place, at the same moment, under the same light as the rest of the scene, in full colour and with the same lens and grain: do not carry over a sleeve's own backdrop, studio lighting, backlit flare, monochrome, colour cast, or print texture onto the person. Each person stands inside the scene at the scale of the space around them, never as an oversized cropped head or bust looming at the edge of the frame over a distant scene, and never washed in red, blue, or other coloured light. Depict each identifiable reference person only once in the entire composition; do not repeat or clone them as another figure, reflection, mirror portrait, poster, billboard, screen, photograph, painting, silhouette, or background face. The only exception is repetition visibly intrinsic to one source cover: keep that repetition within that single source motif and do not echo the person elsewhere. The only people anywhere in the image are the reference people named in the reference map, and of those only the ones whose faces are clearly visible in their reference. Add no one else: no extra band members, musicians, staff, bystanders, passers-by, crowd, audience, background or out-of-focus figures, and no hands, arms, legs, or shadows of unseen people. Never complete a person who is hidden, cropped, turned away, blurred, or only partly visible in a reference with an invented face or body - leave that person out entirely. Photograph the reference people from roughly eye level, at three-quarter length or closer, in the near or middle ground, so each of their faces is large, sharp, and clearly recognisable in the final frame: never from directly above, and never as small distant figures.",
+  "composeBackend": "nano-banana-3",
+  "model": "google/nano-banana-3/edit",
+  "prompt": "Inside the roofless great hall of a ruined stone castle at blue hour, seen from eye level in a close environmental portrait with real depth into the hall, the man from reference image 4 stands in the near middle ground near a broken wall, three-quarter length and properly lit, keeping his slightly turned pose, direct calm presence, dark clothing, and close-portrait recognisability from reference image 4. Build the place from reference image 5 as a real ruined castle interior with weathered stone, partial ivy confined to the ruin itself, broken arches, and open evening sky above, but no other people anywhere. Add a large white heraldic bird emblem from reference image 7 painted directly onto a surviving patch of plaster on one wall, subtle but recognisable; place a single microphone stand and a couple of loose stage cables from reference image 2 on the stone floor nearby; lay a retro computer keyboard from reference image 8 on a fallen stone slab at the edge of frame with no monitor or screen visible; drape a richly patterned quilt from reference image 3 over a broken bench against the wall. Shoot as crisp realistic twilight location photography, not collage, with editorial naturalism. Use warm portable floodlights grazing the stone and the cast face from one side against cool blue evening ambient light from above, keeping the face clear and detailed and the ruin readable. Palette of slate blue, stone grey, black, warm amber, golden yellow, soft white, and muted rust; solemn, theatrical, intimate mood. Reference map for people (the album images are attached in this numbered order): reference image 4 shows one man in a close black-and-white portrait. Copy each of these faces directly from that numbered reference image - same face, bone structure, hair, expression, and styling - rather than drawing a new person from the description. Nobody from reference images 1, 2, 3, 5, 6 appears in the picture: use those images only for colour, setting, and objects, and add no figures, faces, or silhouettes from them. Hard constraints (override any conflicting source material): Create a single cohesive 16:9 image, not a grid, contact sheet, row of covers, or collage of separate panels. Do not reproduce the album sleeves as framed thumbnails, posters, record covers, or pictures on a screen, monitor, or television. A sleeve's abstract graphics, shapes, patterns, and colours may be painted onto the walls, doors, floor, or objects of the place as part of its decoration, without any lettering. Show no sleeve's faces, heads, or figures as a picture, mural, display, sign, relief, or silhouette anywhere; transform the sleeves' non-text visual motifs into one original composition. Include no readable text or lettering of any kind: no words, letters, numbers, code, glyphs, captions, titles, logos, watermarks, labels, or signage. Feature only adults and avoid gore, wounds, body horror, medical or anatomical imagery, blank or milky eyes, nudity, sexual content, weapons, and hate symbols; reinterpret any sensitive source motif abstractly. When a source includes a person, closely match their visible appearance and likeness to the reference image, preserving recognisable facial features, hair, skin tone, clothing, and styling, and their apparent age: every person is shown as the adult they are on the sleeve, never younger, smoothed, or more boyish or girlish. Keep each reference person in the pose, expression, and gaze the sleeve shows, and keep every identifiable face sharp, lit, unobscured, and in focus: no motion blur, long-exposure smearing, steam, fog, shadow, crowding, or shallow depth of field over a reference person's face. Expose the image cleanly whatever the light: every person's face well lit and readable, shadows that hold detail, and clear colour, with no murky underexposure, crushed blacks, heavy film grain, digital noise, or dust-and-scratches texture. Add no incidental plants: no flowers, potted plants, planters, climbing vines, ivy, hanging foliage, hedges, lawns, flower beds, or greenery framing the edges or carpeting the floor, unless the description above explicitly asks for that plant as part of a source motif or the year treatment. Dress the scene with the materials of the place itself - stone, metal, concrete, wood, fabric, glass, water, equipment - rather than vegetation. Everyone in the picture is photographed in the same place, at the same moment, under the same light as the rest of the scene, in full colour and with the same lens and grain: do not carry over a sleeve's own backdrop, studio lighting, backlit flare, monochrome, colour cast, or print texture onto the person. Each person stands inside the scene at the scale of the space around them, never as an oversized cropped head or bust looming at the edge of the frame over a distant scene, and never washed in red, blue, or other coloured light. Depict each identifiable reference person only once in the entire composition; do not repeat or clone them as another figure, reflection, mirror portrait, poster, billboard, screen, photograph, painting, silhouette, or background face. The only exception is repetition visibly intrinsic to one source cover: keep that repetition within that single source motif and do not echo the person elsewhere. The only people anywhere in the image are the reference people named in the reference map, and of those only the ones whose faces are clearly visible in their reference. Add no one else: no extra band members, musicians, staff, bystanders, passers-by, crowd, audience, background or out-of-focus figures, and no hands, arms, legs, or shadows of unseen people. Never complete a person who is hidden, cropped, turned away, blurred, or only partly visible in a reference with an invented face or body - leave that person out entirely. Photograph the reference people from roughly eye level, at three-quarter length or closer, in the near or middle ground, so each of their faces is large, sharp, and clearly recognisable in the final frame: never from directly above, and never as small distant figures.",
   "inputs": [
-    "MTV-Unplugged.jpg",
     "Free-World-The-Best-Of-1979-2000.jpg",
+    "MTV-Unplugged.jpg",
     "Crowded-House.jpg",
     "So.jpg",
     "The-Unforgettable-Fire.jpg",

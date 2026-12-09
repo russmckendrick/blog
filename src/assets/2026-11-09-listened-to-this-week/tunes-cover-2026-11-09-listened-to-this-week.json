@@ -4,10 +4,10 @@
   "type": "cover",
   "lane": null,
   "setting": "interior",
-  "lighting": "late afternoon skylight and lamps",
-  "composition": "eye-level medium-long portrait",
+  "lighting": "overcast skylight and wall sconces",
+  "composition": "eye-level three-quarter portrait",
   "cast": [
-    2
+    1
   ],
   "closeUps": [],
   "castCrops": [],
@@ -18,139 +18,78 @@
   },
   "shootDirection": null,
   "colourTreatment": null,
-  "concept": "Mausoleum rehearsal with pigeons",
+  "concept": "Mausoleum portrait in a painted chapel",
   "medium": "location photography",
-  "creativeDirection": "Photographic realism: stage the cast in a real mausoleum-like chapel interior rebuilt as a rehearsal space, letting the cemetery sleeve provide the place and the strongest portrait while other covers enter as plausible fixtures, painted surfaces, and objects.",
-  "scene": "Inside a weathered domed cemetery chapel converted into a stripped-back rehearsal room, the bowed man stands near a large stone cross on worn flagstones while soft late-afternoon light falls from a high window and a few practical lamps pick out instruments, walls, and airborne pigeons near the rafters.",
+  "creativeDirection": "Location photography in a real decaying mausoleum interior, using one cast portrait and a few transformed sleeve motifs as physical details within the architecture.",
+  "scene": "Inside a neglected domed cemetery chapel opened to the grey day, the camera faces diagonally across the nave toward a weathered stone cross and peeling columns, with faded painted walls, cracked floor tiles, and a glimpse of bare branches through the doorway.",
   "elements": [
     {
-      "source": 2,
+      "source": 1,
       "role": "lead",
-      "element": "the man from reference image 2 standing bowed beside a large stone cross inside a decayed domed chapel with peeling walls and gravestones pushed to the edges"
+      "element": "the man from reference image 1 standing bowed beside a large stone cross inside the decaying mausoleum chapel"
     },
     {
-      "source": 1,
+      "source": 4,
       "role": "support",
-      "element": "a small live-music setup with microphone stand, guitar amp, drum hardware, and a warm orange-red stage glow worked into the rehearsal space"
+      "element": "a round psychedelic painted disc mounted like an old devotional medallion on the wall"
+    },
+    {
+      "source": 5,
+      "role": "support",
+      "element": "a faded red X with green vertical forms painted directly onto cracked plaster as part of the chapel decoration"
     },
     {
       "source": 7,
       "role": "support",
-      "element": "the large red X-like abstract form painted directly on one worn plaster wall as chapel decoration"
+      "element": "several pigeons circling just beyond the open doorway with apartment balconies faintly visible outside"
     },
     {
-      "source": 8,
-      "role": "support",
-      "element": "several pigeons circling under the dome and a glimpse of apartment blocks through the high window"
-    },
-    {
-      "source": 5,
-      "role": "support",
-      "element": "a white portable music player and a blue floppy disk rendered as actual mascot-like rehearsal-room figurines on an equipment case"
-    },
-    {
-      "source": 4,
+      "source": 2,
       "role": "colour",
-      "element": "brown-green dimness, sheer-curtain cream light, and somber room tone"
+      "element": "brown-shadowed interior tones and pale curtained-window ambience translated into the chapel light"
     },
     {
       "source": 3,
       "role": "colour",
-      "element": "monochrome contrast in the shadowed edges and bright backlit halo around the space"
+      "element": "small accents of clean white and blue against the otherwise earthy scene"
     },
     {
       "source": 6,
       "role": "colour",
-      "element": "small accents of sky blue, purple, and sunlit primary colour in scattered equipment details"
+      "element": "a restrained ember-orange warmth in the sconce glow"
+    },
+    {
+      "source": 8,
+      "role": "colour",
+      "element": "monochrome contrast in the deepest shadows and highlights"
     }
   ],
   "palette": [
-    "stone gray",
-    "oxblood red",
-    "burnt orange",
-    "dusty cream",
-    "brown-green",
-    "muted blue"
+    "cream",
+    "grey",
+    "brown",
+    "black",
+    "deep red",
+    "muted green"
   ],
-  "mood": "solemn but alive, haunted rehearsal calm",
+  "mood": "solemn, uncanny, quietly theatrical",
   "coverSummaries": [
     {
       "source": 1,
-      "filename": "MTV-Unplugged.jpg",
-      "album": "MTV Unplugged",
-      "artist": "",
-      "description": "A collage-like concert image with four large stylized band-member portraits across the top against a fiery orange-red background, including one dark side-profile silhouette dominating the right side. The lower half shows a live stage performance with several musicians, guitars, drums, microphones, and bright pink-white stage lights.",
-      "signatureMotif": "large black side-profile silhouette over concert stage",
-      "medium": "photo collage with heavy color treatment",
-      "people": "seven adult performers shown as large portraits and onstage musicians",
-      "place": "a live music stage with spotlights, microphones, instruments, and a dark audience-facing performance setup under intense colored lighting.",
-      "moderationRisk": "",
-      "peopleBox": [
-        0.02,
-        0.02,
-        0.98,
-        0.95
-      ],
-      "faceHeight": 0.23,
-      "faceBoxes": [
-        [
-          0.03,
-          0.18,
-          0.18,
-          0.39
-        ],
-        [
-          0.35,
-          0.22,
-          0.49,
-          0.42
-        ],
-        [
-          0.57,
-          0.02,
-          0.84,
-          0.4
-        ],
-        [
-          0.84,
-          0.25,
-          0.97,
-          0.43
-        ],
-        [
-          0.69,
-          0.58,
-          0.82,
-          0.79
-        ]
-      ],
-      "peopleCount": 7,
-      "minors": false,
-      "strength": 5,
-      "palette": [
-        "black",
-        "orange",
-        "red",
-        "pink",
-        "purple"
-      ]
-    },
-    {
-      "source": 2,
       "filename": "Requiem-for-a-Village.jpg",
       "album": "Requiem for a Village",
-      "artist": "",
-      "description": "A solitary adult man in a long dark coat stands with head bowed among gravestones and red vegetation in front of an old domed mausoleum or chapel with columns and peeling walls. A large stone cross stands beside him, and bare branches with reddish leaves frame the scene.",
-      "signatureMotif": "bowed man beside a stone cross in a graveyard",
-      "medium": "photograph",
-      "people": "one adult man standing with head bowed in a graveyard",
-      "place": "an old cemetery with gravestones, a large stone cross, red ground cover, leafless or sparse trees, and a weathered domed mausoleum with columns.",
+      "artist": "Steven Wilson",
+      "description": "A man in a long dark coat stands with head bowed in an overgrown graveyard beside a large stone cross. Behind him is an old domed mausoleum or chapel with peeling walls and columns, while reddish vegetation and bare branches fill the foreground and right side.",
+      "signatureMotif": "solitary man beside a stone cross in a graveyard",
+      "medium": "photograph with stylised colour grading",
+      "people": "one man in a long dark coat standing with head bowed beside a stone cross",
+      "place": "an old cemetery with a weathered stone cross, fallen gravestones, red ground cover, bare trees, and a decaying domed mausoleum with columns.",
       "moderationRisk": "",
       "peopleBox": [
         0.31,
-        0.44,
+        0.46,
         0.53,
-        0.83
+        0.82
       ],
       "faceHeight": null,
       "faceBoxes": [],
@@ -160,79 +99,26 @@
       "palette": [
         "red",
         "brown",
-        "gray",
         "black",
+        "grey",
         "cream"
       ]
     },
     {
-      "source": 3,
-      "filename": "Celebrity-Skin.jpg",
-      "album": "Celebrity Skin",
-      "artist": "",
-      "description": "A black-and-white band portrait shows four adults standing close together against a dark background with a bright blown-out light or smoke shape behind them. The central woman wears an off-shoulder cropped top, while the others wear dark clothing; all are lit from behind, creating glowing edges around their hair and shoulders.",
-      "signatureMotif": "four backlit band members in black and white",
-      "medium": "photograph",
-      "people": "four adults standing together in a backlit portrait",
-      "place": "a dark studio or stage-like space with strong backlighting and a bright smoky light source behind the group.",
-      "moderationRisk": "",
-      "peopleBox": [
-        0.03,
-        0.42,
-        0.98,
-        0.98
-      ],
-      "faceHeight": 0.16,
-      "faceBoxes": [
-        [
-          0.03,
-          0.5,
-          0.2,
-          0.71
-        ],
-        [
-          0.33,
-          0.5,
-          0.52,
-          0.73
-        ],
-        [
-          0.56,
-          0.56,
-          0.72,
-          0.75
-        ],
-        [
-          0.82,
-          0.45,
-          0.98,
-          0.68
-        ]
-      ],
-      "peopleCount": 4,
-      "minors": false,
-      "strength": 4,
-      "palette": [
-        "black",
-        "white",
-        "gray"
-      ]
-    },
-    {
-      "source": 4,
+      "source": 2,
       "filename": "Lost-in-the-Dream.jpg",
       "album": "Lost in the Dream",
-      "artist": "",
-      "description": "A moody interior photograph shows a large window with sheer curtains glowing from daylight outside. In front of it, a dark-haired person bends forward with head lowered, partly silhouetted, while the room around them is dim and brown-green with a hazy, textured overlay.",
-      "signatureMotif": "bent figure silhouetted before a curtained window",
-      "medium": "photograph with textured overlay",
-      "people": "one adult person bent forward in front of a window",
-      "place": "a dim room with a tall window, sheer curtains, dark walls, and soft daylight filtering in from outside.",
+      "artist": "The War on Drugs",
+      "description": "A dim, grainy interior photograph shows a person with long dark hair leaning forward in front of a tall window covered by sheer curtains. The room is shadowy with brown walls, and the bright window light silhouettes the figure.",
+      "signatureMotif": "solitary figure bowed before a curtained window",
+      "medium": "moody photograph",
+      "people": "one person with long dark hair leaning forward near a window",
+      "place": "a dim room with brown walls and a tall window draped in sheer curtains, lit by pale daylight from outside.",
       "moderationRisk": "",
       "peopleBox": [
-        0.47,
-        0.63,
-        0.79,
+        0.5,
+        0.58,
+        0.83,
         0.98
       ],
       "faceHeight": null,
@@ -242,18 +128,18 @@
       "strength": 4,
       "palette": [
         "brown",
-        "green",
         "black",
         "cream",
-        "gray"
+        "greenish-grey",
+        "purple"
       ]
     },
     {
-      "source": 5,
+      "source": 3,
       "filename": "No-Bad-Memories.jpg",
       "album": "No Bad Memories",
-      "artist": "",
-      "description": "Two anthropomorphic retro tech objects stand side by side on a plain light background: a white music player with a simple face on its screen and a blue floppy disk with a worn metal shutter. Both have cartoon-like arms, gloves, legs, and oversized shoes, with glossy colorful accessories and shadows beneath them.",
+      "artist": "The Avalanches",
+      "description": "Two anthropomorphic retro storage devices stand side by side on a clean white background: a white digital music player on the left and a blue floppy disk on the right. Both have cartoonish rubbery arms and legs, colourful gloves and shoes, and the music player screen shows a simple line-drawn cat-like figure.",
       "signatureMotif": "anthropomorphic white music player and blue floppy disk",
       "medium": "3D digital illustration",
       "people": "none",
@@ -268,19 +154,19 @@
       "palette": [
         "white",
         "blue",
-        "gray",
         "green",
-        "orange"
+        "orange",
+        "black"
       ]
     },
     {
-      "source": 6,
+      "source": 4,
       "filename": "Around-the-World-in-a-Day.jpg",
       "album": "Around the World in a Day",
-      "artist": "",
-      "description": "A colorful painted fantasy scene beside a pool or terrace under a blue sky with clouds and white birds. Various stylized figures gather around steps and a wall, including a flying child holding a round balloon-like sign, seated and standing musicians, robed figures, and other costumed characters in bright patterned clothing.",
-      "signatureMotif": "flying child holding a large round balloon-like sign",
-      "medium": "painting",
+      "artist": "Prince & The Revolution",
+      "description": "A colourful painted fantasy scene beside a pool or terrace under a blue sky with clouds and white birds. Various illustrated figures gather around stepped platforms: a violinist seated on the ground, a guitarist in a patterned suit, a floating child holding a round balloon-like sign, several robed figures, and other costumed characters amid flowers and confetti-like details.",
+      "signatureMotif": "floating child holding a round psychedelic balloon sign",
+      "medium": "painting/illustration",
       "people": "none",
       "place": "",
       "moderationRisk": "",
@@ -299,12 +185,12 @@
       ]
     },
     {
-      "source": 7,
+      "source": 5,
       "filename": "45-Volume-1.jpg",
       "album": "45 Volume 1",
-      "artist": "",
-      "description": "An abstract graphic cover made of overlapping flat geometric shapes and translucent colour fields. A large red X-like form sits in the center, intersected by green vertical stem shapes with spade-like ends, with broad orange, yellow, blue, pink, and green areas filling the square.",
-      "signatureMotif": "large red X-shaped form",
+      "artist": "XTC",
+      "description": "A bold abstract graphic made of overlapping flat geometric shapes and translucent colour fields. A large red X-like form sits in the centre, intersected by two green spade-like vertical shapes, with broad orange, yellow, blue, green, and pink areas filling the square.",
+      "signatureMotif": "large red X shape",
       "medium": "abstract graphic design",
       "people": "none",
       "place": "",
@@ -324,15 +210,71 @@
       ]
     },
     {
-      "source": 8,
+      "source": 6,
+      "filename": "MTV-Unplugged.jpg",
+      "album": "MTV Unplugged",
+      "artist": "Alice in Chains",
+      "description": "A collage-like concert image with four large stylised band portraits across the top against a fiery orange-red background, including one dark side-profile silhouette dominating the right side. The lower half shows a live stage performance with several musicians, guitars, microphones, drums, bright spotlights, and pink-purple lighting.",
+      "signatureMotif": "large black side-profile silhouette over concert scene",
+      "medium": "photo collage with heavy colour treatment",
+      "people": "eight men, with four large portrait-style figures above and four musicians visible performing on stage below",
+      "place": "an indoor concert stage with microphones, instruments, overhead spotlights, and a dark audience-facing performance area.",
+      "moderationRisk": "",
+      "peopleBox": [
+        0.02,
+        0.08,
+        0.98,
+        0.92
+      ],
+      "faceHeight": 0.18,
+      "faceBoxes": [
+        [
+          0.03,
+          0.24,
+          0.17,
+          0.43
+        ],
+        [
+          0.37,
+          0.27,
+          0.49,
+          0.43
+        ],
+        [
+          0.8,
+          0.29,
+          0.92,
+          0.43
+        ],
+        [
+          0.7,
+          0.58,
+          0.8,
+          0.71
+        ]
+      ],
+      "peopleCount": 8,
+      "minors": false,
+      "strength": 5,
+      "palette": [
+        "black",
+        "orange",
+        "red",
+        "yellow",
+        "pink"
+      ],
+      "ledOn": "2026-10-05"
+    },
+    {
+      "source": 7,
       "filename": "OX4_-The-Best-of-Ride.jpg",
       "album": "OX4 The Best of Ride",
-      "artist": "",
+      "artist": "Ride",
       "description": "A flock of pigeons flies across a pale sky above modern apartment towers with repeating balconies and glass sections. Blurred branches frame the lower right foreground, and the birds are scattered across the whole composition.",
       "signatureMotif": "flock of pigeons over apartment blocks",
       "medium": "photograph",
       "people": "none",
-      "place": "an urban residential skyline with tall apartment buildings, stacked balconies, pale overcast sky, and some out-of-focus tree branches in the foreground.",
+      "place": "an outdoor urban residential area with tall modern apartment buildings, balconies, pale sky, and some out-of-focus tree branches.",
       "moderationRisk": "",
       "peopleBox": null,
       "faceHeight": null,
@@ -341,26 +283,79 @@
       "minors": false,
       "strength": 4,
       "palette": [
-        "gray",
         "white",
+        "grey",
+        "blue-grey",
         "black",
-        "blue-gray",
         "green"
+      ]
+    },
+    {
+      "source": 8,
+      "filename": "Celebrity-Skin.jpg",
+      "album": "Celebrity Skin",
+      "artist": "Hole",
+      "description": "A black-and-white band portrait shows four adults standing close together against a dark background with a bright blown-out light or smoke plume behind them. The figures are softly lit from behind, with one woman in a cropped top at centre and the others in dark clothing.",
+      "signatureMotif": "four-person band portrait with bright backlight",
+      "medium": "black-and-white photograph",
+      "people": "four adults standing together, three women and one man in a moody backlit portrait",
+      "place": "a dark studio or stage-like space with intense backlighting and smoke or haze behind the group.",
+      "moderationRisk": "",
+      "peopleBox": [
+        0.03,
+        0.47,
+        0.97,
+        0.98
+      ],
+      "faceHeight": 0.12,
+      "faceBoxes": [
+        [
+          0.04,
+          0.56,
+          0.18,
+          0.72
+        ],
+        [
+          0.37,
+          0.56,
+          0.5,
+          0.7
+        ],
+        [
+          0.58,
+          0.59,
+          0.69,
+          0.71
+        ],
+        [
+          0.82,
+          0.53,
+          0.96,
+          0.69
+        ]
+      ],
+      "peopleCount": 4,
+      "minors": false,
+      "strength": 4,
+      "palette": [
+        "black",
+        "white",
+        "grey"
       ]
     }
   ],
   "hint": null,
-  "composeBackend": "gpt-image-2-6",
-  "model": "openai/gpt-image-2.6/sunburst/edit",
-  "prompt": "Inside a weathered domed cemetery chapel converted into a rehearsal room, seen at eye level in a medium-long 16:9 view, the camera close enough to clearly read the face and bowed posture of the man from reference image 2. He stands near the left-middle of the frame beside a tall stone cross on worn flagstones, keeping his original lowered head, dark coat, stillness, and grave expression, with peeling cream walls, shallow side chapels, and the curve of the dome around him. Build the place primarily from reference image 2 as a real mausoleum interior, but add from reference image 1 a plausible live-music setup: a microphone stand, a guitar leaning by a small amp, partial drum hardware and cables, and a restrained orange-red performance glow from practical stage bulbs in the room. Add from reference image 7 a large red X-like geometric form painted directly onto one cracked plaster wall, faded and integrated as architectural decoration rather than graphic art. Add from reference image 8 several pigeons circling below the dome and a high window revealing pale apartment blocks outside. Add from reference image 5 a white music player figurine and a blue floppy-disk figurine standing on a road case as quirky real mascot objects, small and secondary. Use the brown-green dimness and curtained cream light mood of reference image 4 only as atmosphere, and the black-white backlit contrast of reference image 3 only as tonal shaping around edges; take small blue, purple, and primary-colour accents from reference image 6 only in minor equipment details. Realistic editorial location photography, crisp and clean, no collage look, no haze, no heavy grain. Off-centre portrait with open space to the right, layered but not symmetrical, faces properly lit, textures sharp, late-afternoon skylight from a high window mixed with a few warm rehearsal lamps so the cast face and all sleeve colours remain legible. Palette of stone gray, oxblood red, burnt orange, dusty cream, brown-green, and muted blue; solemn, strange, quietly musical. Reference map for people (the album images are attached in this numbered order): reference image 2 shows one adult man standing with head bowed in a graveyard. Copy each of these faces directly from that numbered reference image - same face, bone structure, hair, expression, and styling - rather than drawing a new person from the description. Nobody from reference images 1, 3, 4 appears in the picture: use those images only for colour, setting, and objects, and add no figures, faces, or silhouettes from them. Hard constraints (override any conflicting source material): Create a single cohesive 16:9 image, not a grid, contact sheet, row of covers, or collage of separate panels. Do not reproduce the album sleeves as framed thumbnails, posters, record covers, or pictures on a screen, monitor, or television. A sleeve's abstract graphics, shapes, patterns, and colours may be painted onto the walls, doors, floor, or objects of the place as part of its decoration, without any lettering. Show no sleeve's faces, heads, or figures as a picture, mural, display, sign, relief, or silhouette anywhere; transform the sleeves' non-text visual motifs into one original composition. Include no readable text or lettering of any kind: no words, letters, numbers, code, glyphs, captions, titles, logos, watermarks, labels, or signage. Feature only adults and avoid gore, wounds, body horror, medical or anatomical imagery, blank or milky eyes, nudity, sexual content, weapons, and hate symbols; reinterpret any sensitive source motif abstractly. When a source includes a person, closely match their visible appearance and likeness to the reference image, preserving recognisable facial features, hair, skin tone, clothing, and styling, and their apparent age: every person is shown as the adult they are on the sleeve, never younger, smoothed, or more boyish or girlish. Keep each reference person in the pose, expression, and gaze the sleeve shows, and keep every identifiable face sharp, lit, unobscured, and in focus: no motion blur, long-exposure smearing, steam, fog, shadow, crowding, or shallow depth of field over a reference person's face. Expose the image cleanly whatever the light: every person's face well lit and readable, shadows that hold detail, and clear colour, with no murky underexposure, crushed blacks, heavy film grain, digital noise, or dust-and-scratches texture. Add no incidental plants: no flowers, potted plants, planters, climbing vines, ivy, hanging foliage, hedges, lawns, flower beds, or greenery framing the edges or carpeting the floor, unless the description above explicitly asks for that plant as part of a source motif or the year treatment. Dress the scene with the materials of the place itself - stone, metal, concrete, wood, fabric, glass, water, equipment - rather than vegetation. Everyone in the picture is photographed in the same place, at the same moment, under the same light as the rest of the scene, in full colour and with the same lens and grain: do not carry over a sleeve's own backdrop, studio lighting, backlit flare, monochrome, colour cast, or print texture onto the person. Each person stands inside the scene at the scale of the space around them, never as an oversized cropped head or bust looming at the edge of the frame over a distant scene, and never washed in red, blue, or other coloured light. Depict each identifiable reference person only once in the entire composition; do not repeat or clone them as another figure, reflection, mirror portrait, poster, billboard, screen, photograph, painting, silhouette, or background face. The only exception is repetition visibly intrinsic to one source cover: keep that repetition within that single source motif and do not echo the person elsewhere. The only people anywhere in the image are the reference people named in the reference map, and of those only the ones whose faces are clearly visible in their reference. Add no one else: no extra band members, musicians, staff, bystanders, passers-by, crowd, audience, background or out-of-focus figures, and no hands, arms, legs, or shadows of unseen people. Never complete a person who is hidden, cropped, turned away, blurred, or only partly visible in a reference with an invented face or body - leave that person out entirely. Photograph the reference people from roughly eye level, at three-quarter length or closer, in the near or middle ground, so each of their faces is large, sharp, and clearly recognisable in the final frame: never from directly above, and never as small distant figures.",
+  "composeBackend": "nano-banana-3",
+  "model": "google/nano-banana-3/edit",
+  "prompt": "Inside a decaying domed cemetery chapel, seen from eye level at a slight diagonal, a real weathered interior with peeling cream plaster, cracked floor tiles, worn columns, an open doorway to a grey cemetery outside, and bare branches visible beyond. The primary subject is the man from reference image 1, standing three-quarter length in a long dark coat with head bowed beside a large stone cross, keeping his original pose and solemn stillness, properly lit and clearly readable. Build the place from reference image 1's mausoleum and graveyard architecture, but bring in a few smaller recognisable details from other sources: a round psychedelic painted disc from reference image 4 mounted on the wall like an old devotional medallion, a faded red X intersected by green vertical forms from reference image 5 painted directly onto cracked plaster as part of the chapel decoration, and several pigeons from reference image 7 circling just beyond the open doorway with faint modern apartment balconies outside in the distance. Let reference image 2 influence the brown-shadowed room tone and pale windowlike ambience, reference image 6 add only a restrained ember-orange glow from old wall sconces, reference image 8 sharpen the black-and-white tonal contrast, and reference image 3 contribute only tiny clean white and blue accents in the scene. Photographic realism, editorial location photography, crisp detail, physically plausible materials and light. Frame as an eye-level three-quarter environmental portrait, not symmetrical, with the man placed off-centre and the cross anchoring the near middle ground, architecture wrapping around him. Light with soft overcast skylight entering from the doorway and dome openings plus warm wall sconces, keeping the face and coat legible and the painted details clean at small size. Palette of cream, grey, brown, black, deep red, muted green, and faded blue; mood solemn, uncanny, and quietly theatrical. Reference map for people (the album images are attached in this numbered order): reference image 1 shows one man in a long dark coat standing with head bowed beside a stone cross. Copy each of these faces directly from that numbered reference image - same face, bone structure, hair, expression, and styling - rather than drawing a new person from the description. Nobody from reference images 2, 6, 8 appears in the picture: use those images only for colour, setting, and objects, and add no figures, faces, or silhouettes from them. Hard constraints (override any conflicting source material): Create a single cohesive 16:9 image, not a grid, contact sheet, row of covers, or collage of separate panels. Do not reproduce the album sleeves as framed thumbnails, posters, record covers, or pictures on a screen, monitor, or television. A sleeve's abstract graphics, shapes, patterns, and colours may be painted onto the walls, doors, floor, or objects of the place as part of its decoration, without any lettering. Show no sleeve's faces, heads, or figures as a picture, mural, display, sign, relief, or silhouette anywhere; transform the sleeves' non-text visual motifs into one original composition. Include no readable text or lettering of any kind: no words, letters, numbers, code, glyphs, captions, titles, logos, watermarks, labels, or signage. Feature only adults and avoid gore, wounds, body horror, medical or anatomical imagery, blank or milky eyes, nudity, sexual content, weapons, and hate symbols; reinterpret any sensitive source motif abstractly. When a source includes a person, closely match their visible appearance and likeness to the reference image, preserving recognisable facial features, hair, skin tone, clothing, and styling, and their apparent age: every person is shown as the adult they are on the sleeve, never younger, smoothed, or more boyish or girlish. Keep each reference person in the pose, expression, and gaze the sleeve shows, and keep every identifiable face sharp, lit, unobscured, and in focus: no motion blur, long-exposure smearing, steam, fog, shadow, crowding, or shallow depth of field over a reference person's face. Expose the image cleanly whatever the light: every person's face well lit and readable, shadows that hold detail, and clear colour, with no murky underexposure, crushed blacks, heavy film grain, digital noise, or dust-and-scratches texture. Add no incidental plants: no flowers, potted plants, planters, climbing vines, ivy, hanging foliage, hedges, lawns, flower beds, or greenery framing the edges or carpeting the floor, unless the description above explicitly asks for that plant as part of a source motif or the year treatment. Dress the scene with the materials of the place itself - stone, metal, concrete, wood, fabric, glass, water, equipment - rather than vegetation. Everyone in the picture is photographed in the same place, at the same moment, under the same light as the rest of the scene, in full colour and with the same lens and grain: do not carry over a sleeve's own backdrop, studio lighting, backlit flare, monochrome, colour cast, or print texture onto the person. Each person stands inside the scene at the scale of the space around them, never as an oversized cropped head or bust looming at the edge of the frame over a distant scene, and never washed in red, blue, or other coloured light. Depict each identifiable reference person only once in the entire composition; do not repeat or clone them as another figure, reflection, mirror portrait, poster, billboard, screen, photograph, painting, silhouette, or background face. The only exception is repetition visibly intrinsic to one source cover: keep that repetition within that single source motif and do not echo the person elsewhere. The only people anywhere in the image are the reference people named in the reference map, and of those only the ones whose faces are clearly visible in their reference. Add no one else: no extra band members, musicians, staff, bystanders, passers-by, crowd, audience, background or out-of-focus figures, and no hands, arms, legs, or shadows of unseen people. Never complete a person who is hidden, cropped, turned away, blurred, or only partly visible in a reference with an invented face or body - leave that person out entirely. Photograph the reference people from roughly eye level, at three-quarter length or closer, in the near or middle ground, so each of their faces is large, sharp, and clearly recognisable in the final frame: never from directly above, and never as small distant figures.",
   "inputs": [
-    "MTV-Unplugged.jpg",
     "Requiem-for-a-Village.jpg",
-    "Celebrity-Skin.jpg",
     "Lost-in-the-Dream.jpg",
     "No-Bad-Memories.jpg",
     "Around-the-World-in-a-Day.jpg",
     "45-Volume-1.jpg",
-    "OX4_-The-Best-of-Ride.jpg"
+    "MTV-Unplugged.jpg",
+    "OX4_-The-Best-of-Ride.jpg",
+    "Celebrity-Skin.jpg"
   ]
 }

@@ -3,99 +3,90 @@
   "date": "2026-10-19",
   "type": "cover",
   "lane": null,
-  "setting": "interior",
-  "lighting": "midday window light and practicals",
-  "composition": "low angle, tight two-figure portrait",
+  "setting": "studio",
+  "lighting": "hard skylight and bounce",
+  "composition": "low angle, near-full figure",
   "cast": [
-    2
+    1
   ],
   "closeUps": [
     {
-      "source": 2,
+      "source": 1,
       "reference": 8
-    },
-    {
-      "source": 2,
-      "reference": 9
     }
   ],
   "castCrops": [],
   "peopleAudit": {
-    "expected": 2,
-    "counted": 2,
+    "expected": 1,
+    "counted": 1,
     "retried": false
   },
   "shootDirection": null,
   "colourTreatment": null,
-  "concept": "Sun-mask rehearsal room portrait",
+  "concept": "Cross-legged guitarist beneath a painted sun set",
   "medium": "daylight location photography",
-  "creativeDirection": "Daylight location photography in a believable rehearsal room, using one sleeve's room as the real place and another sleeve's portrait/motif as the main staged action.",
-  "scene": "A worn music rehearsal room based on the softly lit room from source 1: striped wooden floorboards, plain walls, a left-side window, and framed artworks leaning against the wall. In that room, the two men from source 2 stand close together in the near ground, front-facing and properly lit, with a large handcrafted golden sun-face wall piece mounted above and behind them as the dominant object. The moment feels like a posed editorial portrait between songs, with instruments and graphic details naturally embedded in the room.",
+  "creativeDirection": "Daylight location photography on a purpose-built surreal studio set, using one recognisable cast portrait placed inside a physically built environment drawn from the strongest sleeve locations and motifs.",
+  "scene": "A purpose-built studio set combines the pale rock forms and painted sky logic of source 2 with a real striped wooden floor and plain wall from source 1. In the foreground, the long-haired man from source image 1 sits cross-legged on the floor with his guitar, exactly as on the sleeve, while above and behind him a large sculpted golden sun face rises against a painted blue backdrop. The set is sparse enough to read as one photograph, with only a few secondary details worked into the edges.",
   "elements": [
     {
       "source": 1,
       "role": "lead",
-      "element": "the room itself rebuilt as a real interior with striped floorboards, left-side window light, plain walls, leaning framed artworks, and an electric guitar resting nearby"
+      "element": "the long-haired man from reference image 1 seated cross-legged with an electric guitar on a striped wooden floor"
     },
     {
       "source": 2,
       "role": "lead",
-      "element": "the two men from reference image 2 standing together beneath a large golden sun-face wall piece"
+      "element": "the studio set itself, rebuilt as pale rock-like forms and a painted sky backdrop with a large golden sun face overhead"
     },
     {
-      "source": 5,
+      "source": 4,
       "role": "support",
-      "element": "a circular practice amp grille or wall panel with pale concentric rings and subtle circuit-like patterning in purple and grey"
-    },
-    {
-      "source": 3,
-      "role": "support",
-      "element": "a basketball hoop and backboard fixed high in the upper left corner, with a neon-green net"
+      "element": "a simple basketball hoop mounted high on the set wall with a faint neon-green skeletal line drawing painted beneath it"
     },
     {
       "source": 7,
       "role": "support",
-      "element": "a small jagged yellow starburst sticker or painted mark on a road case near the floor"
+      "element": "a large green circular graphic crossed by a white curved band painted onto one rock-flat surface"
     },
     {
-      "source": 4,
+      "source": 3,
       "role": "colour",
-      "element": "beige, grey and monochrome sandy tones subdued into the room's materials"
+      "element": "purple and red accent notes in small set markings and shadows"
     }
   ],
   "palette": [
+    "gold",
+    "cream",
+    "sky blue",
     "brown",
     "red",
-    "orange",
-    "blue",
-    "gold",
     "purple"
   ],
-  "mood": "warm, strange, intimate",
+  "mood": "surreal, poised, sunstruck",
   "coverSummaries": [
     {
       "source": 1,
       "filename": "Clowns-and-Jugglers-The-Songs-of-Syd-Barrett.jpg",
       "album": "Clowns and Jugglers The Songs of Syd Barrett",
-      "artist": "",
-      "description": "A painted portrait of one long-haired man sitting cross-legged on a striped wooden floor, holding an electric guitar, with framed artworks leaning against the wall behind him and a vase of yellow flowers by a window with light streaming in from the left.",
-      "signatureMotif": "seated man with electric guitar",
+      "artist": "Various Artists",
+      "description": "A painted portrait of one long-haired man sitting cross-legged on a striped wooden floor and holding an electric guitar across his lap. He is indoors beside a window with light streaming in, with a vase of yellow flowers on the floor and several framed paintings leaning against the wall behind him.",
+      "signatureMotif": "cross-legged guitarist in a sunlit room",
       "medium": "painting",
       "people": "one man seated cross-legged holding a guitar",
-      "place": "A softly lit room with striped floorboards, a window on the left, plain walls, leaning paintings, and a vase of flowers.",
+      "place": "A softly lit room with a window at left, striped floorboards, plain walls, and framed artworks propped along the back wall.",
       "moderationRisk": "",
       "peopleBox": [
-        0.28,
-        0.22,
-        0.72,
+        0.27,
+        0.2,
+        0.73,
         0.78
       ],
       "faceHeight": 0.16,
       "faceBoxes": [
         [
-          0.41,
+          0.4,
           0.22,
-          0.58,
+          0.59,
           0.38
         ]
       ],
@@ -104,42 +95,42 @@
       "strength": 5,
       "palette": [
         "brown",
+        "gold",
         "red",
-        "orange",
         "blue",
-        "yellow"
+        "cream"
       ]
     },
     {
       "source": 2,
       "filename": "The-Seeds-of-Love.jpg",
       "album": "The Seeds of Love",
-      "artist": "",
-      "description": "A dense surreal collage featuring two men standing amid symbolic objects and painted marks, with a large golden sun face above them, rocky forms, flowers, hearts, birds, planets, and assorted sculptural elements layered across a blue-toned background.",
-      "signatureMotif": "large golden sun face",
-      "medium": "photographic collage",
-      "people": "two men standing among surreal props and symbolic objects",
-      "place": "",
+      "artist": "Tears for Fears",
+      "description": "A surreal, densely layered collage-like scene with two men standing amid symbolic objects, flowers, birds, geometric instruments, floating hearts, planets, and abstract marks. Behind them rises a large golden sun face, with pale rocky forms and a swirling blue sky filling the background.",
+      "signatureMotif": "large golden sun face above two men",
+      "medium": "staged collage photograph",
+      "people": "two men standing among elaborate surreal props",
+      "place": "A constructed surreal set with layered props, pale rock-like forms, suspended objects, and a painted sky backdrop rather than a real location.",
       "moderationRisk": "",
       "peopleBox": [
         0.31,
-        0.5,
+        0.56,
         0.61,
-        0.82
+        0.86
       ],
-      "faceHeight": 0.1,
+      "faceHeight": 0.09,
       "faceBoxes": [
         [
           0.33,
-          0.56,
+          0.58,
           0.43,
-          0.66
+          0.67
         ],
         [
-          0.5,
-          0.57,
+          0.49,
           0.59,
-          0.67
+          0.58,
+          0.68
         ]
       ],
       "peopleCount": 2,
@@ -148,70 +139,18 @@
       "palette": [
         "blue",
         "gold",
+        "cream",
         "white",
-        "orange",
-        "green"
+        "black"
       ]
     },
     {
       "source": 3,
-      "filename": "Cookie-Happened.jpg",
-      "album": "Cookie Happened",
-      "artist": "",
-      "description": "A stark black cover showing a glowing green skeleton reaching up to dunk a ball through a basketball hoop, with the hoop and backboard angled in from the upper left.",
-      "signatureMotif": "green skeleton dunking a basketball",
-      "medium": "graphic illustration",
-      "people": "none",
-      "place": "",
-      "moderationRisk": "",
-      "peopleBox": null,
-      "faceHeight": null,
-      "faceBoxes": [],
-      "peopleCount": null,
-      "minors": false,
-      "strength": 5,
-      "palette": [
-        "black",
-        "neon green",
-        "white"
-      ]
-    },
-    {
-      "source": 4,
-      "filename": "Listen-Without-Prejudice-Vol-1.jpg",
-      "album": "Listen Without Prejudice Vol 1",
-      "artist": "",
-      "description": "A black-and-white photograph of a very crowded beach packed with hundreds of people in swimwear, many waving, shielding their eyes, or looking toward the camera.",
-      "signatureMotif": "dense crowd on a beach",
-      "medium": "photograph",
-      "people": "a very large crowd of beachgoers in swimwear",
-      "place": "A sunlit beach densely filled with people, with sand almost completely obscured by the crowd.",
-      "moderationRisk": "",
-      "peopleBox": [
-        0,
-        0,
-        1,
-        1
-      ],
-      "faceHeight": 0.04,
-      "faceBoxes": [],
-      "peopleCount": 200,
-      "minors": true,
-      "strength": 5,
-      "palette": [
-        "black",
-        "white",
-        "grey",
-        "beige"
-      ]
-    },
-    {
-      "source": 5,
       "filename": "Cure-for-Sanity.jpg",
       "album": "Cure for Sanity",
-      "artist": "",
-      "description": "A graphic illustration of a robotic or helmeted head made of circuit-like patterns centered on a purple background with red dots and pale concentric rings.",
-      "signatureMotif": "circuit-pattern robot head",
+      "artist": "Pop Will Eat Itself",
+      "description": "A graphic illustration of a robotic or mechanical skull-like head centered on a purple background patterned with red dots and pale concentric rings. The head has antenna-like rods on both sides and dense circuit-like detailing, with large blocky lettering below and a black band across the top.",
+      "signatureMotif": "mechanical skull-like head",
       "medium": "graphic illustration",
       "people": "none",
       "place": "",
@@ -224,45 +163,68 @@
       "strength": 4,
       "palette": [
         "purple",
+        "red",
         "black",
         "grey",
-        "red",
         "white"
       ]
     },
     {
-      "source": 6,
+      "source": 4,
+      "filename": "Cookie-Happened.jpg",
+      "album": "Cookie Happened",
+      "artist": "Eels",
+      "description": "A stark black cover showing a neon green skeleton reaching up toward a basketball hoop and net, as if dunking or hanging from the rim. The figure and hoop glow against the dark empty background with a few faint specks.",
+      "signatureMotif": "glowing green skeleton at a basketball hoop",
+      "medium": "graphic illustration",
+      "people": "none",
+      "place": "",
+      "moderationRisk": "",
+      "peopleBox": null,
+      "faceHeight": null,
+      "faceBoxes": [],
+      "peopleCount": null,
+      "minors": false,
+      "strength": 4,
+      "palette": [
+        "black",
+        "neon green",
+        "white"
+      ]
+    },
+    {
+      "source": 5,
       "filename": "Welcome-to-Wherever-You-Are.jpg",
       "album": "Welcome to Wherever You Are",
-      "artist": "",
-      "description": "A studio photograph of three boys in matching dark uniforms with red trim and peaked caps, standing shoulder to shoulder against a pale backdrop and smiling at the camera.",
-      "signatureMotif": "three boys in matching uniforms",
+      "artist": "INXS",
+      "description": "A studio photograph of three boys in matching formal uniforms with caps, jackets, ties, and belts, standing shoulder to shoulder against a plain light backdrop. One smiles broadly, the middle boy leans forward with a playful expression, and the third stands upright facing the camera.",
+      "signatureMotif": "three uniformed boys posing in studio",
       "medium": "photograph",
-      "people": "three boys in matching uniform outfits and caps",
-      "place": "A plain studio-like setting with a light backdrop and strong frontal lighting casting soft shadows.",
+      "people": "three boys in matching dress uniforms posing together",
+      "place": "A plain studio-like setting with a smooth light backdrop and strong frontal lighting casting soft shadows.",
       "moderationRisk": "",
       "peopleBox": [
-        0.04,
-        0.06,
+        0.03,
+        0.08,
         0.95,
-        0.78
+        0.92
       ],
       "faceHeight": 0.14,
       "faceBoxes": [
         [
-          0.05,
+          0.06,
           0.12,
-          0.2,
+          0.22,
           0.26
         ],
         [
-          0.36,
-          0.16,
-          0.54,
-          0.3
+          0.37,
+          0.18,
+          0.56,
+          0.31
         ],
         [
-          0.76,
+          0.74,
           0.13,
           0.9,
           0.27
@@ -280,12 +242,40 @@
       ]
     },
     {
+      "source": 6,
+      "filename": "Listen-Without-Prejudice-Vol-1.jpg",
+      "album": "Listen Without Prejudice Vol 1",
+      "artist": "George Michael",
+      "description": "A black-and-white photograph of a very crowded beach packed with hundreds of people in swimwear, many waving, shielding their eyes, or looking toward the camera. The frame is filled edge to edge with bodies, leaving almost no visible sand or open space.",
+      "signatureMotif": "dense crowd of beachgoers",
+      "medium": "photograph",
+      "people": "a very large crowd of beachgoers in swimwear facing the camera",
+      "place": "A crowded beach scene compressed into a tight frame, with only a small amount of sand visible beneath a mass of people in bright sunlight.",
+      "moderationRisk": "",
+      "peopleBox": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "faceHeight": 0.03,
+      "faceBoxes": [],
+      "peopleCount": 200,
+      "minors": true,
+      "strength": 4,
+      "palette": [
+        "black",
+        "white",
+        "grey"
+      ]
+    },
+    {
       "source": 7,
       "filename": "Spartacus.jpg",
       "album": "Spartacus",
-      "artist": "",
-      "description": "A bold graphic cover with large slanted lettering across a red, white, and green background, plus a yellow oval badge at top left and a jagged yellow starburst at lower right.",
-      "signatureMotif": "yellow starburst badge",
+      "artist": "The Farm",
+      "description": "A bold graphic design with a red background, a large green circular shape cut by a sweeping white band, a small white starburst near the top, and two yellow sticker-like bursts. The composition is dominated by oversized slanted lettering and simple flat colour blocks.",
+      "signatureMotif": "large green circle crossed by a white curved band",
       "medium": "graphic design",
       "people": "none",
       "place": "",
@@ -306,16 +296,16 @@
     }
   ],
   "hint": null,
-  "composeBackend": "gpt-image-2-6",
-  "model": "openai/gpt-image-2.6/sunburst/edit",
-  "prompt": "A real interior rehearsal room photographed from a low eye-level angle in a tight two-figure portrait, based on the room from reference image 1: striped wooden floorboards, plain walls, a tall window on the left with bright midday daylight, framed artworks leaning casually against the wall, and an electric guitar resting naturally in the room. The primary subject is the two men from reference image 2, standing together in the near ground at three-quarter length, front-facing, posed and recognisable, properly lit by the room's window light and a few warm practical lamps, with their expressions and styling preserved. Above and behind them, mount a large handcrafted golden sun-face as a real wall object, dominant but integrated into the room. Add source-specific details as smaller finds: a purple and grey circular amp grille or wall panel with pale concentric rings and subtle circuit patterning from reference image 5; a basketball hoop and backboard entering from the upper left with a neon-green net recalling reference image 3; a small jagged yellow starburst sticker or painted mark on a road case near the floor from reference image 7. No other people anywhere. Photographic realism, crisp editorial music photography, clean surfaces, no text. Compose it as a cohesive single moment, not symmetrical, with the figures stacked against the room and the sun-face above them, faces sharp and clear. Midday window light from the left balanced by warm practical room lights, bright enough to read at small size. Palette of warm browns, reds, oranges, blue accents, gold, purple, and a small hit of neon green; intimate, surreal, lived-in mood. Reference map for people (the album images are attached in this numbered order): reference image 2 shows two men standing among surreal props and symbolic objects, and reference images 8, 9 are enlarged close-ups of those same people, one face each from left to right - take each face from its own close-up. Copy each of these faces directly from that numbered reference image - same face, bone structure, hair, expression, and styling - rather than drawing a new person from the description. Nobody from reference images 1, 4, 6 appears in the picture: use those images only for colour, setting, and objects, and add no figures, faces, or silhouettes from them. Hard constraints (override any conflicting source material): Create a single cohesive 16:9 image, not a grid, contact sheet, row of covers, or collage of separate panels. Do not reproduce the album sleeves as framed thumbnails, posters, record covers, or pictures on a screen, monitor, or television. A sleeve's abstract graphics, shapes, patterns, and colours may be painted onto the walls, doors, floor, or objects of the place as part of its decoration, without any lettering. Show no sleeve's faces, heads, or figures as a picture, mural, display, sign, relief, or silhouette anywhere; transform the sleeves' non-text visual motifs into one original composition. Include no readable text or lettering of any kind: no words, letters, numbers, code, glyphs, captions, titles, logos, watermarks, labels, or signage. Feature only adults and avoid gore, wounds, body horror, medical or anatomical imagery, blank or milky eyes, nudity, sexual content, weapons, and hate symbols; reinterpret any sensitive source motif abstractly. When a source includes a person, closely match their visible appearance and likeness to the reference image, preserving recognisable facial features, hair, skin tone, clothing, and styling, and their apparent age: every person is shown as the adult they are on the sleeve, never younger, smoothed, or more boyish or girlish. Keep each reference person in the pose, expression, and gaze the sleeve shows, and keep every identifiable face sharp, lit, unobscured, and in focus: no motion blur, long-exposure smearing, steam, fog, shadow, crowding, or shallow depth of field over a reference person's face. Expose the image cleanly whatever the light: every person's face well lit and readable, shadows that hold detail, and clear colour, with no murky underexposure, crushed blacks, heavy film grain, digital noise, or dust-and-scratches texture. Add no incidental plants: no flowers, potted plants, planters, climbing vines, ivy, hanging foliage, hedges, lawns, flower beds, or greenery framing the edges or carpeting the floor, unless the description above explicitly asks for that plant as part of a source motif or the year treatment. Dress the scene with the materials of the place itself - stone, metal, concrete, wood, fabric, glass, water, equipment - rather than vegetation. Everyone in the picture is photographed in the same place, at the same moment, under the same light as the rest of the scene, in full colour and with the same lens and grain: do not carry over a sleeve's own backdrop, studio lighting, backlit flare, monochrome, colour cast, or print texture onto the person. Each person stands inside the scene at the scale of the space around them, never as an oversized cropped head or bust looming at the edge of the frame over a distant scene, and never washed in red, blue, or other coloured light. Depict each identifiable reference person only once in the entire composition; do not repeat or clone them as another figure, reflection, mirror portrait, poster, billboard, screen, photograph, painting, silhouette, or background face. The only exception is repetition visibly intrinsic to one source cover: keep that repetition within that single source motif and do not echo the person elsewhere. The only people anywhere in the image are the reference people named in the reference map, and of those only the ones whose faces are clearly visible in their reference. Add no one else: no extra band members, musicians, staff, bystanders, passers-by, crowd, audience, background or out-of-focus figures, and no hands, arms, legs, or shadows of unseen people. Never complete a person who is hidden, cropped, turned away, blurred, or only partly visible in a reference with an invented face or body - leave that person out entirely. Photograph the reference people from roughly eye level, at three-quarter length or closer, in the near or middle ground, so each of their faces is large, sharp, and clearly recognisable in the final frame: never from directly above, and never as small distant figures.",
+  "composeBackend": "nano-banana-3",
+  "model": "google/nano-banana-3/edit",
+  "prompt": "A purpose-built studio set photographed in a clean realistic editorial style, seen from a slightly low camera position close enough for a near-full-figure portrait; a striped wooden floor runs toward pale rock-like set forms and a painted blue-sky backdrop, with a large sculpted golden sun face rising high behind the subject. The primary subject is the man from reference image 1, seated cross-legged on the floor holding his electric guitar across his lap, with the same long hair, pose, front-facing calm expression, and styling as in his sleeve, properly lit and sharply focused. Build the location from reference image 2 as the main environment: pale constructed rock shapes, suspended-set surrealism kept physically plausible, and the dominant golden sun face overhead; add a basketball hoop mounted high on the set wall with a subtle neon-green skeletal line motif beneath it as a painted detail from reference image 4; paint a large green circle crossed by a white curved band onto one flat set surface from reference image 7; bring in reference image 3 only as purple and red accent markings and undertones in the set decoration, with no skull object. Daylight location photography in a studio set, crisp and realistic, with tangible surfaces and no collage look. Use hard overhead skylight with soft white bounce filling the face and guitar, creating clear shadows on the striped floor and making every colour read cleanly. Compose asymmetrically with the seated figure low and slightly off-centre, the sun face looming above, and open painted sky occupying part of the frame. Palette of gold, cream, blue, brown, red, and restrained purple accents; mood surreal, warm, and composed. Reference map for people (the album images are attached in this numbered order): reference image 1 shows one man seated cross-legged holding a guitar, and reference image 8 is an enlarged close-up of those same people - take their faces from reference image 8. Copy each of these faces directly from that numbered reference image - same face, bone structure, hair, expression, and styling - rather than drawing a new person from the description. Nobody from reference images 2, 5, 6 appears in the picture: use those images only for colour, setting, and objects, and add no figures, faces, or silhouettes from them. Hard constraints (override any conflicting source material): Create a single cohesive 16:9 image, not a grid, contact sheet, row of covers, or collage of separate panels. Do not reproduce the album sleeves as framed thumbnails, posters, record covers, or pictures on a screen, monitor, or television. A sleeve's abstract graphics, shapes, patterns, and colours may be painted onto the walls, doors, floor, or objects of the place as part of its decoration, without any lettering. Show no sleeve's faces, heads, or figures as a picture, mural, display, sign, relief, or silhouette anywhere; transform the sleeves' non-text visual motifs into one original composition. Include no readable text or lettering of any kind: no words, letters, numbers, code, glyphs, captions, titles, logos, watermarks, labels, or signage. Feature only adults and avoid gore, wounds, body horror, medical or anatomical imagery, blank or milky eyes, nudity, sexual content, weapons, and hate symbols; reinterpret any sensitive source motif abstractly. When a source includes a person, closely match their visible appearance and likeness to the reference image, preserving recognisable facial features, hair, skin tone, clothing, and styling, and their apparent age: every person is shown as the adult they are on the sleeve, never younger, smoothed, or more boyish or girlish. Keep each reference person in the pose, expression, and gaze the sleeve shows, and keep every identifiable face sharp, lit, unobscured, and in focus: no motion blur, long-exposure smearing, steam, fog, shadow, crowding, or shallow depth of field over a reference person's face. Expose the image cleanly whatever the light: every person's face well lit and readable, shadows that hold detail, and clear colour, with no murky underexposure, crushed blacks, heavy film grain, digital noise, or dust-and-scratches texture. Add no incidental plants: no flowers, potted plants, planters, climbing vines, ivy, hanging foliage, hedges, lawns, flower beds, or greenery framing the edges or carpeting the floor, unless the description above explicitly asks for that plant as part of a source motif or the year treatment. Dress the scene with the materials of the place itself - stone, metal, concrete, wood, fabric, glass, water, equipment - rather than vegetation. Everyone in the picture is photographed in the same place, at the same moment, under the same light as the rest of the scene, in full colour and with the same lens and grain: do not carry over a sleeve's own backdrop, studio lighting, backlit flare, monochrome, colour cast, or print texture onto the person. Each person stands inside the scene at the scale of the space around them, never as an oversized cropped head or bust looming at the edge of the frame over a distant scene, and never washed in red, blue, or other coloured light. Depict each identifiable reference person only once in the entire composition; do not repeat or clone them as another figure, reflection, mirror portrait, poster, billboard, screen, photograph, painting, silhouette, or background face. The only exception is repetition visibly intrinsic to one source cover: keep that repetition within that single source motif and do not echo the person elsewhere. The only people anywhere in the image are the reference people named in the reference map, and of those only the ones whose faces are clearly visible in their reference. Add no one else: no extra band members, musicians, staff, bystanders, passers-by, crowd, audience, background or out-of-focus figures, and no hands, arms, legs, or shadows of unseen people. Never complete a person who is hidden, cropped, turned away, blurred, or only partly visible in a reference with an invented face or body - leave that person out entirely. Photograph the reference people from roughly eye level, at three-quarter length or closer, in the near or middle ground, so each of their faces is large, sharp, and clearly recognisable in the final frame: never from directly above, and never as small distant figures.",
   "inputs": [
     "Clowns-and-Jugglers-The-Songs-of-Syd-Barrett.jpg",
     "The-Seeds-of-Love.jpg",
-    "Cookie-Happened.jpg",
-    "Listen-Without-Prejudice-Vol-1.jpg",
     "Cure-for-Sanity.jpg",
+    "Cookie-Happened.jpg",
     "Welcome-to-Wherever-You-Are.jpg",
+    "Listen-Without-Prejudice-Vol-1.jpg",
     "Spartacus.jpg"
   ]
 }
