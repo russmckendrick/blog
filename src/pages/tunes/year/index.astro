@@ -1,46 +1,28 @@
 ---
 import { getCollection } from 'astro:content'
+import { getYearInMusicCover } from '../../../utils/year-in-music'
+import { getCFImageUrl, generateCFSrcSet } from '../../../utils/cloudflare-images'
+import { CF_IMAGE_PRESETS } from '../../../consts'
 import BaseLayout from '../../../layouts/BaseLayout.astro'
 import TunesTabs from '../../../components/tunes/TunesTabs.astro'
 import { Schema } from 'astro-seo-schema'
 import { createCollectionPageSchema, createBreadcrumbSchema } from '../../../utils/schema'
-import { getCFImageUrl, generateCFSrcSet } from '../../../utils/cloudflare-images'
-import { CF_IMAGE_PRESETS } from '../../../consts'
-import { getYearInMusicCover } from '../../../utils/year-in-music'
 
 const tunes = (await getCollection('tunes'))
   .filter((tune) => import.meta.env.DEV || !tune.data.draft)
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
 
-type Cover = Parameters<typeof getCFImageUrl>[0]
-
-// Per year: the weekly post count, the Year in Music artwork when that year
-// has one (from the post, or a cover generated ahead of it with --cover-only),
-// and the three newest weekly covers as the fallback mosaic.
-const byYear = new Map<number, { weeks: number; wrapped?: Cover; hasReview?: boolean; covers: Cover[] }>()
+const byYear = new Map<number, { weeks: number, hasReview: boolean }>()
 for (const tune of tunes) {
   const year = tune.data.pubDate.getFullYear()
-  if (!byYear.has(year)) byYear.set(year, { weeks: 0, covers: [] })
-  const stats = byYear.get(year)!
-  if (tune.id === `${year}-year-in-music`) {
-    stats.wrapped = tune.data.heroImage
-    stats.hasReview = true
-    continue
-  }
-  stats.weeks += 1
-  if (tune.data.heroImage && stats.covers.length < 3) stats.covers.push(tune.data.heroImage)
+  const stats = byYear.get(year) ?? { weeks: 0, hasReview: false }
+  if (tune.id === `${year}-year-in-music`) stats.hasReview = true
+  else stats.weeks++
+  byYear.set(year, stats)
 }
-
-for (const [year, stats] of byYear) {
-  stats.wrapped ??= getYearInMusicCover(year)
-}
-
 const years = [...byYear.entries()].sort(([a], [b]) => b - a)
-const currentYear = new Date().getFullYear()
-const preset = CF_IMAGE_PRESETS.thumbnail
-const artWidths = [400, 640, 800, 1200]
-const artSizes = '(min-width: 1320px) 400px, (min-width: 1024px) calc((100vw - 128px) / 3), (min-width: 640px) calc((100vw - 68px) / 2), calc(100vw - 32px)'
 
+const preset = CF_IMAGE_PRESETS.thumbnail
 const siteUrl = Astro.site?.toString() || 'https://www.russ.cloud/'
 const pageUrl = new URL(Astro.url.pathname, Astro.site).toString()
 
@@ -68,90 +50,72 @@ const breadcrumbSchema = createBreadcrumbSchema(
 )
 ---
 
-<BaseLayout title={title} description={description}>
+<BaseLayout indexPage title={title} description={description}>
   <Schema slot="head" item={collectionSchema} />
   <Schema slot="head" item={breadcrumbSchema} />
 
-  <section class="page-frame pb-16">
-    <header class="page-head !border-b-0 !pb-2" data-entrance>
-      <h1>{title}</h1>
-      <p class="page-lede">
-        {years.length} year{years.length !== 1 ? 's' : ''} of weekly music journals, each finished year rounded off with a Year in Music.
-      </p>
+  <section class="page-frame">
+    <header class="index-head">
+      <h1>Tunes</h1>
+      <TunesTabs active="years" />
     </header>
-
-    <TunesTabs active="years" />
-
-    <ul class="tunes-year-grid" role="list">
-      {years.map(([year, stats], index) => (
-        <li>
-          <a href={`/tunes/year/${year}/`} class="year-card">
-            {stats.wrapped ? (
-              <span class="year-art" aria-hidden="true">
+    <ul class="post-grid" role="list">
+      {years.map(([year, stats], index) => {
+        const image = getYearInMusicCover(year) ?? tunes.find(tune => tune.data.pubDate.getFullYear() === year)?.data.heroImage
+        return (
+          <li>
+            <a href={`/tunes/year/${year}/`} class="year-link">
+              {image && (
                 <img
-                  src={getCFImageUrl(stats.wrapped, { width: 800, quality: preset.quality, format: preset.format, fit: preset.fit })}
-                  srcset={generateCFSrcSet(stats.wrapped, artWidths, preset.quality, preset.format)}
-                  sizes={artSizes}
+                  src={getCFImageUrl(image, { width: 640, quality: preset.quality, format: preset.format })}
+                  srcset={generateCFSrcSet(image, preset.widths, preset.quality, preset.format)}
+                  sizes="(min-width: 1320px) 392px, (min-width: 1024px) calc((100vw - 144px) / 3), (min-width: 640px) calc((100vw - 80px) / 2), calc(100vw - 32px)"
                   alt=""
-                  width="800"
-                  height="450"
-                  loading={index < 3 ? 'eager' : 'lazy'}
-                  decoding="async"
+                  width="640"
+                  height="360"
+                  loading={index < 2 ? 'eager' : 'lazy'}
                 />
-              </span>
-            ) : (
-              <span class="year-mosaic" aria-hidden="true">
-                {[0, 1, 2].map((slot) => (
-                  stats.covers[slot] ? (
-                    <img
-                      src={getCFImageUrl(stats.covers[slot], { width: slot === 0 ? 640 : 320, quality: preset.quality, format: preset.format, fit: preset.fit })}
-                      alt=""
-                      width="160"
-                      height="120"
-                      loading={index < 3 ? 'eager' : 'lazy'}
-                      decoding="async"
-                    />
-                  ) : (
-                    <span class="year-mosaic-blank"></span>
-                  )
-                ))}
-              </span>
-            )}
-            <span class="year-card-body">
-              <span class="year-card-year">{year}</span>
+              )}
+              <span>{year}</span>
               <span class="rubric">
-                {[
-                  stats.weeks > 0 && `${stats.weeks} ${stats.weeks === 1 ? 'week' : 'weeks'}${year === currentYear && !stats.hasReview ? ' so far' : ''}`,
-                  stats.hasReview && 'Year in Music'
-                ].filter(Boolean).join(' · ')}
+                {stats.weeks > 0 && `${stats.weeks} ${stats.weeks === 1 ? 'week' : 'weeks'}`}
+                {stats.weeks > 0 && stats.hasReview && ' · '}
+                {stats.hasReview && 'Year in Music'}
               </span>
-            </span>
-          </a>
-        </li>
-      ))}
+            </a>
+          </li>
+        )
+      })}
     </ul>
   </section>
 </BaseLayout>
 
 <style>
-  .tunes-year-grid {
+  .year-link {
     display: grid;
-    gap: 1.25rem;
-    margin: 2.5rem 0 0;
-    padding: 0;
-    list-style: none;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 1.625rem;
+    font-weight: 750;
+    color: var(--ink);
+    text-decoration: none;
   }
 
-  @media (min-width: 640px) {
-    .tunes-year-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
+  .year-link:hover {
+    color: var(--accent);
   }
 
-  @media (min-width: 1024px) {
-    .tunes-year-grid {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 1.5rem;
-    }
+  .year-link img {
+    grid-column: 1 / -1;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    border-radius: 16px;
+    object-fit: cover;
+  }
+
+  .rubric {
+    text-align: right;
   }
 </style>

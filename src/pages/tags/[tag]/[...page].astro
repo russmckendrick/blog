@@ -1,95 +1,74 @@
 ---
-import { getCollection } from 'astro:content';
-import { htmlToText, metaDescription, stripEmoji } from '../../../utils/seo';
-import type { CollectionEntry } from 'astro:content';
-import type { GetStaticPaths } from 'astro';
-import BaseLayout from '../../../layouts/BaseLayout.astro';
-import PostCard from '../../../components/blog/PostCard.astro';
-import Pagination from '../../../components/layout/Pagination.astro';
-import BackLink from '../../../components/navigation/BackLink.astro';
-import { Schema } from 'astro-seo-schema';
-import { getTagMetadata, getTagUrl, getTagName, getTagColorClasses, normalizeTagSlug } from '../../../utils/tags';
-import { TAG_AVATAR_MAP } from '../../../consts';
-import { createCollectionPageSchema, createBreadcrumbSchema } from '../../../utils/schema';
-import { createUrlFriendlySlug } from '../../../utils/url';
-import { getAvatarImageUrl } from '../../../utils/avatars';
+import { getCollection } from 'astro:content'
+import { htmlToText, metaDescription, stripEmoji } from '../../../utils/seo'
+import type { CollectionEntry } from 'astro:content'
+import type { GetStaticPaths } from 'astro'
+import BaseLayout from '../../../layouts/BaseLayout.astro'
+import PostCard from '../../../components/blog/PostCard.astro'
+import BackLink from '../../../components/navigation/BackLink.astro'
+import Pagination from '../../../components/layout/Pagination.astro'
+import { Schema } from 'astro-seo-schema'
+import { getTagMetadata, getTagUrl, getTagName, normalizeTagSlug } from '../../../utils/tags'
+import { createCollectionPageSchema, createBreadcrumbSchema } from '../../../utils/schema'
+import { createUrlFriendlySlug } from '../../../utils/url'
 
 export const getStaticPaths = (async ({ paginate }) => {
   const posts = (await getCollection('blog'))
     .filter(post => import.meta.env.DEV || !post.data.draft)
-    .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+    .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
 
   // Get all unique tags (normalized to lowercase with hyphens)
-  const allTags = new Set<string>();
+  const allTags = new Set<string>()
   posts.forEach(post => {
-    const tags = post.data.tags || [];
-    tags.forEach(tag => allTags.add(normalizeTagSlug(tag)));
-  });
+    const tags = post.data.tags || []
+    tags.forEach(tag => allTags.add(normalizeTagSlug(tag)))
+  })
 
   // Generate paginated routes for each tag
-  const paths = [];
+  const paths = []
   for (const tag of allTags) {
     const tagPosts = posts.filter(post =>
       (post.data.tags || []).map(t => normalizeTagSlug(t)).includes(tag)
-    );
+    )
 
     const paginatedPaths = paginate(tagPosts, {
       params: { tag },
       pageSize: 9
-    });
+    })
 
-    paths.push(...paginatedPaths);
+    paths.push(...paginatedPaths)
   }
 
-  return paths;
-}) satisfies GetStaticPaths;
+  return paths
+}) satisfies GetStaticPaths
 
-const { page } = Astro.props;
-const { tag } = Astro.params;
+const { page } = Astro.props
+const { tag } = Astro.params
 
-const metadata = getTagMetadata(tag);
+const metadata = getTagMetadata(tag)
 
-// Count total posts with this tag across all pages
-const allPosts = (await getCollection('blog')).filter(post => import.meta.env.DEV || !post.data.draft);
-const totalTagPosts = allPosts.filter(post =>
-  (post.data.tags || []).map(t => normalizeTagSlug(t)).includes(tag)
-).length;
+const totalTagPosts = page.total
 
-// Co-occurring tags: count how often other tags appear on posts that also carry this tag.
-const coOccurrenceCounts = new Map<string, number>();
-for (const post of allPosts) {
-  const normalized = (post.data.tags || []).map(t => normalizeTagSlug(t));
-  if (!normalized.includes(tag)) continue;
-  for (const other of normalized) {
-    if (other === tag) continue;
-    coOccurrenceCounts.set(other, (coOccurrenceCounts.get(other) || 0) + 1);
-  }
-}
-const relatedTags = Array.from(coOccurrenceCounts.entries())
-  .sort((a, b) => b[1] - a[1])
-  .slice(0, 8)
-  .map(([slug, count]) => ({ slug, count, metadata: getTagMetadata(slug) }));
-
-const siteUrl = Astro.site?.toString() || 'https://www.russ.cloud/';
-const pageUrl = new URL(Astro.url.pathname, Astro.site).toString();
+const siteUrl = Astro.site?.toString() || 'https://www.russ.cloud/'
+const pageUrl = new URL(Astro.url.pathname, Astro.site).toString()
 
 const collectionSchema = createCollectionPageSchema({
   name: `${metadata.title} - posts`,
   description: htmlToText(metadata.description),
   url: pageUrl,
   items: page.data.map((post: CollectionEntry<'blog'>) => {
-    const date = post.data.pubDate;
-    const year = date.getFullYear().toString();
-    const month = String(date.getMonth() + 1).padStart(2, '0');
-    const day = String(date.getDate()).padStart(2, '0');
-    const slug = createUrlFriendlySlug(post.data.title);
+    const date = post.data.pubDate
+    const year = date.getFullYear().toString()
+    const month = String(date.getMonth() + 1).padStart(2, '0')
+    const day = String(date.getDate()).padStart(2, '0')
+    const slug = createUrlFriendlySlug(post.data.title)
     return {
       name: post.data.title,
       url: new URL(`/${year}/${month}/${day}/${slug}/`, siteUrl).toString()
-    };
+    }
   }),
   numberOfItems: totalTagPosts
-});
+})
 
 const breadcrumbSchema = createBreadcrumbSchema(
   [
@@ -98,29 +77,24 @@ const breadcrumbSchema = createBreadcrumbSchema(
     { name: metadata.title, url: getTagUrl(tag) }
   ],
   siteUrl
-);
+)
 
-const tagOgImage = `/tags/${tag}-og.png`;
+const tagOgImage = `/tags/${tag}-og.png`
 
 // Head metadata: plain-text title (no emoji) and a description built from the
 // tag's intro where it has one, so hub results don't all read "All my posts
 // about X".
-const plainName = stripEmoji(metadata.title);
-const pageSuffix = page.currentPage > 1 ? `, page ${page.currentPage}` : '';
-const headTitle = `${plainName} posts${pageSuffix}`;
+const plainName = stripEmoji(metadata.title)
+const pageSuffix = page.currentPage > 1 ? `, page ${page.currentPage}` : ''
+const headTitle = `${plainName} posts${pageSuffix}`
 const headDescription = metaDescription(
   metadata.intro ??
     `${totalTagPosts} ${totalTagPosts === 1 ? 'post' : 'posts'} about ${plainName} on Russ.Cloud, newest first. ${htmlToText(metadata.description)}.`
-);
+)
 
-// Get avatar for this tag — rendered at 80px on sm and up
-const avatarSrc = TAG_AVATAR_MAP[tag]
-  ? getAvatarImageUrl(`/images/avatars/${TAG_AVATAR_MAP[tag]}`, 80)
-  : null;
-const avatarFallback = '/images/avatar-192x192.png';
 ---
 
-<BaseLayout
+<BaseLayout indexPage
   title={headTitle}
   description={headDescription}
   image={tagOgImage}
@@ -128,59 +102,13 @@ const avatarFallback = '/images/avatar-192x192.png';
   <Schema slot="head" item={collectionSchema} />
   <Schema slot="head" item={breadcrumbSchema} />
   <section class="page-frame">
-    <header class="page-head" data-entrance>
-      <p class="mb-5">
-        <BackLink fallbackHref="/tags/" fallbackLabel="All tags" />
-      </p>
-
-      <div class="flex items-center gap-5 sm:gap-6">
-        {avatarSrc && (
-          <img
-            src={avatarSrc}
-            alt={getTagName(tag)}
-            class="flex-none w-16 h-16 sm:w-20 sm:h-20 rounded-full border object-cover"
-            style="border-color: var(--color-outline-variant);"
-            onerror={`this.onerror=null; this.src='${avatarFallback}';`}
-          />
-        )}
-
-        <div class="min-w-0">
-          <h1>{getTagName(tag)}</h1>
-          <p class="page-lede" set:html={metadata.description} />
-          <p class="rubric mt-2">
-            {totalTagPosts} post{totalTagPosts !== 1 ? 's' : ''}
-          </p>
-        </div>
-      </div>
-
-      {metadata.intro && (
-        <p class="mt-6 text-lg text-on-surface-variant leading-normal">
-          {metadata.intro}
-        </p>
-      )}
-
-      {relatedTags.length > 0 && (
-        <div class="mt-6">
-          <p class="text-[15px] font-semibold" style="letter-spacing: -0.01em;" role="heading" aria-level="2">Often appears with</p>
-          <ul class="mt-3 flex flex-wrap gap-2">
-            {relatedTags.map((related) => (
-              <li>
-                <a href={getTagUrl(related.slug)} class={getTagColorClasses(related.slug)}>
-                  {getTagName(related.slug)}
-                  <span class="opacity-70">{related.count}</span>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
+    <header class="index-head">
+      <h1>{getTagName(tag)}</h1>
+      <BackLink fallbackHref="/tags/" fallbackLabel="All tags" />
     </header>
-
-    <div class="feed">
+    <div class="post-grid">
       {page.data.map((post: CollectionEntry<'blog'>, index: number) => (
-        <div data-reveal>
-          <PostCard post={post} priority={index < 2} headingLevel="2" />
-        </div>
+        <PostCard variant="tile" post={post} priority={index < 2} headingLevel="2" />
       ))}
     </div>
 
@@ -189,7 +117,6 @@ const avatarFallback = '/images/avatar-192x192.png';
         currentPage={page.currentPage}
         totalPages={page.lastPage}
         getHref={(pageNum) => (pageNum === 1 ? `/tags/${tag}/` : `/tags/${tag}/${pageNum}/`)}
-        hideIfSingle={false}
       />
     )}
   </section>

@@ -50,7 +50,7 @@ const wrappedImage = wrappedEntry?.data.heroImage ?? getYearInMusicCover(year)
 const isCurrentYear = year === new Date().getFullYear()
 const FeatureTag = wrappedHref ? 'a' : 'div'
 const heroPreset = CF_IMAGE_PRESETS.hero
-const wrappedSizes = '(min-width: 1320px) 775px, (min-width: 1024px) calc((100vw - 104px) * 0.636), (min-width: 640px) calc(100vw - 72px), calc(100vw - 56px)'
+const wrappedSizes = '(min-width: 1320px) 737px, (min-width: 1024px) calc((100vw - 160px) * 0.636), (min-width: 640px) calc(100vw - 72px), calc(100vw - 56px)'
 
 const siteUrl = Astro.site?.toString() || 'https://www.russ.cloud/'
 const pageUrl = new URL(Astro.url.pathname, Astro.site).toString()
@@ -90,7 +90,7 @@ const breadcrumbSchema = createBreadcrumbSchema(
 )
 ---
 
-<BaseLayout title={title} description={description} image={`/tunes/year/${year}-og.png`}>
+<BaseLayout indexPage title={title} description={description} image={`/tunes/year/${year}-og.png`}>
   {wrappedImage && (
     <link
       slot="head"
@@ -105,17 +105,11 @@ const breadcrumbSchema = createBreadcrumbSchema(
   <Schema slot="head" item={collectionSchema} />
   <Schema slot="head" item={breadcrumbSchema} />
 
-  <section class="page-frame pb-16">
-    <header class="page-head !border-b-0 !pb-2" data-entrance>
+  <section class="page-frame">
+    <header class="index-head">
       <h1>Tunes from {year}</h1>
-      <p class="page-lede">
-        {weeklyTunes.length > 0
-          ? <>{weeklyTunes.length} weekly post{weeklyTunes.length !== 1 ? 's' : ''}{wrappedEntry ? ', rounded off with a Year in Music review' : ''}.</>
-          : 'A look back at the year in music, from before the weekly posts began.'}
-      </p>
+      <TunesTabs active="years" />
     </header>
-
-    <TunesTabs active="years" />
 
     {(wrappedEntry || wrappedImage) && (
       <FeatureTag href={wrappedHref ?? undefined} class:list={['wrapped-feature', { 'wrapped-feature--static': !wrappedHref }]} data-entrance>
@@ -161,10 +155,10 @@ const breadcrumbSchema = createBreadcrumbSchema(
         <p id="weekly-posts" class="home-section-title wrapped-weeks-title" role="heading" aria-level="2">
           Weekly posts from {year}
         </p>
-        <div class="feed">
+        <div class="post-grid mt-6">
           {weeklyTunes.map((tune: CollectionEntry<'tunes'>) => (
             <div data-reveal>
-              <PostCard post={tune} headingLevel="3" />
+              <PostCard variant="tile" post={tune} headingLevel="3" />
             </div>
           ))}
         </div>

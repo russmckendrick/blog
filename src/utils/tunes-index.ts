@@ -53,6 +53,12 @@ export function getAlbumsByArtist(artistSlug: string): TuneIndexAlbum[] {
   return tunesIndex.albums.filter((album) => album.artistSlug === artistSlug)
 }
 
+export function getAlbumCoversForPost(url: string) {
+  return tunesIndex.albums.filter((album): album is TuneIndexAlbum & { image: string } =>
+    Boolean(album.image) && album.posts.some(post => post.url === url)
+  )
+}
+
 export function getArtistTuneUrl(slug: string): string {
   return `/tunes/artist/${slug}/`
 }

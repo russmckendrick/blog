@@ -1,5 +1,6 @@
 ---
 import { getCollection } from 'astro:content'
+import IndexDirectory from '../../components/layout/IndexDirectory.astro'
 import BaseLayout from '../../layouts/BaseLayout.astro'
 import { Schema } from 'astro-seo-schema'
 import { createCollectionPageSchema, createBreadcrumbSchema } from '../../utils/schema'
@@ -43,54 +44,17 @@ const breadcrumbSchema = createBreadcrumbSchema(
 )
 ---
 
-<BaseLayout title={title} description={description}>
+<BaseLayout indexPage title={title} description={description}>
   <Schema slot="head" item={collectionSchema} />
   <Schema slot="head" item={breadcrumbSchema} />
 
-  <section class="page-frame page-frame--text pb-16">
-    <header class="page-head" data-entrance>
-      <h1>Technology glossary</h1>
-      <p class="page-lede">
-        {description}
-      </p>
-    </header>
-
-    {orderedGroups.length > 1 && (
-      <nav aria-label="Jump to letter" class="mt-8 mb-10 pb-4 border-b flex flex-wrap gap-x-4 gap-y-2" style="border-color: var(--color-outline-variant);">
-        {orderedGroups.map(([letter]) => (
-          <a
-            href={`#letter-${letter}`}
-            class="rubric no-underline hover:text-on-surface"
-          >
-            {letter}
-          </a>
-        ))}
-      </nav>
-    )}
-
-    {orderedGroups.map(([letter, list]) => (
-      <section id={`letter-${letter}`} class="mb-12 scroll-mt-24" data-reveal>
-        <h2 class="text-[15px] pb-2 border-b text-on-surface" style="font-weight: 600; letter-spacing: -0.01em; border-color: var(--color-outline-variant);">{letter}</h2>
-        <ul>
-          {list.map((entry) => (
-            <li class="border-b last:border-b-0" style="border-color: var(--color-outline-variant);">
-              <a href={`/glossary/${entry.id}/`} class="group block py-4 no-underline">
-                <h3 class="font-display text-lg text-on-surface transition-colors group-hover:text-[var(--color-secondary)]" style="font-weight: 600; letter-spacing: -0.008em;">
-                  {entry.data.term}
-                  {entry.data.abbreviation && (
-                    <span class="ml-2 text-sm font-normal text-on-surface-variant">
-                      ({entry.data.abbreviation})
-                    </span>
-                  )}
-                </h3>
-                <p class="mt-1 text-sm text-on-surface-variant leading-relaxed">
-                  {entry.data.description}
-                </p>
-              </a>
-            </li>
-          ))}
-        </ul>
-      </section>
-    ))}
-  </section>
+  <IndexDirectory
+    title="Glossary"
+    placeholder="Find a term…"
+    entries={orderedGroups.flatMap(([letter, list]) => list.map(({ id, data }, index) => ({
+      name: data.abbreviation ? `${data.term} (${data.abbreviation})` : data.term,
+      href: `/glossary/${id}/`,
+      id: index === 0 ? `letter-${letter}` : undefined
+    })))}
+  />
 </BaseLayout>

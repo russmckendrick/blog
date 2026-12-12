@@ -205,20 +205,12 @@ export const CF_IMAGE_PRESETS = {
     widths: [256, 320, 400, 600, 800, 1200]
   },
 
-  // Post card thumbnails (horizontal layout; unused since the Workbench tiles)
-  thumbnailHorizontal: {
-    quality: 25,
-    format: 'avif' as const,
-    fit: 'cover' as const,
-    widths: [256, 320, 384, 512]
-  },
-
-  // Square sleeves and portraits for the tunes artist/album directory grids
+  // Square sleeves and portraits in Tunes directories
   tunesDirectory: {
     quality: 30,
     format: 'avif' as const,
     fit: 'cover' as const,
-    widths: [160, 240, 320, 400, 480]
+    widths: [160, 240, 320, 400, 480, 640]
   },
 
   // Gallery/lightbox images (high quality)
@@ -265,10 +257,7 @@ Current call sites:
 |---|---|---|
 | `src/layouts/BlogPost.astro` | 40px | Byline; passes the untransformed path to the `BlogPosting` schema so structured data keeps the full-size asset |
 | `src/layouts/BlogPost.astro` | 72px | Author card closing non-tunes posts (`arms-folded.png`; 56px below `sm`) |
-| `src/components/home/HomeIntro.astro` | 84px | Homepage intro band (`arms-folded.png`; 64px below `sm`) |
-| `src/pages/tags/[tag]/[...page].astro` | 80px | Tag hub header (64px below `sm`) |
-| `src/pages/tags/index.astro` | 48px | One per tag card (tags without a `TAG_AVATAR_MAP` entry show a "#" placeholder instead) |
-| `src/pages/about.astro` | 96px | Intro-band avatar beside the h1 (drawn at 84px, 64px below `sm`; the 96px URL keeps headroom); resolved server-side into `window.__availableAvatars` so the click-to-randomise swap uses transformed URLs too |
+| `src/pages/about.astro` | Up to 360px | The initial portrait and its shuffle options use 720px PNG transformations. The button stores the resolved URLs in `data-avatars`. |
 
 `src/pages/avatars.astro` is deliberately excluded — that gallery exists to expose the raw
 `.svg` and `.png` URLs for copying.
@@ -281,95 +270,40 @@ each `<img>` catches it if not.
 
 #### PostCard.astro (Listing Tiles)
 
-`PostCard` is the one listing tile: a 16:10 cover across a column of the `.feed`
-grid (one column, two from 640px, three from 1024px). It uses the
-**thumbnailPriority** preset when `priority` is set and **thumbnail** otherwise.
-There is no LQIP blur; the image sits on a flat `--paper-well` placeholder.
+Post grids use 16:10 covers and the **thumbnail** preset. For a Tunes entry without a hero, `PostCard` uses the first available album sleeve from `getTuneCovers()`. When a grid opens the page, the first two images use **thumbnailPriority**, eager loading and high fetch priority. Grids use one, two and three columns at the base, 640px and 1024px breakpoints. Compact article recommendations have two columns from 640px.
 
-```astro
----
-import { getCFImageUrl, generateCFSrcSet } from '../../utils/cloudflare-images';
-import { CF_IMAGE_PRESETS } from '../../consts';
+The Books shelf uses uncropped covers with 160–640px candidates at quality 70.
 
-const preset = priority ? CF_IMAGE_PRESETS.thumbnailPriority : CF_IMAGE_PRESETS.thumbnail;
----
+#### About
 
-<img
-  src={getCFImageUrl(heroImage, { width: 640, quality: preset.quality, format: preset.format, fit: preset.fit })}
-  srcset={generateCFSrcSet(heroImage, preset.widths, preset.quality, preset.format)}
-  sizes="(min-width: 1320px) 392px, (min-width: 1024px) calc((100vw - 144px) / 3), (min-width: 640px) calc((100vw - 80px) / 2), calc(100vw - 32px)"
-  alt={alt}
-  width="640"
-  height="400"
-  loading={priority ? 'eager' : 'lazy'}
-  decoding={priority ? 'sync' : 'async'}
-  fetchpriority={priority ? 'high' : 'low'}
-  class="post-tile-image"
-/>
-```
+`HomeProjects.astro` uses the **thumbnail** preset for 16:9 covers from the linked posts. The book and record shelves request 120–480px candidates at quality 70. Albums come from the same Tunes index lookup as the weekly feature.
 
-The listing pages whose tiles open the page (`page/[...page].astro`,
-`tags/[tag]/[...page].astro`, `[year]/index.astro`, `[year]/page/[page].astro`)
-pass `priority={index < 2}`: on a mobile viewport the first **two** tiles sit
-inside or near the initial viewport, and whichever image is largest becomes the
-LCP element. A lazy/low-priority image there fails Lighthouse's "LCP request
-discovery" audit, so both load eagerly with `fetchpriority="high"`. The
-`thumbnailHorizontal` preset is no longer used by any component.
+#### Reading list (ReadingList.astro)
 
-#### Homepage (HomeLead.astro)
+The Reading list and its topic pages use `src/utils/reading-preview.ts` to look up each bookmark URL in `src/data/reading-image-cache.json`. Cloudflare serves the cached JPEGs from `public/assets/reading-previews/` using the `linkPreview` preset. The first three cards load their previews eagerly, and the rest load lazily. A missing or failed preview shows the publisher domain and an amber bookmark in the same space.
 
-The homepage's LCP element is the lead cover in `HomeLead.astro`:
+See [Reading List Image Refresh](./build-deployment.md#reading-list-image-refresh) for the local cache workflow.
+
+#### Writing and Tunes (HomeLead.astro)
+
+Both indexes prioritise the lead cover in `HomeLead.astro`:
 `loading="eager"`, `fetchpriority="high"`, `decoding="sync"`, using the **hero**
-preset across the 1320px frame. `leadImageAttrs()` in `src/utils/home-lead.ts`
+preset. From 768px the cover shares the frame with the headline and reaches about 665px wide. `leadImageAttrs()` in `src/utils/home-lead.ts`
 returns its `src`, `srcset` and `sizes`, and `index.astro` builds its
 `<link rel="preload">` from the same call, so the preload and the `<img>` always
 agree and the browser never fetches twice. The six `PostCard` tiles below it are
 not given `priority` and load lazily.
 
-#### Tunes index lead (tunes/index.astro)
+#### TunesDirectory.astro (Artists and albums)
 
-The lead week's image spans the frame (16:10, 21:9 from 640px) on the **hero**
-preset, loads eagerly with `fetchpriority="high"`, and keeps an LQIP blur-up
-(`getLQIPUrl`) behind it. That makes it the only listing image that still uses LQIP.
-
-#### TunesDirectory.astro (Artist/Album Browse Grids)
-
-Directory tiles are square crops (`gravity: 'auto'`) sized for a 2-6 column grid, roughly 150-200 CSS pixels a tile (`sizes` steps from `45vw` on phones to `190px` at 1280px). The "Most featured" row's first three load eagerly; everything else is lazy.
-
-```astro
----
-import { getCFImageUrl, CF_IMAGE_PRESETS } from '../../utils/cloudflare-images';
-
-const preset = CF_IMAGE_PRESETS.tunesDirectory;
-const imageSrcSet = preset.widths
-  .map((width) => `${getCFImageUrl(src, {
-    width,
-    height: width,
-    quality: preset.quality,
-    format: preset.format,
-    fit: preset.fit,
-    gravity: 'auto'
-  })} ${width}w`)
-  .join(', ');
----
-
-<img
-  src={getCFImageUrl(src, { width: 320, height: 320, quality: preset.quality, format: preset.format, fit: preset.fit, gravity: 'auto' })}
-  srcset={imageSrcSet}
-  sizes="(min-width: 1280px) 190px, (min-width: 1024px) 18vw, (min-width: 768px) 22vw, (min-width: 640px) 30vw, 45vw"
-  alt={alt}
-  loading="lazy"
-  decoding="async"
-/>
-```
+The directories use square crops with `gravity: 'auto'` via `getCFImageUrl()`. The `tunesDirectory` preset supplies 160–640px candidates for grids of two to six columns. Artist images are circular. If an image is missing, the initial remains visible. The latest week on `/tunes/` links up to seven sleeves using 144px square crops.
 
 #### Tunes year pages (Year in Music artwork)
 
 `/tunes/year/{year}/` leads with the year's Year in Music `heroImage` on the
 **hero** preset — eager, `fetchpriority="high"`, and preloaded from the page
 head with the same `src`/`srcset`/`sizes`, since it is the LCP element.
-`/tunes/year/` shows the same artwork on each year card through the
-**thumbnail** preset at 400-1200w.
+The parent `/tunes/year/` uses thumbnail versions of the artwork, falling back to a post cover for that year.
 
 #### BlogPost.astro (Hero Images)
 

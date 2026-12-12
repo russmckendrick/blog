@@ -101,7 +101,7 @@ This workflow refreshes cached Open Graph images for `<LinkPreview>` components 
 
 ## Reading List Image Refresh
 
-Reading list images are cached **locally** and committed to the repo. The CI build does not fetch or refresh reading images - this avoids overwriting locally-cached data from Medium and other Cloudflare-protected sites that require headless Chrome to fetch.
+Reading list cards use the images and manifest committed to the repo. Maintain this cache **locally**. The CI build does not fetch or refresh reading images - this avoids overwriting locally-cached data from Medium and other Cloudflare-protected sites that require headless Chrome to fetch.
 
 ### Local Workflow
 1.  Fetch latest bookmarks: `node scripts/fetch-reading-list.js`
@@ -112,7 +112,7 @@ Reading list images are cached **locally** and committed to the repo. The CI bui
 - Uses headless Chrome (Puppeteer) for 403s and Cloudflare JS challenges (Medium-affiliated domains and others). It launches Puppeteer's own Chrome if installed, otherwise the system Google Chrome (`channel: 'chrome'`), or `PUPPETEER_EXECUTABLE_PATH`; if none launches it stops trying after the first failure
 - Reads `og:image` (and its `secure_url`/`url` variants), falling back to `twitter:image`; relative image paths are resolved against the page URL
 - Medium posts that are hard-blocked even in headless Chrome (Cloudflare "Attention Required") fall back to a read-only Medium mirror (Freedium, `https://freedium-mirror.cfd` by default, override with `MEDIUM_MIRROR`) for the title, subtitle and cover-image id; the image itself is downloaded from Medium's CDN (`miro.medium.com`). The mirror renders on demand, so it has a 90s timeout
-- Sniffs downloaded bytes with `sharp` rather than trusting `Content-Type` (HTML responses are rejected), and rejects images narrower than 300px — favicons and logos standing in for an og:image — so the card shows its favicon tile instead
+- Sniffs downloaded bytes with `sharp` rather than trusting `Content-Type` (HTML responses are rejected), and rejects images narrower than 300px — favicons and logos standing in for an og:image — so the card shows the publisher domain and an amber bookmark
 - Retries with exponential backoff on 429/5xx errors (non-Medium URLs only)
 - Automatically deletes 404'd bookmarks from Instapaper and `reading.json`
 - Saves cache after each batch so progress survives cancellation

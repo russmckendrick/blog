@@ -1,163 +1,112 @@
 ---
-import { getCollection } from 'astro:content';
-import BaseLayout from '../../layouts/BaseLayout.astro';
-import PostCard from '../../components/blog/PostCard.astro';
-import FormattedDate from '../../components/blog/FormattedDate.astro';
-import Pagination from '../../components/layout/Pagination.astro';
-import TunesTabs from '../../components/tunes/TunesTabs.astro';
-import { getPostUrl } from '../../utils/url';
-import { getCFImageUrl, generateCFSrcSet, getLQIPUrl } from '../../utils/cloudflare-images';
-import { calculateReadingTime, formatReadingTime } from '../../utils/reading-time';
-import { getTuneCovers } from '../../utils/tune-covers';
-import { CF_IMAGE_PRESETS, SOCIAL_LINKS } from '../../consts';
-import { Schema } from 'astro-seo-schema';
-import { createCollectionPageSchema } from '../../utils/schema';
-
-// Tunes homepage: one lead week + 6 previous weeks as rows
-const firstPagePosts = 7;
-const subsequentPagePosts = 9;
+import { getCollection } from 'astro:content'
+import { HOME_PAGE_SIZE, PAGINATION_PAGE_SIZE } from '../../consts'
+import BaseLayout from '../../layouts/BaseLayout.astro'
+import HomeLead from '../../components/home/HomeLead.astro'
+import { leadImageAttrs } from '../../utils/home-lead'
+import { getCFImageUrl } from '../../utils/cloudflare-images'
+import { getAlbumCoversForPost, getAlbumTuneUrl } from '../../utils/tunes-index'
+import PostCard from '../../components/blog/PostCard.astro'
+import Pagination from '../../components/layout/Pagination.astro'
+import TunesTabs from '../../components/tunes/TunesTabs.astro'
+import { getPostUrl } from '../../utils/url'
+import { Schema } from 'astro-seo-schema'
+import { createCollectionPageSchema } from '../../utils/schema'
 
 const allTunes = (await getCollection('tunes'))
-	.filter(tune => !tune.data.draft)
-	.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+  .filter(tune => !tune.data.draft)
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
 
-const tunes = allTunes.slice(0, firstPagePosts);
-const remainingPosts = allTunes.length - firstPagePosts;
-const totalPages = 1 + Math.ceil(Math.max(0, remainingPosts) / subsequentPagePosts);
+const tunes = allTunes.slice(0, HOME_PAGE_SIZE)
+const [latest, ...previous] = tunes
+const lead = latest?.data.heroImage ? leadImageAttrs(latest.data.heroImage) : undefined
+const latestUrl = latest && getPostUrl(latest.data.pubDate, latest.data.title)
+const albums = latestUrl ? getAlbumCoversForPost(latestUrl).slice(0, 7) : []
 
-const leadTune = tunes[0];
-const previousWeeks = tunes.slice(1);
+const remainingPosts = allTunes.length - HOME_PAGE_SIZE
+const totalPages = 1 + Math.ceil(Math.max(0, remainingPosts) / PAGINATION_PAGE_SIZE)
 
-const leadUrl = leadTune ? getPostUrl(leadTune.data.pubDate, leadTune.data.title) : '/tunes/';
-const leadImage = leadTune?.data.heroImage;
-const leadMinutes = leadTune ? formatReadingTime(calculateReadingTime(leadTune.body ?? '')) : null;
-const leadLqip = leadImage ? getLQIPUrl(leadImage) : null;
-
-// This week's records: up to eight covers from the entry's albums directory
-const leadCovers = leadTune ? getTuneCovers(leadTune, 8) : [];
-
-const lastfmUrl = SOCIAL_LINKS.find(l => l.name === 'lastfm')?.url;
-const discogsUrl = SOCIAL_LINKS.find(l => l.name === 'discogs')?.url;
-
-const siteUrl = Astro.site?.toString() || 'https://www.russ.cloud/';
-const tunesDescription = "What I've been playing, week by week: every Listened to This Week post on Russ.Cloud, with AI-written notes on the records from my own collection.";
+const siteUrl = Astro.site?.toString() || 'https://www.russ.cloud/'
+const tunesDescription = "What I've been playing, week by week: every Listened to This Week post on Russ.Cloud, with AI-written notes on the records from my own collection."
 const tunesSchema = createCollectionPageSchema({
-	name: 'Listened to This Week',
-	description: tunesDescription,
-	url: new URL('/tunes/', siteUrl).toString(),
-	items: tunes.map((tune) => ({ name: tune.data.title, url: new URL(getPostUrl(tune.data.pubDate, tune.data.title), siteUrl).toString() })),
-	numberOfItems: allTunes.length
-});
+  name: 'Listened to This Week',
+  description: tunesDescription,
+  url: new URL('/tunes/', siteUrl).toString(),
+  items: tunes.map((tune) => ({ name: tune.data.title, url: new URL(getPostUrl(tune.data.pubDate, tune.data.title), siteUrl).toString() })),
+  numberOfItems: allTunes.length
+})
 ---
 
-<BaseLayout title="Listened to This Week" description={tunesDescription}>
-	<Schema slot="head" item={tunesSchema} />
-	<section class="page-frame">
-		<header class="page-head !border-b-0 !pb-2" data-entrance>
-			<h1>Listened to This Week</h1>
-			<p class="page-lede">What's been on the turntable, week by week — {allTunes.length} weeks so far, written up by AI from my own records.</p>
-		</header>
-
-		<TunesTabs active="latest" />
-
-		{leadTune && (
-			<article class="pt-8 pb-8 border-b" style="border-color: var(--color-outline-variant);" data-entrance>
-				{leadImage && (
-					<a href={leadUrl} class="block no-underline" aria-label={`Read: ${leadTune.data.title}`}>
-						<figure
-							class="relative overflow-hidden rounded-[16px] lg:rounded-[22px] bg-cover bg-center bg-no-repeat"
-							style={leadLqip ? `background-image: url('${leadLqip}')` : undefined}
-						>
-							{leadLqip && (
-								<div
-									class="absolute inset-0 bg-cover bg-center bg-no-repeat blur-lg scale-105 -z-10"
-									style={`background-image: url('${leadLqip}')`}
-									aria-hidden="true"
-								/>
-							)}
-							<img
-								src={getCFImageUrl(leadImage, {
-									width: 1536,
-									quality: CF_IMAGE_PRESETS.hero.quality,
-									format: CF_IMAGE_PRESETS.hero.format,
-									fit: CF_IMAGE_PRESETS.hero.fit
-								})}
-								srcset={generateCFSrcSet(leadImage, CF_IMAGE_PRESETS.hero.widths, CF_IMAGE_PRESETS.hero.quality, CF_IMAGE_PRESETS.hero.format)}
-								sizes="(min-width: 1320px) 1240px, (min-width: 1024px) calc(100vw - 80px), (min-width: 640px) calc(100vw - 48px), calc(100vw - 32px)"
-								alt={leadTune.data.title}
-								width="1360"
-								height="583"
-								loading="eager"
-								fetchpriority="high"
-								decoding="sync"
-								class="w-full aspect-[16/10] sm:aspect-[21/9] object-cover"
-							/>
-						</figure>
-					</a>
-				)}
-				<h2 class="mt-6 text-[1.75rem] sm:text-[2.5rem] leading-[1.06] font-extrabold" style="letter-spacing: -0.035em;">
-					<a href={leadUrl} class="no-underline text-on-surface hover:text-[var(--color-secondary)] transition-colors">
-						{leadTune.data.title}
-					</a>
-				</h2>
-				{leadTune.data.description && (
-					<p class="mt-2.5 text-base text-on-surface-variant leading-normal">
-						{leadTune.data.description}
-					</p>
-				)}
-				<p class="rubric mt-3.5 flex flex-wrap items-center gap-x-1.5">
-					<FormattedDate date={leadTune.data.pubDate} />
-					{leadMinutes && (
-						<>
-							<span aria-hidden="true">&middot;</span>
-							<span>{leadMinutes}</span>
-						</>
-					)}
-					<span aria-hidden="true">&middot;</span>
-					<span>AI-generated</span>
-				</p>
-				{leadCovers.length > 0 && (
-					<div class="mt-4 grid grid-cols-4 sm:grid-cols-8 gap-1.5">
-						{leadCovers.map(cover => (
-							<img
-								src={getCFImageUrl(cover.src, { width: 160, quality: 60 })}
-								alt={cover.alt}
-								width="80"
-								height="80"
-								loading="lazy"
-								decoding="async"
-								class="w-full aspect-square object-cover rounded-[3px]"
-							/>
-						))}
-					</div>
-				)}
-				<p class="rubric mt-3">
-					The records themselves live at <a href="https://www.russ.fm/" class="no-underline text-on-surface hover:text-[var(--color-secondary)]">russ.fm</a>
-					{lastfmUrl && <> &middot; <a href={lastfmUrl} class="no-underline text-on-surface hover:text-[var(--color-secondary)]">Last.fm</a></>}
-					{discogsUrl && <> &middot; <a href={discogsUrl} class="no-underline text-on-surface hover:text-[var(--color-secondary)]">Discogs</a></>}
-				</p>
-			</article>
-		)}
-
-		{previousWeeks.length > 0 && (
-			<>
-				<div class="pt-14"><p class="home-section-title" role="heading" aria-level="2">Previous weeks</p></div>
-				<div class="feed">
-					{previousWeeks.map((tune) => (
-						<div data-reveal>
-							<PostCard post={tune} headingLevel="3" />
-						</div>
-					))}
-				</div>
-			</>
-		)}
-
-		<Pagination
-			currentPage={1}
-			totalPages={totalPages}
-			getHref={(pageNum) => (pageNum === 1 ? '/tunes/' : `/tunes/page/${pageNum}/`)}
-			olderLabel="Older weeks"
-			newerLabel="Newer weeks"
-		/>
-	</section>
+<BaseLayout indexPage title="Listened to This Week" description={tunesDescription}>
+  {lead && (
+    <link slot="head" rel="preload" as="image" href={lead.src} imagesrcset={lead.srcset} imagesizes={lead.sizes} fetchpriority="high" />
+  )}
+  <Schema slot="head" item={tunesSchema} />
+  <section class="page-frame">
+    <header class="index-head">
+      <h1>Tunes</h1>
+      <TunesTabs active="latest" />
+    </header>
+    {latest && (
+      <HomeLead post={latest}>
+        {albums.length > 0 && (
+          <ul class="sleeves" role="list" aria-label="Albums from the latest post">
+            {albums.map(album => (
+              <li>
+                <a href={getAlbumTuneUrl(album.slug)} title={`${album.name} by ${album.artist}`}>
+                  <img
+                    src={getCFImageUrl(album.image, { width: 144, height: 144, fit: 'cover', quality: 70 })}
+                    alt={`${album.name} by ${album.artist}`}
+                    width="72"
+                    height="72"
+                    decoding="async"
+                  />
+                </a>
+              </li>
+            ))}
+          </ul>
+        )}
+      </HomeLead>
+    )}
+    <div class="post-grid post-grid--after-lead">
+      {previous.map(tune => (
+        <PostCard variant="tile" post={tune} />
+      ))}
+    </div>
+    <Pagination
+      currentPage={1}
+      totalPages={totalPages}
+      getHref={(pageNum) => (pageNum === 1 ? '/tunes/' : `/tunes/page/${pageNum}/`)}
+      olderLabel="Older weeks"
+      newerLabel="Newer weeks"
+    />
+  </section>
 </BaseLayout>
+
+<style>
+  .sleeves {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: clamp(0.375rem, 0.7vw, 0.625rem);
+    max-width: 35rem;
+    margin-top: 1.5rem;
+  }
+
+  .sleeves a {
+    display: block;
+    border-radius: 5px;
+  }
+
+  .sleeves img {
+    width: 100%;
+    aspect-ratio: 1;
+    height: auto;
+    border-radius: inherit;
+    object-fit: cover;
+  }
+
+  .sleeves a:hover {
+    outline: 2px solid var(--accent-fill);
+    outline-offset: 2px;
+  }
+</style>

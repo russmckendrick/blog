@@ -116,7 +116,11 @@ export default defineConfig({
 
 ### 4. Navigation Links
 
-**Current state** (Workbench): the brand link is `<a href="/">` wrapping the `Logo.astro` lockup — one inline SVG marked `aria-hidden="true"`/`focusable="false"` — plus a `<span class="sr-only">Russ.Cloud home</span>`. Visually hidden text rather than an `aria-label` on purpose: it is the same accessible name, and it is also anchor text for the site-wide link home, which an `aria-label` is not (see [Naming icon-only links](#naming-icon-only-links)). The wordmark is outline paths, invisible to assistive tech by design, and the cursor blink is disabled under `prefers-reduced-motion: reduce` in the component's own styles. Alongside it the masthead shows seven labelled links (`MASTHEAD_ITEMS` — Tunes · Books · Reading List · Tags · Archive · About · Source, the last opening the repo in a new tab with `rel="noopener noreferrer"`), each pairing a decorative `Icon.astro` glyph with its label in a `.nav-label` span, so the text alone is the accessible name; the glyphs carry `aria-hidden="true"` (`Icon.astro` forwards any extra attributes straight onto the `<svg>`, so the same applies to the search icon) and are never the only cue for a destination. On pointer devices the label rests collapsed (`max-width: 0`, `opacity: 0`, clipped by `overflow: hidden` — never `display: none`, so it stays in the accessibility tree and remains the link's accessible name) and unfurls on `:hover` **and** `:focus-visible`, so keyboard tabbing reveals the same words a mouse does. The collapse is scoped to `@media (hover: hover)`: on touch (an iPad on the ≥768px desktop nav included) the labels are simply always visible, since there is no hover to reveal them. Under `prefers-reduced-motion: reduce` the reveal is instant rather than animated. Then two icon-only controls: the search trigger (named by a `sr-only` "Search the archive", also carrying `aria-keyshortcuts="Meta+K"` and a JS-set platform-aware `title`) and the theme toggle (a `<button>`, so `aria-label`). The search trigger is an `<a href="/search/">` upgraded by JS to open the search sheet — a native `<dialog>` (`SearchOverlay.astro`) named via `aria-label`, so `showModal()` provides the focus trap, background inerting, and focus restoration to the trigger on close. Focus moves straight into the search input (rendered server-side, so there is nothing to wait for); `Escape` is handled explicitly in the sheet's keydown listener because a `type="search"` input can consume the key to clear itself (blocking the dialog's native cancel), and the `/` shortcut is suppressed while focus is in an input, textarea, select, or contenteditable. Inside, the panel (`SearchPanel.astro`) keeps results as real links in an `<ol>`: arrow keys move focus from the input through them and back, so screen readers announce each link normally and modified clicks open new tabs. The type filters and the Best match / Newest sort are `<button aria-pressed>` groups, the result count is an `aria-live="polite"` region, and excerpt highlights are plain `<mark>`. Without JS the trigger simply navigates to `/search/`, where the input is autofocused. The mobile burger (below 768px) opens a full-width panel of glyph-plus-text rows; the trigger keeps `aria-controls`/`aria-expanded` and a sr-only label that flips between Open/Close, and the hamburger icon swaps to an X via CSS on `aria-expanded` — both SVGs are `aria-hidden`. On mobile the search trigger sits beside the burger rather than inside the menu. The footer's "Elsewhere" links pair a decorative icon with a visible name from `SOCIAL_LABELS`, so the text is the accessible name. Menu behaviour (outside click, Escape + refocus, close on link click) is unchanged.
+The brand link wraps an assistive-technology-hidden SVG and the visually hidden text “Russ.Cloud home”. Index pages show the six `INDEX_NAV` labels with `aria-current="page"` for an exact match and `aria-current="true"` for the containing section. On other pages the seven `MASTHEAD_ITEMS` labels remain accessible while visually collapsed and appear on hover, keyboard focus and touch. Reduced motion disables the label animation and logo blink.
+
+Search links include “Search the archive” as visually hidden text and work without scripts. The enhanced search dialog manages focus, keyboard navigation and Escape. The toggle button has an accessible name. Below 768px the mobile disclosure uses `aria-controls`, `aria-expanded` and a changing Open/Close label. Escape restores focus to the trigger. Index pages keep the theme toggle beside search.
+
+The Tags and Glossary filters have accessible names and a no-matches status. All links remain available without JavaScript. The reading topic filter uses native `details` and links with the active topic marked by `aria-current`.
 
 **File**: `src/components/layout/Header.astro`
 
@@ -153,28 +157,13 @@ export default defineConfig({
 
 ### 5. Listing Tiles (PostCard)
 
-`PostCard` is the one listing tile, on the homepage, `/page/N/`, the tag, year and author hubs, the tunes pages and "Keep reading". Each tile is a single `<a>` wrapping its cover, meta line, heading and description. It carries no tag links, so there is nothing to nest and no need for an overlay link: the accessible name and the crawler's anchor text are the tile's own visible text. The cover's `alt` is `cover.alt` or the post title. `headingLevel` sets the heading inside the link so each page's outline stays sensible.
+Each `PostCard` uses one link with a real heading. Set `headingLevel` to match the surrounding heading structure. Tiles use `cover.alt` where supplied and otherwise leave the decorative image alt empty. AI-generated Tunes carry a visible credit. Each linked sleeve under the latest week names the album and artist in its alt text.
 
-**History**: the old row layout put tag chips inside the row, which forced an overlay `post-row-link` named by a `sr-only` span and a 24px minimum on `.tag-editorial--sm` so a missed tap on a chip didn't open the post. With the chips gone, both are no longer needed by any listing. The class keeps its 24px floor in `global.css` in case a chip returns.
-
-`HomeLead` links its headline as ordinary text, while the cover image's duplicate link is `aria-hidden="true"` with `tabindex="-1"` (plus an `aria-label` for the dev panel; see [Naming icon-only links](#naming-icon-only-links)), so keyboard and screen-reader users meet the post once. `HomeTunes` and the `/books/` featured cover follow the same pattern.
-
-**File**: `src/components/blog/PostCard.astro`
-
-```astro
-<article class="post-tile">
-  <a href={href} class="post-tile-link">
-    <img alt={alt} ... />
-    <p class="rubric post-tile-meta">...</p>
-    <HeadingTag class="post-tile-title">{post.data.title}</HeadingTag>
-    {!compact && description && <p class="post-tile-desc">{description}</p>}
-  </a>
-</article>
-```
+`HomeLead` links the headline. Its duplicate cover link uses `aria-hidden="true"` and `tabindex="-1"` so keyboard and screen-reader users encounter the post once.
 
 ### 6. Pagination
 
-`Pagination.astro` is a `<nav aria-label="Pagination">`. Page links are named "Page N", and the current one carries `aria-current="page"`. The Newer/Older steps are named by their full label through `aria-label`, so they stay named when the visible label collapses to an arrow below 640px. A step with nowhere to go still renders, so the row doesn't shift, but as an `aria-hidden` span rather than a dead link. Its mist text stays above 4.5:1. Ellipses are `aria-hidden`.
+`Pagination.astro` names its navigation landmark “Pagination”. Numbered links mark the current page with `aria-current="page"`. Below 800px the page number and total replace the numbered links. The Newer and Older links have 44px minimum targets, accessible labels and `rel="prev"` or `rel="next"`, including when the visible labels collapse to arrows below 540px.
 
 ### Naming icon-only links
 
@@ -187,11 +176,10 @@ A link whose only content is an SVG, or an overlay with no content at all, needs
 Applied to: the masthead brand link and both search triggers (`Header.astro`). The footer's social links no longer need it, because they now show their names. The footer's own logo link home uses `aria-label="Russ.Cloud home"`.
 
 **Image-only links** are the exception, and carry an `aria-label` as well as the image's `alt`. An `<img alt>` already names a link for assistive tech, but the dev WebVitals panel's "Missing Labels" check counts only `textContent` and `aria-label`, so these links were flagged. They are:
-- the `HomeBooks` covers
-- the About page's book shelf
-- the `HomeLead` and `HomeTunes` cover links and the `/books/` featured cover. These three keep `tabindex="-1"` and `aria-hidden="true"`, because the headline beside each one is the real link.
+- the About page’s book and record shelves
+- the `HomeLead` cover link, which duplicates the visible headline link
 
-Each `aria-label` is the post, tune or book title. With these in place, every main page reports zero missing labels.
+The label uses the book or post title, or the album title and artist. The About portrait is a keyboard-operable button. It stays disabled until the shuffle handler is ready.
 
 ### 7. Runtime Fallback
 
@@ -255,9 +243,9 @@ Its "Missing Labels" count reads only a link's `textContent` and `aria-label`, n
 
 Test accessibility on pages with different content types:
 
-1. **Homepage** (`/`) - Navigation, lead cover, post tiles, topic pills, the `russ --now` terminal, pagination
+1. **Homepage** (`/`) - Navigation, lead cover, post tiles and pagination
 2. **Blog posts with code** - Expressive Code copy buttons
-3. **Tunes posts** (`/tunes/`) - LightGallery image galleries
+3. **Indexes** - Mobile menu, theme, directory filters, reading topics, Tunes credits and keyboard access to links
 4. **Posts with inline images** - Img component zoom/links
 
 ### Common Issues to Check

@@ -11,11 +11,8 @@ export interface TuneCover {
  * The record covers for a tunes entry, read from `public/assets/{id}/albums/`.
  *
  * Alt text comes from the <LightGallery> entries in the post body, which already
- * name every record ("Duke by Genesis"), so the footer strip and the tunes lead
- * row describe the same image the same way the lightbox does. Covers that aren't
- * in the gallery fall back to their filename. These images are the only thing
- * naming the records in those strips - there is no adjacent text - so `alt=""`
- * would drop them for screen readers and image search alike.
+ * name every record ("Duke by Genesis"). The full footer and Tunes RSS feed
+ * share these labels. Covers missing from the gallery use the filename.
  */
 export function getTuneCovers(tune: CollectionEntry<'tunes'>, limit: number): TuneCover[] {
 	return coversFor(tune).slice(0, limit)

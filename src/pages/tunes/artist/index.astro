@@ -14,9 +14,6 @@ const artists = tunesIndex.artists.slice().sort((a, b) =>
   a.name.localeCompare(b.name, 'en', { sensitivity: 'base' })
 )
 
-const pluralize = (count: number, singular: string) =>
-  `${count} ${singular}${count === 1 ? '' : 's'}`
-
 const getDirectoryBucket = (name: string) => {
   const firstChar = name.replace(/^the\s+/i, '').trim().charAt(0).toUpperCase()
   return /[A-Z]/.test(firstChar) ? firstChar : '#'
@@ -31,23 +28,8 @@ for (const artist of artists) {
     href: getArtistTuneUrl(artist.slug),
     name: artist.name,
     image: artist.image,
-    imageAlt: artist.name,
-    meta: `${pluralize(artist.albumCount, 'album')} · ${pluralize(artist.postCount, 'post')}`
   })
 }
-
-// The six artists who turn up in the most weekly posts
-const featured = artists
-  .slice()
-  .sort((a, b) => b.postCount - a.postCount || a.name.localeCompare(b.name))
-  .slice(0, 6)
-  .map((artist): DirectoryItem => ({
-    href: getArtistTuneUrl(artist.slug),
-    name: artist.name,
-    image: artist.image,
-    imageAlt: artist.name,
-    meta: `In ${pluralize(artist.postCount, 'weekly post')}`
-  }))
 
 const orderedGroups = Array.from(groups.entries()).sort(([a], [b]) => a.localeCompare(b))
 
@@ -75,20 +57,15 @@ const breadcrumbSchema = createBreadcrumbSchema(
 )
 ---
 
-<BaseLayout title={title} description={description}>
+<BaseLayout indexPage title={title} description={description}>
   <Schema slot="head" item={collectionSchema} />
   <Schema slot="head" item={breadcrumbSchema} />
 
   <section class="page-frame">
-    <header class="page-head !border-b-0 !pb-2" data-entrance>
-      <h1>{title}</h1>
-      <p class="page-lede">
-        {artists.length} artists across {tunesIndex.totals.albums} albums and {tunesIndex.totals.posts} weekly posts.
-      </p>
+    <header class="index-head">
+      <h1>Tunes</h1>
+      <TunesTabs active="artists" />
     </header>
-
-    <TunesTabs active="artists" />
-
-    <TunesDirectory variant="artist" featured={{ title: 'Most featured artists', items: featured }} groups={orderedGroups} />
+    <TunesDirectory variant="artist" groups={orderedGroups} />
   </section>
 </BaseLayout>

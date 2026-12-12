@@ -21,7 +21,7 @@ for (const item of readingData) {
 }
 
 const title = 'Reading List'
-const description = 'Articles I have saved on Instapaper this year, newest first and grouped by month: AI, security, cloud and the odd essay, each linking to the original.'
+const description = 'Articles I have saved on Instapaper this year, newest first: AI, security, cloud and the odd essay, each linking to the original.'
 const collectionSchema = createCollectionPageSchema({
   name: 'Reading list',
   description,
@@ -31,10 +31,10 @@ const collectionSchema = createCollectionPageSchema({
 })
 ---
 
-<BaseLayout title={title} description={description}>
+<BaseLayout indexPage title={title} description={description}>
   <Schema slot="head" item={collectionSchema} />
-  <section class="page-frame pb-16">
-    <ReadingHeader totalArticles={readingData.length} tagCounts={tagCounts} />
+  <section class="page-frame">
+    <ReadingHeader tagCounts={tagCounts} />
     <ReadingList items={items} />
 
     {totalPages > 1 && (
@@ -42,7 +42,6 @@ const collectionSchema = createCollectionPageSchema({
         currentPage={1}
         totalPages={totalPages}
         getHref={(pageNum) => (pageNum === 1 ? '/reading/' : `/reading/page/${pageNum}/`)}
-        hideIfSingle={true}
         olderLabel="Older articles"
         newerLabel="Newer articles"
       />

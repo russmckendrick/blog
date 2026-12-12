@@ -160,7 +160,7 @@ cover:
 - Relative: `"./image.jpg"` (in same assets folder)
 - Absolute: `"/assets/2025-11-02-post/image.jpg"`
 
-**Note on `alt`**: `cover.alt` applies to the listing thumbnail (`PostCard.astro`). The
+**Note on `alt`**: `cover.alt` applies to grid thumbnails in `PostCard.astro`. Missing alt text defaults to an empty string beside the linked title. The
 hero on the post page uses the post `title` for its alt text, lightbox caption and link
 label, so `cover.alt` does not change it.
 
@@ -392,7 +392,7 @@ Warning: Tag "xyz" not found in TAG_METADATA
 
 ## Books collection
 
-Books live at `src/content/books/{slug}.mdx`, where `{slug}` becomes the URL at `/books/{slug}/`. Each entry powers the `/books/` index (the newest by `pubDate` as the featured "Latest book", the rest in the shelf grid), the homepage and About shelves, and a per-book detail page.
+Books live at `src/content/books/{slug}.mdx`, where `{slug}` becomes the URL at `/books/{slug}/`. Each entry powers a dated cover on `/books/` and a book detail page. The four newest published entries also appear on About.
 
 | Field | Type | Required | Notes |
 |-------|------|----------|-------|
@@ -406,7 +406,7 @@ Books live at `src/content/books/{slug}.mdx`, where `{slug}` becomes the URL at 
 | `topic` | string | no | Free-form classification - `"Docker"`, `"Kubernetes"`, etc. Used in the breadcrumb sub-line. |
 | `tags` | string[] | no | Lowercase tags. Used to find related blog posts via tag-overlap (normalised through `normalizeTagSlug`). |
 | `pubDate` | date | yes | Used for sorting on the index and `datePublished` in the Book schema. |
-| `order` | number | yes | Still required by the schema, but no longer read: `/books/`, the homepage and About all sort books newest first by `pubDate`. |
+| `order` | number | yes | Still required by the schema, but no longer read: `/books/` and About sort books newest first by `pubDate`. |
 | `draft` | boolean | no | Defaults to `false`. Drafts are excluded from the index and detail routes in production. |
 
 The body of the file is rendered as MDX in the right column of the detail page. Each entry emits `Book` and `BreadcrumbList` JSON-LD, plus a per-book OG image at `/books/{slug}-og.png`.

@@ -1,117 +1,82 @@
 ---
 import { getCollection } from 'astro:content'
 import { getPostUrl } from '../../utils/url'
-import { PROJECTS, SOCIAL_LINKS } from '../../consts'
+import { getCFImageUrl, generateCFSrcSet } from '../../utils/cloudflare-images'
+import { CF_IMAGE_PRESETS, PROJECTS, SOCIAL_LINKS } from '../../consts'
 
-// "Things I've built": one tile per PROJECTS entry, linking to the post that
-// introduced it (falling back to the repo if that post is missing).
-const posts = await getCollection('blog')
-const postById = new Map(posts.map((post) => [post.id, post]))
-const projects = PROJECTS.map((project) => {
-	const post = postById.get(project.post)
-	return { ...project, href: post ? getPostUrl(post.data.pubDate, post.data.title) : project.repo }
+const posts = await getCollection('blog', ({ data }) => !data.draft)
+const postById = new Map(posts.map(post => [post.id, post]))
+const projects = PROJECTS.map(project => {
+  const post = postById.get(project.post)
+  return {
+    ...project,
+    image: post?.data.heroImage || post?.data.cover?.image,
+    href: post ? getPostUrl(post.data.pubDate, post.data.title) : project.repo
+  }
 })
-const github = SOCIAL_LINKS.find((link) => link.name === 'github')?.url ?? 'https://github.com/russmckendrick'
+const preset = CF_IMAGE_PRESETS.thumbnail
+const github = SOCIAL_LINKS.find(link => link.name === 'github')?.url ?? 'https://github.com/russmckendrick'
 ---
 
-<section class="home-projects" aria-labelledby="home-projects-title">
-	<div class="home-section-head">
-		<h2 id="home-projects-title" class="home-section-title">Things I've built</h2>
-		<a href={github} class="home-section-link" rel="noopener noreferrer" target="_blank">All projects on GitHub →</a>
-	</div>
-	<ul class="home-projects-grid" role="list">
-		{projects.map((project) => (
-			<li>
-				<a href={project.href} class="home-project">
-					<span class="home-project-head">
-						<span class="home-project-name">{project.name}</span>
-						<span class="home-project-tag">{project.tag}</span>
-					</span>
-					<span class="home-project-desc">{project.description}</span>
-				</a>
-			</li>
-		))}
-	</ul>
+<section aria-labelledby="home-projects-title">
+  <div class="home-section-head">
+    <h2 id="home-projects-title" class="home-section-title">Things I’ve built</h2>
+    <a href={github} class="home-section-link" rel="noopener noreferrer" target="_blank">All projects on GitHub ↗</a>
+  </div>
+  <ul class="post-grid" role="list">
+    {projects.map(project => (
+      <li>
+        <a href={project.href} class="project">
+          {project.image && (
+            <img
+              src={getCFImageUrl(project.image, { width: 640, quality: preset.quality, format: preset.format })}
+              srcset={generateCFSrcSet(project.image, preset.widths, preset.quality, preset.format)}
+              sizes="(min-width: 1320px) 392px, (min-width: 1024px) calc((100vw - 144px) / 3), (min-width: 640px) calc((100vw - 80px) / 2), calc(100vw - 32px)"
+              width="640"
+              height="360"
+              alt=""
+              loading="lazy"
+              decoding="async"
+            />
+          )}
+          <h3>{project.name}</h3>
+          <p>{project.description}</p>
+        </a>
+      </li>
+    ))}
+  </ul>
 </section>
 
 <style>
-	.home-projects-grid {
-		display: grid;
-		gap: 0.625rem;
-		margin: 0;
-		padding: 0;
-		list-style: none;
-	}
+  .project {
+    display: block;
+    color: var(--ink);
+    text-decoration: none;
+  }
 
-	@media (min-width: 640px) {
-		.home-projects-grid {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
-			gap: 1rem;
-		}
-	}
+  .project img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    background: var(--paper-well);
+    border-radius: 16px;
+    margin-bottom: 1rem;
+  }
 
-	@media (min-width: 1024px) {
-		.home-projects-grid {
-			grid-template-columns: repeat(3, minmax(0, 1fr));
-		}
-	}
+  .project h3 {
+    margin: 0;
+    font: 700 1.25rem/1.2 var(--font-mono);
+    letter-spacing: -0.025em;
+  }
 
-	.home-project {
-		display: flex;
-		flex-direction: column;
-		gap: 0.5rem;
-		height: 100%;
-		box-sizing: border-box;
-		padding: 1.125rem 1.25rem;
-		border: 1px solid var(--rule);
-		border-radius: 16px;
-		color: var(--color-on-surface);
-		text-decoration: none;
-		transition: border-color var(--dur-quick) ease, background-color var(--dur-quick) ease;
-	}
+  .project:is(:hover, :focus-visible) h3 {
+    color: var(--accent);
+  }
 
-	@media (min-width: 640px) {
-		.home-project {
-			padding: 1.5rem;
-			min-height: 140px;
-		}
-	}
-
-	.home-project:hover,
-	.home-project:focus-visible {
-		border-color: var(--rule-strong);
-		background-color: var(--paper-well);
-		color: var(--color-on-surface);
-	}
-
-	.home-project-head {
-		display: flex;
-		align-items: center;
-		gap: 0.625rem;
-	}
-
-	.home-project-name {
-		font-family: var(--font-mono);
-		font-size: 1rem;
-		font-weight: 700;
-	}
-
-	.home-project-tag {
-		font-family: var(--font-mono);
-		font-size: 0.75rem;
-		color: var(--color-on-surface-variant);
-		padding: 0.125rem 0.5rem;
-		background-color: var(--paper-well);
-		border-radius: 6px;
-	}
-
-	.home-project:hover .home-project-tag {
-		background-color: var(--color-surface);
-	}
-
-	.home-project-desc {
-		font-size: 0.9375rem;
-		line-height: 1.5;
-		color: var(--color-on-surface-variant);
-	}
+  .project p {
+    margin: 0.375rem 0 0;
+    line-height: 1.5;
+    color: var(--ink-muted);
+  }
 </style>

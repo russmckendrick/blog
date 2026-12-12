@@ -9,16 +9,15 @@ import { Icon as AstroIcon } from 'astro-icon/components'
 import Logo from './Logo.astro'
 
 interface Props {
-	/** Off on the homepage, which carries its own tunes panel. */
-	showTunes?: boolean
+  compact?: boolean
 }
 
-const { showTunes = true } = Astro.props
+const { compact = false } = Astro.props
 
 // "Listened to this week": latest tunes entry + four of its record covers.
 // The collection call is served from Astro's content-layer cache; the cover
 // lookup is memoised on globalThis so ~2k page renders share it.
-const tunes = (await getCollection('tunes', ({ data }) => !data.draft))
+const tunes = compact ? [] : (await getCollection('tunes', ({ data }) => !data.draft))
 	.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
 const latestTune = tunes[0]
 const weeksCount = tunes.length
@@ -41,9 +40,9 @@ const EXPLORE = [
 ]
 ---
 
-<footer class="site-footer">
+<footer class:list={['site-footer', { 'site-footer--compact': compact }]}>
 	<div class="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-10">
-		<div class:list={['footer-grid', { 'footer-grid--no-tunes': !(showTunes && latestTune) }]}>
+		{!compact && <div class:list={['footer-grid', { 'footer-grid--no-tunes': !latestTune }]}>
 			<div class="footer-brand">
 				<a href="/" class="inline-block" aria-label="Russ.Cloud home">
 					<Logo />
@@ -80,7 +79,7 @@ const EXPLORE = [
 				</ul>
 			</nav>
 
-			{showTunes && latestTune && (
+			{latestTune && (
 				<div class="footer-col">
 					<p class="footer-head">Listened to this week</p>
 					{covers.length > 0 && (
@@ -103,14 +102,16 @@ const EXPLORE = [
 					<a href="/tunes/" class="footer-more">{weeksCount} weeks of listening →</a>
 				</div>
 			)}
-		</div>
+		</div>}
 
 		<div class="footer-bar">
 			<p>&copy; {today.getFullYear()} {AUTHOR_NAME}</p>
 			<p class="footer-bar-links">
-				<a href="https://github.com/russmckendrick/blog/" target="_blank" rel="noopener noreferrer">Source on GitHub</a>
+				{compact && <a href="/glossary/">Glossary</a>}
+        {compact && <a href="/about/">About</a>}
+        <a href="https://github.com/russmckendrick/blog/" target="_blank" rel="noopener noreferrer">{compact ? 'Source' : 'Source on GitHub'}</a>
 				<a href="/rss.xml">RSS</a>
-				<a href="#main-content">Back to top ↑</a>
+				{!compact && <a href="#main-content">Back to top ↑</a>}
 			</p>
 		</div>
 	</div>
@@ -123,7 +124,17 @@ const EXPLORE = [
 		background-color: var(--paper-well);
 	}
 
-	.footer-grid {
+  .site-footer--compact {
+    background: var(--paper);
+    border-top: none;
+    margin-top: 3rem;
+  }
+
+  .site-footer--compact .footer-bar {
+    font-size: 0.875rem;
+  }
+
+  .footer-grid {
 		display: grid;
 		gap: 2.5rem 2rem;
 		padding-block: 3rem 2.5rem;

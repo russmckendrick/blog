@@ -1,69 +1,62 @@
 ---
-import { getCollection } from 'astro:content';
-import type { GetStaticPaths } from 'astro';
-import BaseLayout from '../../../layouts/BaseLayout.astro';
-import PostCard from '../../../components/blog/PostCard.astro';
-import Pagination from '../../../components/layout/Pagination.astro';
+import { getCollection } from 'astro:content'
+import type { GetStaticPaths } from 'astro'
+import { HOME_PAGE_SIZE, PAGINATION_PAGE_SIZE } from '../../../consts'
+import BaseLayout from '../../../layouts/BaseLayout.astro'
+import TunesTabs from '../../../components/tunes/TunesTabs.astro'
+import PostCard from '../../../components/blog/PostCard.astro'
+import Pagination from '../../../components/layout/Pagination.astro'
 
 export const getStaticPaths = (async () => {
-	// 9 posts per page fills 3 rows nicely in the grid
-	const postsPerPage = 9;
-	// First page shows 7 (1 featured + 6 grid)
-	const firstPagePosts = 7;
+  const allTunes = (await getCollection('tunes'))
+    .filter(tune => !tune.data.draft)
+    .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
 
-	const allTunes = (await getCollection('tunes'))
-		.filter(tune => !tune.data.draft)
-		.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+  // Calculate total pages accounting for different first page size
+  const remainingPosts = allTunes.length - HOME_PAGE_SIZE
+  const totalPages = 1 + Math.ceil(Math.max(0, remainingPosts) / PAGINATION_PAGE_SIZE)
 
-	// Calculate total pages accounting for different first page size
-	const remainingPosts = allTunes.length - firstPagePosts;
-	const totalPages = 1 + Math.ceil(Math.max(0, remainingPosts) / postsPerPage);
+  // Generate paths for pages 2 and onwards (page 1 is handled by /tunes/index.astro)
+  return Array.from({ length: Math.max(0, totalPages - 1) }, (_, i) => {
+    const pageNum = i + 2
+    const start = HOME_PAGE_SIZE + (pageNum - 2) * PAGINATION_PAGE_SIZE
+    const end = start + PAGINATION_PAGE_SIZE
 
-	// Generate paths for pages 2 and onwards (page 1 is handled by /tunes/index.astro)
-	return Array.from({ length: Math.max(0, totalPages - 1) }, (_, i) => {
-		const pageNum = i + 2;
-		const start = firstPagePosts + (pageNum - 2) * postsPerPage;
-		const end = start + postsPerPage;
+    return {
+      params: { page: pageNum.toString() },
+      props: {
+        tunes: allTunes.slice(start, end),
+        currentPage: pageNum,
+        totalPages
+      }
+    }
+  })
+}) satisfies GetStaticPaths
 
-		return {
-			params: { page: pageNum.toString() },
-			props: {
-				tunes: allTunes.slice(start, end),
-				currentPage: pageNum,
-				totalPages
-			}
-		};
-	});
-}) satisfies GetStaticPaths;
-
-const { tunes, currentPage, totalPages } = Astro.props;
+const { tunes, currentPage, totalPages } = Astro.props
 
 ---
 
-<BaseLayout title={`Listened to This Week, page ${currentPage}`} description={`Page ${currentPage} of every Listened to This Week post on Russ.Cloud: a weekly write-up of the records I've been playing, with AI-written notes.`}>
-	<section class="page-frame">
-		<header class="page-head !border-b-0 !pb-0" data-entrance>
-			<h1>Listened to This Week</h1>
-			<p class="page-lede">Previous weeks — page {currentPage} of {totalPages}.</p>
-		</header>
+<BaseLayout indexPage title={`Listened to This Week, page ${currentPage}`} description={`Page ${currentPage} of every Listened to This Week post on Russ.Cloud: a weekly write-up of the records I've been playing, with AI-written notes.`}>
+  <section class="page-frame">
+    <header class="index-head">
+      <h1>Tunes</h1>
+      <TunesTabs active="latest" />
+    </header>
+    <div class="post-grid">
+      {tunes.map((tune, index) => (
+        <PostCard variant="tile" post={tune} priority={index < 2} />
+      ))}
+    </div>
 
-		<div class="feed">
-			{tunes.map((tune) => (
-				<div data-reveal>
-					<PostCard post={tune} headingLevel="2" />
-				</div>
-			))}
-		</div>
-
-		{totalPages > 1 && (
-			<Pagination
-				currentPage={currentPage}
-				totalPages={totalPages}
-				getHref={(pageNum) => (pageNum === 1 ? '/tunes/' : `/tunes/page/${pageNum}/`)}
-				hideIfSingle={false}
-				olderLabel="Older weeks"
-				newerLabel="Newer weeks"
-			/>
-		)}
-	</section>
+    {totalPages > 1 && (
+      <Pagination
+        currentPage={currentPage}
+        totalPages={totalPages}
+        getHref={(pageNum) => (pageNum === 1 ? '/tunes/' : `/tunes/page/${pageNum}/`)}
+        olderLabel="Older weeks"
+        newerLabel="Newer weeks"
+      />
+    )}
+  </section>
 </BaseLayout>

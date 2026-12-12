@@ -1,0 +1,82 @@
+---
+interface Props {
+  title: string
+  placeholder: string
+  entries: { name: string, href: string, count?: number, id?: string }[]
+}
+
+const { title, placeholder, entries } = Astro.props
+---
+
+<index-directory class="index-frame block">
+  <header class="index-head">
+    <h1>{title}</h1>
+    <input type="search" placeholder={placeholder} aria-label={placeholder} hidden />
+  </header>
+  <ul role="list">
+    {entries.map(({ name, href, count, id }) => (
+      <li id={id} data-name={name.toLowerCase()} class="scroll-mt-24">
+        <a class="index-row" href={href}>
+          {name}
+          {count !== undefined && (
+            <span class="rubric">{count}<span class="sr-only"> {count === 1 ? 'post' : 'posts'}</span></span>
+          )}
+        </a>
+      </li>
+    ))}
+  </ul>
+  <p class="rubric" role="status" hidden>No matches</p>
+</index-directory>
+
+<script>
+  class IndexDirectory extends HTMLElement {
+    connectedCallback() {
+      const input = this.querySelector('input')!
+      const empty = this.querySelector('p')!
+      const items = Array.from(this.querySelectorAll('li'))
+      input.hidden = false
+      input.oninput = () => {
+        const query = input.value.trim().toLowerCase()
+        for (const item of items) {
+          item.hidden = !item.dataset.name!.includes(query)
+        }
+        empty.hidden = items.some(item => !item.hidden)
+      }
+    }
+  }
+
+  if (!customElements.get('index-directory')) customElements.define('index-directory', IndexDirectory)
+</script>
+
+<style>
+  input {
+    max-width: 100%;
+    padding: 0.6rem 0.875rem;
+    border: 1px solid var(--rule-strong);
+    border-radius: 10px;
+    font-size: 1rem;
+    background: var(--paper);
+  }
+
+  ul {
+    display: grid;
+    column-gap: 2.5rem;
+  }
+
+  .index-row {
+    font-size: 1rem;
+    padding-block: 0.875rem;
+  }
+
+  @media (max-width: 540px) {
+    input {
+      width: 100%;
+    }
+  }
+
+  @media (min-width: 640px) {
+    ul {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

@@ -116,7 +116,7 @@ const musicGroupSchema = createMusicGroupSchema({
 })
 ---
 
-<BaseLayout title={title} description={description} image={`/tunes/artist/${artist.slug}-og.png`}>
+<BaseLayout indexPage title={title} description={description} image={`/tunes/artist/${artist.slug}-og.png`}>
   <Schema slot="head" item={collectionSchema} />
   <Schema slot="head" item={breadcrumbSchema} />
   <Schema slot="head" item={musicGroupSchema} />
@@ -157,10 +157,10 @@ const musicGroupSchema = createMusicGroupSchema({
     )}
 
     <h2 class="sr-only">Posts featuring {artist.name}</h2>
-    <div class="feed">
+    <div class="post-grid mt-6">
       {page.data.map((tune: CollectionEntry<'tunes'>) => (
         <div data-reveal>
-          <PostCard post={tune} headingLevel="3" />
+          <PostCard variant="tile" post={tune} headingLevel="3" />
         </div>
       ))}
     </div>
@@ -170,7 +170,6 @@ const musicGroupSchema = createMusicGroupSchema({
         currentPage={page.currentPage}
         totalPages={page.lastPage}
         getHref={(pageNum) => (pageNum === 1 ? `/tunes/artist/${artist.slug}/` : `/tunes/artist/${artist.slug}/${pageNum}/`)}
-        hideIfSingle={false}
         olderLabel="Older weeks"
         newerLabel="Newer weeks"
       />

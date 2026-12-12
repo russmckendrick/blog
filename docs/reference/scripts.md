@@ -24,7 +24,7 @@ These are the scripts exposed through `package.json` and intended for regular us
 | `pnpm run cache-link-previews` | `scripts/cache-link-preview-images.js` | Download and cache OG images for `LinkPreview` embeds |
 | `pnpm run refresh-link-previews` | `scripts/cache-link-preview-images.js --refresh-stale` | Refresh stale cached OG images |
 | `pnpm run reading-images` | `fetch-reading-list.js` then `cache-reading-images.js --force --limit 10` | Refresh bookmarks and fill in the next 10 reading cards that need an image or metadata |
-| `pnpm run cache-reading-images` | `scripts/cache-reading-images.js` | Download and cache OG images for reading list cards |
+| `pnpm run cache-reading-images` | `scripts/cache-reading-images.js` | Cache the Open Graph images used by Reading list cards and topic pages. |
 | `pnpm run refresh-reading-images` | `scripts/cache-reading-images.js --refresh-stale` | Refresh stale cached reading list OG images |
 | `pnpm run prebuild` | (see below) | Prepare image metadata before production builds |
 

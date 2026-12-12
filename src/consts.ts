@@ -54,21 +54,11 @@ export const SOCIAL_LINKS = [
   { name: "lastfm", url: "https://www.last.fm/user/RussMckendrick" },
 ];
 
-// Homepage feed tabs: Latest + these tags (must exist as /tags/<slug>/ hubs).
-export const FEATURED_TAGS = ["ai", "tools", "code", "macos", "linux"];
-
-// Listing page sizes — the homepage shows HOME_PAGE_SIZE posts (the lead plus
-// a six-tile grid), /page/N/ shows PAGINATION_PAGE_SIZE. index.astro and
-// page/[...page].astro must agree.
+// Writing and Tunes start with a lead and six tiles, then show nine tiles per page.
 export const HOME_PAGE_SIZE = 7;
 export const PAGINATION_PAGE_SIZE = 9;
 
-// Homepage intro terminal: the `building` line of `russ --now`, as PROJECTS
-// names - each links to that project's repo. The other lines (writing,
-// spinning, topics) are derived from content at build time.
-export const NOW_BUILDING = ["tokenuse", "terminal-svg"];
-
-// Homepage "Things I've built". Each tile links to the post that introduced
+// About page "Things I've built". Each tile links to the post that introduced
 // the project (`post` is the blog collection id); `repo` is the source.
 export const PROJECTS = [
   {
@@ -132,20 +122,15 @@ export const MASTHEAD_ITEMS = [
   },
 ];
 
-// The single wayfinding line that closes every page.
-export const FOOTER_NAV = [
-  { name: "About", url: "/about/" },
-  { name: "Archives", url: "/archives/" },
-  { name: "Reading list", url: "/reading/" },
-  { name: "Glossary", url: "/glossary/" },
-  { name: "Tags", url: "/tags/" },
-  {
-    name: "Source",
-    url: "https://github.com/russmckendrick/blog/",
-    external: true,
-  },
-  { name: "RSS", url: "/rss.xml" },
-];
+// Compact navigation for the homepage and indexes.
+export const INDEX_NAV = [
+  { name: 'Writing', url: '/' },
+  { name: 'Tunes', url: '/tunes/' },
+  { name: 'Books', url: '/books/' },
+  { name: 'Reading list', url: '/reading/' },
+  { name: 'Tags', url: '/tags/' },
+  { name: 'Archive', url: '/archives/' },
+]
 
 // Display labels for SOCIAL_LINKS names (footer icon aria-labels/tooltips).
 export const SOCIAL_LABELS: Record<string, string> = {
@@ -579,21 +564,12 @@ export const CF_IMAGE_PRESETS = {
     widths: [256, 320, 400, 600, 800, 1200], // Mobile-first: smaller widths
   },
 
-  // Post card thumbnails (horizontal layout)
-  thumbnailHorizontal: {
-    quality: 25,
-    format: "avif" as const,
-    fit: "cover" as const,
-    widths: [256, 320, 384, 512, 640],
-  },
-
-  // Square sleeves and portraits for the tunes artist/album directory grids
-  // (roughly 150-200 CSS px per tile, larger in the "Most featured" row)
+  // Square album sleeves and round artist portraits
   tunesDirectory: {
     quality: 30,
     format: "avif" as const,
     fit: "cover" as const,
-    widths: [160, 240, 320, 400, 480],
+    widths: [160, 240, 320, 400, 480, 640],
   },
 
   // Gallery/lightbox images (high quality)

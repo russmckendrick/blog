@@ -1,77 +1,69 @@
 ---
-import { getCollection } from 'astro:content';
-import type { GetStaticPaths } from 'astro';
-import type { CollectionEntry } from 'astro:content';
-import BaseLayout from '../../../layouts/BaseLayout.astro';
-import PostCard from '../../../components/blog/PostCard.astro';
-import Pagination from '../../../components/layout/Pagination.astro';
+import { getCollection } from 'astro:content'
+import type { GetStaticPaths } from 'astro'
+import type { CollectionEntry } from 'astro:content'
+import BaseLayout from '../../../layouts/BaseLayout.astro'
+import PostCard from '../../../components/blog/PostCard.astro'
+import Pagination from '../../../components/layout/Pagination.astro'
 
 // The year hub (/[year]/) is page 1 of each year's archive. Only pages 2+ are
-// generated here, so no bare /[year]/page/ duplicate of the hub exists;
+// generated here, so no bare /[year]/page/ duplicate of the hub exists
 // worker/index.js 301s the old URL to the hub.
 export const getStaticPaths = (async () => {
-	// Must match postsPerPage in [year]/index.astro. Declared here because
-	// getStaticPaths is hoisted and cannot see frontmatter-scope constants.
-	const postsPerPage = 9;
-	const allPosts = await getCollection('blog');
-	const allTunes = await getCollection('tunes');
-	const allContent = [...allPosts, ...allTunes]
-		.filter(item => import.meta.env.DEV || !item.data.draft)
-		.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+  // Must match postsPerPage in [year]/index.astro. Declared here because
+  // getStaticPaths is hoisted and cannot see frontmatter-scope constants.
+  const postsPerPage = 9
+  const allPosts = await getCollection('blog')
+  const allTunes = await getCollection('tunes')
+  const allContent = [...allPosts, ...allTunes]
+    .filter(item => import.meta.env.DEV || !item.data.draft)
+    .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
 
-	const years = [...new Set(allContent.map(item => item.data.pubDate.getFullYear().toString()))];
+  const years = [...new Set(allContent.map(item => item.data.pubDate.getFullYear().toString()))]
 
-	return years.flatMap(year => {
-		const yearContent = allContent.filter(item => item.data.pubDate.getFullYear().toString() === year);
-		const totalPages = Math.ceil(yearContent.length / postsPerPage);
+  return years.flatMap(year => {
+    const yearContent = allContent.filter(item => item.data.pubDate.getFullYear().toString() === year)
+    const totalPages = Math.ceil(yearContent.length / postsPerPage)
 
-		return Array.from({ length: Math.max(totalPages - 1, 0) }, (_, i) => {
-			const pageNum = i + 2;
-			const start = (pageNum - 1) * postsPerPage;
-			return {
-				params: { year, page: String(pageNum) },
-				props: {
-					page: {
-						data: yearContent.slice(start, start + postsPerPage),
-						currentPage: pageNum,
-						lastPage: totalPages,
-						total: yearContent.length,
-					}
-				}
-			};
-		});
-	});
-}) satisfies GetStaticPaths;
+    return Array.from({ length: Math.max(totalPages - 1, 0) }, (_, i) => {
+      const pageNum = i + 2
+      const start = (pageNum - 1) * postsPerPage
+      return {
+        params: { year, page: String(pageNum) },
+        props: {
+          page: {
+            data: yearContent.slice(start, start + postsPerPage),
+            currentPage: pageNum,
+            lastPage: totalPages,
+            total: yearContent.length,
+          }
+        }
+      }
+    })
+  })
+}) satisfies GetStaticPaths
 
-const { page } = Astro.props;
-const { year } = Astro.params;
+const { page } = Astro.props
+const { year } = Astro.params
 
-const title = `${year} archive, page ${page.currentPage}`;
-const description = `Page ${page.currentPage} of everything published on Russ.Cloud in ${year}, newest first: technical posts on DevOps and tooling, and weekly tunes write-ups.`;
+const title = `${year} archive, page ${page.currentPage}`
+const description = `Page ${page.currentPage} of everything published on Russ.Cloud in ${year}, newest first: technical posts on DevOps and tooling, and weekly tunes write-ups.`
 ---
 
-<BaseLayout title={title} description={description}>
-	<section class="page-frame">
-		<header class="page-head" data-entrance>
-			<h1>{year}</h1>
-			<p class="page-lede">
-				{page.total} {page.total === 1 ? 'post' : 'posts'} published in {year}
-			</p>
-		</header>
+<BaseLayout indexPage title={title} description={description}>
+  <section class="page-frame">
+    <header class="index-head"><h1>{year}</h1></header>
+    <div class="post-grid">
+      {page.data.map((item: CollectionEntry<'blog'> | CollectionEntry<'tunes'>, index: number) => (
+        <PostCard variant="tile" post={item} priority={index < 2} headingLevel="2" />
+      ))}
+    </div>
 
-		<div class="feed">
-			{page.data.map((item: CollectionEntry<'blog'> | CollectionEntry<'tunes'>, index: number) => (
-				<div data-reveal>
-					<PostCard post={item} priority={index < 2} headingLevel="2" />
-				</div>
-			))}
-		</div>
-
-		<Pagination
-			currentPage={page.currentPage}
-			totalPages={page.lastPage}
-			getHref={(pageNum) => (pageNum === 1 ? `/${year}/` : `/${year}/page/${pageNum}/`)}
-		/>
-	</section>
+    <Pagination
+      currentPage={page.currentPage}
+      totalPages={page.lastPage}
+      getHref={(pageNum) => (pageNum === 1 ? `/${year}/` : `/${year}/page/${pageNum}/`)}
+    />
+  </section>
 
 </BaseLayout>

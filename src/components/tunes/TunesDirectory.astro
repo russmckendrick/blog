@@ -5,20 +5,16 @@ export interface DirectoryItem {
   href: string
   name: string
   image: string | null
-  imageAlt: string
   kicker?: string
-  meta: string
 }
 
 interface Props {
   /** 'album' renders square sleeves; 'artist' renders round portraits. */
   variant: 'album' | 'artist'
-  /** Heading and items for the "Most featured" row above the A-Z. */
-  featured?: { title: string; items: DirectoryItem[] }
   groups: Array<[string, DirectoryItem[]]>
 }
 
-const { variant, featured, groups } = Astro.props
+const { variant, groups } = Astro.props
 const preset = CF_IMAGE_PRESETS.tunesDirectory
 
 const getInitial = (name: string) =>
@@ -29,49 +25,8 @@ const square = (src: string, width: number) =>
 
 const srcset = (src: string) => preset.widths.map((width) => `${square(src, width)} ${width}w`).join(', ')
 
-// Grid tiles: 2 / 3 / 4 / 5 / 6 columns across the 1320px frame
-const gridSizes = '(min-width: 1280px) 190px, (min-width: 1024px) 18vw, (min-width: 768px) 22vw, (min-width: 640px) 30vw, 45vw'
-// The featured row runs 3 / 6 columns
-const featuredSizes = '(min-width: 1280px) 190px, (min-width: 768px) 15vw, 30vw'
-
 const letterId = (letter: string) => `letter-${letter === '#' ? 'num' : letter}`
 ---
-
-{featured && featured.items.length > 0 && (
-  <section class="dir-featured" aria-labelledby="dir-featured-title">
-    <h2 id="dir-featured-title" class="dir-section-title">{featured.title}</h2>
-    <ol class:list={['dir-grid', 'dir-grid--featured', `dir-grid--${variant}`]}>
-      {featured.items.map((item, index) => (
-        <li>
-          <a href={item.href} class="dir-tile">
-            <span class="dir-art">
-              <span class="dir-initial" aria-hidden="true">{getInitial(item.name)}</span>
-              {item.image && (
-                <img
-                  src={square(item.image, 320)}
-                  srcset={srcset(item.image)}
-                  sizes={featuredSizes}
-                  alt={item.imageAlt}
-                  width="320"
-                  height="320"
-                  loading={index < 3 ? 'eager' : 'lazy'}
-                  decoding="async"
-                  onerror="this.remove()"
-                />
-              )}
-              <span class="dir-rank" aria-hidden="true">{index + 1}</span>
-            </span>
-            <span class="dir-text">
-              <span class="dir-name">{item.name}</span>
-              {item.kicker && <span class="dir-kicker">{item.kicker}</span>}
-              <span class="dir-meta">{item.meta}</span>
-            </span>
-          </a>
-        </li>
-      ))}
-    </ol>
-  </section>
-)}
 
 <nav aria-label="Jump to letter" class="dir-letters">
   <ul>
@@ -85,35 +40,30 @@ const letterId = (letter: string) => `letter-${letter === '#' ? 'num' : letter}`
 
 {groups.map(([letter, list]) => (
   <section id={letterId(letter)} class="dir-letter" aria-labelledby={`${letterId(letter)}-title`}>
-    <h2 id={`${letterId(letter)}-title`} class="dir-letter-head">
-      <span class="dir-letter-mark">{letter}</span>
-      <span class="dir-letter-count">{list.length}</span>
-    </h2>
-    <ul class:list={['dir-grid', `dir-grid--${variant}`]}>
-      {list.map((item) => (
+    <h2 id={`${letterId(letter)}-title`} class="mt-6 mb-3 text-xl font-bold">{letter}</h2>
+    <ul role="list" class="covers">
+      {list.map(item => (
         <li>
-          <a href={item.href} class="dir-tile">
-            <span class="dir-art">
-              <span class="dir-initial" aria-hidden="true">{getInitial(item.name)}</span>
+          <a href={item.href} class:list={['record', { portrait: variant === 'artist' }]}>
+            <span class="dir-art" aria-hidden="true">
+              {getInitial(item.name)}
               {item.image && (
                 <img
                   src={square(item.image, 320)}
                   srcset={srcset(item.image)}
-                  sizes={gridSizes}
-                  alt={item.imageAlt}
+                  sizes="(min-width: 1320px) 187px, (min-width: 1024px) 15vw, (min-width: 768px) 22vw, (min-width: 540px) 30vw, 45vw"
+                  alt=""
                   width="320"
                   height="320"
                   loading="lazy"
                   decoding="async"
-                  fetchpriority="low"
                   onerror="this.remove()"
                 />
               )}
             </span>
-            <span class="dir-text">
-              <span class="dir-name">{item.name}</span>
-              {item.kicker && <span class="dir-kicker">{item.kicker}</span>}
-              <span class="dir-meta">{item.meta}</span>
+            <span>
+              {item.name}
+              {item.kicker && <span class="rubric block mt-1">{item.kicker}</span>}
             </span>
           </a>
         </li>
@@ -123,54 +73,6 @@ const letterId = (letter: string) => `letter-${letter === '#' ? 'num' : letter}`
 ))}
 
 <style>
-  /* --- Most featured --- */
-
-  .dir-featured {
-    padding: 2.5rem 0 0.5rem;
-  }
-
-  .dir-section-title {
-    margin: 0 0 1.25rem;
-    font-size: 1.5rem;
-    font-weight: 700;
-    line-height: 1.2;
-    letter-spacing: -0.025em;
-  }
-
-  .dir-rank {
-    position: absolute;
-    left: 10px;
-    bottom: 10px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-width: 26px;
-    height: 26px;
-    padding: 0 7px;
-    font-size: 13px;
-    font-weight: 700;
-    font-variant-numeric: tabular-nums;
-    color: var(--on-accent-fill);
-    background: var(--accent-fill);
-    border-radius: 9999px;
-  }
-
-  /* On a portrait the badge sits over the circle's edge, so the circle
-     clips only the photo, not the badge */
-  .dir-grid--artist .dir-art {
-    overflow: visible;
-  }
-
-  .dir-grid--artist .dir-art img {
-    border-radius: 9999px;
-  }
-
-  .dir-grid--artist .dir-rank {
-    left: 4%;
-    bottom: 4%;
-    outline: 3px solid var(--color-surface);
-  }
-
   /* --- A-Z bar: sticks under the 68px masthead --- */
 
   .dir-letters {
@@ -224,104 +126,68 @@ const letterId = (letter: string) => `letter-${letter === '#' ? 'num' : letter}`
     }
   }
 
-  /* --- Letter sections --- */
-
   .dir-letter {
-    padding-top: 2.5rem;
-    /* Clear the masthead and the sticky A-Z bar on a jump */
     scroll-margin-top: 136px;
   }
 
-  .dir-letter:last-of-type {
-    padding-bottom: 4rem;
-  }
-
-  .dir-letter-head {
-    display: flex;
-    align-items: baseline;
-    gap: 0.625rem;
-    margin: 0 0 1.25rem;
-    padding-bottom: 0.75rem;
-    border-bottom: 1px solid var(--color-outline-variant);
-  }
-
-  .dir-letter-mark {
-    font-size: 2.125rem;
-    font-weight: 800;
-    line-height: 1;
-    letter-spacing: -0.04em;
-  }
-
-  .dir-letter-count {
-    font-size: 0.8125rem;
-    font-weight: 400;
-    color: var(--color-on-surface-variant);
-  }
-
-  /* --- Tile grid --- */
-
-  .dir-grid {
+  .covers {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1.75rem 1rem;
-    margin: 0;
-    padding: 0;
-    list-style: none;
   }
 
-  @media (min-width: 640px) {
-    .dir-grid {
+  @media (min-width: 540px) {
+    .covers {
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }
   }
 
   @media (min-width: 768px) {
-    .dir-grid {
+    .covers {
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 2rem 1.25rem;
-    }
-
-    .dir-grid--featured {
-      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 2rem 1.5rem;
     }
   }
 
   @media (min-width: 1024px) {
-    .dir-grid {
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-    }
-
-    .dir-grid--featured {
+    .covers {
       grid-template-columns: repeat(6, minmax(0, 1fr));
     }
   }
 
-  @media (min-width: 1280px) {
-    .dir-grid {
-      grid-template-columns: repeat(6, minmax(0, 1fr));
-      gap: 2.25rem 1.5rem;
-    }
-  }
-
-  .dir-tile {
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
-    color: var(--color-on-surface);
+  .record {
+    display: block;
+    color: var(--ink);
+    font-weight: 650;
+    letter-spacing: -0.015em;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
     text-decoration: none;
+  }
+
+  .record:is(:hover, :focus-visible) {
+    color: var(--accent);
+  }
+
+  .portrait {
+    text-align: center;
   }
 
   .dir-art {
     position: relative;
-    display: block;
+    flex: none;
+    display: grid;
+    place-items: center;
     aspect-ratio: 1;
+    margin-bottom: 0.8125rem;
+    font-size: 2rem;
     overflow: hidden;
-    background: var(--paper-well);
     border-radius: 8px;
+    background: var(--paper-well);
   }
 
-  .dir-grid--artist .dir-art {
-    border-radius: 9999px;
+  .portrait .dir-art {
+    border-radius: 50%;
   }
 
   .dir-art img {
@@ -330,79 +196,5 @@ const letterId = (letter: string) => `letter-${letter === '#' ? 'num' : letter}`
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: opacity var(--dur-quick) ease;
-  }
-
-  .dir-tile:hover .dir-art img {
-    opacity: 0.88;
-  }
-
-  .dir-initial {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 2.5rem;
-    font-weight: 800;
-    letter-spacing: -0.04em;
-    color: var(--color-on-surface-variant);
-    opacity: 0.5;
-  }
-
-  .dir-text {
-    display: flex;
-    flex-direction: column;
-    gap: 0.125rem;
-    min-width: 0;
-  }
-
-  .dir-grid--artist .dir-text {
-    align-items: center;
-    text-align: center;
-  }
-
-  .dir-name {
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-    font-size: 0.9375rem;
-    font-weight: 700;
-    line-height: 1.3;
-    letter-spacing: -0.01em;
-    transition: color var(--dur-quick) ease;
-  }
-
-  .dir-tile:hover .dir-name {
-    color: var(--accent);
-  }
-
-  .dir-grid--featured .dir-name {
-    font-size: 1.0625rem;
-  }
-
-  .dir-kicker {
-    overflow: hidden;
-    font-size: 0.875rem;
-    line-height: 1.35;
-    color: var(--color-on-surface);
-    white-space: nowrap;
-    text-overflow: ellipsis;
-  }
-
-  .dir-meta {
-    font-size: 0.8125rem;
-    line-height: 1.4;
-    color: var(--color-on-surface-variant);
-  }
-
-  .dir-tile:focus-visible {
-    outline: none;
-  }
-
-  .dir-tile:focus-visible .dir-art {
-    outline: 2px solid var(--accent);
-    outline-offset: 3px;
   }
 </style>

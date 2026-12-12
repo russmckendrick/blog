@@ -207,7 +207,7 @@ The site builds several taxonomy and browse hubs from the content collections an
 
 **Key Features**:
 - One MDX file per book; the file's id (filename without extension) becomes the URL slug at `/books/{slug}/`
-- `/books/` index sorts newest first by `pubDate`: a featured "Latest book" panel, then a cover grid of the rest (2 / 3 / 5 columns) linking into the per-book pages. The `order` field is still required by the schema but no longer read
+- The `/books/` shelf shows covers, titles and years in descending `pubDate` order. Each cover links to the book page. The schema still requires `order`.
 - Per-book detail page emits `Book` and `BreadcrumbList` JSON-LD, surfaces metadata (year, publisher, topic), and lists up to 6 related blog posts via tag-overlap (normalised through `normalizeTagSlug`)
 - Per-book OG image at `/books/{slug}-og.png` reusing the same generator pattern as glossary/blog OG images
 - Out-of-print titles omit `buyLink` and render "No longer in print." in place of the buy button
@@ -246,32 +246,29 @@ graph TD
 
 **Layout Components** (`src/components/layout/`):
 - `BaseHead.astro` - SEO, meta tags, schema
-- `Header.astro` - Navigation and theme switcher (light by default; dark only once chosen)
-- `Footer.astro` - Tint footer: brand blurb and RSS pill, Explore links, Elsewhere (social links with names), Listened to this week, and a © / Source / RSS / Back to top bar; `showTunes` (set from `BaseLayout`'s `footerTunes`) drops the "Listened to this week" block on the homepage
-- `Pagination.astro` - Centred row of pill buttons: Newer step, numbered pages (current page ink-filled), Older step; a step with nowhere to go renders disabled so the row never shifts
+- `Header.astro` uses text links on indexes and About, and glyphs elsewhere. Search and theme switching are shared.
+- `Footer.astro` renders a single line of links on indexes and About. Other pages retain the full brand, Explore, Elsewhere and Tunes footer.
+- `IndexDirectory.astro` renders Tags and Glossary links at build time and adds a local filter in the browser.
+- `Pagination.astro` combines Newer and Older links with numbered pages or a compact page count.
 
 **Home Components** (`src/components/home/`):
-- `HomeLead.astro` - Newest post as a full-width cover (the homepage LCP image, preloaded via `leadImageAttrs()` in `src/utils/home-lead.ts`); six `PostCard` tiles and `Pagination` follow it in "Recent writing" (`HOME_PAGE_SIZE` is 7)
-- `HomeIntro.astro` - Tint band with avatar, live counts, and the `russ --now` terminal, every line linked (`NOW_BUILDING` in `consts.ts` names `PROJECTS` entries)
-- `TagTabs.astro` - Topic navigation from `FEATURED_TAGS`: underline tabs on listing pages, `variant="pills"` on the homepage
-- `HomeTunes.astro` - This week's tunes entry with record covers
-- `HomeBooks.astro` - Four newest books
-- `HomeProjects.astro` - "Things I've built" grid from `PROJECTS` in `consts.ts`
+- `HomeLead.astro` pairs the latest cover and title with a description on Writing or album links on Tunes. Both pages preload the image via `leadImageAttrs()`, then render six post tiles and pagination.
+- `HomeProjects.astro` renders the projects on About from `PROJECTS`, using each linked post’s cover and falling back to the repository link when the post is unavailable.
 
 **Navigation Components** (`src/components/navigation/`):
 - `Breadcrumbs.astro` - Breadcrumb navigation
 - `BackLink.astro` - Hub-page back link: renders a static section fallback, upgrades to a `history.back()` link when the referrer is same-origin and outside that section
 
 **Blog Components** (`src/components/blog/`):
-- `PostCard.astro` - The one listing tile (16:10 cover, date · read time, title, description; `compact` drops the description), laid out by the `.feed` grid on every listing. Legacy `variant` values all render the same tile
+- `PostCard.astro` renders cover tiles for post grids, with optional descriptions and a compact variant for article recommendations.
 - `RelatedPosts.astro` - Tag-based "Keep reading" grid of compact tiles
 - `ArticleRail.astro` - Sticky rails flanking the 700px text column on viewports ≥1200px: `part="contents"` (left, "On this page") and `part="tools"` (right, "Use this post" actions)
 - `StoryBar.astro` - Hairline actions bar at the top of the text column, below 1200px only
 - `ReadingTime.astro` - Reading time estimate
 
 **Reading Components** (`src/components/reading/`):
-- `ReadingHeader.astro` - `.page-head` title and lede, plus a "Filter by topic" pill row with counts (active pill ink-filled)
-- `ReadingList.astro` - Month sections, each a 1/2/3-column grid of cards (one external link each); each card shows the OG image (or a tint placeholder with favicon and domain), title, cached description (from `reading-image-cache.json`), domain favicon, date, and tags
+- `ReadingHeader.astro` provides a topic disclosure with links to the filtered pages.
+- `ReadingList.astro` renders the same responsive grid on the index, subsequent pages and topic pages. Each external link includes a cached preview or publisher tile, date, title and domain.
 
 **Embed Components** (`src/components/embeds/`):
 - Media: YouTube, Instagram, Giphy, Audio, AppleMusic

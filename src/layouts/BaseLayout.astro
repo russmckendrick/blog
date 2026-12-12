@@ -14,8 +14,7 @@ interface Props {
 	image?: any;
 	keywords?: string[];
 	noindex?: boolean;
-	/** Show the footer's "Listened to this week" block (off on the homepage, which has its own). */
-	footerTunes?: boolean;
+  indexPage?: boolean
 }
 
 const {
@@ -24,7 +23,7 @@ const {
 	image,
 	keywords,
 	noindex,
-	footerTunes = true
+	indexPage = false
 } = Astro.props;
 
 // Titles that already carry the site name - the homepage, the paginated feed,
@@ -46,12 +45,12 @@ const pageTitle = title.includes(SITE_TITLE) ? title : `${title} | ${SITE_TITLE}
 	<body class="surface">
 		<a href="#main-content" class="skip-link">Skip to content</a>
 		<HeaderWrapper autoHide={false}>
-			<Header />
+			<Header indexPage={indexPage} />
 		</HeaderWrapper>
 		<main id="main-content" tabindex="-1" class="mt-6 sm:mt-10">
 			<slot />
 		</main>
-		<Footer showTunes={footerTunes} />
+		<Footer compact={indexPage} />
 		{import.meta.env.DEV && <WebVitals debug={true} />}
 		<RevealInit />
 		<script>

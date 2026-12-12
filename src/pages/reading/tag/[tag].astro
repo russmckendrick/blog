@@ -50,12 +50,12 @@ const breadcrumbSchema = createBreadcrumbSchema(
 )
 ---
 
-<BaseLayout title={`Reading List - ${tag}`} description={`Articles tagged "${tag}" from my Instapaper reading list`}>
+<BaseLayout indexPage title={`Reading List - ${tag}`} description={`Articles tagged "${tag}" from my Instapaper reading list`}>
   <Schema slot="head" item={collectionSchema} />
   <Schema slot="head" item={breadcrumbSchema} />
 
-  <section class="page-frame pb-16">
-    <ReadingHeader totalArticles={readingData.length} tagCounts={tagCounts} activeTag={tag} filteredCount={items.length} />
+  <section class="page-frame">
+    <ReadingHeader tagCounts={tagCounts} activeTag={tag} />
     <ReadingList items={items} />
   </section>
 </BaseLayout>

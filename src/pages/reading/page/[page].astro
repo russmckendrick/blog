@@ -38,9 +38,9 @@ export const getStaticPaths = (() => {
 const { items, currentPage, totalPages, tagCounts } = Astro.props
 ---
 
-<BaseLayout title={`Reading list, page ${currentPage}`} description={`Page ${currentPage} of the articles I have saved on Instapaper this year, newest first and grouped by month, each linking to the original.`}>
-  <section class="page-frame pb-16">
-    <ReadingHeader totalArticles={readingData.length} tagCounts={tagCounts} />
+<BaseLayout indexPage title={`Reading list, page ${currentPage}`} description={`Page ${currentPage} of the articles I have saved on Instapaper this year, newest first, each linking to the original.`}>
+  <section class="page-frame">
+    <ReadingHeader tagCounts={tagCounts} />
     <ReadingList items={items} />
 
     {totalPages > 1 && (
@@ -48,7 +48,6 @@ const { items, currentPage, totalPages, tagCounts } = Astro.props
         currentPage={currentPage}
         totalPages={totalPages}
         getHref={(pageNum) => (pageNum === 1 ? '/reading/' : `/reading/page/${pageNum}/`)}
-        hideIfSingle={false}
         olderLabel="Older articles"
         newerLabel="Newer articles"
       />

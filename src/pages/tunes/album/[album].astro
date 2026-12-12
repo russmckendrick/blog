@@ -73,7 +73,7 @@ const breadcrumbSchema = createBreadcrumbSchema(
 )
 ---
 
-<BaseLayout title={title} description={description} image={`/tunes/album/${album.slug}-og.png`}>
+<BaseLayout indexPage title={title} description={description} image={`/tunes/album/${album.slug}-og.png`}>
   <Schema slot="head" item={musicSchema} />
   <Schema slot="head" item={breadcrumbSchema} />
 
@@ -99,10 +99,10 @@ const breadcrumbSchema = createBreadcrumbSchema(
     </header>
 
     <h2 class="sr-only">Posts that featured {album.name}</h2>
-    <div class="feed">
+    <div class="post-grid mt-6">
       {featureTunes.map((tune: CollectionEntry<'tunes'>) => (
         <div data-reveal>
-          <PostCard post={tune} headingLevel="3" />
+          <PostCard variant="tile" post={tune} headingLevel="3" />
         </div>
       ))}
     </div>

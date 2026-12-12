@@ -7,10 +7,10 @@ Complete guide to the tag system in Russ.Cloud blog.
 The blog uses a comprehensive tag system with 30+ predefined tags. Each tag has:
 
 - **Custom emoji** 🎨
-- **Description** for tag pages
-- **Avatar mapping** for post cards
+- **Description** for metadata
+- **Avatar mapping** for article bylines
 
-All tags share a single editorial visual treatment (small mono caps with a hairline underline) - there are no per-tag colors.
+The tag directory shows names and counts. Article headers use outlined tag pills.
 
 Tags are defined in `src/consts.ts` and used throughout the site for categorization, navigation, and visual styling.
 
@@ -208,20 +208,13 @@ Each tag has its own archive page at `/tags/[tag]/`:
 - `/tags/kubernetes/` - All Kubernetes posts
 - `/tags/python/` - All Python posts
 
-Tag pages show:
-- Tag emoji and display name
-- Tag description
-- All posts with that tag (paginated)
+The searchable `/tags/` directory lists names and post counts, most used first. Each tag page shows the plain name, a back link and a grid of dated posts. The intro and description still supply page metadata.
 
 Tag pages are built from the **blog** collection only (`src/pages/tags/[tag]/[...page].astro`). A tag carried only by tunes posts therefore has no `/tags/` page. The two that exist, `listened` and `yearend` (used by the year-in-music posts), are mapped in `TAG_URL_OVERRIDES` in `src/utils/tags.ts`, so `getTagUrl()` sends them to `/tunes/` and `/tunes/year/`, and `public/_redirects` 301s the old `/tags/listened/` and `/tags/yearend/` paths to the same hubs. If you give tunes posts a new tag, add it to that map or the tag chip will link to a 404.
 
 ### 4. Visual Styling
 
-Every tag renders with the same editorial treatment wherever it appears (index entries, the tag index, post headers): small monospace capitals with a hairline underline that shifts to the accent color on hover. `getTagColorClasses()` in `src/utils/tags.ts` returns the single `tag-editorial` class for all tags.
-
-## Tag Styling Reference
-
-The per-tag pastel color palette is retired. The `colorLight` / `colorDark` fields still exist on `TAG_METADATA` in `src/consts.ts` but are no longer rendered - all tags share the `.tag-editorial` style defined in `src/styles/global.css`.
+Use `getTagName()` for index labels and `getTagUrl()` for links. Tag directories use `.index-row`. Other tag links can use `getTagColorClasses()`, which returns `tag-editorial`. The legacy colour fields remain in the metadata interface.
 
 ## Adding New Tags (Advanced)
 

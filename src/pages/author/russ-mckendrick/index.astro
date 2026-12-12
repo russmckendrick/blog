@@ -116,10 +116,10 @@ const featuredSocials = SOCIAL_LINKS.filter((link) =>
 
     <div class="mt-10 pb-12">
       <p class="pb-4 border-b text-[15px] font-semibold" style="border-color: var(--color-outline-variant); letter-spacing: -0.01em;" role="heading" aria-level="2">Recent posts</p>
-      <div class="feed">
+      <div class="post-grid mt-6">
         {recentPosts.map((post: CollectionEntry<'blog'>) => (
           <div data-reveal>
-            <PostCard post={post} headingLevel="3" />
+            <PostCard variant="tile" post={post} headingLevel="3" />
           </div>
         ))}
       </div>

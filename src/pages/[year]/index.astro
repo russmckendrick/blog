@@ -1,73 +1,73 @@
 ---
-import { getCollection } from 'astro:content';
-import BaseLayout from '../../layouts/BaseLayout.astro';
-import PostCard from '../../components/blog/PostCard.astro';
-import Pagination from '../../components/layout/Pagination.astro';
-import { Schema } from 'astro-seo-schema';
-import { createCollectionPageSchema, createBreadcrumbSchema } from '../../utils/schema';
-import { createUrlFriendlySlug } from '../../utils/url';
+import { getCollection } from 'astro:content'
+import BaseLayout from '../../layouts/BaseLayout.astro'
+import PostCard from '../../components/blog/PostCard.astro'
+import Pagination from '../../components/layout/Pagination.astro'
+import { Schema } from 'astro-seo-schema'
+import { createCollectionPageSchema, createBreadcrumbSchema } from '../../utils/schema'
+import { createUrlFriendlySlug } from '../../utils/url'
 
-const postsPerPage = 9;
+const postsPerPage = 9
 
 export async function getStaticPaths() {
-	const allPosts = await getCollection('blog');
-	const allTunes = await getCollection('tunes');
-	const allContent = [...allPosts, ...allTunes];
+  const allPosts = await getCollection('blog')
+  const allTunes = await getCollection('tunes')
+  const allContent = [...allPosts, ...allTunes]
 
-	// Get unique years
-	const years = [...new Set(allContent.map(item =>
-		item.data.pubDate.getFullYear().toString()
-	))];
+  // Get unique years
+  const years = [...new Set(allContent.map(item =>
+    item.data.pubDate.getFullYear().toString()
+  ))]
 
-	return years.map(year => {
-		const yearContent = allContent
-			.filter(item => (import.meta.env.DEV || !item.data.draft) && item.data.pubDate.getFullYear().toString() === year)
-			.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+  return years.map(year => {
+    const yearContent = allContent
+      .filter(item => (import.meta.env.DEV || !item.data.draft) && item.data.pubDate.getFullYear().toString() === year)
+      .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
 
-		return {
-			params: { year },
-			props: { year, totalItems: yearContent.length }
-		};
-	});
+    return {
+      params: { year },
+      props: { year, totalItems: yearContent.length }
+    }
+  })
 }
 
-const { year, totalItems } = Astro.props;
+const { year, totalItems } = Astro.props
 
 // Get all posts and tunes for this year
-const allPosts = await getCollection('blog');
-const allTunes = await getCollection('tunes');
-const allContent = [...allPosts, ...allTunes];
+const allPosts = await getCollection('blog')
+const allTunes = await getCollection('tunes')
+const allContent = [...allPosts, ...allTunes]
 
 const yearContent = allContent
-	.filter(item => (import.meta.env.DEV || !item.data.draft) && item.data.pubDate.getFullYear().toString() === year)
-	.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
-	.slice(0, postsPerPage);
+  .filter(item => (import.meta.env.DEV || !item.data.draft) && item.data.pubDate.getFullYear().toString() === year)
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, postsPerPage)
 
-const totalPages = Math.ceil(totalItems / postsPerPage);
+const totalPages = Math.ceil(totalItems / postsPerPage)
 
-const title = `${year} archive`;
-const description = `Everything published on Russ.Cloud in ${year}, newest first: ${totalItems} ${totalItems === 1 ? 'entry' : 'entries'}, from technical posts on DevOps and tooling to weekly tunes write-ups.`;
+const title = `${year} archive`
+const description = `Everything published on Russ.Cloud in ${year}, newest first: ${totalItems} ${totalItems === 1 ? 'entry' : 'entries'}, from technical posts on DevOps and tooling to weekly tunes write-ups.`
 
-const siteUrl = Astro.site?.toString() || 'https://www.russ.cloud/';
-const pageUrl = new URL(Astro.url.pathname, Astro.site).toString();
+const siteUrl = Astro.site?.toString() || 'https://www.russ.cloud/'
+const pageUrl = new URL(Astro.url.pathname, Astro.site).toString()
 
 const collectionSchema = createCollectionPageSchema({
   name: `${year} archive`,
   description,
   url: pageUrl,
   items: yearContent.map((item) => {
-    const date = item.data.pubDate;
-    const yearStr = date.getFullYear().toString();
-    const month = String(date.getMonth() + 1).padStart(2, '0');
-    const day = String(date.getDate()).padStart(2, '0');
-    const slug = createUrlFriendlySlug(item.data.title);
+    const date = item.data.pubDate
+    const yearStr = date.getFullYear().toString()
+    const month = String(date.getMonth() + 1).padStart(2, '0')
+    const day = String(date.getDate()).padStart(2, '0')
+    const slug = createUrlFriendlySlug(item.data.title)
     return {
       name: item.data.title,
       url: new URL(`/${yearStr}/${month}/${day}/${slug}/`, siteUrl).toString()
-    };
+    }
   }),
   numberOfItems: totalItems
-});
+})
 
 const breadcrumbSchema = createBreadcrumbSchema(
   [
@@ -75,35 +75,27 @@ const breadcrumbSchema = createBreadcrumbSchema(
     { name: year, url: `/${year}/` }
   ],
   siteUrl
-);
+)
 ---
 
-<BaseLayout title={title} description={description}>
-	<Schema slot="head" item={collectionSchema} />
-	<Schema slot="head" item={breadcrumbSchema} />
-	<section class="page-frame">
-		<header class="page-head" data-entrance>
-			<h1>{year}</h1>
-			<p class="page-lede">
-				{totalItems} {totalItems === 1 ? 'post' : 'posts'} published in {year}
-			</p>
-		</header>
+<BaseLayout indexPage title={title} description={description}>
+  <Schema slot="head" item={collectionSchema} />
+  <Schema slot="head" item={breadcrumbSchema} />
+  <section class="page-frame">
+    <header class="index-head"><h1>{year}</h1></header>
+    <div class="post-grid">
+      {yearContent.map((item, index) => (
+        <PostCard variant="tile" post={item} priority={index < 2} headingLevel="2" />
+      ))}
+    </div>
 
-		<div class="feed">
-			{yearContent.map((item, index) => (
-				<div data-reveal>
-					<PostCard post={item} priority={index < 2} headingLevel="2" />
-				</div>
-			))}
-		</div>
-
-		{totalPages > 1 && (
-			<Pagination
-				currentPage={1}
-				totalPages={totalPages}
-				getHref={(pageNum) => (pageNum === 1 ? `/${year}/` : `/${year}/page/${pageNum}/`)}
-			/>
-		)}
-	</section>
+    {totalPages > 1 && (
+      <Pagination
+        currentPage={1}
+        totalPages={totalPages}
+        getHref={(pageNum) => (pageNum === 1 ? `/${year}/` : `/${year}/page/${pageNum}/`)}
+      />
+    )}
+  </section>
 
 </BaseLayout>

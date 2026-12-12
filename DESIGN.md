@@ -118,9 +118,9 @@ layout:
 Russ.Cloud as **a builder's workbench**: a clean white page, near-black type,
 one grey, one tint, and an amber accent, with the cover art finally given room
 to work. It replaced "The Reading Room" (Medium-calm paper and serif) in
-October 2026. The homepage says who writes here and what they build before it
-asks anyone to read; the article page is a wide hero over a single 700px text
-column flanked by contents and tools.
+October 2026. The homepage opens with the newest post. Indexes keep titles
+and dates close together. Articles use a wide hero over a 700px text column
+flanked by contents and tools.
 
 **Light is the default.** Dark applies only once a reader has chosen it with the
 toggle (`localStorage.theme === 'dark'`); the system `prefers-color-scheme` is
@@ -134,7 +134,7 @@ The primitives keep their historic names in `global.css` (`--paper`, `--ink`,
 them, so older components restyle without edits.
 
 - **Page** `#FFFFFF` (`--paper`). **Tint** `#F4F4F5` (`--paper-well`) is the one
-  fill: the homepage intro band, the tunes panel, the author card, pills,
+  fill for the author card, pills,
   inline code, image placeholders. Dark: `#0B0B0C` page, `#151517` tint — the
   tint lifts rather than sinks.
 - **Ink** `#0B0B0C` for titles and body; **mist** `#5E5E66` for everything that
@@ -144,21 +144,17 @@ them, so older components restyle without edits.
   `#D4D4D8` for their hover state and the few outlines that must read on tint.
 - **Amber** comes in two tokens and they are not interchangeable:
   - `--accent-fill` `#F2B544` is for **marks only** — the reading-progress
-    bar, the "Latest" badge, the active-contents dot, the tombstone dots and
-    the prose link underline. Text on it is `--on-accent-fill` (ink). It fails
+    bar, the Latest dot, current navigation underline, the tombstone dots and
+    the prose link underline. It also fills the circle behind the About portrait. Text on it is `--on-accent-fill` (ink). It fails
     contrast as text on white, so it never is.
   - `--accent` is the **text-safe** shade: `#8A5A00` in light, `#F2B544` in
-    dark. Link and title hovers, section links ("See all 14 books →"), the
-    tunes label, the warning callout.
-- **Terminal** `#1B1D27` / bar `#14161E`: terminal figures (the homepage
-  `russ --now` window and Expressive Code terminal frames) are dark windows in
-  both themes, with Catppuccin Macchiato traffic lights and text colours.
+    dark. Use it for link and title hovers, section links and warning callouts.
+- **Terminal** `#1B1D27` / bar `#14161E` keeps Expressive Code terminal
+  frames dark in both themes with Catppuccin Macchiato colours.
 - **Radius:** 16px tiles, 22px lead/hero images and panels (16–18px below
   1024px), 14px callouts and terminals, 12px code blocks, full pills, round
   portraits.
-- **Shadow:** two soft drops, both for physical objects — the terminal
-  figure, and book covers (homepage shelf, `/books/`, About). Nothing else
-  casts.
+- **Shadow** is reserved for terminal figures and book covers on the Books index.
 
 ## Typography
 
@@ -173,8 +169,8 @@ fonttools (~24 KB each):
   tracked.
 - **Body** is 19px/1.75 in the 700px column (17px/1.7 on mobile) — roughly
   70 characters a line.
-- **Geist Mono** (400–700) — code, terminals, and the project names and tags
-  on the homepage. Never as decoration elsewhere.
+- **Geist Mono** (400–700) — code, terminals, and the project names
+  on About.
 - The masthead wordmark is **not a live face**: "russ" (Poppins ExtraBold)
   and ".cloud" (Poppins Light) are baked to SVG outline paths by
   `scripts/generate-logo.js`, so Poppins is never loaded.
@@ -183,13 +179,16 @@ fonttools (~24 KB each):
 
 ## Layout
 
-A **1320px frame** with 16 / 24 / 40px gutters (base / sm / lg) holds every
-page: masthead, homepage, listings, article and footer (`.page-frame`).
-Reading happens in a **700px text column** inside it on articles; text pages
-(about, archives, reading list, glossary, search) cap their content at a
-left-aligned **760px** measure (`.page-frame--text`). Listing pages open with
-a `.page-head` — an 800-weight title up to 60px, a mist `.page-lede`, closed
-by a hairline.
+The **1320px frame** uses 16 / 24 / 40px gutters and holds the masthead,
+post grids, book shelf, article and footer. Text indexes use a centred **960px** measure
+(`.index-frame`) with a short `.index-head` and hairlines between rows.
+Articles have a 700px reading column. Search and glossary terms use the
+left-aligned 760px `.page-frame--text` measure.
+
+On About, the homepage and indexes `BaseLayout indexPage` shows text links
+for Writing, Tunes, Books, Reading list, Tags and Archive. The active link
+has an amber underline. Below 768px the menu folds away, leaving search and
+theme controls visible. Other pages keep the following masthead.
 
 Masthead is one 68px row: the brand lockup left — one self-contained SVG
 (`Logo.astro`): the iMac mark + `russ.cloud` in baked Poppins outlines with
@@ -211,60 +210,26 @@ key cap or the veil closes it, and Pagefind lazy-loads on first focus.
 
 ## The homepage
 
-Six sections, top to bottom (`src/pages/index.astro`, components in
-`src/components/home/`):
+The seven most recent blog posts form page one. `HomeLead` places the newest
+cover next to the date, read time, headline and description from 768px.
+Below that the 16:10 image sits above the text. A small amber dot marks
+Latest. `leadImageAttrs()` supplies matching preload and image attributes.
 
-1. **Lead** (`HomeLead`) — the newest post's cover at full frame width. From
-   1024px it is a 580px letterbox with the headline on a page-coloured panel
-   cut into the bottom-left corner (top-right radius 26px), so the type reads
-   as part of the page rather than laid over the art; below that the panel
-   stacks under a 16:10 / 16:9 image. An amber **Latest** badge leads the meta
-   line. This image is the page's LCP element: eager, `fetchpriority="high"`,
-   and preloaded from `index.astro` with the same attributes
-   (`leadImageAttrs()` in `src/utils/home-lead.ts`).
-2. **Intro band** (`HomeIntro`) — full-bleed tint: cartoon avatar, "Hi, I'm
-   Russ. I build small tools and write up what I learn." at 62px/800, a lede
-   with live counts (books, posts, the year writing began), and beside it the
-   dark **`russ --now`** terminal. Its lines come from content at build time —
-   `writing` (latest post), `spinning` (this week's first record), `topics`
-   (`FEATURED_TAGS`) — plus `building` from `NOW_BUILDING` in `consts.ts`.
-   Every value is a link: the post, each project's repo, the tunes week,
-   each tag hub.
-3. **Recent writing** — six `PostTile`s (16:10 image, date · read time,
-   title, three-line description) in a 1/2/3-column grid, headed by the topic
-   pills (`TagTabs variant="pills"`: an ink-filled **All** and outlined
-   featured tags). A "Browse all N posts" pill button to `/archives/` closes
-   it; the homepage has no pagination row (`/page/2/` onward still exists and
-   picks up after `HOME_PAGE_SIZE` = 7).
-4. **Tunes** (`HomeTunes`) — a tint panel: the week's AI cover art beside its
-   title, description, seven record covers and a "+N more" tile.
-   **"AI-generated write-ups · my records" stays visible — non-negotiable.**
-5. **Books** (`HomeBooks`) — the four newest covers beside "I also write
-   books".
-6. **Things I've built** (`HomeProjects`) — outlined tiles from `PROJECTS` in
-   `consts.ts`: a Geist Mono name, a small mono tag, one line of description.
-   Each links to the post that introduced the project.
-
-Shared section heads (`.home-section-head`, `.home-section-title`,
-`.home-section-link`) live in `global.css`. The footer drops its "Listened to
-this week" block on the homepage (`BaseLayout footerTunes={false}`), which has
-its own.
+Six `PostCard` tiles follow in `.post-grid`, one column on phones, two from
+640px and three from 1024px. Each tile shows the cover, date, read time and
+title. The author introduction, books and projects live on About.
 
 ## Listings and pagination
 
-Every post list — `/page/N/`, tag hubs, years, the author page, tunes weeks,
-artists and albums — is a **`.feed` grid of `PostCard` tiles**: one column on
-phones, two from 640px, three from 1024px. A tile is one link: 16:10 cover
-(16px radius), `date · read time` (plus `AI-generated` on tunes), a 700-weight
-title and a three-line description in mist; `compact` drops the description
-(the article's two-up "Keep reading"). The first two tiles on a page are
-`priority` (eager, high fetch priority).
+Use `PostCard variant="tile"` in the same grid for Writing, Tunes, tag,
+year and author listings. Keep each cover, date and title together in one
+link. Show reading time for Writing and the AI credit for generated Tunes.
+Load the first two covers eagerly when the grid opens the page.
 
-**Pagination** (`Pagination.astro`) closes every paginated list, the homepage
-included: one centred row of 44px pills — `← Newer`, the page numbers
-(outlined, current page ink-filled, ellipses past seven pages), `Older →`. A
-step with nowhere to go stays as a disabled mist pill so the row never jumps;
-below 640px the labels collapse to arrows.
+`Pagination.astro` places Newer on the left and Older on the right. Show
+page numbers from 800px, a page count below, and just arrows beside the
+count below 540px. Only show available links. Writing and Tunes start
+with seven posts and continue with nine per page.
 
 ## The article
 
@@ -301,40 +266,31 @@ below 640px the labels collapse to arrows.
 
 ## Hub pages
 
-- **Books** — newest first. A tint "Latest book" panel (eager cover, label ·
-  year · publisher, 800 title, description, ink "About the book" and outlined
-  "Buy" buttons), then "The whole shelf": cover cards with `year · topic` and
-  a 700 title, 2 / 3 / 5 columns.
-- **Tags** — outlined cards ordered by post count (1 / 2 / 3 / 4 columns):
-  the tag's cartoon avatar, name, count, two-line description, and a
-  hairline-separated link to its newest post.
-- **Archives** — year cards (1 / 2 / 3 / 4 columns): a 16:9 three-image
-  mosaic from that year's covers, the year at 32px/800, and post and tunes
-  counts.
-- **Tunes hubs** — one tab row (Latest weeks · Artists · Albums · By year).
-  The artist and album directories open with a numbered "Most featured" row,
-  then a sticky A–Z bar and letter sections of 2–6-column tiles: square 8px
-  sleeves for albums, round portraits for artists. `/tunes/year/` uses the
-  archive year card with the Year in Music artwork in place of the mosaic;
-  a year page leads with that artwork uncropped on a tint panel beside the
-  review's title and an ink "Read the review" pill.
-- **Reading list** — pill filters (ink-filled when active), then month
-  sections of 1 / 2 / 3-column cards: the article's preview image (or a tint
-  tile with favicon and domain), domain · date, title, description, tag chips.
-  The first row's previews load eagerly.
-- **About** — a shallow full-width tint band like the homepage intro (the
-  clickable random avatar beside "Hi there, my name is Russ.", a lede, and
-  compact 2×2 stat tiles counted at build time), then 700px prose beside a topics/contact aside, the
-  books shelf, and "Things I've built".
+- **Books** show covers, titles and years in a two to five column shelf, newest first.
+- **Tags and Glossary** share a filterable directory, two columns from
+  640px. Tags include counts, ordered by frequency. Terms sort alphabetically.
+- **Archive** lists years and counts for posts and tunes.
+- **Tunes** keeps Weeks, Artists, Albums and By year links alongside the
+  heading. The latest week pairs its feature image with linked album sleeves.
+  Artists and albums use portrait and cover grids with sticky A–Z shortcuts.
+  Years show artwork, week counts and review availability.
+- **Reading list** uses the wide post grid on every page and topic filter.
+  Each link shows a cached preview, domain, date and title. A publisher tile
+  with an amber bookmark fills the space when artwork is unavailable.
+- **About** pairs a short bio and contact links with a shuffleable illustrated
+  portrait on amber. Project tiles use cover art from the corresponding posts.
+  Two shelves show recent books and records, followed by the remaining
+  social profiles under “Find me elsewhere”.
 
 ## The colophon footer
 
-Every page ends with a tint footer in the 1320px frame, four columns from
+About and the indexes end with a single rule above the copyright, Glossary, About,
+Source and RSS links. Other pages use the tint footer with four columns from
 1024px (two below 1024px, one on phones): the **logo** with a one-line description and
 a "Subscribe via RSS" pill; **Explore** (the site's sections); **Elsewhere**
 (every `SOCIAL_LINKS` entry as icon + name, two columns); and **Listened to
-this week** (four covers, the entry title, `N weeks of listening →`; dropped
-on the homepage, which has its own panel). A hairline bar closes it:
+this week** (four covers, the entry title and a link to Tunes).
+A hairline separates the closing bar with
 `© 2026 Russ McKendrick` left, `Source on GitHub · RSS · Back to top ↑`
 right.
 
@@ -343,7 +299,7 @@ right.
 `src/components/OpenGraph/` renders every card in the same system: white
 page, Geist 800 headlines, mist rubric, amber marks.
 
-- **Cover card** (posts and hubs): the homepage lead as a card — the cover
+- **Cover card** (posts and hubs) — the cover
   inset 32px with a 28px radius, the lockup on a white pill in its top-left,
   and the headline plus `date · read time · tag` on a white panel cut into the
   cover's bottom-left corner. No scrim; the words sit on the page.
@@ -360,9 +316,8 @@ change, or CI's cache keeps serving the old renders.
 - Homepage tiles and article header lines stagger in on load (8px rise,
   450ms, `cubic-bezier(.22,.61,.36,1)`, 60ms steps), gated behind
   `prefers-reduced-motion: no-preference`.
-- The masthead labels slide out on hover/focus (150ms).
-- The logo cursor and the `russ --now` cursor blink (1.1s square wave),
-  steady under reduced motion.
+- The glyph masthead reveals labels on hover and focus (150ms).
+- The logo cursor blinks every 1.1s and stays steady under reduced motion.
 - Hovers are colour, border or tint shifts — no zooms, no lifts, no springs.
 
 ## Do's and don'ts
@@ -370,7 +325,7 @@ change, or CI's cache keeps serving the old renders.
 - Do keep everything that is not content in mist — a second grey is a bug.
 - Do use `--accent-fill` only for marks and `--accent` for text; never set
   amber `#F2B544` text on white.
-- Do give the cover art room: full frame on the lead and hero, 16:10 tiles.
+- Use a split lead on desktop, 16:10 home tiles and full-width article heroes.
 - Do keep the LCP image eager, `fetchpriority="high"`, preloaded with the
   exact `src`/`srcset`/`sizes` it renders with, and everything below it lazy.
 - Don't add a third font family or reintroduce a serif.
