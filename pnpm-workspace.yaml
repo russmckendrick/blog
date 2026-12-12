@@ -25,6 +25,7 @@ catalog:
   # Single openai major for us, @langchain/openai, langsmith and exa-js (via override below)
   openai: ^7.71.0
 overrides:
+  css-what@7.0.0: 8.1.0
   exa-js>openai: 'catalog:'
   '@anthropic-ai/sdk@>=0.79.0 <0.91.1': '>=0.91.1'
   ajv@<8.18.0: '>=8.18.0'
