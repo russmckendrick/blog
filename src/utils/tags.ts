@@ -1,6 +1,7 @@
 // Tag utility functions
 // TAG_METADATA is imported from consts.ts
-import { TAG_METADATA, type TagMetadata } from '../consts';
+import { TAG_METADATA, type TagMetadata } from '../consts'
+import { stripEmoji } from './seo'
 
 /**
  * Normalize tag slug for consistent lookup
@@ -43,9 +44,7 @@ export function getTagEmoji(slug: string): string {
  * Get tag name without emoji
  */
 export function getTagName(slug: string): string {
-  const title = getTagMetadata(slug).title;
-  // Strip pictographic emoji only — \p{Emoji} also matches digits and spaces
-  return title.replace(/[\p{Extended_Pictographic}️]/gu, '').replace(/\s+/g, ' ').trim();
+  return stripEmoji(getTagMetadata(slug).title)
 }
 
 /**

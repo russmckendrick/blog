@@ -1319,6 +1319,11 @@ a:hover {
   color: var(--color-on-surface-variant);
 }
 
+/* Long URLs and inline paths must fit the article column on phones. */
+.post-main .prose :is(p, th, td) {
+  overflow-wrap: anywhere;
+}
+
 /* Quiet table: hairlines only, sans headers */
 .prose table {
   @apply w-full border-collapse my-6;

@@ -173,10 +173,12 @@ export interface TagMetadata {
   colorLight: string;
   colorDark: string;
   intro?: string;
+  aliases?: string[]
 }
 
 export const TAG_METADATA: Record<string, TagMetadata> = {
   ai: {
+    aliases: ['artificial intelligence'],
     title: "AI 🤖",
     description: "All my posts about AI",
     colorLight:
@@ -328,6 +330,7 @@ export const TAG_METADATA: Record<string, TagMetadata> = {
       "Infrastructure-as-Code posts - choosing a tool, structuring modules, dealing with state, integrating with CI, and the team patterns that decide whether an IaC effort sticks. Covers Terraform, Bicep, ARM, Pulumi, and Ansible flavours of the same problem.",
   },
   kubernetes: {
+    aliases: ['k8s'],
     title: "Kubernetes 🐳",
     description: "All my posts about Kubernetes",
     colorLight: "bg-blue-50 text-blue-700 inset-ring inset-ring-blue-600/10",
@@ -367,6 +370,7 @@ export const TAG_METADATA: Record<string, TagMetadata> = {
       "Listening posts and music roundups, mostly pulled from the overlap between this site and Russ.fm. The archive leans into weekly listening habits, end-of-year summaries, albums that stuck around, and the little patterns you only notice once the records have been spinning for a while.",
   },
   macos: {
+    aliases: ['mac os', 'os x'],
     title: "macOS 🍏",
     description: "All my posts about various macOS technologies",
     colorLight: "bg-gray-50 text-gray-700 inset-ring inset-ring-gray-600/10",

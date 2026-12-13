@@ -258,13 +258,14 @@ Current call sites:
 | `src/layouts/BlogPost.astro` | 40px | Byline; passes the untransformed path to the `BlogPosting` schema so structured data keeps the full-size asset |
 | `src/layouts/BlogPost.astro` | 72px | Author card closing non-tunes posts (`arms-folded.png`; 56px below `sm`) |
 | `src/pages/about.astro` | Up to 360px | The initial portrait and its shuffle options use 720px PNG transformations. The button stores the resolved URLs in `data-avatars`. |
+| `src/pages/tags/index.astro` | 44px | Directory rows lazy-load 88px squares for the mapped topics. |
+| `src/pages/tags/[tag]/[...page].astro` | 60–80px | First pages request a 160px square for the heading. Numbered pages omit the avatar. |
 
 `src/pages/avatars.astro` is deliberately excluded — that gallery exists to expose the raw
 `.svg` and `.png` URLs for copying.
 
 Every `.svg` in `public/images/avatars/` must keep its same-name `.png` twin (58 of each at
-time of writing); `getAvatarImageUrl()` assumes the twin exists, and the `onerror` fallback on
-each `<img>` catches it if not.
+time of writing). `getAvatarImageUrl()` assumes the twin exists. The article byline also supplies an `onerror` fallback.
 
 ### Component Usage
 
@@ -273,6 +274,8 @@ each `<img>` catches it if not.
 Post grids use 16:10 covers and the **thumbnail** preset. For a Tunes entry without a hero, `PostCard` uses the first available album sleeve from `getTuneCovers()`. When a grid opens the page, the first two images use **thumbnailPriority**, eager loading and high fetch priority. Grids use one, two and three columns at the base, 640px and 1024px breakpoints. Compact article recommendations have two columns from 640px.
 
 The Books shelf uses uncropped covers with 160–640px candidates at quality 70.
+
+On topic pages the extra tiles for year filtering live in an inert `template`. Their images load only when the tiles enter the grid. `TagResources.astro` requests 96px book covers at quality 75 for the 42×54px thumbnails.
 
 #### About
 

@@ -17,7 +17,8 @@ This guide documents the visual and interaction conventions used across Russ.Clo
 
 - The wide frame is `max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-10` — masthead, footer, the homepage sections and the article's header, hero and three-column body.
 - Writing and Tunes use `.page-frame` with 16/24/40px gutters. `HomeLead` stacks below 768px. Six `PostCard variant="tile"` entries follow in `.post-grid` with one, two or three columns.
-- For compact indexes use `.index-frame`, a centred 960px measure with a short `.index-head` and a filter or tabs where needed. Keep headings left aligned. The tag hub pairs its title with a `BackLink` that preserves scroll position when returning to the referring article.
+- For compact indexes use `.index-frame`, a centred 960px measure with a short `.index-head` and a filter or tabs where needed. Keep headings left aligned. The Tags directory pairs its search with a sort menu.
+- Individual topics use `.page-frame`. Page one pairs the introduction and related topics with an amber year chart, then a native disclosure for resources. Keep the RSS link on every page. `BackLink` returns to the referring article across year selections.
 - Use the same grid for the following pages and other post listings. Set `priority` on the first two entries when the grid opens the page. Keep each tile a single link.
 - Use `.index-row` for text directories. The [hub page guide](./design-system.md#hub-pages) covers each index. Pagination shows available Newer and Older links around page numbers or a mobile page count.
 - Search and glossary terms use `.page-frame--text`. Article text stays at 700px with 220px rails from 1200px.
@@ -92,6 +93,7 @@ This guide documents the visual and interaction conventions used across Russ.Clo
 - Writing and Tunes pair `src/components/home/HomeLead.astro` with `.post-grid`.
 - Shared frames, headings and rows live in `src/styles/global.css`.
 - Filterable lists use `src/components/layout/IndexDirectory.astro`.
+- Use `TagLinks.astro` for outlined links with a `+N` disclosure. Topic charts and resource lists use `TagTimeline.astro` and `TagResources.astro` in `src/components/blog/`.
 - Pagination: `src/components/layout/Pagination.astro`
 - Article layout: `src/layouts/BlogPost.astro`
 - Contents and tools rails: `src/components/blog/ArticleRail.astro` (`part="contents"` / `part="tools"`)

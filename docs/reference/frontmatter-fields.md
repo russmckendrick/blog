@@ -77,7 +77,7 @@ pubDate: 2025-11-02
 
 **Required**: Yes (can be empty array)
 
-**Description**: Post tags for categorization and related posts.
+Post tags determine membership in [topic pages](../guides/using-tags.md) and contribute to related posts. The first four appear above the title. A `+N` disclosure reveals any remaining tags in order.
 
 **Example**:
 ```yaml
@@ -404,7 +404,7 @@ Books live at `src/content/books/{slug}.mdx`, where `{slug}` becomes the URL at 
 | `buyLink` | URL | no | External purchase link. Omit for out-of-print titles - the page renders "No longer in print." instead of a button. |
 | `year` | number | no | Publication year shown in the metadata table. |
 | `topic` | string | no | Free-form classification - `"Docker"`, `"Kubernetes"`, etc. Used in the breadcrumb sub-line. |
-| `tags` | string[] | no | Lowercase tags. Used to find related blog posts via tag-overlap (normalised through `normalizeTagSlug`). |
+| `tags` | string[] | no | Lowercase tags link the book to related blog posts and topic pages. Use the same slug as the blog, e.g. `infrastructure-as-code`. |
 | `pubDate` | date | yes | Used for sorting on the index and `datePublished` in the Book schema. |
 | `order` | number | yes | Still required by the schema, but no longer read: `/books/` and About sort books newest first by `pubDate`. |
 | `draft` | boolean | no | Defaults to `false`. Drafts are excluded from the index and detail routes in production. |
@@ -420,10 +420,10 @@ Glossary entries live at `src/content/glossary/{term-slug}.mdx` and use a separa
 | `term` | string | yes | Display name of the term (e.g. `"Infrastructure as Code"`). |
 | `description` | string | yes | One-sentence definition used for meta description and the entry's intro. |
 | `abbreviation` | string | no | Acronym, rendered alongside the term. |
-| `aliases` | string[] | no | Alternate spellings that should auto-link to the same entry, such as `"Digital Ocean"` for `"DigitalOcean"`. |
+| `aliases` | string[] | no | Alternate spellings that auto-link to the entry. If the entry ID matches a blog tag, the Tags directory also searches its term, abbreviation and aliases. |
 | `category` | string | no | Free-form classification - `"Pattern"`, `"Methodology"`, etc. |
 | `relatedTerms` | string[] | no | Slugs of other glossary entries (matched against the file id). Renders a related-terms list at the bottom of the page. |
-| `tags` | string[] | no | Tags shared with the blog/tunes taxonomy. |
+| `tags` | string[] | no | Tags shared with the blog/tunes taxonomy. Matching blog topics list this term in their resources. |
 | `pubDate`, `updatedDate`, `heroImage`, `draft` | various | no | Behave the same as on the blog collection. |
 
 Each entry emits `DefinedTerm` JSON-LD schema. The body of the file is the long-form definition, rendered as MDX.

@@ -233,9 +233,11 @@ with seven posts and continue with nine per page.
 
 `src/layouts/BlogPost.astro`:
 
-- **Header** in an 860px measure, centred from 640px: outlined tag pills,
-  the title at up to 58px/800, the post's `description` as a **standfirst** in
-  mist, then a one-line byline — 40px tag-based cartoon avatar (the
+- **Header** aligns to the hero’s left edge. Show four outlined tag pills
+  and a native `+N` disclosure for additional tags, then the title at up to
+  64px/800. Under the hero, the text column opens with the post’s
+  `description` as a **standfirst** in mist and a byline with a 40px
+  tag-based cartoon avatar (the
   illustrated set in `public/images/avatars/`, chosen per `TAG_AVATAR_MAP`;
   there is no photo anywhere) beside `Russ McKendrick · date · read time`.
 - **Hero** at frame width — 16:10 on phones, 16:9 from 640px, a 560px
@@ -266,7 +268,12 @@ with seven posts and continue with nine per page.
 
 - **Books** show covers, titles and years in a two to five column shelf, newest first.
 - **Tags and Glossary** share a filterable directory, two columns from
-  640px. Tags include counts, ordered by frequency. Terms sort alphabetically.
+  640px. Tag rows pair a 44px illustration with the name, latest post date
+  and count. Sort by post count, name or recent activity. Terms sort alphabetically.
+- **Topic pages** use the wide frame. Pair the illustrated heading and date
+  range with a feed link. The introduction and counted tag pills sit beside
+  the amber year chart from 960px. A ruled disclosure holds related resources
+  above the post grid. Keep later pages compact.
 - **Archive** lists years and counts for posts and tunes.
 - **Tunes** keeps Weeks, Artists, Albums and By year links alongside the
   heading. The latest week pairs its feature image with linked album sleeves.

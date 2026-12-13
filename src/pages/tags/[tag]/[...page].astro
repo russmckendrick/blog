@@ -1,123 +1,258 @@
 ---
-import { getCollection } from 'astro:content'
-import { htmlToText, metaDescription, stripEmoji } from '../../../utils/seo'
 import type { CollectionEntry } from 'astro:content'
-import type { GetStaticPaths } from 'astro'
+import type { GetStaticPaths, Page } from 'astro'
+import { Icon } from 'astro-icon/components'
+import { Schema } from 'astro-seo-schema'
 import BaseLayout from '../../../layouts/BaseLayout.astro'
 import PostCard from '../../../components/blog/PostCard.astro'
+import TagLinks from '../../../components/blog/TagLinks.astro'
+import TagResources from '../../../components/blog/TagResources.astro'
+import TagTimeline from '../../../components/blog/TagTimeline.astro'
 import BackLink from '../../../components/navigation/BackLink.astro'
 import Pagination from '../../../components/layout/Pagination.astro'
-import { Schema } from 'astro-seo-schema'
-import { getTagMetadata, getTagUrl, getTagName, normalizeTagSlug } from '../../../utils/tags'
+import { PAGINATION_PAGE_SIZE, TAG_AVATAR_MAP } from '../../../consts'
+import { getAvatarImageUrl } from '../../../utils/avatars'
+import { getTagPosts, relatedTags } from '../../../utils/tag-posts'
+import { getTagMetadata, getTagUrl, getTagName } from '../../../utils/tags'
 import { createCollectionPageSchema, createBreadcrumbSchema } from '../../../utils/schema'
-import { createUrlFriendlySlug } from '../../../utils/url'
+import { htmlToText, metaDescription } from '../../../utils/seo'
+import { getPostUrl } from '../../../utils/url'
 
 export const getStaticPaths = (async ({ paginate }) => {
-  const posts = (await getCollection('blog'))
-    .filter(post => import.meta.env.DEV || !post.data.draft)
-    .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
-
-  // Get all unique tags (normalized to lowercase with hyphens)
-  const allTags = new Set<string>()
-  posts.forEach(post => {
-    const tags = post.data.tags || []
-    tags.forEach(tag => allTags.add(normalizeTagSlug(tag)))
-  })
-
-  // Generate paginated routes for each tag
-  const paths = []
-  for (const tag of allTags) {
-    const tagPosts = posts.filter(post =>
-      (post.data.tags || []).map(t => normalizeTagSlug(t)).includes(tag)
-    )
-
-    const paginatedPaths = paginate(tagPosts, {
-      params: { tag },
-      pageSize: 9
-    })
-
-    paths.push(...paginatedPaths)
-  }
-
-  return paths
+  const { groups } = await getTagPosts()
+  return Array.from(groups, ([tag, posts]) => paginate(posts, {
+    params: { tag },
+    props: { posts },
+    pageSize: PAGINATION_PAGE_SIZE
+  })).flat()
 }) satisfies GetStaticPaths
 
-const { page } = Astro.props
-const { tag } = Astro.params
+interface Props {
+  posts: CollectionEntry<'blog'>[]
+  page: Page<CollectionEntry<'blog'>>
+}
 
+const { page, posts } = Astro.props
+const tag = Astro.params.tag!
 const metadata = getTagMetadata(tag)
-
-const totalTagPosts = page.total
-
+const name = getTagName(tag)
+const hub = getTagUrl(tag)
+const firstPage = page.currentPage === 1
+const feed = `${hub}rss.xml`
+const avatar = TAG_AVATAR_MAP[tag]
+const related = firstPage ? relatedTags(tag, posts) : []
+const month = new Intl.DateTimeFormat('en-GB', { month: 'short', year: 'numeric' })
+const start = month.format(posts[posts.length - 1].data.pubDate)
+const end = month.format(posts[0].data.pubDate)
 const siteUrl = Astro.site?.toString() || 'https://www.russ.cloud/'
-const pageUrl = new URL(Astro.url.pathname, Astro.site).toString()
-
 const collectionSchema = createCollectionPageSchema({
-  name: `${metadata.title} - posts`,
+  name: `${name} - posts`,
   description: htmlToText(metadata.description),
-  url: pageUrl,
-  items: page.data.map((post: CollectionEntry<'blog'>) => {
-    const date = post.data.pubDate
-    const year = date.getFullYear().toString()
-    const month = String(date.getMonth() + 1).padStart(2, '0')
-    const day = String(date.getDate()).padStart(2, '0')
-    const slug = createUrlFriendlySlug(post.data.title)
-    return {
-      name: post.data.title,
-      url: new URL(`/${year}/${month}/${day}/${slug}/`, siteUrl).toString()
-    }
-  }),
-  numberOfItems: totalTagPosts
+  url: new URL(Astro.url.pathname, siteUrl).toString(),
+  items: page.data.map(({ data }) => ({
+    name: data.title,
+    url: new URL(getPostUrl(data.pubDate, data.title), siteUrl).toString()
+  })),
+  numberOfItems: page.total
 })
 
-const breadcrumbSchema = createBreadcrumbSchema(
-  [
-    { name: 'Home', url: '/' },
-    { name: 'Tags', url: '/tags/' },
-    { name: metadata.title, url: getTagUrl(tag) }
-  ],
-  siteUrl
-)
+const breadcrumbSchema = createBreadcrumbSchema([
+  { name: 'Home', url: '/' },
+  { name: 'Tags', url: '/tags/' },
+  { name, url: hub }
+], siteUrl)
 
-const tagOgImage = `/tags/${tag}-og.png`
-
-// Head metadata: plain-text title (no emoji) and a description built from the
-// tag's intro where it has one, so hub results don't all read "All my posts
-// about X".
-const plainName = stripEmoji(metadata.title)
-const pageSuffix = page.currentPage > 1 ? `, page ${page.currentPage}` : ''
-const headTitle = `${plainName} posts${pageSuffix}`
+const headTitle = `${name} posts${firstPage ? '' : `, page ${page.currentPage}`}`
 const headDescription = metaDescription(
   metadata.intro ??
-    `${totalTagPosts} ${totalTagPosts === 1 ? 'post' : 'posts'} about ${plainName} on Russ.Cloud, newest first. ${htmlToText(metadata.description)}.`
+    `${page.total} ${page.total === 1 ? 'post' : 'posts'} about ${name} on Russ.Cloud, newest first. ${htmlToText(metadata.description)}.`
 )
-
 ---
 
-<BaseLayout indexPage
-  title={headTitle}
-  description={headDescription}
-  image={tagOgImage}
->
+<BaseLayout indexPage title={headTitle} description={headDescription} image={`/tags/${tag}-og.png`}>
   <Schema slot="head" item={collectionSchema} />
   <Schema slot="head" item={breadcrumbSchema} />
+  <link slot="head" rel="alternate" type="application/rss+xml" title={`Russ.Cloud – ${name}`} href={new URL(feed, siteUrl)} />
   <section class="page-frame">
-    <header class="index-head">
-      <h1>{getTagName(tag)}</h1>
-      <BackLink fallbackHref="/tags/" fallbackLabel="All tags" />
+    <header class="topic-head">
+      <div class="title">
+        {firstPage && avatar && (
+          <img src={getAvatarImageUrl(`/images/avatars/${avatar}`, 80)} width="80" height="80" alt="" />
+        )}
+        <div>
+          <h1>{name}</h1>
+          <p class="rubric">
+            {page.total} {page.total === 1 ? 'post' : 'posts'} · {start}{start !== end && ` – ${end}`}
+            {!firstPage && ` · Page ${page.currentPage} of ${page.lastPage}`}
+          </p>
+        </div>
+      </div>
+      <div class="actions">
+        {firstPage ? (
+          <BackLink fallbackHref="/tags/" fallbackLabel="All tags" />
+        ) : (
+          <a href={hub}>← All {name} posts</a>
+        )}
+        <a class="feed" href={feed} aria-label={`RSS feed for ${name} posts`}>
+          <Icon name="tabler:rss" size={16} aria-hidden="true" /> RSS
+        </a>
+      </div>
     </header>
-    <div class="post-grid">
-      {page.data.map((post: CollectionEntry<'blog'>, index: number) => (
-        <PostCard variant="tile" post={post} priority={index < 2} headingLevel="2" />
+
+    {firstPage && (
+      <>
+        <div class="overview">
+          <div>
+            <p class="intro">{metadata.intro || htmlToText(metadata.description)}</p>
+            {related.length > 0 && (
+              <nav class="related" aria-label="Related tags">
+                <span>Also tagged</span>
+                <TagLinks tags={related} />
+              </nav>
+            )}
+          </div>
+          <TagTimeline posts={posts} />
+        </div>
+        <TagResources posts={posts} tag={tag} />
+      </>
+    )}
+
+    <div id="tag-posts" class="post-grid">
+      {page.data.map((post, index) => (
+        <PostCard variant="tile" post={post} priority={index < 2} />
       ))}
     </div>
-
-    {page.total > page.size && (
+    {/* Keep older covers inert until a year is selected. */}
+    {firstPage && page.lastPage > 1 && (
+      <template id="tag-older">
+        {posts.slice(page.size).map(post => <PostCard variant="tile" post={post} />)}
+      </template>
+    )}
+    <div id="tag-pagination">
       <Pagination
         currentPage={page.currentPage}
         totalPages={page.lastPage}
-        getHref={(pageNum) => (pageNum === 1 ? `/tags/${tag}/` : `/tags/${tag}/${pageNum}/`)}
+        getHref={number => number === 1 ? hub : `${hub}${number}/`}
       />
-    )}
+    </div>
   </section>
 </BaseLayout>
+
+<style>
+  .topic-head, .title, .actions, .feed, .related {
+    display: flex;
+    align-items: center;
+  }
+
+  .topic-head {
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .title {
+    gap: clamp(0.875rem, 2vw, 1.5rem);
+    min-width: 0;
+  }
+
+  .title img {
+    width: clamp(60px, 8vw, 80px);
+    aspect-ratio: 1;
+    flex: none;
+    object-fit: cover;
+    border-radius: 50%;
+    background: var(--accent-fill);
+  }
+
+  h1 {
+    font-size: clamp(2.125rem, 4.4vw, 3.375rem);
+    letter-spacing: -0.04em;
+    line-height: 1.05;
+    overflow-wrap: anywhere;
+  }
+
+  .title p {
+    margin-top: 0.5rem;
+    font-size: 0.9375rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .actions {
+    gap: 1.25rem;
+    font-size: 0.875rem;
+    font-weight: 550;
+  }
+
+  .actions :global(a) {
+    text-decoration: none;
+  }
+
+  .feed {
+    gap: 0.5rem;
+    padding-inline: 0.875rem;
+    min-height: 36px;
+    border-radius: 999px;
+    border: 1px solid var(--rule);
+    text-decoration: none;
+    color: var(--ink);
+  }
+
+  .feed:is(:hover, :focus-visible) {
+    background: var(--paper-well);
+    border-color: var(--rule-strong);
+  }
+
+  .overview {
+    display: grid;
+    gap: 1.5rem;
+    margin-bottom: 1.875rem;
+    align-items: center;
+  }
+
+  .intro {
+    max-width: 68ch;
+    color: var(--ink-muted);
+    line-height: 1.55;
+    font-size: clamp(1rem, 1.5vw, 1.125rem);
+    text-wrap: pretty;
+  }
+
+  .related {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 550;
+    margin-top: 1.25rem;
+  }
+
+  .related > span {
+    margin-right: 0.25rem;
+    font-weight: 650;
+  }
+
+  @media (min-width: 960px) {
+    .overview {
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+      gap: clamp(2.5rem, 6vw, 6rem);
+    }
+  }
+
+  @media (max-width: 767px) {
+    .topic-head {
+      flex-direction: column-reverse;
+      align-items: stretch;
+    }
+
+    .actions {
+      justify-content: space-between;
+    }
+
+    .title p {
+      font-size: 0.8125rem;
+    }
+
+    .related > span {
+      width: 100%;
+    }
+  }
+</style>

@@ -1,0 +1,196 @@
+---
+import type { CollectionEntry } from 'astro:content'
+
+interface Props {
+  posts: CollectionEntry<'blog'>[]
+}
+
+const { posts } = Astro.props
+const counts = new Map<number, number>()
+for (const { data } of posts) {
+  const year = data.pubDate.getFullYear()
+  counts.set(year, (counts.get(year) ?? 0) + 1)
+}
+
+const first = Math.min(...counts.keys())
+const last = Math.max(...counts.keys())
+const peak = Math.max(...counts.values())
+const years = Array.from({ length: last - first + 1 }, (_, i) => first + i)
+---
+
+<tag-timeline>
+  <div class="caption">
+    <h2 aria-live="polite" aria-atomic="true">Posts by year</h2>
+    <button class="reset" type="button" hidden>Show all years</button>
+  </div>
+  <div class="years" role="group" aria-label="Posts by year">
+    {years.map(year => {
+      const count = counts.get(year) ?? 0
+      return (
+        <button type="button" disabled data-year={year} data-count={count} aria-pressed="false"
+          title={count ? `${year} · ${count} ${count === 1 ? 'post' : 'posts'}` : undefined}
+          aria-controls="tag-posts" aria-label={`${year}, ${count} ${count === 1 ? 'post' : 'posts'}`}>
+          <span class="value">{count || ''}</span>
+          <span class="bar" style={`height: ${count / peak * 62}px`}></span>
+          <span class="year"><span class="century">{String(year).slice(0, 2)}</span>{String(year).slice(2)}</span>
+        </button>
+      )
+    })}
+  </div>
+</tag-timeline>
+
+<script>
+  class TagTimeline extends HTMLElement {
+    connectedCallback() {
+      const grid = document.getElementById('tag-posts')!
+      const pager = document.getElementById('tag-pagination')!
+      const extra = document.querySelector<HTMLTemplateElement>('#tag-older')
+      const initial = Array.from(grid.children)
+      const cards = [...initial, ...Array.from(extra?.content.children ?? [])]
+      const status = this.querySelector('h2')!
+      const reset = this.querySelector<HTMLButtonElement>('.reset')!
+      const years = Array.from(this.querySelectorAll<HTMLButtonElement>('button[data-year]:not([data-count="0"])'))
+      const label = 'Filter by year'
+
+      // Keep the original nodes for resetting the grid and browser history.
+      const render = () => {
+        const year = new URL(location.href).searchParams.get('year')
+        const active = years.find(button => button.dataset.year === year)
+        for (const button of years) button.setAttribute('aria-pressed', String(button === active))
+        reset.hidden = !active
+        pager.hidden = !!active
+        if (active) {
+          const matches = cards.filter(card => card.getAttribute('data-year') === year)
+          grid.replaceChildren(...matches)
+          status.textContent = `${year} · ${matches.length} ${matches.length === 1 ? 'post' : 'posts'}`
+        } else {
+          grid.replaceChildren(...initial)
+          status.textContent = label
+        }
+      }
+
+      function select(year?: string) {
+        const url = new URL(location.href)
+        if (year) url.searchParams.set('year', year)
+        else url.searchParams.delete('year')
+        history.pushState({ filterDepth: (history.state?.filterDepth ?? 0) + 1 }, '', url)
+        render()
+      }
+
+      for (const button of years) {
+        button.disabled = false
+        button.onclick = () => select(button.getAttribute('aria-pressed') === 'true' ? undefined : button.dataset.year)
+      }
+      reset.onclick = () => {
+        this.querySelector<HTMLButtonElement>('[aria-pressed="true"]')?.focus()
+        select()
+      }
+      status.textContent = label
+      if (new URL(location.href).searchParams.has('year')) render()
+      window.addEventListener('popstate', render, { signal: this.controller.signal })
+    }
+
+    private controller = new AbortController()
+
+    disconnectedCallback() {
+      this.controller.abort()
+    }
+  }
+
+  if (!customElements.get('tag-timeline')) customElements.define('tag-timeline', TagTimeline)
+</script>
+
+<style>
+  tag-timeline {
+    display: block;
+    min-width: 0;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .caption {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 32px;
+  }
+
+  h2 {
+    font-size: 0.9375rem;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+  }
+
+  .reset {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--accent);
+    min-height: 32px;
+  }
+
+  .reset:hover {
+    text-decoration: underline;
+  }
+
+  .years {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 0.25rem;
+    overflow-x: auto;
+    padding-block: 4px;
+  }
+
+  button:enabled {
+    cursor: pointer;
+  }
+
+  .years button {
+    display: flex;
+    container-type: inline-size;
+    flex: 1 0 20px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    color: var(--ink-muted);
+    font-size: 0.75rem;
+    line-height: 1.4;
+    outline-offset: -2px;
+    border-radius: 5px;
+  }
+
+  .value {
+    color: var(--ink);
+    font-weight: 550;
+    margin-bottom: 0.3125rem;
+  }
+
+  .bar {
+    width: min(58%, 30px);
+    background: var(--accent-fill);
+    border-radius: 4px 4px 0 0;
+  }
+
+  .year {
+    width: 100%;
+    padding-top: 0.5rem;
+    border-top: 1px solid var(--rule-strong);
+  }
+
+  .years:has([aria-pressed="true"]) [aria-pressed="false"] .bar {
+    background: var(--rule-strong);
+  }
+
+  .years button:enabled[aria-pressed="false"]:is(:hover, :focus-visible) .bar {
+    background: var(--ink-muted);
+  }
+
+  [aria-pressed="true"] .year {
+    font-weight: 750;
+    color: var(--ink);
+    border-color: var(--ink);
+  }
+
+  @container (max-width: 37px) {
+    .century { display: none; }
+    .year::before { content: '’'; }
+  }
+</style>

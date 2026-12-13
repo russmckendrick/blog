@@ -122,7 +122,9 @@ Other labels stay in the accessibility tree and appear on hover or keyboard focu
 
 The “Search the archive” link works without scripts. The enhanced search dialog manages focus, keyboard navigation and Escape. The theme button has a text label and remains beside search at all widths.
 
-The Tags and Glossary filters have accessible names and a no-matches status. All links remain available without JavaScript. The reading topic filter uses native `details` and links with the active topic marked by `aria-current`.
+The Tags and Glossary filters have accessible names and a no-matches status. The tag sort control is a labelled native select. All directory links remain available without JavaScript. The reading topic filter uses native `details` and links with the active topic marked by `aria-current`.
+
+On topic pages, each year button names the full year and post count. Empty years stay disabled. Keyboard users can toggle a year with Enter or Space. The pressed state, bold label, underline and live heading identify the selected year and result count. **Show all years** restores focus to the selected bar. Without JavaScript, the chart still shows the counts and numbered links reach every post. Extra tag links and related resources use native `details` and `summary` on both desktop and mobile.
 
 **File**: `src/components/layout/Header.astro`
 

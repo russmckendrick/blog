@@ -15,7 +15,7 @@ User-facing guides for common tasks and workflows:
 
 - **[Getting Started](./guides/getting-started.md)** - Set up your development environment
 - **[Creating Posts](./guides/creating-posts.md)** - Write and publish blog posts
-- **[Using Tags](./guides/using-tags.md)** - Complete tag system reference (30+ tags)
+- **[Using Tags](./guides/using-tags.md)** - Tag names, directory search, topic pages and related resources
 - **[Using Embed Components](./guides/using-embeds.md)** - Add media, callouts, and interactive elements
 - **[Design System](./guides/design-system.md)** - "Workbench" design tokens, typography, homepage, cover grids, text directories and article layouts, and component patterns
 - **[Style Guide](./guides/style-guide.md)** - UI, navigation, spacing, and interaction conventions

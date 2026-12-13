@@ -1,0 +1,216 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content'
+import { Icon } from 'astro-icon/components'
+import { PROJECTS } from '../../consts'
+import readingData from '../../data/reading-filtered'
+import { getCFImageUrl } from '../../utils/cloudflare-images'
+import { getTagName, normalizeTagSlug } from '../../utils/tags'
+import { getPostUrl } from '../../utils/url'
+
+interface Props {
+  tag: string
+  posts: CollectionEntry<'blog'>[]
+}
+
+const { tag, posts } = Astro.props
+const matches = (value: string) => normalizeTagSlug(value) === tag
+const books = (await getCollection('books', ({ data }) => !data.draft && data.tags.some(matches)))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+const terms = (await getCollection('glossary', ({ data }) => !data.draft && data.tags.some(matches)))
+  .sort((a, b) => a.data.term.localeCompare(b.data.term, 'en'))
+const projects = PROJECTS.flatMap(project => {
+  const post = posts.find(post => post.id === project.post)
+  return post ? [{ ...project, href: getPostUrl(post.data.pubDate, post.data.title) }] : []
+})
+const reading = readingData.filter(item => item.tags?.some(matches))
+  .sort((a, b) => b.time.localeCompare(a.time))
+// Reading list routes retain the original case of Instapaper's tag.
+const topic = reading[0]?.tags?.find(matches)
+const groups = [
+  { icon: 'tabler:books', count: books.length, label: 'book' },
+  { icon: 'tabler:vocabulary', count: terms.length, label: 'glossary term' },
+  { icon: 'tabler:code', count: projects.length, label: 'project' },
+  { icon: 'tabler:bookmark', count: reading.length, label: 'saved article' }
+].filter(group => group.count)
+---
+
+{groups.length > 0 && (
+  <details class="resources">
+    <summary>
+      <span class="groups">
+        {groups.map(({ icon, count, label }) => (
+          <span><Icon name={icon} size={18} aria-hidden="true" />{count} {label}{count !== 1 && 's'}</span>
+        ))}
+      </span>
+      <Icon name="tabler:chevron-down" size={18} aria-hidden="true" />
+    </summary>
+    <div class="contents-grid">
+      {books.length > 0 && (
+        <section>
+          <h2>Books</h2>
+          <ul class="books" role="list">
+            {books.map(({ id, data }) => (
+              <li>
+                <a href={`/books/${id}/`}>
+                  <img src={getCFImageUrl(data.cover, { width: 96, quality: 75, format: 'auto' })}
+                    loading="lazy" decoding="async" width="42" height="54" alt="" />
+                  <span>{data.title}<span class="rubric block">{data.year ?? data.pubDate.getFullYear()}</span></span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+      {terms.length > 0 && (
+        <section>
+          <h2>Glossary</h2>
+          <ul class="terms" role="list">
+            {terms.map(({ id, data }) => (
+              <li><a class="tag-editorial" href={`/glossary/${id}/`}>{data.term}{data.abbreviation && ` (${data.abbreviation})`}</a></li>
+            ))}
+          </ul>
+        </section>
+      )}
+      {projects.length > 0 && (
+        <section>
+          <h2>Projects</h2>
+          <ul class="projects" role="list">
+            {projects.map(project => (
+              <li>
+                <a href={project.href}>{project.name}</a>
+                <a href={project.repo} aria-label={`${project.name} on GitHub`}>GitHub ↗</a>
+                <p class="rubric">{project.description}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+      {topic && (
+        <section>
+          <h2>Reading list</h2>
+          <ul class="saved" role="list">
+            {reading.slice(0, 4).map(item => (
+              <li><a href={item.url} target="_blank" rel="noopener noreferrer">{item.title} ↗</a></li>
+            ))}
+          </ul>
+          <a class="more" href={`/reading/tag/${encodeURIComponent(topic)}/`}>
+            {getTagName(tag)} reading list ({reading.length}) →
+          </a>
+        </section>
+      )}
+    </div>
+  </details>
+)}
+
+<style>
+  .resources {
+    border-block: 1px solid var(--rule);
+    font-size: 0.9375rem;
+    margin-bottom: 2rem;
+  }
+
+  summary, .groups, .groups span, .books a {
+    display: flex;
+    align-items: center;
+  }
+
+  summary {
+    cursor: pointer;
+    justify-content: space-between;
+    gap: 1rem;
+    list-style: none;
+    padding-block: 1rem;
+    font-weight: 550;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .groups {
+    flex-wrap: wrap;
+    gap: 0.625rem 1.75rem;
+  }
+
+  .groups span {
+    gap: 0.5rem;
+  }
+
+  summary :global(svg) {
+    flex: none;
+    color: var(--ink-muted);
+  }
+
+  details[open] summary > :global(svg) {
+    transform: rotate(180deg);
+  }
+
+  .contents-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+    gap: 2rem;
+    padding-block: 0.75rem 2rem;
+    overflow-wrap: anywhere;
+  }
+
+  h2 {
+    margin: 0 0 0.875rem;
+    font-size: 1.125rem;
+    letter-spacing: -0.02em;
+    font-weight: 700;
+  }
+
+  a {
+    font-weight: 550;
+    text-decoration: none;
+  }
+
+  summary:hover, a:is(:hover, :focus-visible) {
+    color: var(--accent);
+  }
+
+  ul {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .books {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 235px), 1fr));
+  }
+
+  .books a {
+    gap: 0.875rem;
+  }
+
+  img {
+    flex: none;
+    height: 54px;
+    object-fit: contain;
+  }
+
+  .terms {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .terms a {
+    line-height: 1.35;
+  }
+
+  .projects a:first-child {
+    font-family: var(--font-mono);
+    font-weight: 650;
+  }
+
+  .projects a + a, .more {
+    font-size: 0.875rem;
+    color: var(--accent);
+    margin-left: 0.625rem;
+  }
+
+  .more {
+    display: inline-block;
+    margin: 1rem 0 0;
+  }
+</style>

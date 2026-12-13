@@ -36,7 +36,7 @@ const sizes = compact
 const transitionKey = href.replace(/[^a-zA-Z0-9]+/g, '-').replace(/^-|-$/g, '')
 ---
 
-<article class="post-tile">
+<article class="post-tile" data-year={post.data.pubDate.getFullYear()}>
   <a href={href} class="post-tile-link">
     {heroImage && (
       <img

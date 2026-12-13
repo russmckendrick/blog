@@ -106,7 +106,7 @@ tags: ["docker", "kubernetes", "devops"]     # Required (array, 2-5 recommended)
 ---
 ```
 
-**Note**: See **[Using Tags](./using-tags.md)** for complete tag reference with all 30+ available tags.
+The article header shows the first four tags in order. Readers can reveal the rest with `+N`. All tags contribute to the [topic pages](./using-tags.md), including counts by year and links between related topics.
 
 **Tip**: Tags are also the join key for the glossary cross-linking feature - posts automatically surface related glossary entries (any whose tags overlap) as a "Related terms" line at the end of the article, and glossary pages list the matching posts. Accurate, consistent tagging is all that is needed; no extra frontmatter fields are required.
 
@@ -695,7 +695,7 @@ The Book and BreadcrumbList JSON-LD plus the OG image at `/books/my-new-book-og.
 
 ## Next Steps
 
-- **[Using Tags](./using-tags.md)** - Complete tag system reference (30+ tags)
+- **[Using Tags](./using-tags.md)** - Tag system and topic pages
 - **[Using Embeds](./using-embeds.md)** - Comprehensive embed component guide
 - **[Embed Reference](../reference/embed-components.md)** - Full component API
 - **[SEO Implementation](../architecture/seo-implementation.md)** - SEO best practices

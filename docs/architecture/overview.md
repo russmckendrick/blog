@@ -147,7 +147,8 @@ The site builds several taxonomy and browse hubs from the content collections an
 
 | Route | Purpose | Source |
 |-------|---------|--------|
-| `/tags/{tag}/[page]/` | Posts filtered by tag, with related-tag links and tag-specific OG image | `blog` collection + `TAG_METADATA` |
+| `/tags/` | Searchable directory with avatars, counts, latest dates and sorting | Blog tags, tag metadata and matching glossary aliases |
+| `/tags/{tag}/[page]/` | Topic introduction, related tags, year filter, resources and paginated tiles | `blog`, `books`, `glossary`, `TAG_METADATA`, `PROJECTS` and the filtered reading list |
 | `/tags/{tag}-og.png` | Per-tag OpenGraph image | Generated from tag title + description |
 | `/tags/{tag}/rss.xml` | Per-tag RSS feed | `blog` collection |
 | `/tunes/artist/` and `/tunes/artist/{slug}/[page]/` | Browse weekly posts by featured artist, with local artist images on the index page | `src/data/tunes-index.json` |
@@ -248,7 +249,7 @@ graph TD
 - `BaseHead.astro` - SEO, meta tags, schema
 - `Header.astro` renders the same six section links from `MASTHEAD_ITEMS` on every page, followed by About, Source, search and theme. It identifies the current section from the URL. `BlogPost.astro` supplies the section for dated posts because Writing and Tunes share a route.
 - `Footer.astro` renders a single line of links on indexes and About. Other pages retain the full brand, Explore, Elsewhere and Tunes footer.
-- `IndexDirectory.astro` renders Tags and Glossary links at build time and adds a local filter in the browser.
+- `IndexDirectory.astro` renders Tags and Glossary links at build time and adds a local filter in the browser. Tags also support sorting by count, name and latest post. The directory and topic routes share `getTagPosts()` in `src/utils/tag-posts.ts`, which groups posts by normalised slug and counts each post once per topic.
 - `Pagination.astro` combines Newer and Older links with numbered pages or a compact page count.
 
 **Home Components** (`src/components/home/`):
@@ -257,10 +258,13 @@ graph TD
 
 **Navigation Components** (`src/components/navigation/`):
 - `Breadcrumbs.astro` - Breadcrumb navigation
-- `BackLink.astro` - Hub-page back link: renders a static section fallback, upgrades to a `history.back()` link when the referrer is same-origin and outside that section
+- `BackLink.astro` renders a static section fallback. If the referrer is on the same site outside that section, it uses `history.go()` to return there, skipping any year selections tracked in `history.state.filterDepth`.
 
 **Blog Components** (`src/components/blog/`):
 - `PostCard.astro` renders cover tiles for post grids, with optional descriptions and a compact variant for article recommendations.
+- `TagLinks.astro` shows four outlined links and a disclosure for the remaining tags. Article headers use frontmatter order. Topic pages rank neighbouring tags by shared post count.
+- `TagTimeline.astro` counts all posts in the topic by publication year. Page one holds later tiles in an inert `template` so their images stay unloaded. Selecting a year swaps matching tiles into the grid, hides pagination and updates `?year=`. Clearing it restores the original tiles and pager.
+- `TagResources.astro` matches published books, glossary terms and saved articles by normalised tag. Projects match through their introductory post IDs. See [Using Tags](../guides/using-tags.md) for the content rules.
 - `RelatedPosts.astro` - Tag-based "Keep reading" grid of compact tiles
 - `ArticleRail.astro` - Sticky rails flanking the 700px text column on viewports ≥1200px: `part="contents"` (left, "On this page") and `part="tools"` (right, "Use this post" actions)
 - `StoryBar.astro` - Hairline actions bar at the top of the text column, below 1200px only

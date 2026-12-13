@@ -2,24 +2,31 @@
 import { getCollection } from 'astro:content'
 import BaseLayout from '../../layouts/BaseLayout.astro'
 import IndexDirectory from '../../components/layout/IndexDirectory.astro'
-import { getTagName, getTagUrl, normalizeTagSlug } from '../../utils/tags'
+import { getTagMetadata, getTagName, getTagUrl } from '../../utils/tags'
+import { getTagPosts } from '../../utils/tag-posts'
+import { getAvatarImageUrl } from '../../utils/avatars'
+import { TAG_AVATAR_MAP } from '../../consts'
 
-const posts = await getCollection('blog', ({ data }) => import.meta.env.DEV || !data.draft)
-const counts = new Map<string, number>()
-for (const post of posts) {
-  for (const tag of post.data.tags || []) {
-    const slug = normalizeTagSlug(tag)
-    counts.set(slug, (counts.get(slug) ?? 0) + 1)
+const { groups, total } = await getTagPosts()
+const terms = await getCollection('glossary', ({ data }) => !data.draft)
+const glossary = new Map(terms.map(term => [term.id, term.data]))
+const tags = Array.from(groups, ([slug, posts]) => {
+  const term = glossary.get(slug)
+  const avatar = TAG_AVATAR_MAP[slug]
+  return {
+    name: getTagName(slug),
+    href: getTagUrl(slug),
+    count: posts.length,
+    latest: posts[0].data.pubDate,
+    avatar: avatar && getAvatarImageUrl(`/images/avatars/${avatar}`, 44),
+    aliases: [
+      slug, ...(getTagMetadata(slug).aliases ?? []),
+      ...(term ? [term.term, term.abbreviation ?? '', ...term.aliases] : [])
+    ]
   }
-}
-
-const tags = Array.from(counts, ([slug, count]) => ({
-  name: getTagName(slug),
-  href: getTagUrl(slug),
-  count
-})).sort((a, b) => b.count - a.count || a.name.localeCompare(b.name))
+}).sort((a, b) => b.count - a.count || a.name.localeCompare(b.name))
 ---
 
 <BaseLayout indexPage title="Tags" description="Browse all tags and topics covered on this blog">
-  <IndexDirectory title="Tags" placeholder="Find a tag…" entries={tags} />
+  <IndexDirectory title="Tags" placeholder="Find a tag…" entries={tags} totalPosts={total} />
 </BaseLayout>

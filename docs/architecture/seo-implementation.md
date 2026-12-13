@@ -330,6 +330,8 @@ Year archives follow the same shape: `/{year}/` (`[year]/index.astro`) is page 1
 | Tunes | `/tunes/rss.xml` | Tunes only, descriptions plus `blog:` cover, OG image and album covers, 50 most recent |
 | Per-tag | `/tags/{tag}/rss.xml` | Posts for one tag, descriptions, 30 most recent |
 
+Every topic page, including numbered pages, links to its feed in the header and advertises it with a second `rel="alternate"` RSS link in the document head. The feed always covers the topic across all years.
+
 The main feed renders MDX bodies through `experimental_AstroContainer` (see `src/pages/rss.xml.js`). The per-tag and tunes feeds keep generation cheap by serving descriptions only - readers click through for the full post.
 
 The tunes feed also carries the main feed's `blog:` namespace (`https://www.russ.cloud/rss/ns`), so other sites can show a week without scraping `/tunes/`. Each item has `blog:coverImage` (the `heroImage`, 1600px JPEG via Cloudflare), `blog:ogImage`, and up to eight `<blog:album image="…">Album by Artist</blog:album>` entries. Those come from `getTuneCovers()`, the same covers and alt text as the lead row on `/tunes/`, with images at 320px. russ.social's "Listened to This Week" tile reads these. Under `astro dev` the image URLs are raw local paths, because `getCFImageUrl` skips transformations in development.
@@ -344,9 +346,11 @@ The site builds programmatic browse hubs from proprietary data instead of just p
 | `/tunes/album/` and `/tunes/album/{slug}/` | Same JSON index, including local album images | `MusicAlbum` + `BreadcrumbList` |
 | `/glossary/` and `/glossary/{term}/` | `glossary` content collection | `DefinedTerm` + `CollectionPage` |
 | `/author/russ-mckendrick/` | All blog posts | `Person` + `CollectionPage` + `BreadcrumbList` |
-| `/tags/{tag}/[page]/` (enriched) | `blog` collection + `TAG_METADATA.intro` | `CollectionPage` + `BreadcrumbList`, plus a tag-specific OG image |
+| `/tags/{tag}/[page]/` | Blog posts, `TAG_METADATA.intro` and [related resources](../guides/using-tags.md) | `CollectionPage` + `BreadcrumbList`, plus a tag-specific OG image |
 | `/books/` | `src/data/books.ts` | `CollectionPage` + `BreadcrumbList` + per-book `Book` |
 | `/tunes/year/` and `/tunes/year/{year}/` | `tunes` collection grouped by `pubDate` year; year-in-music essays detected by `{year}-year-in-music` slug | `CollectionPage` + `BreadcrumbList`, plus a tunes-year OG image |
+
+Topic introductions appear in full on page one and supply the trimmed meta description on every page. A selection such as `/tags/docker/?year=2014` filters the grid in the browser. Its canonical URL remains `/tags/docker/`. The structured item list describes the original paginated grid and its total counts the whole topic.
 
 `scripts/build-tunes-index.js` parses the "## Top Albums" section out of each weekly tunes post and writes a sorted index of artists and albums. It records matching image paths from `public/assets/`, preserves actual filename casing for static serving, and merges album variants that resolve to the same artist/title or russ.fm album slug. It runs as part of `pnpm run prebuild` and is also invoked at the end of `pnpm run tunes` so a fresh post immediately appears on the browse hubs.
 

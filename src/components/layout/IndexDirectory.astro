@@ -1,25 +1,59 @@
 ---
+import { Icon } from 'astro-icon/components'
+import FormattedDate from '../blog/FormattedDate.astro'
+
 interface Props {
   title: string
   placeholder: string
-  entries: { name: string, href: string, count?: number, id?: string }[]
+  totalPosts?: number
+  entries: {
+    name: string
+    href: string
+    id?: string
+    count?: number
+    latest?: Date
+    avatar?: string
+    aliases?: string[]
+  }[]
 }
 
-const { title, placeholder, entries } = Astro.props
+const { title, placeholder, entries, totalPosts } = Astro.props
 ---
 
 <index-directory class="index-frame block">
   <header class="index-head">
-    <h1>{title}</h1>
-    <input type="search" placeholder={placeholder} aria-label={placeholder} hidden />
+    <div>
+      <h1>{title}</h1>
+      {totalPosts !== undefined && (
+        <p class="rubric mt-2">{entries.length} topics across {totalPosts} posts</p>
+      )}
+    </div>
+    <div class="controls" hidden>
+      <label>
+        <Icon name="tabler:search" size={18} aria-hidden="true" />
+        <input type="search" placeholder={placeholder} aria-label={placeholder} />
+      </label>
+      {totalPosts !== undefined && (
+        <select aria-label="Sort tags">
+          <option value="count">Most posts</option>
+          <option value="name">A–Z</option>
+          <option value="latest">Recently active</option>
+        </select>
+      )}
+    </div>
   </header>
   <ul role="list">
-    {entries.map(({ name, href, count, id }) => (
-      <li id={id} data-name={name.toLowerCase()} class="scroll-mt-7">
+    {entries.map(({ name, href, count, id, avatar, latest, aliases }) => (
+      <li id={id} data-name={name.toLowerCase()} data-count={count} data-latest={latest?.valueOf()}
+        data-aliases={aliases?.join('|').toLowerCase()} class="scroll-mt-7">
         <a class="index-row" href={href}>
-          {name}
+          {avatar && <img src={avatar} alt="" width="44" height="44" loading="lazy" decoding="async" />}
+          <span class="name">
+            {name}
+            {latest && <span class="rubric">Latest <FormattedDate date={latest} /></span>}
+          </span>
           {count !== undefined && (
-            <span class="rubric">{count}<span class="sr-only"> {count === 1 ? 'post' : 'posts'}</span></span>
+            <span class="rubric count">{count} {count === 1 ? 'post' : 'posts'}</span>
           )}
         </a>
       </li>
@@ -32,15 +66,38 @@ const { title, placeholder, entries } = Astro.props
   class IndexDirectory extends HTMLElement {
     connectedCallback() {
       const input = this.querySelector('input')!
-      const empty = this.querySelector('p')!
-      const items = Array.from(this.querySelectorAll('li'))
-      input.hidden = false
-      input.oninput = () => {
+      const sort = this.querySelector('select')
+      const empty = this.querySelector<HTMLElement>('p[role="status"]')!
+      const list = this.querySelector('ul')!
+      const items = Array.from(list.querySelectorAll('li'))
+      this.querySelector<HTMLElement>('.controls')!.hidden = false
+
+      function filter() {
         const query = input.value.trim().toLowerCase()
         for (const item of items) {
-          item.hidden = !item.dataset.name!.includes(query)
+          const { name = '', aliases } = item.dataset
+          // Search tags at word boundaries so "AI" doesn't match "Containers".
+          const matches = aliases
+            ? [name, ...aliases.split('|')].some(label => (' ' + label).includes(' ' + query))
+            : name.includes(query)
+          item.hidden = !matches
         }
         empty.hidden = items.some(item => !item.hidden)
+      }
+
+      input.oninput = filter
+      filter()
+      if (sort) {
+        const reorder = () => {
+          const key = sort.value
+          items.sort((a, b) => {
+            const difference = key === 'name' ? 0 : Number(b.dataset[key]) - Number(a.dataset[key])
+            return difference || a.dataset.name!.localeCompare(b.dataset.name!, 'en')
+          })
+          list.replaceChildren(...items)
+        }
+        sort.onchange = reorder
+        if (sort.value !== 'count') reorder()
       }
     }
   }
@@ -49,13 +106,46 @@ const { title, placeholder, entries } = Astro.props
 </script>
 
 <style>
-  input {
+  .controls:not([hidden]) {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
     max-width: 100%;
-    padding: 0.6rem 0.875rem;
+  }
+
+  label {
+    position: relative;
+    min-width: 0;
+    flex: 1;
+  }
+
+  label :global(svg) {
+    position: absolute;
+    left: 0.875rem;
+    top: 50%;
+    translate: 0 -50%;
+    color: var(--ink-muted);
+    pointer-events: none;
+  }
+
+  input, select {
+    height: 44px;
+    max-width: 100%;
+    padding-inline: 0.875rem;
     border: 1px solid var(--rule-strong);
     border-radius: 10px;
     font-size: 1rem;
+    color: var(--ink);
     background: var(--paper);
+  }
+
+  input {
+    padding-left: 2.5rem;
+    width: 100%;
+  }
+
+  select {
+    cursor: pointer;
   }
 
   ul {
@@ -66,11 +156,40 @@ const { title, placeholder, entries } = Astro.props
   .index-row {
     font-size: 1rem;
     padding-block: 0.875rem;
+    gap: 0.875rem;
   }
 
-  @media (max-width: 540px) {
-    input {
+  img {
+    flex: none;
+    height: 44px;
+    object-fit: cover;
+    border-radius: 50%;
+    background: var(--paper-well);
+  }
+
+  .name {
+    flex: 1;
+  }
+
+  .name .rubric {
+    display: block;
+    font-size: 0.8125rem;
+    margin-top: 0.25rem;
+  }
+
+  .count {
+    white-space: nowrap;
+  }
+
+  @media (max-width: 639px) {
+    .controls {
       width: 100%;
+    }
+  }
+
+  @media (max-width: 379px) {
+    .controls:not([hidden]) {
+      display: grid;
     }
   }
 

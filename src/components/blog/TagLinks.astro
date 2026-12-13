@@ -1,0 +1,62 @@
+---
+interface Props {
+  tags: { name: string, href: string, count?: number }[]
+}
+
+const limit = 4
+const { tags } = Astro.props
+const remaining = tags.length - limit
+const links = tags.map(({ name, href, count }) => ({
+  name,
+  href,
+  count,
+  label: count ? `${name}, ${count} shared ${count === 1 ? 'post' : 'posts'}` : undefined
+}))
+---
+
+{links.slice(0, limit).map(({ name, href, count, label }) => (
+  <a class="post-header-tag" href={href} aria-label={label}>{name}{count && <span>{count}</span>}</a>
+))}
+{remaining > 0 && (
+  <details class="extra-tags">
+    <summary class="post-header-tag">
+      <span>+{remaining}<span class="sr-only"> more {remaining === 1 ? 'tag' : 'tags'}</span></span>
+      <span>Fewer tags</span>
+    </summary>
+    {links.slice(limit).map(({ name, href, count, label }) => (
+      <a class="post-header-tag" href={href} aria-label={label}>{name}{count && <span>{count}</span>}</a>
+    ))}
+  </details>
+)}
+
+<style>
+  a span {
+    margin-left: 0.5rem;
+    color: var(--ink-muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  summary {
+    cursor: pointer;
+    list-style: none;
+    background: var(--paper-well);
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  details:not([open]) summary > :last-child,
+  details[open] summary > :first-child {
+    display: none;
+  }
+
+  /* Let revealed links wrap alongside the first four, keeping closed details native. */
+  details[open] {
+    display: contents;
+  }
+
+  details[open]::details-content {
+    display: contents;
+  }
+</style>
