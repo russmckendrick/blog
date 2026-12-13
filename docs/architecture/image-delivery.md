@@ -297,6 +297,10 @@ returns its `src`, `srcset` and `sizes`, and `index.astro` builds its
 agree and the browser never fetches twice. The six `PostCard` tiles below it are
 not given `priority` and load lazily.
 
+#### WatchTheWeek.astro
+
+The weekly player uses the transparent screen in `public/images/tunes-tv.webp` from russ.fm’s living room. Keep the screen cutout and 3:2 proportions intact. The 1536px room, 480px artist portrait and 100px album sleeves use `getCFImageUrl()` and lazy loading. The opening sleeve or post cover can take the portrait’s place. Missing sleeves get a disc icon. The opening screen needs no YouTube requests.
+
 #### TunesDirectory.astro (Artists and albums)
 
 The directories use square crops with `gravity: 'auto'` via `getCFImageUrl()`. The `tunesDirectory` preset supplies 160–640px candidates for grids of two to six columns. Artist images are circular. If an image is missing, the initial remains visible. The latest week on `/tunes/` links up to seven sleeves using 144px square crops.

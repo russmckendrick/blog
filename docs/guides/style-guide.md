@@ -95,6 +95,7 @@ This guide documents the visual and interaction conventions used across Russ.Clo
 - Filterable lists use `src/components/layout/IndexDirectory.astro`.
 - Use `TagLinks.astro` for outlined links with a `+N` disclosure. Topic charts and resource lists use `TagTimeline.astro` and `TagResources.astro` in `src/components/blog/`.
 - Pagination: `src/components/layout/Pagination.astro`
+- Weekly video playlist in the article column — `src/components/tunes/WatchTheWeek.astro` and `src/components/tunes/watch-the-week.ts`
 - Article layout: `src/layouts/BlogPost.astro`
 - Contents and tools rails: `src/components/blog/ArticleRail.astro` (`part="contents"` / `part="tools"`)
 - Below-1200px tools bar: `src/components/blog/StoryBar.astro`

@@ -10,6 +10,7 @@ import { fileURLToPath } from 'node:url'
 import fg from 'fast-glob'
 import matter from 'gray-matter'
 import { normalizeForFilename } from './lib/text-utils.js'
+import { artistVideoIds, checkChannels, loadTv, selectVideos } from './lib/tunes-playlist.js'
 
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
@@ -17,6 +18,7 @@ const PROJECT_ROOT = path.resolve(__dirname, '..')
 const TUNES_DIR = path.join(PROJECT_ROOT, 'src/content/tunes')
 const PUBLIC_DIR = path.join(PROJECT_ROOT, 'public')
 const OUTPUT_FILE = path.join(PROJECT_ROOT, 'src/data/tunes-index.json')
+const PLAYLIST_FILE = path.join(PROJECT_ROOT, 'src/data/tunes-playlists.json')
 
 function slugifyFallback(value) {
   return value
@@ -238,6 +240,7 @@ function processPost(filePath) {
     postUrl,
     postDate: dateObj.toISOString(),
     assetSlug,
+    body: parsed.content,
     items
   }
 }
@@ -265,10 +268,11 @@ function buildIndex() {
     }
     if (!post) continue
 
-    posts.push({ title: post.postTitle, url: post.postUrl, date: post.postDate, count: post.items.length })
+    posts.push(post)
 
     for (const item of post.items) {
       const albumImage = findTuneImage(post.assetSlug, 'albums', item.album)
+      item.image = albumImage
       const artistImage = findTuneImage(post.assetSlug, 'artists', item.artist)
       const preferredArtistSlug = item.artistUrl
         ? slugFromRussFmUrl(item.artistUrl, 'artist') || slugifyFallback(item.artist)
@@ -431,7 +435,7 @@ function buildIndex() {
       return a.name.localeCompare(b.name, 'en', { sensitivity: 'base' })
     })
 
-  return {
+  const index = {
     generatedAt: new Date().toISOString(),
     totals: {
       posts: posts.length,
@@ -441,18 +445,59 @@ function buildIndex() {
     artists: byArtist,
     albums: byAlbum
   }
+  return { index, posts }
 }
 
-const index = buildIndex()
-if (!index) {
-  process.exit(0)
+async function buildPlaylists(posts, week, plays) {
+  const old = fs.existsSync(PLAYLIST_FILE) ? JSON.parse(fs.readFileSync(PLAYLIST_FILE, 'utf8')) : {}
+  const weekly = posts.filter(post => post.assetSlug.endsWith('-listened-to-this-week'))
+  const catalogue = await loadTv()
+  const lookup = weekly.filter(post => process.env.RUSS_FM_PUBLIC_DIR || !old[post.assetSlug] || post.assetSlug === week)
+  const artistIds = await artistVideoIds(lookup.flatMap(post => post.items))
+  const playlists = {}
+  for (const post of weekly) {
+    const { assetSlug } = post
+    let channels = old[assetSlug]?.channels
+    const options = {
+      previous: old[assetSlug]?.tracks,
+      plays: assetSlug === week ? plays : undefined,
+      artistIds
+    }
+    if (assetSlug === week) {
+      const shortlist = selectVideos(post, catalogue, options)
+      const checked = await checkChannels(shortlist, catalogue)
+      channels = Object.fromEntries(Object.entries({ ...channels, ...checked }).sort(([a], [b]) => a.localeCompare(b)))
+    }
+    const tracks = selectVideos(post, catalogue, { ...options, channels })
+    const first = tracks[0]
+    const portrait = first && findTuneImage(assetSlug, 'artists', first.artist)
+    const number = post.body.match(/^##\s+Top Albums\s+\(Week (\d+)\)/im)?.[1]
+    playlists[assetSlug] = { number, portrait, channels, tracks }
+  }
+  const count = Object.values(playlists).filter(list => list.tracks.length).length
+  if (!count && Object.keys(old).length) throw new Error('No matching videos')
+  fs.writeFileSync(PLAYLIST_FILE, JSON.stringify(playlists, null, 2) + '\n')
+  console.log(`[tunes-index] Watch the week available on ${count} of ${weekly.length} posts`)
 }
 
-const outputDir = path.dirname(OUTPUT_FILE)
-fs.mkdirSync(outputDir, { recursive: true })
-fs.writeFileSync(OUTPUT_FILE, JSON.stringify(index, null, 2) + '\n')
+export async function buildTunesIndex(week, plays) {
+  const result = buildIndex()
+  if (!result) return
+  const { index, posts } = result
+  fs.mkdirSync(path.dirname(OUTPUT_FILE), { recursive: true })
+  fs.writeFileSync(OUTPUT_FILE, JSON.stringify(index, null, 2) + '\n')
+  console.log(
+    `[tunes-index] Wrote ${path.relative(PROJECT_ROOT, OUTPUT_FILE)} - ` +
+    `${index.totals.artists} artists, ${index.totals.albums} albums across ${index.totals.posts} posts.`
+  )
+  try {
+    await buildPlaylists(posts, week, plays)
+  } catch (error) {
+    console.warn(`[tunes-index] Keeping saved playlists: ${error.message}`)
+  }
+}
 
-console.log(
-  `[tunes-index] Wrote ${path.relative(PROJECT_ROOT, OUTPUT_FILE)} - ` +
-  `${index.totals.artists} artists, ${index.totals.albums} albums across ${index.totals.posts} posts.`
-)
+if (process.argv[1] === __filename) {
+  const date = process.argv.find(arg => arg.startsWith('--check-channels='))?.split('=')[1]
+  await buildTunesIndex(date ? `${date}-listened-to-this-week` : undefined)
+}

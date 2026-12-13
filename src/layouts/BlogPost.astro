@@ -16,6 +16,7 @@ import ArticleRail from '../components/blog/ArticleRail.astro';
 import StoryBar from '../components/blog/StoryBar.astro';
 import ReadingTime from '../components/blog/ReadingTime.astro';
 import RelatedPosts from '../components/blog/RelatedPosts.astro';
+import WatchTheWeek from '../components/tunes/WatchTheWeek.astro'
 import TagLinks from '../components/blog/TagLinks.astro'
 import SearchMeta from '../components/search/SearchMeta.astro';
 import { getTagUrl, getTagDisplayName, getTagName, normalizeTagSlug } from '../utils/tags';
@@ -373,6 +374,8 @@ const howToSchema = howto && howto.steps?.length > 0
 							editTitle={`${EDIT_POST.text} on GitHub`}
 							rssHref={isTune ? '/tunes/rss.xml' : '/rss.xml'}
 						/>
+
+						{isTune && entry && <WatchTheWeek postId={entry.id} date={pubDate} cover={heroLightboxSrc} />}
 
 						<div class="prose">
 							<slot />

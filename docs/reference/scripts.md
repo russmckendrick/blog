@@ -10,6 +10,7 @@ These are the scripts exposed through `package.json` and intended for regular us
 |---------|-------------|---------|
 | `pnpm run post` | `scripts/new-post.js` | Create a new blog post scaffold with a placeholder cover |
 | `pnpm run tunes` | `scripts/generate-tunes-post.js` | Generate the weekly tunes post from Last.fm data |
+| `pnpm run build-tunes-index` | `scripts/build-tunes-index.js` | Refresh the album and artist directories and [Watch the week](../guides/tunes-generator.md#watch-the-week) playlists |
 | `pnpm run wrapped` | `scripts/generate-year-wrapped.js` | Generate the annual wrapped post (`--cover-only` makes just the year's cover, no post) |
 | `pnpm run backfill-tunes-images` | `scripts/backfill-tunes-images.js` | Backfill older weekly tunes artwork and repair resolvable russ.fm links from local `collection.json` |
 | `pnpm run rebuild-artist-usage` | `scripts/rebuild-tunes-artist-usage.js` | Rebuild the committed artist reuse record from the per-week portrait sidecars |
@@ -26,7 +27,7 @@ These are the scripts exposed through `package.json` and intended for regular us
 | `pnpm run reading-images` | `fetch-reading-list.js` then `cache-reading-images.js --force --limit 10` | Refresh bookmarks and fill in the next 10 reading cards that need an image or metadata |
 | `pnpm run cache-reading-images` | `scripts/cache-reading-images.js` | Cache the Open Graph images used by Reading list cards and topic pages. |
 | `pnpm run refresh-reading-images` | `scripts/cache-reading-images.js --refresh-stale` | Refresh stale cached reading list OG images |
-| `pnpm run prebuild` | (see below) | Prepare image metadata before production builds |
+| `pnpm run prebuild` | (see below) | Prepare image metadata, reading data, Tunes directories and weekly video queues |
 
 ## Top-Level Scripts
 
@@ -40,7 +41,7 @@ These are the scripts exposed through `package.json` and intended for regular us
 | `scripts/backfill-tunes-images.js` | manual/maintenance | Uses local `collection.json` to download missing older tunes album/artist artwork, generate compact album and artist galleries for no-gallery weekly posts, and repair resolvable russ.fm links across weekly tunes posts |
 | `scripts/publish-to-medium.js` | primary | Medium publishing CLI with optional Gist extraction for code blocks |
 | `scripts/fetch-reading-list.js` | primary | Fetches bookmarks from Instapaper API and writes `src/data/reading.json` |
-| `scripts/build-tunes-index.js` | primary | Parses each weekly tunes post's "Top Albums" section and writes a sorted album/artist index to `src/data/tunes-index.json` - powers the `/tunes/artist/*` and `/tunes/album/*` programmatic SEO pages. The index includes matching local artist/album image paths from `public/assets/`, preserving the real filename casing, and merges album variants that share the same artist/title or russ.fm album slug. Runs as part of `pnpm run prebuild` and after every `pnpm run tunes`. |
+| `scripts/build-tunes-index.js` | primary | Parses each weekly tunes post's "Top Albums" section and writes a sorted album/artist index to `src/data/tunes-index.json` - powers the `/tunes/artist/*` and `/tunes/album/*` programmatic SEO pages. The index includes matching local artist/album image paths from `public/assets/`, preserving the real filename casing, and merges album variants that share the same artist/title or russ.fm album slug. Also writes `src/data/tunes-playlists.json` for weekly posts. Runs during prebuild and after non-testing Tunes generation. Pass `--check-channels=YYYY-MM-DD` to check one publication date against YouTube, or use `RUSS_FM_PUBLIC_DIR` to read local russ.fm data. |
 
 ### Image And Asset Pipelines
 
@@ -342,6 +343,7 @@ These modules support the top-level CLIs and are not intended to be run directly
 | `scripts/lib/image-backends/gpt-image-2-6.js` | Generic OpenAI `gpt-image-2.6/sunburst/edit` image backend via fal (env: `GPT_IMAGE_2_6_MODEL`, `GPT_IMAGE_2_6_SIZE`, `GPT_IMAGE_2_6_QUALITY`, `GPT_IMAGE_2_6_REASONING_EFFORT`) |
 | `scripts/lib/tunes-cover-art-direction.js` | Factual vision summaries, freeform AI art direction, normalization/fallbacks, and final prompt guardrails for Tunes headers, including the Year in Music year brief and its single-year exception to the no-text rule |
 | `scripts/lib/tunes-artist-art-direction.js` | Factual artist-photo and setting summaries, strongest-location selection, anchored casting and photographic art direction, normalization/fallbacks, reference remapping, and final location/identity/duplication guardrails |
+| `scripts/lib/tunes-playlist.js` | Matches russ.fm releases, ranks video candidates using artist sources, channel metadata, plays and mentions, and chooses a backup for each song where available. |
 | `scripts/lib/tunes-post-context.js` | Parses and normalizes ranked artist/album lists for manual regeneration source ordering; it is not used by cover art direction |
 | `scripts/lib/tunes-image-history.js` | Rolling record of weekly image runs in `scripts/.tunes-image-history.json` (committed, capped) plus per-run `.json` sidecars; feeds do-not-repeat concepts back to the art director. Sorts, dedupes and trims by entry date rather than file position |
 | `scripts/rebuild-tunes-image-history.js` | Rebuilds `scripts/.tunes-image-history.json` in date order from the committed cover/portrait sidecars and Year in Music `wrapped-cover-<yyyy>.json` sidecars (`pnpm run rebuild-image-history`, `--dry-run` to preview) |

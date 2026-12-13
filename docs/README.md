@@ -19,7 +19,7 @@ User-facing guides for common tasks and workflows:
 - **[Using Embed Components](./guides/using-embeds.md)** - Add media, callouts, and interactive elements
 - **[Design System](./guides/design-system.md)** - "Workbench" design tokens, typography, homepage, cover grids, text directories and article layouts, and component patterns
 - **[Style Guide](./guides/style-guide.md)** - UI, navigation, spacing, and interaction conventions
-- **[Tunes Generator](./guides/tunes-generator.md)** - Generate automated weekly music posts and year-end wrapped
+- **[Tunes Generator](./guides/tunes-generator.md)** - Generate weekly music posts, Watch the week video playlists and year-end wrapped
 - **[Medium Publisher](./guides/medium-publisher.md)** - Cross-publish blog posts to Medium
 - **[Accessibility](./guides/accessibility.md)** - WCAG 2.1 Level AA compliance and aria-label implementation
 

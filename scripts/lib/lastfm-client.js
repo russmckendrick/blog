@@ -4,7 +4,7 @@ export class LastFMClient {
   constructor(username, apiKey) {
     this.username = username
     this.apiKey = apiKey
-    this.baseUrl = 'http://ws.audioscrobbler.com/2.0/'
+    this.baseUrl = 'https://ws.audioscrobbler.com/2.0/'
   }
 
   async getData(method, fromTime, toTime) {
@@ -80,7 +80,7 @@ export class LastFMClient {
         extended: 0
       }
 
-      const response = await axios.get(this.baseUrl, { params })
+      const response = await axios.get(this.baseUrl, { params, timeout: 15000 })
       return response.data.recenttracks
     } catch (error) {
       console.error(`Error fetching recent tracks: ${error.message}`)

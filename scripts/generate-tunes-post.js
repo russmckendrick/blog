@@ -1,8 +1,6 @@
 import 'dotenv/config'
 import { promises as fs } from 'fs'
 import path from 'path'
-import { fileURLToPath } from 'url'
-import { dirname } from 'path'
 import { LastFMClient } from './lib/lastfm-client.js'
 import { CollectionManager } from './lib/collection-manager.js'
 import { ContentGenerator } from './lib/content-generator.js'
@@ -13,10 +11,8 @@ import { normalizeText, lookupArtistData, lookupAlbumData, isVariousArtists, nor
 import { createFALTunesCover } from './fal-tunes-cover.js'
 import { createFALArtistPortrait } from './fal-tunes-artists.js'
 import { displayNameFor } from './lib/tunes-artist-usage.js'
-import { spawnSync } from 'child_process'
-
-const __filename = fileURLToPath(import.meta.url)
-const __dirname = dirname(__filename)
+import { buildTunesIndex } from './build-tunes-index.js'
+import { weeklyPlays } from './lib/tunes-playlist.js'
 
 async function main() {
   try {
@@ -259,13 +255,14 @@ async function main() {
     console.log(`✅ Successfully generated blog post for week ${weekNumber}`)
     console.log(`📁 Post location: ${postPath}`)
 
-    // Refresh the sorted album/artist index that powers the /tunes/artist/* and
-    // /tunes/album/* programmatic SEO pages.
-    const indexerScript = path.join(__dirname, 'build-tunes-index.js')
-    const result = spawnSync(process.execPath, [indexerScript], { stdio: 'inherit' })
-    if (result.status !== 0) {
-      console.warn('⚠️  build-tunes-index.js exited with a non-zero status; index may be stale.')
-    }
+    if (testingMode) return
+
+    const plays = await weeklyPlays(lastfm, startTimestamp, endTimestamp).catch(() => {
+      console.warn('Could not load recent tracks. Selecting videos using the post and TV catalogue.')
+    })
+    await buildTunesIndex(`${dateStr}-listened-to-this-week`, plays).catch(error => {
+      console.warn(`Could not refresh the Tunes index: ${error.message}`)
+    })
 
   } catch (error) {
     console.error('Error generating blog post:', error)

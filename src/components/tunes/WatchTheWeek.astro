@@ -1,0 +1,329 @@
+---
+import { Icon } from 'astro-icon/components'
+import playlists from '../../data/tunes-playlists.json'
+import { getCFImageUrl } from '../../utils/cloudflare-images'
+
+interface Props {
+  postId: string
+  date: Date
+  cover?: string
+}
+
+interface Playlist {
+  number?: string
+  portrait?: string | null
+  tracks: {
+    id: string
+    title: string
+    artist: string
+    album: string
+    image: string | null
+    backup?: { id: string, title: string }
+  }[]
+}
+
+const { postId, date, cover } = Astro.props
+const weeks: Record<string, Playlist> = playlists
+const list = weeks[postId]
+const tracks = list?.tracks ?? []
+const first = tracks[0]
+const poster = list?.portrait || first?.image || cover
+const dateLabel = date.toLocaleDateString('en-GB', { dateStyle: 'long', timeZone: 'UTC' })
+---
+
+{first && (
+  <watch-the-week data-pagefind-ignore role="region" aria-label="Watch the week">
+    <div class="stage">
+      <div class="player">
+        <div class="room">
+          <div class="set">
+            {poster && (
+              <img class="portrait" src={getCFImageUrl(poster, { width: 480 })} loading="lazy" alt="" />
+            )}
+            <img class="shelves" src={getCFImageUrl('/images/tunes-tv.webp', { width: 1536 })} loading="lazy" alt="" />
+          </div>
+          <div class="brand">
+            <a href="https://www.russ.fm/tv">russ.fm<span>/tv</span></a>
+            {list.number && <span class="week">Week {list.number}</span>}
+          </div>
+        </div>
+        <div class="video"></div>
+        <div class="controls">
+          <div class="credit" aria-live="polite" aria-atomic="true">
+            <strong>{first.title}</strong>
+            <span class="artist">{first.artist}</span><span class="album"> · {first.album}</span>
+          </div>
+          <div class="buttons">
+            {tracks.length > 1 && (
+              <button type="button" data-prev aria-label="Previous video">
+                <Icon name="tabler:player-skip-back-filled" aria-hidden="true" />
+              </button>
+            )}
+            <button type="button" class="play" aria-label={tracks.length > 1 ? 'Play week' : 'Play video'}>
+              <Icon name="tabler:player-play-filled" aria-hidden="true" />
+              <span>{tracks.length > 1 ? 'Play week' : 'Play video'}</span>
+            </button>
+            {tracks.length > 1 && (
+              <button type="button" data-next aria-label="Next video">
+                <Icon name="tabler:player-skip-forward-filled" aria-hidden="true" />
+              </button>
+            )}
+            <button type="button" class="back" aria-label="Return to playlist">
+              <Icon name="tabler:arrow-up" aria-hidden="true" />
+            </button>
+            <button type="button" class="close" aria-label="Stop playback and close player">
+              <Icon name="tabler:x" aria-hidden="true" />
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="caption">
+      <h2>Watch the week</h2>
+      <span>{dateLabel} · {tracks.length} {tracks.length === 1 ? 'video' : 'videos'}</span>
+    </div>
+    <p class="notice" role="status"></p>
+    <ol id="weekly-videos" aria-label="Video playlist">
+      {tracks.map((track, index) => (
+        <li>
+          <a
+            href={`https://www.youtube.com/watch?v=${track.id}`}
+            data-video={track.id}
+            data-album={track.album}
+            data-backup={track.backup?.id}
+            data-backup-title={track.backup?.title}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-current={index === 0 ? 'true' : undefined}
+          >
+            <span class="number">{String(index + 1).padStart(2, '0')}</span>
+            {track.image
+              ? <img src={getCFImageUrl(track.image, { width: 100 })} width="45" height="45" loading="lazy" alt="" />
+              : <span class="sleeve"><Icon name="tabler:disc" aria-hidden="true" /></span>}
+            <span><strong>{track.title}</strong><small>{track.artist}</small></span>
+          </a>
+        </li>
+      ))}
+    </ol>
+    {tracks.length > 6 && (
+      <button type="button" class="more" aria-controls="weekly-videos" aria-expanded="false">
+        <span>Show all {tracks.length} videos</span><span>Show fewer videos</span>
+        <Icon name="tabler:chevron-down" aria-hidden="true" />
+      </button>
+    )}
+  </watch-the-week>
+)}
+
+<script>
+  import './watch-the-week'
+</script>
+
+<style>
+  watch-the-week {
+    display: block;
+    margin-bottom: 2.5rem;
+    border: 1px solid var(--rule);
+    border-radius: 22px;
+    background: var(--paper);
+    color: var(--ink);
+    overflow-wrap: anywhere;
+    font-size: 0.9375rem;
+    line-height: 1.4;
+    scroll-margin-top: 1rem;
+  }
+
+  .stage, .player {
+    position: relative;
+    background: var(--paper-well);
+    border-radius: 21px 21px 0 0;
+  }
+
+  .player {
+    overflow: hidden;
+    background: #181410;
+    color: white;
+  }
+
+  /* The living room in russ.fm's TV_ROOMS has a transparent screen.
+     Centre the opening in the article and put the artist behind the glass. */
+  .room {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 2.14;
+    min-height: 264px;
+    isolation: isolate;
+  }
+  .set {
+    position: absolute;
+    width: max(176%, 770px);
+    aspect-ratio: 1.5;
+    top: 43%;
+    left: 50%;
+    transform: translate(-48.49%, -40.55%);
+    z-index: -1;
+  }
+  .shelves, .portrait { position: absolute; object-fit: cover }
+  .shelves { inset: 0; width: 100%; height: 100% }
+  .portrait { left: 38.8%; top: 29.8%; width: 19.4%; height: 21.5%; object-position: 50% 35% }
+  .brand, .controls, .buttons, .caption, ol a {
+    display: flex;
+    align-items: center;
+  }
+  .brand {
+    padding: 17px 22px 32px;
+    gap: 13px;
+    background: linear-gradient(#000a, transparent);
+  }
+  .brand a {
+    color: white;
+    font-size: 1.3125rem;
+    font-weight: 800;
+    letter-spacing: -0.055em;
+    text-decoration: none;
+  }
+  .brand a span { color: var(--accent-fill) }
+  .week { padding-left: 13px; border-left: 1px solid #ffffff70; font-size: 0.8125rem }
+  .controls {
+    justify-content: space-between;
+    padding: 12px 20px;
+    gap: 10px;
+    background: var(--terminal-bar);
+  }
+  :not([data-active]) > .stage .controls {
+    position: absolute;
+    inset: auto 0 0;
+    background: linear-gradient(transparent, #000c 45%, #000e);
+    padding-block: 36px 18px;
+  }
+  .credit { min-width: 0; font-size: 0.875rem }
+  .credit strong, .credit span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .credit strong {
+    display: block;
+    font-size: clamp(1.0625rem, 2.6vw, 1.4375rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.2;
+    margin-bottom: 3px;
+  }
+  .buttons { gap: 6px; flex: none }
+  button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 44px;
+    height: 44px;
+    cursor: pointer;
+    border-radius: 50%;
+    background: #ffffff24;
+    color: white;
+  }
+  button:hover { background: #ffffff45 }
+  button svg { width: 18px; height: 18px }
+  .play {
+    width: auto;
+    background: var(--accent-fill);
+    color: var(--on-accent-fill);
+    font-weight: 700;
+    padding-inline: 18px;
+    gap: 7px;
+    border-radius: 999px;
+    font-size: 0.875rem;
+  }
+  .play:hover { background: var(--accent-fill); filter: brightness(1.08) }
+  .caption { margin: 18px 22px 10px; flex-wrap: wrap; justify-content: space-between; gap: 4px 14px }
+  h2 { font-size: 1.3125rem; font-weight: 700; line-height: 1.2; letter-spacing: -0.035em }
+  .caption span, small { color: var(--ink-muted); font-size: 0.8125rem }
+  .notice:not(:empty) { margin: 0 22px 12px; color: var(--ink-muted) }
+  ol {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin: 0 12px 14px;
+    gap: 3px 8px;
+  }
+  ol a {
+    height: 100%;
+    padding: 7px 10px;
+    gap: 11px;
+    border-radius: 12px;
+    text-decoration: none;
+    color: var(--ink);
+  }
+  ol a:hover { background: var(--paper-well) }
+  ol a[aria-current] { background: color-mix(in srgb, var(--accent-fill) 17%, var(--paper)) }
+  ol a[data-skipped] { color: var(--ink-muted) }
+  .number { width: 17px; flex: none; font-size: 0.8125rem; font-variant-numeric: tabular-nums; color: var(--ink-muted) }
+  [aria-current] .number { font-weight: 700; color: var(--ink) }
+  ol img, .sleeve { width: 45px; height: 45px; border-radius: 6px; flex: none; object-fit: cover }
+  .sleeve { display: grid; place-items: center; background: var(--paper-well) }
+  ol strong { display: block; font-weight: 650; line-height: 1.25; letter-spacing: -0.02em }
+  small { display: block; margin-top: 2px }
+  .more {
+    width: auto;
+    margin: -8px auto 8px;
+    font-size: 0.875rem;
+    color: var(--accent);
+    background: none;
+    gap: 6px;
+    border-radius: 12px;
+    padding-inline: 12px;
+  }
+  .more:hover { background: var(--paper-well) }
+  watch-the-week:not(:defined) .more,
+  watch-the-week:defined:has(.more[aria-expanded="false"]) li:nth-child(n+7),
+  .more[aria-expanded="false"] span:last-of-type,
+  .more[aria-expanded="true"] span:first-of-type { display: none }
+  .more[aria-expanded="true"] svg { transform: rotate(180deg) }
+
+  /* Leave the iframe in place when docking so playback is uninterrupted. */
+  .video, .back, .close, [data-active] .room, [data-active] .play,
+  watch-the-week:not(:defined) .stage, [data-failed] .stage { display: none }
+  [data-active] .video {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    min-height: 200px;
+    background: black;
+  }
+  .video :global(iframe) { width: 100%; height: 100%; display: block; border: none }
+  [data-active] .close, [data-mini] .back { display: flex }
+  [data-mini] .player {
+    position: fixed;
+    bottom: max(12px, env(safe-area-inset-bottom));
+    left: 12px;
+    width: min(360px, 100vw - 24px);
+    z-index: 90;
+    border-radius: 14px;
+    border: 1px solid var(--rule-strong);
+  }
+  [data-mini] .controls { padding: 6px 8px 6px 12px; gap: 6px }
+  [data-mini] .credit strong { font-size: 0.9375rem }
+  [data-mini] .credit .artist { display: block; font-size: 0.8125rem }
+  [data-mini] .buttons { gap: 2px }
+  [data-mini] .album { display: none }
+  @media (max-width: 720px) {
+    :global(body:has(#astro-webvitals-debug)) [data-mini] .player { bottom: 90px }
+  }
+  @media (max-width: 639px) {
+    .caption { margin: 14px 14px 8px }
+    .brand { padding: 12px 14px 24px }
+    .brand a { font-size: 1.125rem }
+    .play { width: 44px; padding: 0 }
+    .play span, .album { display: none }
+    .controls { padding: 10px 12px; gap: 6px }
+    .buttons { gap: 3px }
+    .credit .artist { display: block; font-size: 0.8125rem }
+    .credit strong {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      white-space: normal;
+    }
+    ol { grid-template-columns: 1fr; margin: 0 6px 8px; gap: 0 }
+    ol a { padding: 6px 9px }
+    ol img, .sleeve { width: 40px; height: 40px }
+  }
+</style>

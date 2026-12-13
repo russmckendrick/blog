@@ -5,6 +5,7 @@ Automatically generates weekly music blog posts based on Last.fm listening data,
 ## Features
 
 - **Last.fm Integration**: Fetches weekly listening statistics (top artists and albums)
+- **[Watch the week](#watch-the-week)** builds a video playlist from the featured albums.
 - **Collection Metadata**: Pulls album/artist images and links from russ.fm
 - **AI Content Generation**: Uses LangChain with OpenAI or Anthropic to:
   - Generate engaging titles and summaries
@@ -149,6 +150,35 @@ Posts are created in:
 7. **Generate Artist Portrait**: Benches artists cast in the last six weeks, then creates a photorealistic group portrait from the remaining artist photos (best-effort) and embeds it in the post body above the Top Artists/Albums lists — see [Artist Group Portrait](#artist-group-portrait) and [Artist Reuse Rule](#artist-reuse-rule)
 8. **Render MDX**: Creates formatted blog post with galleries and links
 
+## Watch the week
+
+Weekly posts get a player between the byline and the album reviews. No MDX tag or extra frontmatter is needed. Keep the usual `YYYY-MM-DD-listened-to-this-week` filename or directory and the **Top Albums** list in the order you want to hear the records. The heading supplies the week number. Annual posts and weeks without matches have no player.
+
+The indexer writes `src/data/tunes-playlists.json` alongside the artist and album index. Commit the playlists with the weekly post. The saved queues let the dev server render the player offline and keep the archive working if the TV catalogue fails to load.
+
+### Choosing videos
+
+- Each album’s russ.fm path identifies its pressing in `/tv.json`. When that fails, a normalised artist and title must identify a single release. One video per record enters the queue. A second video from the same performer on that record can stand in if the first fails. No YouTube ID appears twice in the week.
+- The weekly generator checks up to six candidates per matched album with YouTube oEmbed. It favours matching artist and VEVO channel names, then record labels, then titles marked as official videos. It drops recognised Topic, official audio and visualiser uploads. Channel names and credits are clues, so the player never displays a verification badge.
+- Within those groups, the indexer favours TheAudioDB and Wikidata artist picks, then music video tags, the week’s Last.fm plays and songs quoted in the post. Known lengths over 12 minutes are excluded. Other uploads need song evidence such as a matching tracklist entry. Compilations use the individual performer’s credit when available.
+- The generator reads dated Last.fm plays for the same interval as the charts. It saves a preference for selected tracks and discards the listening history. Routine builds reuse those preferences and the channel results. They need no Last.fm credentials or YouTube key.
+
+### Refreshing the playlist
+
+Run `pnpm run build-tunes-index` after editing an existing album list. This also runs before site builds. To refresh the YouTube channel checks for a specific post, supply its publication date.
+
+```bash
+node scripts/build-tunes-index.js --check-channels=2026-12-07
+```
+
+The default source is `https://www.russ.fm/tv.json` or the site specified by `COLLECTION_URL`. With a russ.fm checkout, set `RUSS_FM_PUBLIC_DIR` to check historical picks against local artist records and release tracklists. The local command below needs no network. Adding `--check-channels` contacts YouTube for that week only. Label matching reads `collection.json` from the project root or the local public directory.
+
+```bash
+RUSS_FM_PUBLIC_DIR=../russ-fm/public node scripts/build-tunes-index.js
+```
+
+Preview at `http://localhost:4321` with the port printed by Astro. Some music videos return error 150 on a numeric loopback address. The player tries one alternative if available, then skips to the next record. Unavailable tracks still link to YouTube.
+
 ## Backfilling Older Posts
 
 Older weekly tunes posts were created before album/artist galleries were consistently embedded. Use the sidecar backfill script to repair those posts from the local `collection.json` file:
@@ -185,6 +215,7 @@ For the full `scripts/` inventory, including helper modules, templates, and main
 ### Core Components
 
 - `generate-tunes-post.js` - Main orchestrator
+- `lib/tunes-playlist.js` selects videos and checks channel metadata for Watch the week.
 - `lib/lastfm-client.js` - Last.fm API client
 - `lib/collection-manager.js` - russ.fm data fetcher/processor (genres, release years, biographies, styles, labels, formats, country, per-release detail URLs)
 - `lib/release-details.js` - Fetches and formats the per-release JSON (tracklist, labels, country, Discogs link) into the prompt's Release Details block; disk-cached in `scripts/.release-cache/`

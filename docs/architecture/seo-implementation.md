@@ -352,7 +352,7 @@ The site builds programmatic browse hubs from proprietary data instead of just p
 
 Topic introductions appear in full on page one and supply the trimmed meta description on every page. A selection such as `/tags/docker/?year=2014` filters the grid in the browser. Its canonical URL remains `/tags/docker/`. The structured item list describes the original paginated grid and its total counts the whole topic.
 
-`scripts/build-tunes-index.js` parses the "## Top Albums" section out of each weekly tunes post and writes a sorted index of artists and albums. It records matching image paths from `public/assets/`, preserves actual filename casing for static serving, and merges album variants that resolve to the same artist/title or russ.fm album slug. It runs as part of `pnpm run prebuild` and is also invoked at the end of `pnpm run tunes` so a fresh post immediately appears on the browse hubs.
+`scripts/build-tunes-index.js` parses the "## Top Albums" section out of each weekly tunes post and writes a sorted index of artists and albums. It records matching image paths from `public/assets/`, preserves actual filename casing for static serving, and merges album variants that resolve to the same artist/title or russ.fm album slug. It runs as part of `pnpm run prebuild` and is also invoked at the end of `pnpm run tunes` so a fresh post immediately appears on the browse hubs. It also writes the [weekly video queues](../guides/tunes-generator.md#watch-the-week). The player sits outside the MDX and uses `data-pagefind-ignore` to keep the playlist out of search excerpts.
 
 ### Glossary ↔ blog cross-linking
 
@@ -664,7 +664,7 @@ File Downloads / Custom Events under Site Settings):
   `ShareButtons.astro`.
 - `Search` — fired (debounced, no query string) from `src/pages/search.astro`.
 - `Comments Viewed` — fired when Giscus scrolls into view in `Comments.astro`.
-- `Video Play` (prop `provider`) — fired on first click of a YouTube embed in `embeds/YouTube.astro`.
+- `Video Play` (prop `provider`) — fired on first click of a YouTube embed in `embeds/YouTube.astro` or once on the first successful playback in `tunes/watch-the-week.ts`. Advancing the playlist fires no extra events.
 - `404` — fired from `src/pages/404.astro` with the missing `path`.
 
 **Metrics**:

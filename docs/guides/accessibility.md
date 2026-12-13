@@ -148,6 +148,10 @@ Each `PostCard` uses one link with a real heading. Set `headingLevel` to match t
 
 `HomeLead` links the headline. Its duplicate cover link uses `aria-hidden="true"` and `tabindex="-1"` so keyboard and screen-reader users encounter the post once.
 
+#### Weekly Tunes player
+
+Watch the week uses a labelled region and an ordered list of song links. Keyboard users can start a track, expand long queues, return from the floating player and close it. The current song has `aria-current` and a polite announcement. YouTube supplies playback and caption controls. Without JavaScript, every song remains a direct YouTube link.
+
 ### 6. Pagination
 
 `Pagination.astro` names its navigation landmark “Pagination”. Numbered links mark the current page with `aria-current="page"`. Below 800px the page number and total replace the numbered links. The Newer and Older links have 44px minimum targets, accessible labels and `rel="prev"` or `rel="next"`, including when the visible labels collapse to arrows below 540px.
