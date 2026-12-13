@@ -1,270 +1,281 @@
 ---
-import { INDEX_NAV, MASTHEAD_ITEMS } from '../../consts'
-import Icon from '../ui/Icon.astro'
+import { Icon } from 'astro-icon/components'
+import { MASTHEAD_ITEMS } from '../../consts'
 import Logo from './Logo.astro'
 import SearchOverlay from './SearchOverlay.astro'
 
 interface Props {
-  indexPage?: boolean
+  section?: (typeof MASTHEAD_ITEMS)[number]['url']
 }
 
-const { indexPage = false } = Astro.props
-const path = Astro.url.pathname
-const currentSection = path.startsWith('/page/') ? '/' : /^\/\d{4}\//.test(path) ? '/archives/' : path
-const current = (url: string) => {
+const path = Astro.url.pathname.replace(/\/?$/, '/')
+
+// Dated posts share a URL pattern, so BlogPost supplies their section.
+function current(url: string) {
   if (path === url) return 'page'
-  if (currentSection === url || (url !== '/' && currentSection.startsWith(url))) return 'true'
+  if (Astro.props.section) return Astro.props.section === url ? 'true' : undefined
+  if (url === '/') return /^\/(page|author)\//.test(path) ? 'true' : undefined
+  if (url === '/archives/' && /^\/\d{4}\//.test(path)) return 'true'
+  if (path.startsWith(url)) return 'true'
 }
-
-const mobileMenuId = 'mobile-menu'
-const mobileMenuLabelId = 'mobile-menu-label'
 ---
 
-<header
-	id="site-header"
-	class:list={['masthead relative z-40 surface', { 'index-nav': indexPage }]}
->
-	<nav class="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-10" aria-label="Main navigation">
-		<div class:list={['flex items-center h-[68px]', indexPage ? 'gap-0 md:gap-4' : 'gap-5']}>
-			{/* Icon-only links here name themselves with visually hidden text rather
-			    than an aria-label: identical for assistive tech, but it also gives
-			    crawlers anchor text for the site-wide link home and to search. */}
-			<a href="/" class="header-logo flex items-center no-underline">
-				<Logo />
-				<span class="sr-only">Russ.Cloud home</span>
-			</a>
+<header id="site-header" class="surface">
+  <nav class="page-frame masthead" aria-label="Main navigation">
+    <a href="/" class="header-logo">
+      <Logo />
+      <span class="sr-only">Russ.Cloud home</span>
+    </a>
 
-			<!-- Desktop menu -->
-			<div class="hidden md:flex items-center gap-4 lg:gap-6 ml-auto">
-				<ul class="flex items-center gap-4 lg:gap-6">
-					{indexPage ? INDEX_NAV.map(item => (
-            <li><a class="header-nav-item index-link whitespace-nowrap" href={item.url} aria-current={current(item.url)}>{item.name}</a></li>
-          )) : MASTHEAD_ITEMS.map(item =>
-						<li>
-							<a
-								href={item.url}
-								class="header-nav-item no-underline py-1.5 inline-flex items-center"
-								style={`--nav-label-w: ${item.name.length + 1}ch`}
-								target={item.external ? '_blank' : undefined}
-								rel={item.external ? 'noopener noreferrer' : undefined}
-							>
-								<Icon name={item.icon} size={15} class="nav-glyph" aria-hidden="true" />
-								<span class="nav-label">{item.name}</span>
-							</a>
-						</li>
-					)}
-				</ul>
+    <ul class="sections">
+      {MASTHEAD_ITEMS.map(item => (
+        <li>
+          <a href={item.url} class="nav-item" aria-current={current(item.url)}>
+            <Icon name={item.icon} size={20} aria-hidden="true" />
+            <span class="nav-label">{item.name}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
 
-				{!indexPage && <span class="masthead-divider" aria-hidden="true"></span>}
-
-				<a
-					href="/search/"
-					class="header-nav-item no-underline inline-flex items-center py-1.5"
-					data-search-trigger
-					aria-keyshortcuts="Meta+K"
-				>
-					<Icon name="search" size={17} aria-hidden="true" />
-					<span class="sr-only">Search the archive</span>
-				</a>
-
-				<button id="theme-toggle" class="header-nav-item inline-flex items-center py-1.5" aria-label="Toggle theme">
-					<Icon name="sun" size={17} class="theme-icon light-icon hidden dark:block" />
-					<Icon name="moon" size={17} class="theme-icon dark-icon block dark:hidden" />
-				</button>
-			</div>
-
-			<!-- Mobile search trigger -->
-			<a
-				href="/search/"
-				class="header-nav-item md:hidden ml-auto inline-flex items-center justify-center p-2"
-				data-search-trigger
-			>
-				<Icon name="search" size={18} aria-hidden="true" />
-				<span class="sr-only">Search the archive</span>
-			</a>
-
-			{indexPage && (
-          <button id="mobile-theme-toggle" class="header-nav-item md:hidden p-2" type="button" aria-label="Toggle theme">
-            <Icon name="sun" size={18} class="hidden dark:block" />
-            <Icon name="moon" size={18} class="block dark:hidden" />
-          </button>
-        )}
-
-        <!-- Mobile menu button -->
-			<button
-				id="menu-trigger"
-				class="header-nav-item md:hidden inline-flex items-center justify-center p-2"
-				type="button"
-				aria-controls={mobileMenuId}
-				aria-expanded="false"
-			>
-				<span id={mobileMenuLabelId} class="sr-only">Open main menu</span>
-				<svg class="icon-bars h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-					<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7h16M4 12h16M4 17h16" />
-				</svg>
-				<svg class="icon-close h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-					<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 6l12 12M18 6L6 18" />
-				</svg>
-			</button>
-		</div>
-
-		<!-- Mobile menu, hidden by default -->
-		<div class="md:hidden mobile-hidden" id={mobileMenuId}>
-			<div class="pt-1 pb-3 border-t" style="border-color: var(--color-outline-variant);">
-        {indexPage ? INDEX_NAV.map(item => (
-          <a class="header-nav-item index-link inline-block mr-5 my-1" href={item.url} aria-current={current(item.url)}>{item.name}</a>
-        )) : MASTHEAD_ITEMS.map(item =>
-					<a
-						href={item.url}
-						class="header-nav-item flex items-center gap-3 px-1 py-3 no-underline border-b"
-						style="border-color: var(--color-outline-variant);"
-						target={item.external ? '_blank' : undefined}
-						rel={item.external ? 'noopener noreferrer' : undefined}
-					>
-						<Icon name={item.icon} class="nav-glyph h-4 w-4" aria-hidden="true" />
-						{item.name}
-					</a>
-				)}
-				{!indexPage && <button id="mobile-theme-toggle" class="header-nav-item flex items-center gap-3 w-full px-1 py-3" type="button" aria-label="Toggle theme">
-					<Icon name="sun" class="theme-icon light-icon h-4 w-4 hidden dark:block" />
-					<Icon name="moon" class="theme-icon dark-icon h-4 w-4 block dark:hidden" />
-					<span>Toggle theme</span>
-				</button>}
-			</div>
-		</div>
-	</nav>
+    <div class="utilities">
+      <a href="/about/" class="nav-item" aria-current={current('/about/')}>
+        <Icon name="tabler:user" size={18} aria-hidden="true" />
+        <span class="nav-label">About</span>
+      </a>
+      <a href="https://github.com/russmckendrick/blog/" class="nav-item" target="_blank" rel="noopener noreferrer">
+        <Icon name="tabler:code" size={18} aria-hidden="true" />
+        <span class="nav-label">Source on GitHub</span>
+      </a>
+      <a href="/search/" class="nav-item" data-search-trigger aria-keyshortcuts="Meta+K Control+K /" aria-current={current('/search/')}>
+        <Icon name="tabler:search" size={18} aria-hidden="true" />
+        <span class="nav-label">Search the archive<span data-search-shortcut aria-hidden="true"></span></span>
+      </a>
+      <button id="theme-toggle" class="nav-item" type="button">
+        <Icon name="tabler:sun" size={18} class="hidden dark:block" aria-hidden="true" />
+        <Icon name="tabler:moon" size={18} class="dark:hidden" aria-hidden="true" />
+        <span class="nav-label">Toggle theme</span>
+      </button>
+    </div>
+  </nav>
 </header>
 
 <SearchOverlay />
 
 <style>
-  #site-header .index-link {
-    font-weight: 520;
-    font-size: 0.9375rem;
+  #site-header {
+    height: var(--masthead-height);
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .masthead, .sections, .utilities, .nav-item {
+    display: flex;
+    align-items: center;
+  }
+
+  .masthead {
+    height: 100%;
+    gap: clamp(12px, 2vw, 26px);
+  }
+
+  .header-logo {
+    margin-right: auto;
+    min-width: 0;
+  }
+
+  .header-logo :global(svg) {
+    max-width: 100%;
+    height: auto;
+  }
+
+  .sections {
+    gap: clamp(2px, 0.6vw, 8px);
+  }
+
+  .nav-item {
+    position: relative;
+    justify-content: center;
+    width: 44px;
+    height: 40px;
+    border-radius: 999px;
+    color: var(--ink-muted);
+    cursor: pointer;
     text-decoration: none;
-    padding-block: 0.5rem;
+    white-space: nowrap;
+    font-size: 0.875rem;
+    transition: background-color var(--dur-quick) ease, color var(--dur-quick) ease;
   }
 
-  #site-header .index-link[aria-current] {
+  .nav-item:is(:hover, :focus-visible, [aria-current]) {
+    background: var(--paper-well);
     color: var(--ink);
-    font-weight: 680;
-    border-bottom: 3px solid var(--accent-fill);
   }
 
-  @media (max-width: 850px) {
-    .index-nav .header-logo :global(svg) {
-      width: 150px;
+  .sections [aria-current] {
+    width: auto;
+    padding-inline: 13px 15px;
+    gap: 8px;
+    font-weight: 680;
+    color: var(--on-accent-fill);
+    background: var(--accent-fill);
+  }
+
+  .utilities {
+    margin-right: -10px;
+  }
+
+  .utilities::before {
+    content: '';
+    height: 20px;
+    width: 1px;
+    background: var(--rule);
+    margin-right: 12px;
+  }
+
+  .utilities .nav-item {
+    width: 40px;
+    border-radius: 10px;
+  }
+
+  .utilities [aria-current]::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    width: 18px;
+    height: 3px;
+    background: var(--accent-fill);
+  }
+
+  /* Keep the link text accessible without moving neighbours on hover. */
+  :where(.sections .nav-item:not([aria-current]), .utilities .nav-item) .nav-label {
+    position: absolute;
+    z-index: 1;
+    top: 100%;
+    left: 50%;
+    translate: -50% 0;
+    padding: 5px 10px;
+    border-radius: 8px;
+    background: var(--ink);
+    color: var(--paper);
+    font-size: 0.8125rem;
+    font-weight: 540;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .utilities .nav-item:nth-last-child(-n + 2) .nav-label {
+    left: auto;
+    right: 0;
+    translate: none;
+  }
+
+  .nav-item:focus-visible:not([data-dismissed]) .nav-label {
+    opacity: 1;
+  }
+
+  @media (hover: hover) {
+    .nav-item:hover:not([data-dismissed]) .nav-label {
+      opacity: 1;
+      pointer-events: auto;
     }
+  }
+
+  @media (pointer: coarse) {
+    .nav-item, .utilities .nav-item {
+      min-width: 44px;
+      height: 44px;
+    }
+  }
+
+  @media (width < 768px) {
+    .masthead {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-rows: 60px 1fr;
+      gap: 0 6px;
+    }
+
+    .utilities {
+      grid-area: 1 / 2;
+    }
+
+    .utilities::before {
+      display: none;
+    }
+
+    .sections {
+      grid-area: 2 / 1 / 3 / -1;
+      justify-self: center;
+      justify-content: space-between;
+      align-self: start;
+      width: min(100%, 430px);
+      gap: 0;
+    }
+
+    .nav-item, .utilities .nav-item {
+      width: 44px;
+      height: 44px;
+    }
+  }
+
+  @media (width < 480px) {
+    .sections {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      justify-items: center;
+    }
+
+    .sections [aria-current] {
+      width: 44px;
+      padding: 0;
+    }
+
+    .sections [aria-current] .nav-label {
+      position: absolute;
+      top: calc(100% + 2px);
+      color: var(--ink);
+      font-size: 0.8125rem;
+    }
+
+    .sections li:first-child .nav-item .nav-label {
+      left: 0;
+      translate: none;
+    }
+
+    .sections li:last-child .nav-item .nav-label {
+      left: auto;
+      right: 0;
+      translate: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .nav-item { transition: none; }
   }
 </style>
 
 <script>
-	let cleanupHeader: (() => void) | undefined;
+  // BaseHead applies the stored theme before paint and carries it across swaps.
+  document.addEventListener('click', event => {
+    if (!(event.target instanceof Element) || !event.target.closest('#theme-toggle')) return
 
-	function initializeHeader() {
-		cleanupHeader?.();
+    const root = document.documentElement
+    const dark = root.classList.toggle('dark')
+    root.dataset.theme = dark ? 'dark' : 'light'
+    localStorage.theme = root.dataset.theme
+  })
 
-		const controller = new AbortController();
-		const { signal } = controller;
-
-		// Theme switching functionality
-		const themeToggle = document.getElementById('theme-toggle');
-		const mobileThemeToggle = document.getElementById('mobile-theme-toggle');
-		const html = document.documentElement;
-		const menuTrigger = document.getElementById('menu-trigger') as HTMLButtonElement | null;
-		const mobileMenu = document.getElementById('mobile-menu');
-		const mobileMenuLabel = document.getElementById('mobile-menu-label');
-
-		let isMenuOpen = mobileMenu ? !mobileMenu.classList.contains('mobile-hidden') : false;
-
-		const setMenuState = (open: boolean) => {
-			if (!mobileMenu || !menuTrigger || !mobileMenuLabel) return;
-
-			isMenuOpen = open;
-			mobileMenu.classList.toggle('mobile-hidden', !open);
-			menuTrigger.setAttribute('aria-expanded', String(open));
-			mobileMenuLabel.textContent = open ? 'Close main menu' : 'Open main menu';
-		};
-
-		// Initialize theme following Tailwind docs pattern
-		const initializeTheme = () => {
-			// Light by default; dark only once the reader has chosen it
-			const isDark = localStorage.theme === 'dark';
-
-			html.classList.toggle('dark', isDark);
-			html.setAttribute('data-theme', isDark ? 'dark' : 'light');
-		};
-
-		// Apply theme - using Tailwind's class-based dark mode and data-theme for Expressive Code
-		const applyTheme = (theme: string) => {
-			if (theme === 'dark') {
-				html.classList.add('dark');
-				html.setAttribute('data-theme', 'dark');
-				localStorage.theme = 'dark';
-			} else {
-				html.classList.remove('dark');
-				html.setAttribute('data-theme', 'light');
-				localStorage.theme = 'light';
-			}
-		};
-
-		// Initialize theme on page load
-		initializeTheme();
-
-		// Theme toggle click handlers
-		const toggleTheme = () => {
-			const isDark = html.classList.contains('dark');
-			const newTheme = isDark ? 'light' : 'dark';
-			applyTheme(newTheme);
-		};
-
-		if (themeToggle) {
-			themeToggle.addEventListener('click', toggleTheme, { signal });
-		}
-
-		if (mobileThemeToggle) {
-			mobileThemeToggle.addEventListener('click', toggleTheme, { signal });
-		}
-
-		if (menuTrigger && mobileMenu) {
-			setMenuState(isMenuOpen);
-
-			menuTrigger.addEventListener('click', function() {
-				setMenuState(!isMenuOpen);
-			}, { signal });
-
-			document.addEventListener('click', function(event) {
-				if (!menuTrigger.contains(event.target as Node) && !mobileMenu.contains(event.target as Node)) {
-					setMenuState(false);
-				}
-			}, { signal });
-
-			document.addEventListener('keydown', function(event) {
-				if (event.key === 'Escape') {
-					setMenuState(false);
-					menuTrigger.focus();
-				}
-			}, { signal });
-
-			mobileMenu.querySelectorAll('a').forEach((link) => {
-				link.addEventListener('click', () => {
-					setMenuState(false);
-				}, { signal });
-			});
-		}
-
-		cleanupHeader = () => {
-			controller.abort();
-		};
-	}
-
-	// Initialize on first load
-	initializeHeader();
-
-	// Re-initialize after View Transitions navigation
-	document.addEventListener('astro:page-load', initializeHeader);
-	document.addEventListener('astro:before-swap', () => {
-		cleanupHeader?.();
-		cleanupHeader = undefined;
-	});
+  document.addEventListener('keydown', event => {
+    if (event.key !== 'Escape') return
+    document.querySelectorAll('#site-header .nav-item:is(:hover, :focus-visible):not([data-dismissed])').forEach(item => {
+      item.setAttribute('data-dismissed', '')
+      const reset = () => {
+        item.removeAttribute('data-dismissed')
+        item.removeEventListener('mouseleave', reset)
+        item.removeEventListener('blur', reset)
+      }
+      item.addEventListener('mouseleave', reset)
+      item.addEventListener('blur', reset)
+    })
+  })
 </script>

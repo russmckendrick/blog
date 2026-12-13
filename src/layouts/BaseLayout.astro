@@ -45,7 +45,7 @@ const pageTitle = title.includes(SITE_TITLE) ? title : `${title} | ${SITE_TITLE}
 	<body class="surface">
 		<a href="#main-content" class="skip-link">Skip to content</a>
 		<HeaderWrapper autoHide={false}>
-			<Header indexPage={indexPage} />
+			<Header />
 		</HeaderWrapper>
 		<main id="main-content" tabindex="-1" class="mt-6 sm:mt-10">
 			<slot />

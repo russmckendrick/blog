@@ -15,7 +15,7 @@ const { title, placeholder, entries } = Astro.props
   </header>
   <ul role="list">
     {entries.map(({ name, href, count, id }) => (
-      <li id={id} data-name={name.toLowerCase()} class="scroll-mt-24">
+      <li id={id} data-name={name.toLowerCase()} class="scroll-mt-7">
         <a class="index-row" href={href}>
           {name}
           {count !== undefined && (

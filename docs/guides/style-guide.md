@@ -26,15 +26,15 @@ This guide documents the visual and interaction conventions used across Russ.Clo
 
 ### Header (masthead)
 
-- One 68px row on the opaque page, inside the 1320px frame, with a 1px bottom hairline — no glass or blur.
-- `Logo.astro` renders the generated SVG lockup. On indexes and About, `INDEX_NAV` supplies six text links with an amber underline under the current section. Other pages use the seven glyphs in `MASTHEAD_ITEMS` with labels that appear on hover and focus, or stay visible on touch.
+- Use one opaque 68px row inside the 1320px frame with a 1px bottom hairline. Place the `Logo.astro` lockup on the left, followed by the six `MASTHEAD_ITEMS` links and a separate group for About, Source, search and theme.
+- Keep section icons at 20px in mist. Pair the current icon with its label in an amber pill using `--on-accent-fill` for both. Show the other labels below their icons on hover or keyboard focus so the links stay put.
 - The search trigger is an `<a href="/search/">` that JS upgrades to open the **search sheet** (`SearchOverlay.astro`) — a native `<dialog>` rendered as a centred 720px panel near the top of the viewport (full screen below 640px), with the rest of the page veiled in ink (`::backdrop`). Inside sits `SearchPanel.astro`: an autofocused input, type filter pills with live counts, and a results list that scrolls internally; the masthead itself contains no fake input. `/search/` renders the same panel and accepts `?q=` deep links (the homepage `SearchAction` points there).
 - The sheet opens on click, `⌘K`/`Ctrl+K`, or `/` (ignored while typing in a field), and closes on `Escape`, the X button, backdrop click, or `⌘K` again. Pagefind's JS lazy-loads the first time the panel takes focus, so pages cost nothing until search is used. On `/search/` itself the shortcuts focus the page's own input instead of opening the sheet.
-- Below 768px, the menu button tracks its disclosure with `aria-expanded` and `aria-controls`. Escape and outside clicks close it. Search stays visible. The theme toggle sits beside search on indexes and About, and inside the menu on other pages.
+- Below 768px, keep the logo and utilities in the first row and show all six sections in a second row. Below 480px the label sits beneath the active icon. Use `--masthead-height` for sticky offsets.
 
 ### Footer
 
-- About, the homepage and indexes use a single hairline above the copyright and Glossary, About, Source and RSS links. Set `indexPage` on `BaseLayout` to select this footer and the text navigation.
+- About, the homepage and indexes use a single hairline above the copyright and Glossary, About, Source and RSS links. Set `indexPage` on `BaseLayout` to select this compact footer.
 - Other pages retain the tint footer with Brand, Explore, Elsewhere and Listened to this week, followed by copyright, Source, RSS and Back to top. Social links use the labels from `SOCIAL_LABELS`.
 
 ## Typography
@@ -69,8 +69,8 @@ This guide documents the visual and interaction conventions used across Russ.Clo
 
 - Every layout must expose a skip link to `#main-content`.
 - Main content regions should remain focusable with `tabindex="-1"` when needed for skip-link targeting.
-- Icon-only controls require accessible names; keep existing names and roles when restyling. Name icon-only **links** with a `sr-only` span (accessible name *and* anchor text), and buttons with `aria-label` — see [accessibility.md](./accessibility.md#naming-icon-only-links).
-- Mobile menus and other toggles should be keyboard-operable and close on `Escape`.
+- Give icon-only controls accessible names. Use real link text in a label or an `sr-only` span. Buttons can use text or `aria-label`. See [naming icon-only links](./accessibility.md#naming-icon-only-links).
+- Support keyboard navigation and allow `Escape` to dismiss hover and focus labels.
 - Listing tiles set `headingLevel` so the page outline stays sensible.
 
 ## Images And Media

@@ -106,9 +106,9 @@ layout:
   frame: 1320px
   gutters: "16px / 24px (sm) / 40px (lg)"
   text-column: 700px
-  masthead: 68px
+  masthead: "68px / 116px below 768px / 132px below 480px"
   article-columns: "220px | 700px | 220px from 1200px"
-  logo-lockup: "28px-tall SVG, fixed at all widths"
+  logo-lockup: "28px-tall SVG, scales down to fit the row"
 ---
 
 # Workbench — design system
@@ -144,7 +144,7 @@ them, so older components restyle without edits.
   `#D4D4D8` for their hover state and the few outlines that must read on tint.
 - **Amber** comes in two tokens and they are not interchangeable:
   - `--accent-fill` `#F2B544` is for **marks only** — the reading-progress
-    bar, the Latest dot, current navigation underline, the tombstone dots and
+    bar, the Latest dot, current section pill, the tombstone dots and
     the prose link underline. It also fills the circle behind the About portrait. Text on it is `--on-accent-fill` (ink). It fails
     contrast as text on white, so it never is.
   - `--accent` is the **text-safe** shade: `#8A5A00` in light, `#F2B544` in
@@ -185,22 +185,20 @@ post grids, book shelf, article and footer. Text indexes use a centred **960px**
 Articles have a 700px reading column. Search and glossary terms use the
 left-aligned 760px `.page-frame--text` measure.
 
-On About, the homepage and indexes `BaseLayout indexPage` shows text links
-for Writing, Tunes, Books, Reading list, Tags and Archive. The active link
-has an amber underline. Below 768px the menu folds away, leaving search and
-theme controls visible. Other pages keep the following masthead.
+Every page shares the same sticky **masthead**. The logo on the left combines
+the iMac mark, outlined wordmark and blinking cursor in one SVG. The dot and
+cursor use screen blue `#35495E` in light mode and base grey `#BDC3C7` in dark.
 
-Masthead is one 68px row: the brand lockup left — one self-contained SVG
-(`Logo.astro`): the iMac mark + `russ.cloud` in baked Poppins outlines with
-the dot and a blinking block cursor in the mark's own colours (screen blue
-`#35495E` light, base grey `#BDC3C7` dark; 1.1s square wave, steady under
-reduced motion); seven links (Tunes · Books · Reading List · Tags · Archive ·
-About · Source — the last off-site) resting as **glyphs alone** — a 15px
-hairline mark at 62% opacity whose label **slides out** to the right over
-150ms on hover or keyboard focus while the glyph comes up to full ink (labels
-stay visible on touch) — then a 16px vertical hairline and the icon-only
-search trigger and theme toggle. Burger menu below 768px with the search icon
-beside it. The search icon opens the **search sheet** — a native dialog as a
+Writing, Tunes, Books, Reading list, Tags and Archive use 20px outline icons
+in mist. The current section pairs its icon with a bold label in an amber
+pill. Other labels appear below the icons on hover or keyboard focus without
+moving the row. A vertical rule separates About, Source, search and theme.
+
+The 68px row splits below 768px, with the six sections below the logo and
+utilities. Below 480px, the current label sits under its amber disc. Keep
+the sticky A–Z bar and anchor offsets aligned with `--masthead-height`.
+
+The search icon opens the **search sheet** — a native dialog as a
 centred 720px panel (22px radius, hairline, no shadow; full screen on phones)
 over an ink-veiled page: an autofocused input, type filter pills with live
 counts, and result rows of 16:10 thumbnail, `Type · date · read time`, a
@@ -316,7 +314,7 @@ change, or CI's cache keeps serving the old renders.
 - Homepage tiles and article header lines stagger in on load (8px rise,
   450ms, `cubic-bezier(.22,.61,.36,1)`, 60ms steps), gated behind
   `prefers-reduced-motion: no-preference`.
-- The glyph masthead reveals labels on hover and focus (150ms).
+- Masthead links change ink and background colour over 150ms. Labels stay in place.
 - The logo cursor blinks every 1.1s and stays steady under reduced motion.
 - Hovers are colour, border or tint shifts — no zooms, no lifts, no springs.
 

@@ -256,7 +256,7 @@ const howToSchema = howto && howto.steps?.length > 0
 		<div id="reading-progress" class="reading-progress" aria-hidden="true"></div>
 		<a href="#main-content" class="skip-link">Skip to content</a>
 		<HeaderWrapper autoHide={false}>
-			<Header />
+			<Header section={isTune ? '/tunes/' : '/'} />
 		</HeaderWrapper>
 		<main id="main-content" tabindex="-1" class="relative">
 			{/* Pagefind indexes only this article: the title, standfirst and prose.

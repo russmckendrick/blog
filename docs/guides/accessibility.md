@@ -116,9 +116,11 @@ export default defineConfig({
 
 ### 4. Navigation Links
 
-The brand link wraps an assistive-technology-hidden SVG and the visually hidden text “Russ.Cloud home”. Index pages show the six `INDEX_NAV` labels with `aria-current="page"` for an exact match and `aria-current="true"` for the containing section. On other pages the seven `MASTHEAD_ITEMS` labels remain accessible while visually collapsed and appear on hover, keyboard focus and touch. Reduced motion disables the label animation and logo blink.
+The brand link wraps an assistive-technology-hidden SVG and the visually hidden text “Russ.Cloud home”. Every page uses the same six `MASTHEAD_ITEMS` links. Use `aria-current="page"` for an exact match and `aria-current="true"` for the containing section. The active section shows its name alongside the amber highlight, so colour alone never has to identify it.
 
-Search links include “Search the archive” as visually hidden text and work without scripts. The enhanced search dialog manages focus, keyboard navigation and Escape. The toggle button has an accessible name. Below 768px the mobile disclosure uses `aria-controls`, `aria-expanded` and a changing Open/Close label. Escape restores focus to the trigger. Index pages keep the theme toggle beside search.
+Other labels stay in the accessibility tree and appear on hover or keyboard focus. Escape dismisses them without moving focus. Reduced motion disables colour transitions and the logo blink. Below 768px the sections stay visible on a second row with 44px targets. Below 480px the active label sits under the icon.
+
+The “Search the archive” link works without scripts. The enhanced search dialog manages focus, keyboard navigation and Escape. The theme button has a text label and remains beside search at all widths.
 
 The Tags and Glossary filters have accessible names and a no-matches status. All links remain available without JavaScript. The reading topic filter uses native `details` and links with the active topic marked by `aria-current`.
 
@@ -126,33 +128,16 @@ The Tags and Glossary filters have accessible names and a no-matches status. All
 
 ```astro
 <!-- Brand link (Logo.astro renders one aria-hidden SVG) -->
-<a href="/" class="header-logo flex items-center no-underline">
+<a href="/" class="header-logo">
   <Logo />
   <span class="sr-only">Russ.Cloud home</span>
 </a>
 
-<!-- Desktop navigation (glyph + text; the text is the accessible name,
-     collapsed to zero width on pointer devices and unfurled on hover/focus) -->
-<a
-  href={item.url}
-  class="header-nav-item no-underline py-1.5 inline-flex items-center"
-  style={`--nav-label-w: ${item.name.length + 1}ch`}
->
-  <Icon name={item.icon} size={15} class="nav-glyph" aria-hidden="true" />
+<!-- The text names the link at every width. -->
+<a href={item.url} class="nav-item" aria-current={current(item.url)}>
+  <Icon name={item.icon} size={20} aria-hidden="true" />
   <span class="nav-label">{item.name}</span>
 </a>
-
-<!-- Mobile menu trigger -->
-<button
-  id="menu-trigger"
-  class="..."
-  aria-controls="mobile-menu"
-  aria-expanded="false"
->
-  <span id="mobile-menu-label" class="sr-only">Open main menu</span>
-  <svg class="icon-bars" aria-hidden="true">...</svg>
-  <svg class="icon-close" aria-hidden="true">...</svg>
-</button>
 ```
 
 ### 5. Listing Tiles (PostCard)
@@ -171,9 +156,9 @@ A link whose only content is an SVG, or an overlay with no content at all, needs
 
 - An `aria-label` leaves the `<a>` textless in the markup, so crawlers see a link with no anchor text — a Seobility "links don't have anchor text" finding, and a lost relevance signal on internal links.
 - A `sr-only` span is real text: identical accessible name, plus anchor text. It is not hidden-text spam — it repeats the adjacent visible heading or the destination's own name, never keywords the page doesn't show.
-- `aria-label` still belongs on **buttons** (theme toggle, dialog close), on landmarks (`<nav aria-label>`), and wherever the accessible name must differ from the visible text.
+- Use `aria-label` for buttons without text, such as the dialog close button, and for landmarks such as `<nav aria-label>`.
 
-Applied to: the masthead brand link and both search triggers (`Header.astro`). The footer's social links no longer need it, because they now show their names. The footer's own logo link home uses `aria-label="Russ.Cloud home"`.
+In `Header.astro`, the masthead brand uses `sr-only`. The other links and theme button use `.nav-label` text. The footer's social links show their names and its logo link home uses `aria-label="Russ.Cloud home"`.
 
 **Image-only links** are the exception, and carry an `aria-label` as well as the image's `alt`. An `<img alt>` already names a link for assistive tech, but the dev WebVitals panel's "Missing Labels" check counts only `textContent` and `aria-label`, so these links were flagged. They are:
 - the About page’s book and record shelves
@@ -245,7 +230,7 @@ Test accessibility on pages with different content types:
 
 1. **Homepage** (`/`) - Navigation, lead cover, post tiles and pagination
 2. **Blog posts with code** - Expressive Code copy buttons
-3. **Indexes** - Mobile menu, theme, directory filters, reading topics, Tunes credits and keyboard access to links
+3. **Indexes** - Mobile navigation, active labels, theme, directory filters, reading topics, Tunes credits and keyboard access to links
 4. **Posts with inline images** - Img component zoom/links
 
 ### Common Issues to Check
@@ -315,7 +300,7 @@ When creating new interactive components:
 | `src/utils/expressive-code-a11y-plugin.ts` | Build-time plugin for code copy buttons |
 | `src/components/embeds/LightGalleryNew.astro` | Gallery component with aria-labels |
 | `src/components/embeds/Img.astro` | Image component with aria-labels |
-| `src/components/layout/Header.astro` | Navigation with aria-labels |
+| `src/components/layout/Header.astro` | Named navigation, link text and current section |
 | `src/components/layout/Logo.astro` | Brand lockup as decorative SVG (aria-hidden, reduced-motion-aware cursor) |
 | `src/layouts/BaseLayout.astro` | Runtime accessibility fallback |
 | `astro.config.mjs` | Plugin configuration |

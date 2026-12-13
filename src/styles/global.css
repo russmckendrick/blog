@@ -153,8 +153,19 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+/* Reserve the sticky header once. Anchor margins add just the extra gap. */
 html {
+  --masthead-height: 68px;
   scroll-behavior: smooth;
+  scroll-padding-top: var(--masthead-height);
+}
+
+@media (width < 768px) {
+  html { --masthead-height: 116px; }
+}
+
+@media (width < 480px) {
+  html { --masthead-height: 132px; }
 }
 
 /* Screen reader only utility */
@@ -664,101 +675,6 @@ a:hover {
   }
 }
 
-/* Mobile menu utility */
-.mobile-hidden {
-  @apply hidden;
-}
-
-/* ================================================
-   Header Styles — masthead
-   ================================================ */
-
-.masthead {
-  border-bottom: 1px solid var(--color-outline-variant);
-}
-
-/* Hairline between the nav links and the utility icons */
-.masthead-divider {
-  width: 1px;
-  height: 16px;
-  background: var(--rule);
-}
-
-#site-header .header-nav-item {
-  color: var(--color-on-surface-variant);
-  font-size: 0.875rem;
-}
-
-#site-header .header-nav-item:hover {
-  color: var(--color-on-surface);
-}
-
-/* Nav glyphs sit a shade behind their label — present, never shouting.
-   They catch up to the ink on hover so each item reads as one object. */
-#site-header .nav-glyph {
-  flex: none;
-  opacity: 0.62;
-  transition: opacity 150ms ease;
-}
-
-#site-header .header-nav-item:hover .nav-glyph,
-#site-header .header-nav-item:focus-visible .nav-glyph {
-  opacity: 1;
-}
-
-/* The GitHub mark is the one solid shape in a row of hairlines, so it needs
-   less ink to sit at the same optical weight as its neighbours. */
-#site-header .nav-glyph.feather-github {
-  opacity: 0.5;
-}
-
-#site-header .header-nav-item:hover .nav-glyph.feather-github,
-#site-header .header-nav-item:focus-visible .nav-glyph.feather-github {
-  opacity: 0.85;
-}
-
-/* Desktop nav rests as glyphs alone; the label unfurls to the right of its
-   own glyph on hover or keyboard focus. Width comes from --nav-label-w set
-   per item, so the slide eases to the exact word rather than a guessed max. */
-#site-header .nav-label {
-  display: inline-block;
-  max-width: var(--nav-label-w, 8ch);
-  padding-left: 0.375rem;
-  overflow: hidden;
-  white-space: nowrap;
-}
-
-@media (hover: hover) {
-  #site-header .nav-label {
-    max-width: 0;
-    padding-left: 0;
-    opacity: 0;
-    transition:
-      max-width var(--dur-quick) var(--ease-settle),
-      padding-left var(--dur-quick) var(--ease-settle),
-      opacity var(--dur-quick) ease;
-  }
-
-  #site-header .header-nav-item:hover .nav-label,
-  #site-header .header-nav-item:focus-visible .nav-label {
-    max-width: var(--nav-label-w, 8ch);
-    padding-left: 0.375rem;
-    opacity: 1;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  #site-header .nav-glyph,
-  #site-header .nav-label {
-    transition: none;
-  }
-}
-
-/* Burger icon swaps to an X while the menu is open */
-#menu-trigger .icon-close { display: none; }
-#menu-trigger[aria-expanded="true"] .icon-close { display: block; }
-#menu-trigger[aria-expanded="true"] .icon-bars { display: none; }
-
 /* ================================================
    Shared section heads on About and year pages
    ================================================ */
@@ -914,7 +830,7 @@ a:hover {
 .prose h1, .prose h2, .prose h3, .prose h4, .prose h5, .prose h6 {
   font-family: var(--font-display);
   color: var(--color-on-surface);
-  scroll-margin-top: 5rem;
+  scroll-margin-top: 12px;
   letter-spacing: normal;
 }
 

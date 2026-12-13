@@ -73,11 +73,11 @@ const letterId = (letter: string) => `letter-${letter === '#' ? 'num' : letter}`
 ))}
 
 <style>
-  /* --- A-Z bar: sticks under the 68px masthead --- */
+  /* --- A-Z bar: sticks under the masthead --- */
 
   .dir-letters {
     position: sticky;
-    top: 68px;
+    top: var(--masthead-height);
     z-index: 10;
     margin: 2rem 0 0;
     padding: 0.75rem 0;
@@ -127,7 +127,7 @@ const letterId = (letter: string) => `letter-${letter === '#' ? 'num' : letter}`
   }
 
   .dir-letter {
-    scroll-margin-top: 136px;
+    scroll-margin-top: 68px;
   }
 
   .covers {

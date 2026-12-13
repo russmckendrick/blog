@@ -246,7 +246,7 @@ graph TD
 
 **Layout Components** (`src/components/layout/`):
 - `BaseHead.astro` - SEO, meta tags, schema
-- `Header.astro` uses text links on indexes and About, and glyphs elsewhere. Search and theme switching are shared.
+- `Header.astro` renders the same six section links from `MASTHEAD_ITEMS` on every page, followed by About, Source, search and theme. It identifies the current section from the URL. `BlogPost.astro` supplies the section for dated posts because Writing and Tunes share a route.
 - `Footer.astro` renders a single line of links on indexes and About. Other pages retain the full brand, Explore, Elsewhere and Tunes footer.
 - `IndexDirectory.astro` renders Tags and Glossary links at build time and adds a local filter in the browser.
 - `Pagination.astro` combines Newer and Older links with numbered pages or a compact page count.

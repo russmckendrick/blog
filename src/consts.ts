@@ -105,32 +105,15 @@ export const PROJECTS = [
   },
 ];
 
-// Masthead: five quiet links, each with a hairline glyph from Icon.astro;
-// everything else lives in the footer line.
+// Primary sections shared by every masthead.
 export const MASTHEAD_ITEMS = [
-  { name: "Tunes", url: "/tunes/", icon: "headphones" },
-  { name: "Books", url: "/books/", icon: "book" },
-  { name: "Reading List", url: "/reading/", icon: "bookOpen" },
-  { name: "Tags", url: "/tags/", icon: "tag" },
-  { name: "Archive", url: "/archives/", icon: "archive" },
-  { name: "About", url: "/about/", icon: "user" },
-  {
-    name: "Source",
-    url: "https://github.com/russmckendrick/blog/",
-    icon: "github",
-    external: true,
-  },
-];
-
-// Compact navigation for the homepage and indexes.
-export const INDEX_NAV = [
-  { name: 'Writing', url: '/' },
-  { name: 'Tunes', url: '/tunes/' },
-  { name: 'Books', url: '/books/' },
-  { name: 'Reading list', url: '/reading/' },
-  { name: 'Tags', url: '/tags/' },
-  { name: 'Archive', url: '/archives/' },
-]
+  { name: 'Writing', url: '/', icon: 'tabler:edit' },
+  { name: 'Tunes', url: '/tunes/', icon: 'tabler:disc' },
+  { name: 'Books', url: '/books/', icon: 'tabler:books' },
+  { name: 'Reading list', url: '/reading/', icon: 'tabler:bookmark' },
+  { name: 'Tags', url: '/tags/', icon: 'tabler:tags' },
+  { name: 'Archive', url: '/archives/', icon: 'tabler:archive' },
+] as const
 
 // Display labels for SOCIAL_LINKS names (footer icon aria-labels/tooltips).
 export const SOCIAL_LABELS: Record<string, string> = {

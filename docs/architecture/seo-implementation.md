@@ -536,7 +536,7 @@ Provide meaningful alt text for all images:
 
 ### Anchor Text On Internal Links
 
-Icon-only and overlay links are named with a visually hidden text node, not `aria-label`, so crawlers see anchor text instead of an empty `<a>`. This covers the masthead brand link and the search triggers. Listing tiles (`PostCard`) and the homepage lead headline are ordinary text links, so they carry anchor text without help. Rationale and the button/link split: [accessibility.md](../guides/accessibility.md#naming-icon-only-links).
+The masthead keeps real anchor text for every link. The brand uses a visually hidden span. Section and utility links keep their labels in the markup even when the header shows only icons. Listing tiles (`PostCard`) and the homepage lead headline are ordinary text links. See [naming icon-only links](../guides/accessibility.md#naming-icon-only-links).
 
 ### Update Dates
 

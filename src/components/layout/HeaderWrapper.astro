@@ -88,10 +88,10 @@ const { autoHide = false } = Astro.props;
     opacity: 1 !important;
   }
 
-  /* Prevent View Transitions from hiding the header on initial load */
+  /* Keep the header isolated without clipping labels below the row. */
   @supports (view-transition-name: none) {
     .header-wrapper {
-      contain: layout style paint;
+      contain: layout style;
     }
   }
 </style>

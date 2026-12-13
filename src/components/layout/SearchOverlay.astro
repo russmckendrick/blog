@@ -12,12 +12,12 @@ import SearchPanel from '../search/SearchPanel.astro'
 	if (dialog && typeof dialog.showModal === 'function') {
 		const input = dialog.querySelector<HTMLInputElement>('[data-search-input]')
 		const closeButton = dialog.querySelector<HTMLButtonElement>('[data-search-close]')
-		const triggers = document.querySelectorAll<HTMLAnchorElement>('[data-search-trigger]')
-
-		const isMac = /mac|iphone|ipad/i.test(navigator.userAgent)
-		triggers.forEach((trigger) => {
-			trigger.title = `Search the archive (${isMac ? '⌘K' : 'Ctrl+K'})`
-		})
+    const trigger = document.querySelector<HTMLAnchorElement>('[data-search-trigger]')
+    const shortcut = trigger?.querySelector('[data-search-shortcut]')
+    if (shortcut) {
+      const isMac = /mac|iphone|ipad/i.test(navigator.userAgent)
+      shortcut.textContent = isMac ? ' (⌘K)' : ' (Ctrl+K)'
+    }
 
 		const openSearch = () => {
 			// On /search/ the page already has a live input — focus that instead
@@ -34,12 +34,10 @@ import SearchPanel from '../search/SearchPanel.astro'
 			input?.select()
 		}
 
-		triggers.forEach((trigger) => {
-			trigger.addEventListener('click', (event) => {
-				event.preventDefault()
-				openSearch()
-			})
-		})
+    trigger?.addEventListener('click', event => {
+      event.preventDefault()
+      openSearch()
+    })
 
 		closeButton?.addEventListener('click', () => dialog.close())
 
