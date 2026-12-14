@@ -17746,5 +17746,129 @@
         }
       }
     ]
+  },
+  "2026-12-14-listened-to-this-week": {
+    "number": "50",
+    "portrait": "/assets/2026-12-14-listened-to-this-week/artists/EMF.jpg",
+    "channels": {
+      "7Aw-JYtdW4o": "artist",
+      "7vhhTvcLoRw": "artist",
+      "84sCntkWWJI": "title",
+      "bpmAQeGzmXo": "other",
+      "dm1aYGFhceA": "other",
+      "dOYo2IQ5UNo": "other",
+      "Fe2Pl9MnPHc": "artist",
+      "fN7XEB31uow": "title",
+      "gIoC_Ya6WRo": "other",
+      "GqpAY2OBJzc": "artist",
+      "hYkg8027YoQ": "artist",
+      "IUNd1v32DIY": "other",
+      "KPQ3Cuo_V3A": "artist",
+      "Kvqr366Op3k": "artist",
+      "L-38uNGCRWE": "other",
+      "lQZz39hJbkw": "artist",
+      "Lrv2ZbEv1tk": "other",
+      "M6JpxDebokM": "artist",
+      "Mt3d3lmDd_8": "other",
+      "OQ3iZc7lfaY": "artist",
+      "rFZc4ax4tJs": "artist",
+      "sfCLt0kTd5E": "title",
+      "SPHEAklAr8M": "other",
+      "TJw3WTtOLqk": "artist",
+      "ToUivqnyxN4": "other",
+      "xfk13uUuD8Q": "artist",
+      "XR2gaDtS1js": "other",
+      "ZCK8joGyvPU": "other"
+    },
+    "tracks": [
+      {
+        "uri": "/album/schubert-dip-2122351/",
+        "id": "sfCLt0kTd5E",
+        "title": "Unbelievable",
+        "played": true,
+        "artist": "EMF",
+        "album": "Schubert Dip",
+        "image": "/assets/2026-12-14-listened-to-this-week/albums/Schubert-Dip.jpg",
+        "backup": {
+          "id": "fN7XEB31uow",
+          "title": "Children",
+          "played": true
+        }
+      },
+      {
+        "uri": "/album/the-eight-legged-groove-machine-379123/",
+        "id": "7Aw-JYtdW4o",
+        "title": "Give Give Give Me More More More",
+        "played": true,
+        "artist": "The Wonder Stuff",
+        "album": "The Eight Legged Groove Machine",
+        "image": "/assets/2026-12-14-listened-to-this-week/albums/The-Eight-Legged-Groove-Machine.jpg",
+        "backup": {
+          "id": "SPHEAklAr8M",
+          "title": "A Wish Away",
+          "played": true
+        }
+      },
+      {
+        "uri": "/album/hup-3580276/",
+        "id": "KPQ3Cuo_V3A",
+        "title": "Golden Green",
+        "played": true,
+        "artist": "The Wonder Stuff",
+        "album": "Hup",
+        "image": "/assets/2026-12-14-listened-to-this-week/albums/Hup.jpg",
+        "backup": {
+          "id": "hYkg8027YoQ",
+          "title": "Piece Of Sky",
+          "played": true
+        }
+      },
+      {
+        "uri": "/album/trailer-park-2391456/",
+        "id": "rFZc4ax4tJs",
+        "title": "She Cries Your Name",
+        "played": true,
+        "artist": "Beth Orton",
+        "album": "Trailer Park",
+        "image": "/assets/2026-12-14-listened-to-this-week/albums/Trailer-Park.jpg",
+        "backup": {
+          "id": "OQ3iZc7lfaY",
+          "title": "Touch Me With Your Love",
+          "played": true
+        }
+      },
+      {
+        "uri": "/album/street-fighting-years-499455/",
+        "id": "7vhhTvcLoRw",
+        "title": "Belfast Child",
+        "curated": true,
+        "played": true,
+        "artist": "Simple Minds",
+        "album": "Street Fighting Years",
+        "image": "/assets/2026-12-14-listened-to-this-week/albums/Street-Fighting-Years.jpg",
+        "backup": {
+          "id": "xfk13uUuD8Q",
+          "title": "Mandela Day",
+          "curated": true,
+          "played": true
+        }
+      },
+      {
+        "uri": "/album/seventh-son-of-a-seventh-son-576952/",
+        "id": "Kvqr366Op3k",
+        "title": "Can I Play With Madness",
+        "curated": true,
+        "played": true,
+        "artist": "Iron Maiden",
+        "album": "Seventh Son of a Seventh Son",
+        "image": "/assets/2026-12-14-listened-to-this-week/albums/Seventh-Son-of-a-Seventh-Son.jpg",
+        "backup": {
+          "id": "lQZz39hJbkw",
+          "title": "Infinite Dreams",
+          "curated": true,
+          "played": true
+        }
+      }
+    ]
   }
 }
