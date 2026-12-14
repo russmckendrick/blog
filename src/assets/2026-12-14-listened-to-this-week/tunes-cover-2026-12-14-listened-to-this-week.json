@@ -1,0 +1,288 @@
+{
+  "version": 2,
+  "date": "2026-12-14",
+  "type": "cover",
+  "lane": null,
+  "setting": "night",
+  "lighting": "neon signs and moonlight",
+  "composition": "eye-level medium shot, off-centre",
+  "cast": [
+    1
+  ],
+  "closeUps": [
+    {
+      "source": 1,
+      "reference": 8
+    }
+  ],
+  "castCrops": [],
+  "peopleAudit": {
+    "expected": 1,
+    "counted": 1,
+    "retried": false
+  },
+  "shootDirection": null,
+  "colourTreatment": null,
+  "concept": "Neon bar portrait on a rooftop",
+  "medium": "night location photography",
+  "creativeDirection": "Night location photography: a real rooftop bar corner staged as a crisp editorial portrait, using one cast sleeve as the human anchor and translating the graphic sleeves into built surfaces and small physical details.",
+  "scene": "A small open-air rooftop bar at night, with a glossy counter and a low parapet opening to dark city sky. One woman leans at the bar in a quiet pause, lit by nearby neon and a cool moon glow, with a few graphic details built into the bar's surfaces and objects.",
+  "elements": [
+    {
+      "source": 1,
+      "role": "lead",
+      "element": "the woman from reference image 1 leaning on a glossy bar counter and sipping from a metal cup through a straw"
+    },
+    {
+      "source": 4,
+      "role": "lead",
+      "element": "a large round blue moon-like face rendered as a real illuminated disc above the parapet behind her, partly crossed by slender vertical gold metal bars in the rooftop structure"
+    },
+    {
+      "source": 3,
+      "role": "support",
+      "element": "a black hand-painted scribbled face on a white enamel panel fixed to the side of the bar"
+    },
+    {
+      "source": 2,
+      "role": "support",
+      "element": "a hot pink backlit translucent windbreak panel beside the bar, with irregular dark abstract shadow shapes only, not figures"
+    },
+    {
+      "source": 5,
+      "role": "support",
+      "element": "a bent wire object resting on the counter, echoing the cover's wire motif without depicting any figure"
+    },
+    {
+      "source": 7,
+      "role": "support",
+      "element": "a diagonal strip of green pixel-like tiles running across the dark blue bar front"
+    }
+  ],
+  "palette": [
+    "black",
+    "deep blue",
+    "hot pink",
+    "gold",
+    "white",
+    "green"
+  ],
+  "mood": "nocturnal, intimate, graphic",
+  "coverSummaries": [
+    {
+      "source": 1,
+      "filename": "Trailer-Park.jpg",
+      "album": "Trailer Park",
+      "artist": "Beth Orton",
+      "description": "A soft-focus black-and-white photograph shows one woman leaning on a bar or table, resting her head on one hand while drinking through a straw from a metal cup. The foreground is glossy and reflective, and blurred lamps or candles glow around the dim interior.",
+      "signatureMotif": "woman leaning at a bar sipping from a cup through a straw",
+      "medium": "black-and-white photograph",
+      "people": "one woman leaning at a bar and drinking through a straw",
+      "place": "a dim bar or cafe interior with a glossy counter, soft lamps, and blurred points of light.",
+      "moderationRisk": "",
+      "peopleBox": [
+        0.38,
+        0.18,
+        0.77,
+        0.58
+      ],
+      "faceHeight": 0.16,
+      "faceBoxes": [
+        [
+          0.5,
+          0.2,
+          0.66,
+          0.36
+        ]
+      ],
+      "peopleCount": 1,
+      "minors": false,
+      "strength": 4,
+      "palette": [
+        "black",
+        "white",
+        "grey",
+        "sepia"
+      ]
+    },
+    {
+      "source": 2,
+      "filename": "The-Eight-Legged-Groove-Machine.jpg",
+      "album": "The Eight Legged Groove Machine",
+      "artist": "The Wonder Stuff",
+      "description": "A high-contrast posterised image in hot pink and black shows three dark human figures spaced across the frame, with the central figure appearing to carry or hold another person while moving forward. Pale ghostlike crowd shapes fill the background, creating a layered, screen-printed look.",
+      "signatureMotif": "three black silhouetted figures against a vivid pink field",
+      "medium": "posterised photographic image with screen-print style treatment",
+      "people": "none",
+      "place": "",
+      "moderationRisk": "",
+      "peopleBox": null,
+      "faceHeight": null,
+      "faceBoxes": [],
+      "peopleCount": null,
+      "minors": false,
+      "strength": 4,
+      "palette": [
+        "pink",
+        "black",
+        "pale pink",
+        "white"
+      ]
+    },
+    {
+      "source": 3,
+      "filename": "Schubert-Dip.jpg",
+      "album": "Schubert Dip",
+      "artist": "EMF",
+      "description": "A rough, hand-drawn black face-like figure with large circular eyes and a toothy grin sprawls across a white background mottled with black speckles and smudges. The image has an expressive, childlike, brush-painted quality with thick irregular lines.",
+      "signatureMotif": "large black scribbled face with round eyes and a grin",
+      "medium": "abstract brush-and-ink style illustration",
+      "people": "none",
+      "place": "",
+      "moderationRisk": "",
+      "peopleBox": null,
+      "faceHeight": null,
+      "faceBoxes": [],
+      "peopleCount": null,
+      "minors": false,
+      "strength": 4,
+      "palette": [
+        "white",
+        "black",
+        "blue",
+        "orange",
+        "green"
+      ]
+    },
+    {
+      "source": 4,
+      "filename": "Hup.jpg",
+      "album": "Hup",
+      "artist": "The Wonder Stuff",
+      "description": "A graphic design dominated by oversized vertical gold letterforms over a black and deep blue background, with a large blue moon face centered behind them. The background includes splattered, distressed textures and dark space-like areas.",
+      "signatureMotif": "blue moon face behind tall gold vertical forms",
+      "medium": "graphic collage/illustration",
+      "people": "none",
+      "place": "",
+      "moderationRisk": "",
+      "peopleBox": null,
+      "faceHeight": null,
+      "faceBoxes": [],
+      "peopleCount": null,
+      "minors": false,
+      "strength": 4,
+      "palette": [
+        "gold",
+        "blue",
+        "black",
+        "brown"
+      ]
+    },
+    {
+      "source": 5,
+      "filename": "Anoraknophobia.jpg",
+      "album": "Anoraknophobia",
+      "artist": "Marillion",
+      "description": "A grid of nine repeated cartoon-like child figures fills the cover, each wearing a bulky hooded coat in different bright colours and holding a bent wire shape in one hand. The figures stand against a flat muted purple background, with simple pale faces and dark oval eyes.",
+      "signatureMotif": "repeated hooded child-like figure holding a bent wire",
+      "medium": "digital illustration",
+      "people": "none",
+      "place": "",
+      "moderationRisk": "",
+      "peopleBox": null,
+      "faceHeight": null,
+      "faceBoxes": [],
+      "peopleCount": null,
+      "minors": false,
+      "strength": 4,
+      "palette": [
+        "purple",
+        "pink",
+        "yellow",
+        "red",
+        "green"
+      ]
+    },
+    {
+      "source": 6,
+      "filename": "Boy-Child-The-Best-Of-1967-1970.jpg",
+      "album": "Boy Child The Best Of 1967 1970",
+      "artist": "Scott Walker",
+      "description": "A mostly white cover with a small full-body cutout photograph of one young man standing near the center, dressed in dark clothing and turned slightly sideways. A circular sticker-like inset at the upper left contains a close-up portrait of the same man against a dark blue background.",
+      "signatureMotif": "small isolated full-body figure on a large white field",
+      "medium": "minimal photographic layout with sticker inset",
+      "people": "one young man standing in dark clothes",
+      "place": "",
+      "moderationRisk": "",
+      "peopleBox": [
+        0.43,
+        0.28,
+        0.58,
+        0.79
+      ],
+      "faceHeight": 0.08,
+      "faceBoxes": [
+        [
+          0.46,
+          0.3,
+          0.54,
+          0.38
+        ]
+      ],
+      "peopleCount": 1,
+      "minors": false,
+      "strength": 2,
+      "palette": [
+        "white",
+        "black",
+        "dark blue",
+        "beige",
+        "brown"
+      ]
+    },
+    {
+      "source": 7,
+      "filename": "Street-Fighting-Years.jpg",
+      "album": "Street Fighting Years",
+      "artist": "Simple Minds",
+      "description": "An abstract graphic cover built from a diagonal band of pixelated green blocks crossing a dark blue aerial or map-like ground. Near the upper right is a small circular inset photo showing three adult figures in dark silhouette against a purple-lit background.",
+      "signatureMotif": "diagonal green pixelated band across a dark blue ground",
+      "medium": "graphic collage with small photographic inset",
+      "people": "three adults in a small silhouetted inset portrait",
+      "place": "",
+      "moderationRisk": "",
+      "peopleBox": [
+        0.54,
+        0.18,
+        0.79,
+        0.4
+      ],
+      "faceHeight": null,
+      "faceBoxes": [],
+      "peopleCount": 3,
+      "minors": false,
+      "strength": 3,
+      "palette": [
+        "dark blue",
+        "green",
+        "red",
+        "white",
+        "purple"
+      ],
+      "ledOn": "2026-10-26"
+    }
+  ],
+  "hint": null,
+  "composeBackend": "nano-banana-3",
+  "model": "google/nano-banana-3/edit",
+  "prompt": "An open-air rooftop bar at night, seen from eye level in a medium environmental portrait with the main subject placed off-centre and the city sky behind; the woman from reference image 1 is the only person present, leaning on the glossy bar counter with her head resting on one hand and sipping from a metal cup through a straw, keeping her recognisable pose, expression, gaze, and styling. Behind her above the parapet is a large illuminated blue moon-like disc integrated into the rooftop structure, partly crossed by slender vertical gold metal bars from reference image 4. On the side of the bar, a white enamel panel carries a bold black hand-painted scribbled face from reference image 3. Beside the bar, a hot pink translucent windbreak panel glows with irregular dark abstract shadow shapes inspired by reference image 2 but with no people or silhouettes. On the counter lies a simple bent wire object from reference image 5, and a diagonal band of small green pixel-like tiles crosses the dark blue bar front from reference image 7. Photorealistic night location photography, crisp editorial realism, physically plausible materials and lighting, no posters or screens, no extra people. Clean sharp focus on the woman’s face, glossy surfaces, controlled neon spill balanced with cool moonlight so all colours read clearly. Palette of black, deep blue, hot pink, gold, white, and green; intimate, quiet, slightly surreal mood. Reference map for people (the album images are attached in this numbered order): reference image 1 shows one woman leaning at a bar and drinking through a straw, and reference image 8 is an enlarged close-up of those same people - take their faces from reference image 8. Copy each of these faces directly from that numbered reference image - same face, bone structure, hair, expression, and styling - rather than drawing a new person from the description. Nobody from reference images 6, 7 appears in the picture: use those images only for colour, setting, and objects, and add no figures, faces, or silhouettes from them. Hard constraints (override any conflicting source material): Create a single cohesive 16:9 image, not a grid, contact sheet, row of covers, or collage of separate panels. Do not reproduce the album sleeves as framed thumbnails, posters, record covers, or pictures on a screen, monitor, or television. A sleeve's abstract graphics, shapes, patterns, and colours may be painted onto the walls, doors, floor, or objects of the place as part of its decoration, without any lettering. Show no sleeve's faces, heads, or figures as a picture, mural, display, sign, relief, or silhouette anywhere; transform the sleeves' non-text visual motifs into one original composition. Include no readable text or lettering of any kind: no words, letters, numbers, code, glyphs, captions, titles, logos, watermarks, labels, or signage. Feature only adults and avoid gore, wounds, body horror, medical or anatomical imagery, blank or milky eyes, nudity, sexual content, weapons, and hate symbols; reinterpret any sensitive source motif abstractly. When a source includes a person, closely match their visible appearance and likeness to the reference image, preserving recognisable facial features, hair, skin tone, clothing, and styling, and their apparent age: every person is shown as the adult they are on the sleeve, never younger, smoothed, or more boyish or girlish. Keep each reference person in the pose, expression, and gaze the sleeve shows, and keep every identifiable face sharp, lit, unobscured, and in focus: no motion blur, long-exposure smearing, steam, fog, shadow, crowding, or shallow depth of field over a reference person's face. Expose the image cleanly whatever the light: every person's face well lit and readable, shadows that hold detail, and clear colour, with no murky underexposure, crushed blacks, heavy film grain, digital noise, or dust-and-scratches texture. Add no incidental plants: no flowers, potted plants, planters, climbing vines, ivy, hanging foliage, hedges, lawns, flower beds, or greenery framing the edges or carpeting the floor, unless the description above explicitly asks for that plant as part of a source motif or the year treatment. Dress the scene with the materials of the place itself - stone, metal, concrete, wood, fabric, glass, water, equipment - rather than vegetation. Everyone in the picture is photographed in the same place, at the same moment, under the same light as the rest of the scene, in full colour and with the same lens and grain: do not carry over a sleeve's own backdrop, studio lighting, backlit flare, monochrome, colour cast, or print texture onto the person. Each person stands inside the scene at the scale of the space around them, never as an oversized cropped head or bust looming at the edge of the frame over a distant scene, and never washed in red, blue, or other coloured light. Depict each identifiable reference person only once in the entire composition; do not repeat or clone them as another figure, reflection, mirror portrait, poster, billboard, screen, photograph, painting, silhouette, or background face. The only exception is repetition visibly intrinsic to one source cover: keep that repetition within that single source motif and do not echo the person elsewhere. The only people anywhere in the image are the reference people named in the reference map, and of those only the ones whose faces are clearly visible in their reference. Add no one else: no extra band members, musicians, staff, bystanders, passers-by, crowd, audience, background or out-of-focus figures, and no hands, arms, legs, or shadows of unseen people. Never complete a person who is hidden, cropped, turned away, blurred, or only partly visible in a reference with an invented face or body - leave that person out entirely. Photograph the reference people from roughly eye level, at three-quarter length or closer, in the near or middle ground, so each of their faces is large, sharp, and clearly recognisable in the final frame: never from directly above, and never as small distant figures.",
+  "inputs": [
+    "Trailer-Park.jpg",
+    "The-Eight-Legged-Groove-Machine.jpg",
+    "Schubert-Dip.jpg",
+    "Hup.jpg",
+    "Anoraknophobia.jpg",
+    "Boy-Child-The-Best-Of-1967-1970.jpg",
+    "Street-Fighting-Years.jpg"
+  ]
+}
