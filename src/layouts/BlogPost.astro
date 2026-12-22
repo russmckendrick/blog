@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import type { CollectionEntry } from 'astro:content';
 import { getCFImageUrl, generateCFSrcSet, CF_IMAGE_PRESETS } from '../utils/cloudflare-images';
+import { tunesTocLabel } from '../utils/tunes-toc.js'
 import { getAvatarImageUrl } from '../utils/avatars';
 import BaseHead from '../components/layout/BaseHead.astro';
 import RevealInit from '../components/layout/RevealInit.astro';
@@ -185,6 +186,9 @@ const relatedGlossary = (!isTune && postTagSlugs.size > 0)
 
 // Contents block between hero and prose; related glossary terms close the article
 const hasToc = showToc && headings.length > 0;
+const tocHeadings = isTune && hasToc
+  ? headings.map(h => ({ ...h, text: tunesTocLabel(h.text) }))
+  : headings
 
 const faqSchema = faqs && faqs.length > 0
 	? createFAQSchema(faqs, Astro.url.toString())
@@ -330,7 +334,7 @@ const howToSchema = howto && howto.steps?.length > 0
 				<div class="post-columns max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-10 pt-8 sm:pt-12">
 					<ArticleRail
 						part="contents"
-						headings={hasToc ? headings : []}
+						headings={hasToc ? tocHeadings : []}
 						maxDepth={isTune ? 2 : 3}
 						markdownHref={markdownHref}
 						pageUrl={canonicalUrl}

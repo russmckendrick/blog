@@ -309,11 +309,11 @@ export class YearStatsCalculator {
 
   generateArtistDescription(artist, percentage, dominantMonths) {
     if (dominantMonths.length >= 6) {
-      return `${artist.name} was your constant companion in ${this.year}, dominating ${dominantMonths.length} months of your listening.`
+      return `${artist.name} was my constant companion in ${this.year}, dominating ${dominantMonths.length} months of my listening.`
     } else if (dominantMonths.length >= 3) {
-      return `${artist.name} made their mark across ${dominantMonths.join(', ')}, making up ${percentage}% of your year.`
+      return `${artist.name} made their mark across ${dominantMonths.join(', ')}, making up ${percentage}% of my year.`
     } else {
-      return `${artist.name} earned the top spot with ${artist.playcount.toLocaleString()} plays (${percentage}% of your year).`
+      return `${artist.name} earned the top spot with ${artist.playcount.toLocaleString()} plays (${percentage}% of my year).`
     }
   }
 
@@ -321,7 +321,7 @@ export class YearStatsCalculator {
     if (dominantMonths.length >= 3) {
       return `"${album.album}" by ${album.artist} was on heavy rotation, especially in ${dominantMonths.slice(0, 3).join(', ')}.`
     } else {
-      return `"${album.album}" by ${album.artist} topped your charts with ${album.playcount.toLocaleString()} plays.`
+      return `"${album.album}" by ${album.artist} topped my charts with ${album.playcount.toLocaleString()} plays.`
     }
   }
 

@@ -1,5 +1,6 @@
 ---
 import { type CollectionEntry, getCollection, render } from 'astro:content';
+import WeeklyHeading from '../../../../components/tunes/WeeklyHeading.astro'
 import BlogPost from '../../../../layouts/BlogPost.astro';
 import { createUrlFriendlySlug } from '../../../../utils/url.ts';
 import { calculateReadingTime, countWords } from '../../../../utils/reading-time';
@@ -105,6 +106,7 @@ const wordCount = countWords(entry.body ?? '');
 
 // Components to be available globally in MDX
 const components = {
+  ...(isTune && entry.id.endsWith('-listened-to-this-week') ? { h2: WeeklyHeading } : {}),
 	AppleMusic,
 	Audio,
 	ChatMessage,

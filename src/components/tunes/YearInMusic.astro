@@ -1,0 +1,117 @@
+---
+import { getCollection } from 'astro:content'
+import { parseHTML } from 'linkedom'
+import { musicReview, pastRanks } from '../../utils/music-review'
+import { arrangeReview } from './arrange-review'
+import ListeningMonths from './ListeningMonths.astro'
+import './year-in-music.css'
+
+interface Props {
+  year: number
+}
+
+const { year } = Astro.props
+const reviews = (await getCollection('tunes'))
+  .filter(post => /^\d{4}-year-in-music$/.test(post.id) && (import.meta.env.DEV || !post.data.draft))
+  .map(musicReview)
+  .sort((a, b) => a.year - b.year)
+
+const current = reviews.find(review => review.year === year)
+if (!current) throw new Error(`Missing Year in Music entry for ${year}`)
+const previous = reviews.find(review => review.year === year - 1)
+
+// Keep the original MDX headings, rich prose, image transformations and links.
+// Only trusted, already-rendered Astro slot content is passed through here.
+const { document } = parseHTML(`<html><body>${await Astro.slots.render('default')}</body></html>`)
+arrangeReview(document)
+const chapters = [
+  ['.year-award', '01 / The awards', 'Awards'],
+  ['.year-artists', '02 / The charts', 'Charts'],
+  ['.year-months', '03 / Listening habits', 'Listening habits'],
+  ['.year-gems', '04 / From my collection', 'Hidden gems'],
+  ['.year-new', `05 / Released in ${year}`, 'Discoveries'],
+  ['#featured-albums', '06 / Liner notes', 'Featured albums']
+].map(([selector, label, title]) => {
+  const section = document.querySelector(selector)
+  return { section, label, title, id: section?.id || section?.querySelector('h2')?.id }
+})
+---
+<div class="music-review">
+  <nav class="review-years" aria-label="Year in music" data-pagefind-ignore>
+    <span class="review-label">Year in music</span>
+    <div>
+      {reviews.map(review => (
+        <a href={review.url} aria-current={year === review.year ? 'page' : undefined}>{review.year}</a>
+      ))}
+    </div>
+  </nav>
+  <nav class="review-jumps" aria-label="In this review" data-pagefind-ignore>
+    {chapters.map(chapter => chapter.id && <a href={`#${chapter.id}`}>{chapter.title}</a>)}
+  </nav>
+  {Array.from(document.body.children).map(node => {
+    const chapter = chapters.find(item => item.section === node)
+    const isAward = node.classList.contains('year-award')
+    const kind = node.classList.contains('year-record') ? 'albums' : 'artists'
+    const history = isAward ? pastRanks(reviews, current, kind) : []
+    const max = Math.max(1, ...history.map(row => row.plays))
+    return (
+      <>
+        {chapter && <div class="review-label review-chapter">{chapter.label}</div>}
+        {isAward ? (
+          <section class={node.className}>
+            <Fragment set:html={node.innerHTML} />
+            {history.length > 0 && (
+              <div class="year-history">
+                <strong>Other appearances in my top {kind === 'artists' ? 25 : 50}</strong>
+                {history.map(row => (
+                  <div>
+                    <a href={`${row.url}#top-${kind === 'artists' ? '25-artists' : '50-albums'}`}>{row.year} · #{row.rank}</a>
+                    <i style={`width:${32 * row.plays / max}%`}></i>
+                    {row.plays} {row.plays === 1 ? 'play' : 'plays'}
+                  </div>
+                ))}
+              </div>
+            )}
+          </section>
+        ) : node.classList.contains('year-months') ? (
+          <section class="year-months">
+            <Fragment set:html={node.querySelector('h2')?.outerHTML} />
+            {current.months.length > 0 && <ListeningMonths {current} {previous} />}
+            <div class="year-highlights">
+              {Array.from(node.querySelectorAll('p')).map(p => <Fragment set:html={p.outerHTML} />)}
+            </div>
+            <Fragment set:html={node.querySelector('details')?.outerHTML} />
+          </section>
+        ) : <Fragment set:html={node.outerHTML} />}
+      </>
+    )
+  })}
+  <a class="review-top" href="#main-content" data-pagefind-ignore>Back to top ↑</a>
+</div>
+
+<script>
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const observer = new IntersectionObserver(entries => {
+      for (const { target, isIntersecting } of entries) {
+        if (!isIntersecting) continue
+        observer.unobserve(target)
+        target.classList.add('in-view')
+        if (!target.matches('.year-totals')) continue
+        const totals = Array.from(target.querySelectorAll('dd'), element => ({
+          element, total: Number(element.textContent?.replaceAll(',', ''))
+        }))
+        const start = performance.now()
+        function count(now: number) {
+          const progress = Math.max(0, Math.min(1, (now - start) / 850))
+          for (const { element, total } of totals) {
+            element.textContent = Math.round(total * (1 - (1 - progress) ** 3)).toLocaleString('en-GB')
+          }
+          if (progress < 1) requestAnimationFrame(count)
+        }
+        requestAnimationFrame(count)
+      }
+    })
+    document.querySelectorAll('.music-review :is(.year-totals, .year-history, .year-record, .year-ranking li, .listening-months)')
+      .forEach(item => observer.observe(item))
+  }
+</script>

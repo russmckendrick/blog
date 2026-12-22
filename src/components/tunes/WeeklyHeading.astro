@@ -1,0 +1,10 @@
+---
+import { parseHTML } from 'linkedom'
+import { formatWeeklyHeading } from '../../utils/tunes-toc.js'
+
+// Only the rendered MDX heading passes through here. Keep inline markup and Astro's id.
+const { document } = parseHTML(`<h2>${await Astro.slots.render('default')}</h2>`)
+const heading = document.documentElement
+formatWeeklyHeading(heading)
+---
+<h2 {...Astro.props} set:html={heading.innerHTML} />

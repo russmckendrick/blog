@@ -8,44 +8,32 @@ draft: false
 tags: ["listened", "yearend"]
 ---
 
-import { Icon } from "astro-icon/components"
+import YearInMusic from "../../components/tunes/YearInMusic.astro"
 
-## My 2025 Wrapped
+<YearInMusic year={2025}>
+
+## 🎧 My 2025 Wrapped
 
 What a year for music! In 2025, I scrobbled **8,636 tracks** across **313 different artists** and **465 albums**. That's roughly **504 hours** of music - or about **21 days** of non-stop listening. On average, the albums I listened to are **28 years old**.
 
-Pink Floyd earned the top spot with 290 plays (3.4% of your year).
+Pink Floyd earned the top spot with 290 plays (3.4% of my year).
 
-Lets dive into the numbers and see what made 2025 special.
+Let’s dive into the numbers and see what made 2025 special.
 
----
+## 📊 By the Numbers
 
-## By the Numbers
+<dl class="year-totals">
+  <div><dt>Scrobbles</dt><dd>8,636</dd></div>
+  <div><dt>Hours listened</dt><dd>504</dd></div>
+  <div><dt>Artists</dt><dd>313</dd></div>
+  <div><dt>Albums</dt><dd>465</dd></div>
+</dl>
 
-<div class="grid grid-cols-2 md:grid-cols-4 gap-4 my-8 not-prose">
-  <div class="bg-gray-100 dark:bg-gray-800 p-4 rounded-lg text-center">
-    <div class="text-3xl font-bold text-primary-600 dark:text-primary-400">8,636</div>
-    <div class="text-sm text-gray-600 dark:text-gray-400">Total Scrobbles</div>
-  </div>
-  <div class="bg-gray-100 dark:bg-gray-800 p-4 rounded-lg text-center">
-    <div class="text-3xl font-bold text-primary-600 dark:text-primary-400">504</div>
-    <div class="text-sm text-gray-600 dark:text-gray-400">Hours Listened</div>
-  </div>
-  <div class="bg-gray-100 dark:bg-gray-800 p-4 rounded-lg text-center">
-    <div class="text-3xl font-bold text-primary-600 dark:text-primary-400">313</div>
-    <div class="text-sm text-gray-600 dark:text-gray-400">Unique Artists</div>
-  </div>
-  <div class="bg-gray-100 dark:bg-gray-800 p-4 rounded-lg text-center">
-    <div class="text-3xl font-bold text-primary-600 dark:text-primary-400">465</div>
-    <div class="text-sm text-gray-600 dark:text-gray-400">Unique Albums</div>
-  </div>
-</div>
+That’s **21 days** of music, or roughly **24 tracks per day**. My peak listening month was **January** with 1,051 scrobbles.
 
-Thats **21 days** of music, or roughly **24 tracks per day**. My peak listening month was **January** with 1,051 scrobbles.
+<section class="year-award">
 
----
-
-## Artist of the Year
+## 🏆 Artist of the Year
 
 ### Pink Floyd
 
@@ -61,9 +49,11 @@ With **290 plays** (3.4% of my total listening), Pink Floyd dominated my 2025. T
 
 - View Pink Floyd on [russ.fm](https://www.russ.fm/artist/pink-floyd/)
 
----
+</section>
 
-## Album of the Year
+<section class="year-award year-record">
+
+## 💿 Album of the Year
 
 ### "Songs from the Big Chair" by Tears for Fears
 
@@ -81,9 +71,11 @@ This album earned the top spot with **6 plays** (0.1% of my listening).
 - View Songs from the Big Chair on [russ.fm](https://www.russ.fm/album/songs-from-the-big-chair-124187/)
 - View Tears for Fears on [russ.fm](https://www.russ.fm/artist/tears-for-fears/)
 
----
+</section>
 
-## Top 25 Artists
+<section class="year-ranking year-artists">
+
+## 🎤 Top 25 Artists
 
 - 🥇 [Pink Floyd](https://www.russ.fm/artist/pink-floyd/) - 290 plays
 - 🥈 [The Smashing Pumpkins](https://www.russ.fm/artist/the-smashing-pumpkins/) - 215 plays
@@ -110,7 +102,20 @@ This album earned the top spot with **6 plays** (0.1% of my listening).
       { src: "/assets/2025-year-in-music/artists/De-La-Soul.jpg", alt: "De La Soul" },
       { src: "/assets/2025-year-in-music/artists/Bruce-Springsteen.jpg", alt: "Bruce Springsteen" },
       { src: "/assets/2025-year-in-music/artists/Stars.jpg", alt: "Stars" },
-      { src: "/assets/2025-year-in-music/artists/James.jpg", alt: "James" }
+      { src: "/assets/2025-year-in-music/artists/James.jpg", alt: "James" },
+      { src: "/assets/2024-year-in-music/artists/Genesis.jpg", alt: "Genesis" },
+      { src: "/assets/2023-year-in-music/artists/Rush.jpg", alt: "Rush" },
+      { src: "/assets/2025-year-in-music/artists/Steven-Wilson.jpg", alt: "Steven Wilson" },
+      { src: "/assets/2022-year-in-music/artists/The-Style-Council.jpg", alt: "The Style Council" },
+      { src: "/assets/2024-01-08-listened-to-this-week/artists/Madness.jpg", alt: "Madness" },
+      { src: "/assets/2025-year-in-music/artists/Tears-for-Fears.jpg", alt: "Tears for Fears" },
+      { src: "/assets/2024-02-26-listened-to-this-week/artists/Gary-Numan.jpg", alt: "Gary Numan" },
+      { src: "/assets/2025-year-in-music/artists/Stereolab.jpg", alt: "Stereolab" },
+      { src: "/assets/2023-09-18-listened-to-this-week/artists/Doves.jpg", alt: "Doves" },
+      { src: "/assets/2024-year-in-music/artists/Kate-Bush.jpg", alt: "Kate Bush" },
+      { src: "/assets/2021-year-in-music/artists/Oceansize.jpg", alt: "Oceansize" },
+      { src: "/assets/2023-11-06-listened-to-this-week/artists/Split-Enz.jpg", alt: "Split Enz" },
+      { src: "/assets/2025-year-in-music/artists/Dream-Theater.jpg", alt: "Dream Theater" }
     ]
   }}
 />
@@ -136,9 +141,11 @@ This album earned the top spot with **6 plays** (0.1% of my listening).
 
 </details>
 
----
+</section>
 
-## Top 50 Albums
+<section class="year-ranking year-albums">
+
+## 📀 Top 50 Albums
 
 - 🥇 [Songs from the Big Chair](https://www.russ.fm/album/songs-from-the-big-chair-124187/) by [Tears for Fears](https://www.russ.fm/artist/tears-for-fears/) - 6 plays
 - 🥈 [Metropolis Pt. 2: Scenes From a Memory](https://www.russ.fm/album/metropolis-pt-2-scenes-from-a-memory-6151119/) by [Dream Theater](https://www.russ.fm/artist/dream-theater/) - 6 plays
@@ -165,7 +172,45 @@ This album earned the top spot with **6 plays** (0.1% of my listening).
       { src: "/assets/2025-year-in-music/albums/The-Division-Bell.jpg", alt: "The Division Bell by Pink Floyd" },
       { src: "/assets/2025-year-in-music/albums/Siamese-Dream.jpg", alt: "Siamese Dream by The Smashing Pumpkins" },
       { src: "/assets/2025-year-in-music/albums/Copper-Blue.jpg", alt: "Copper Blue by Sugar" },
-      { src: "/assets/2025-year-in-music/albums/The-Unforgettable-Fire.jpg", alt: "The Unforgettable Fire by U2" }
+      { src: "/assets/2025-year-in-music/albums/The-Unforgettable-Fire.jpg", alt: "The Unforgettable Fire by U2" },
+      { src: "/assets/2025-year-in-music/albums/Hounds-of-Love.jpg", alt: "Hounds of Love by Kate Bush" },
+      { src: "/assets/2025-year-in-music/albums/Kid-A.jpg", alt: "Kid A by Radiohead" },
+      { src: "/assets/2025-year-in-music/albums/Aja.jpg", alt: "Aja by Steely Dan" },
+      { src: "/assets/2025-year-in-music/albums/Bellybutton.jpg", alt: "Bellybutton by Jellyfish" },
+      { src: "/assets/2025-year-in-music/albums/Mellon-Collie-and-the-Infinite-Sadness.jpg", alt: "Mellon Collie and the Infinite Sadness by The Smashing Pumpkins" },
+      { src: "/assets/2025-year-in-music/albums/Heathen.jpg", alt: "Heathen by David Bowie" },
+      { src: "/assets/2025-year-in-music/albums/Peaches-The-Very-Best-of-the-Stranglers.jpg", alt: "Peaches: The Very Best of the Stranglers by The Stranglers" },
+      { src: "/assets/2025-year-in-music/albums/Turn-It-On-Again-The-Hits.jpg", alt: "Turn It On Again - The Hits by Genesis" },
+      { src: "/assets/2024-04-22-listened-to-this-week/albums/Best-Of.jpg", alt: "Best Of by Bruce Springsteen" },
+      { src: "/assets/2024-12-02-listened-to-this-week/albums/Temple-Of-Low-Men.jpg", alt: "Temple Of Low Men by Crowded House" },
+      { src: "/assets/2024-07-15-listened-to-this-week/albums/Cosmic-Thing.jpg", alt: "Cosmic Thing by The B-52's" },
+      { src: "/assets/2024-year-in-music/albums/Angel-Dust.jpg", alt: "Angel Dust by Faith No More" },
+      { src: "/assets/2023-11-20-listened-to-this-week/albums/Whispering-Jack.jpg", alt: "Whispering Jack by John Farnham" },
+      { src: "/assets/2023-08-21-listened-to-this-week/albums/Begin-to-Hope.jpg", alt: "Begin to Hope by Regina Spektor" },
+      { src: "/assets/2024-year-in-music/albums/So.jpg", alt: "So by Peter Gabriel" },
+      { src: "/assets/2022-year-in-music/albums/A-Momentary-Lapse-of-Reason.jpg", alt: "A Momentary Lapse of Reason by Pink Floyd" },
+      { src: "/assets/2023-06-12-listened-to-this-week/albums/Greatest-Hits.jpg", alt: "Greatest Hits by The Police" },
+      { src: "/assets/2025-03-17-listened-to-this-week/albums/40oz-To-Freedom.jpg", alt: "40oz. To Freedom by Sublime" },
+      { src: "/assets/2024-year-in-music/albums/The-Pleasure-Principle.jpg", alt: "The Pleasure Principle by Gary Numan" },
+      { src: "/assets/2024-12-16-listened-to-this-week/albums/Set-Yourself-On-Fire-20th-Anniversary-Edition.jpg", alt: "Set Yourself On Fire - 20th Anniversary Edition by Stars" },
+      { src: "/assets/2025-01-06-listened-to-this-week/albums/Long-Hot-Summers---The-Story-Of-The-Style-Council.jpg", alt: "Long Hot Summers / The Story Of The Style Council by The Style Council" },
+      { src: "/assets/2025-year-in-music/albums/The-Dark-Side-of-the-Moon.jpg", alt: "The Dark Side of the Moon by Pink Floyd" },
+      { src: "/assets/2025-year-in-music/albums/Instant-Holograms-On-Metal-Film.jpg", alt: "Instant Holograms On Metal Film by Stereolab" },
+      { src: "/assets/2025-year-in-music/albums/The-Very-Very-Best-of-Crowded-House.jpg", alt: "The Very Very Best of Crowded House by Crowded House" },
+      { src: "/assets/2025-year-in-music/albums/Enter-Now-Brightness.jpg", alt: "Enter Now Brightness by Nadia Reid" },
+      { src: "/assets/2025-year-in-music/albums/Heard-Noises.jpg", alt: "Heard Noises by Matt Berry" },
+      { src: "/assets/2025-07-14-listened-to-this-week/albums/Generation-Terrorists.jpg", alt: "Generation Terrorists by Manic Street Preachers" },
+      { src: "/assets/2023-12-04-listened-to-this-week/albums/Dopes-to-Infinity.jpg", alt: "Dopes to Infinity by Monster Magnet" },
+      { src: "/assets/2024-03-25-listened-to-this-week/albums/Graceland.jpg", alt: "Graceland by Paul Simon" },
+      { src: "/assets/2023-07-03-listened-to-this-week/albums/Songs-in-the-Key-of-Life.jpg", alt: "Songs in the Key of Life by Stevie Wonder" },
+      { src: "/assets/2024-11-25-listened-to-this-week/albums/The-Best-of-The-Pogues.jpg", alt: "The Best of The Pogues by The Pogues" },
+      { src: "/assets/2025-12-22-listened-to-this-week/albums/Leisure.jpg", alt: "Leisure by Blur" },
+      { src: "/assets/2025-01-20-listened-to-this-week/albums/The-Wall.jpg", alt: "The Wall by Pink Floyd" },
+      { src: "/assets/2025-11-10-listened-to-this-week/albums/Souvlaki.jpg", alt: "Souvlaki by Slowdive" },
+      { src: "/assets/2024-07-22-listened-to-this-week/albums/Moving-Pictures.jpg", alt: "Moving Pictures by Rush" },
+      { src: "/assets/2024-04-29-listened-to-this-week/albums/Orbital.jpg", alt: "Orbital by Orbital" },
+      { src: "/assets/2024-08-19-listened-to-this-week/albums/Nothing-Has-Changed.jpg", alt: "Nothing Has Changed by David Bowie" },
+      { src: "/assets/2025-year-in-music/albums/Always.jpg", alt: "Always by Erasure" }
     ]
   }}
 />
@@ -216,13 +261,11 @@ This album earned the top spot with **6 plays** (0.1% of my listening).
 
 </details>
 
----
+</section>
 
-## Monthly Breakdown
+<section class="year-months">
 
-Heres how my listening habits shifted throughout the year:
-
-![Monthly listening activity chart](/assets/2025-year-in-music/charts/monthly-activity.svg)
+## 📅 Monthly Breakdown
 
 **Most active month:** January (1,051 plays)
 
@@ -250,16 +293,13 @@ Heres how my listening habits shifted throughout the year:
 
 </details>
 
----
+</section>
 
-## Genre Breakdown
+<section class="year-ranking year-genres">
 
-My top genres based on album metadata from my collection:
+## 🎸 Genre Breakdown
 
-![Genre breakdown bar chart](/assets/2025-year-in-music/charts/genre-breakdown.svg)
-
-<details>
-<summary>View as text list</summary>
+My top genres by plays and share of the year, based on album metadata from my collection.
 
 - **1. Rock** - 516 plays (6%)
 - **2. Alternative** - 281 plays (3.3%)
@@ -272,25 +312,25 @@ My top genres based on album metadata from my collection:
 - **9. Pop/Rock** - 113 plays (1.3%)
 - **10. Prog-Rock/Art Rock** - 99 plays (1.1%)
 
-</details>
+</section>
 
----
+<section class="year-shelf year-gems">
 
-## Hidden Gems
+## 💎 Hidden Gems
 
 These albums might not have topped the charts, but they earned a special place in my rotation:
 
 <LightGallery
-    layout={{
-        imgs: [
-            { src: "/assets/2025-year-in-music/albums/Heard-Noises.jpg", alt: "Heard Noises by Matt Berry" },
-            { src: "/assets/2025-year-in-music/albums/Enter-Now-Brightness.jpg", alt: "Enter Now Brightness by Nadia Reid" },
-            { src: "/assets/2025-year-in-music/albums/The-Very-Very-Best-of-Crowded-House.jpg", alt: "The Very Very Best of Crowded House by Crowded House" },
-            { src: "/assets/2025-year-in-music/albums/Instant-Holograms-On-Metal-Film.jpg", alt: "Instant Holograms On Metal Film by Stereolab" },
-            { src: "/assets/2025-year-in-music/albums/The-Dark-Side-of-the-Moon.jpg", alt: "The Dark Side of the Moon by Pink Floyd" },
-            { src: "/assets/2025-year-in-music/albums/Always.jpg", alt: "Always by Erasure" }
-        ]
-    }}
+  layout={{
+    imgs: [
+      { src: "/assets/2025-year-in-music/albums/Heard-Noises.jpg", alt: "Heard Noises by Matt Berry" },
+      { src: "/assets/2025-year-in-music/albums/Enter-Now-Brightness.jpg", alt: "Enter Now Brightness by Nadia Reid" },
+      { src: "/assets/2025-year-in-music/albums/The-Very-Very-Best-of-Crowded-House.jpg", alt: "The Very Very Best of Crowded House by Crowded House" },
+      { src: "/assets/2025-year-in-music/albums/Instant-Holograms-On-Metal-Film.jpg", alt: "Instant Holograms On Metal Film by Stereolab" },
+      { src: "/assets/2025-year-in-music/albums/The-Dark-Side-of-the-Moon.jpg", alt: "The Dark Side of the Moon by Pink Floyd" },
+      { src: "/assets/2025-year-in-music/albums/Always.jpg", alt: "Always by Erasure" }
+    ]
+  }}
 />
 
 - ["Heard Noises"](https://www.russ.fm/album/heard-noises-32927124/) by [Matt Berry](https://www.russ.fm/artist/matt-berry/)
@@ -300,23 +340,24 @@ These albums might not have topped the charts, but they earned a special place i
 - ["The Dark Side of the Moon"](https://www.russ.fm/album/the-dark-side-of-the-moon-3142241/) by [Pink Floyd](https://www.russ.fm/artist/pink-floyd/)
 - ["Always"](https://www.russ.fm/album/always-the-very-best-of-erasure-27978444/) by [Erasure](https://www.russ.fm/artist/erasure/)
 
+</section>
 
----
+<section class="year-shelf year-new">
 
-## New Discoveries (Released in 2025)
+## 🔎 New Discoveries (Released in 2025)
 
 These albums were released in 2025 and made their way into my rotation:
 
 <LightGallery
-    layout={{
-        imgs: [
-            { src: "/assets/2025-year-in-music/albums/Instant-Holograms-On-Metal-Film.jpg", alt: "Instant Holograms On Metal Film by Stereolab" },
-            { src: "/assets/2025-year-in-music/albums/Enter-Now-Brightness.jpg", alt: "Enter Now Brightness by Nadia Reid" },
-            { src: "/assets/2025-year-in-music/albums/Heard-Noises.jpg", alt: "Heard Noises by Matt Berry" },
-            { src: "/assets/2025-year-in-music/albums/Bees-In-The-Bonnet.jpg", alt: "Bees In The Bonnet by Hedvig Mollestad Trio" },
-            { src: "/assets/2025-year-in-music/albums/Foxes-in-the-Snow.jpg", alt: "Foxes in the Snow by Jason Isbell" }
-        ]
-    }}
+  layout={{
+    imgs: [
+      { src: "/assets/2025-year-in-music/albums/Instant-Holograms-On-Metal-Film.jpg", alt: "Instant Holograms On Metal Film by Stereolab" },
+      { src: "/assets/2025-year-in-music/albums/Enter-Now-Brightness.jpg", alt: "Enter Now Brightness by Nadia Reid" },
+      { src: "/assets/2025-year-in-music/albums/Heard-Noises.jpg", alt: "Heard Noises by Matt Berry" },
+      { src: "/assets/2025-year-in-music/albums/Bees-In-The-Bonnet.jpg", alt: "Bees In The Bonnet by Hedvig Mollestad Trio" },
+      { src: "/assets/2025-year-in-music/albums/Foxes-in-the-Snow.jpg", alt: "Foxes in the Snow by Jason Isbell" }
+    ]
+  }}
 />
 
 - ["Instant Holograms On Metal Film"](https://www.russ.fm/album/instant-holograms-on-metal-film-34048069/) by [Stereolab](https://www.russ.fm/artist/stereolab/)
@@ -325,14 +366,15 @@ These albums were released in 2025 and made their way into my rotation:
 - ["Bees In The Bonnet"](https://www.russ.fm/album/bees-in-the-bonnet-33858417/) by [Hedvig Mollestad Trio](https://www.russ.fm/artist/hedvig-mollestad-trio/)
 - ["Foxes in the Snow"](https://www.russ.fm/album/foxes-in-the-snow-33333605/) by [Jason Isbell](https://www.russ.fm/artist/jason-isbell/)
 
+</section>
 
----
+## 🌟 Featured Albums
 
-## Featured Albums
+<section class="year-story">
 
-## Songs from the Big Chair by Tears for Fears 🎵
+## 🎵 Songs from the Big Chair by Tears for Fears
 
-> **6 plays** in this year
+> **6 plays**
 
 <LightGallery
     layout={{
@@ -355,9 +397,13 @@ The impact of this work demonstrates why it became a staple in my rotation throu
 - View Songs from the Big Chair on [russ.fm](https://www.russ.fm/album/songs-from-the-big-chair-124187/)
 - View Tears for Fears on [russ.fm](https://www.russ.fm/artist/tears-for-fears/)
 
-## Metropolis Pt. 2: Scenes From a Memory by Dream Theater 🎵
+</section>
 
-> **6 plays** in this year
+<section class="year-story">
+
+## 🎵 Metropolis Pt. 2: Scenes From a Memory by Dream Theater
+
+> **6 plays**
 
 <LightGallery
     layout={{
@@ -380,9 +426,13 @@ The impact of this work demonstrates why it became a staple in my rotation throu
 - View Metropolis Pt. 2: Scenes From a Memory on [russ.fm](https://www.russ.fm/album/metropolis-pt-2-scenes-from-a-memory-6151119/)
 - View Dream Theater on [russ.fm](https://www.russ.fm/artist/dream-theater/)
 
-## Hand. Cannot. Erase. by Steven Wilson 🎵
+</section>
 
-> **5 plays** in this year
+<section class="year-story">
+
+## 🎵 Hand. Cannot. Erase. by Steven Wilson
+
+> **5 plays**
 
 <LightGallery
     layout={{
@@ -405,9 +455,13 @@ The impact of this work demonstrates why it became a staple in my rotation throu
 - View Hand. Cannot. Erase. on [russ.fm](https://www.russ.fm/album/hand-cannot-erase-6678914/)
 - View Steven Wilson on [russ.fm](https://www.russ.fm/artist/steven-wilson/)
 
-## Mer de noms by A Perfect Circle 🎵
+</section>
 
-> **5 plays** in this year
+<section class="year-story">
+
+## 🎵 Mer de noms by A Perfect Circle
+
+> **5 plays**
 
 <LightGallery
     layout={{
@@ -430,9 +484,13 @@ The impact of this work demonstrates why it became a staple in my rotation throu
 - View Mer de noms on [russ.fm](https://www.russ.fm/album/mer-de-noms-1450554/)
 - View A Perfect Circle on [russ.fm](https://www.russ.fm/artist/a-perfect-circle/)
 
-## Lost in the Dream by The War on Drugs 🎵
+</section>
 
-> **5 plays** in this year
+<section class="year-story">
+
+## 🎵 Lost in the Dream by The War on Drugs
+
+> **5 plays**
 
 <LightGallery
     layout={{
@@ -455,7 +513,9 @@ The impact of this work demonstrates why it became a staple in my rotation throu
 - View Lost in the Dream on [russ.fm](https://www.russ.fm/album/lost-in-the-dream-22419418/)
 - View The War on Drugs on [russ.fm](https://www.russ.fm/artist/the-war-on-drugs/)
 
----
+</section>
+
+</YearInMusic>
 
 <NoteCallout title="Note">
 This year-end wrapped post was generated using Last.fm data and AI-assisted content. Statistics are based on scrobbles from January through December 2025. Album research is AI-generated and may not be 100% factual.

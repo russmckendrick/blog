@@ -8,44 +8,32 @@ draft: false
 tags: ["listened", "yearend"]
 ---
 
-import { Icon } from "astro-icon/components"
+import YearInMusic from "../../components/tunes/YearInMusic.astro"
 
-## My 2024 Wrapped
+<YearInMusic year={2024}>
+
+## 🎧 My 2024 Wrapped
 
 What a year for music! In 2024, I scrobbled **8,997 tracks** across **362 different artists** and **612 albums**. That's roughly **525 hours** of music - or about **21.9 days** of non-stop listening. On average, the albums I listened to are **32 years old**.
 
-Pink Floyd earned the top spot with 207 plays (2.3% of your year).
+Pink Floyd earned the top spot with 207 plays (2.3% of my year).
 
-Lets dive into the numbers and see what made 2024 special.
+Let’s dive into the numbers and see what made 2024 special.
 
----
+## 📊 By the Numbers
 
-## By the Numbers
+<dl class="year-totals">
+  <div><dt>Scrobbles</dt><dd>8,997</dd></div>
+  <div><dt>Hours listened</dt><dd>525</dd></div>
+  <div><dt>Artists</dt><dd>362</dd></div>
+  <div><dt>Albums</dt><dd>612</dd></div>
+</dl>
 
-<div class="grid grid-cols-2 md:grid-cols-4 gap-4 my-8 not-prose">
-  <div class="bg-gray-100 dark:bg-gray-800 p-4 rounded-lg text-center">
-    <div class="text-3xl font-bold text-primary-600 dark:text-primary-400">8,997</div>
-    <div class="text-sm text-gray-600 dark:text-gray-400">Total Scrobbles</div>
-  </div>
-  <div class="bg-gray-100 dark:bg-gray-800 p-4 rounded-lg text-center">
-    <div class="text-3xl font-bold text-primary-600 dark:text-primary-400">525</div>
-    <div class="text-sm text-gray-600 dark:text-gray-400">Hours Listened</div>
-  </div>
-  <div class="bg-gray-100 dark:bg-gray-800 p-4 rounded-lg text-center">
-    <div class="text-3xl font-bold text-primary-600 dark:text-primary-400">362</div>
-    <div class="text-sm text-gray-600 dark:text-gray-400">Unique Artists</div>
-  </div>
-  <div class="bg-gray-100 dark:bg-gray-800 p-4 rounded-lg text-center">
-    <div class="text-3xl font-bold text-primary-600 dark:text-primary-400">612</div>
-    <div class="text-sm text-gray-600 dark:text-gray-400">Unique Albums</div>
-  </div>
-</div>
+That’s **21.9 days** of music, or roughly **25 tracks per day**. My peak listening month was **August** with 1,168 scrobbles.
 
-Thats **21.9 days** of music, or roughly **25 tracks per day**. My peak listening month was **August** with 1,168 scrobbles.
+<section class="year-award">
 
----
-
-## Artist of the Year
+## 🏆 Artist of the Year
 
 ### Pink Floyd
 
@@ -61,9 +49,11 @@ With **207 plays** (2.3% of my total listening), Pink Floyd dominated my 2024. T
 
 - View Pink Floyd on [russ.fm](https://www.russ.fm/artist/pink-floyd/)
 
----
+</section>
 
-## Album of the Year
+<section class="year-award year-record">
+
+## 💿 Album of the Year
 
 ### "Premier Hits" by Gary Numan
 
@@ -81,9 +71,11 @@ This album earned the top spot with **20 plays** (0.2% of my listening). It was 
 - View Premier Hits on [russ.fm](https://www.russ.fm/album/premier-hits-7341798/)
 - View Gary Numan on [russ.fm](https://www.russ.fm/artist/gary-numan/)
 
----
+</section>
 
-## Top 25 Artists
+<section class="year-ranking year-artists">
+
+## 🎤 Top 25 Artists
 
 - 🥇 [Pink Floyd](https://www.russ.fm/artist/pink-floyd/) - 207 plays
 - 🥈 [Genesis](https://www.russ.fm/artist/genesis/) - 175 plays
@@ -110,7 +102,20 @@ This album earned the top spot with **20 plays** (0.2% of my listening). It was 
       { src: "/assets/2024-year-in-music/artists/David-Bowie.jpg", alt: "David Bowie" },
       { src: "/assets/2024-year-in-music/artists/Jesus-Jones.jpg", alt: "Jesus Jones" },
       { src: "/assets/2024-year-in-music/artists/Pixies.jpg", alt: "Pixies" },
-      { src: "/assets/2024-year-in-music/artists/Pure-Reason-Revolution.jpg", alt: "Pure Reason Revolution" }
+      { src: "/assets/2024-year-in-music/artists/Pure-Reason-Revolution.jpg", alt: "Pure Reason Revolution" },
+      { src: "/assets/2024-07-01-listened-to-this-week/artists/Nine-Inch-Nails.jpg", alt: "Nine Inch Nails" },
+      { src: "/assets/2023-year-in-music/artists/Radiohead.jpg", alt: "Radiohead" },
+      { src: "/assets/2023-year-in-music/artists/Steven-Wilson.jpg", alt: "Steven Wilson" },
+      { src: "/assets/2023-11-06-listened-to-this-week/artists/Split-Enz.jpg", alt: "Split Enz" },
+      { src: "/assets/2024-year-in-music/artists/Amplifier.jpg", alt: "Amplifier" },
+      { src: "/assets/2024-year-in-music/artists/Faith-No-More.jpg", alt: "Faith No More" },
+      { src: "/assets/2021-year-in-music/artists/INXS.jpg", alt: "INXS" },
+      { src: "/assets/2021-year-in-music/artists/Oceansize.jpg", alt: "Oceansize" },
+      { src: "/assets/2024-01-01-listened-to-this-week/artists/Bruce-Springsteen.jpg", alt: "Bruce Springsteen" },
+      { src: "/assets/2024-year-in-music/artists/Kate-Bush.jpg", alt: "Kate Bush" },
+      { src: "/assets/2023-06-26-listened-to-this-week/artists/Tom-Petty-and-The-Heartbreakers.jpg", alt: "Tom Petty and The Heartbreakers" },
+      { src: "/assets/2023-05-22-listened-to-this-week/artists/Manic-Street-Preachers.jpg", alt: "Manic Street Preachers" },
+      { src: "/assets/2023-08-21-listened-to-this-week/artists/Stars.jpg", alt: "Stars" }
     ]
   }}
 />
@@ -136,9 +141,11 @@ This album earned the top spot with **20 plays** (0.2% of my listening). It was 
 
 </details>
 
----
+</section>
 
-## Top 50 Albums
+<section class="year-ranking year-albums">
+
+## 📀 Top 50 Albums
 
 - 🥇 [Premier Hits](https://www.russ.fm/album/premier-hits-7341798/) by [Gary Numan](https://www.russ.fm/artist/gary-numan/) - 20 plays
 - 🥈 [Hounds of Love](https://www.russ.fm/album/hounds-of-love-197163/) by [Kate Bush](https://www.russ.fm/artist/kate-bush/) - 11 plays
@@ -165,7 +172,45 @@ This album earned the top spot with **20 plays** (0.2% of my listening). It was 
       { src: "/assets/2024-year-in-music/albums/Substance.jpg", alt: "Substance by New Order" },
       { src: "/assets/2024-year-in-music/albums/Greatest-Hits.jpg", alt: "Greatest Hits by Tom Petty and The Heartbreakers" },
       { src: "/assets/2024-year-in-music/albums/Hand-Cannot-Erase.jpg", alt: "Hand. Cannot. Erase. by Steven Wilson" },
-      { src: "/assets/2024-year-in-music/albums/Attack-Of-The-Grey-Lantern.jpg", alt: "Attack Of The Grey Lantern by Mansun" }
+      { src: "/assets/2024-year-in-music/albums/Attack-Of-The-Grey-Lantern.jpg", alt: "Attack Of The Grey Lantern by Mansun" },
+      { src: "/assets/2024-year-in-music/albums/Aja.jpg", alt: "Aja by Steely Dan" },
+      { src: "/assets/2024-year-in-music/albums/The-Pleasure-Principle.jpg", alt: "The Pleasure Principle by Gary Numan" },
+      { src: "/assets/2024-year-in-music/albums/The-Joshua-Tree.jpg", alt: "The Joshua Tree by U2" },
+      { src: "/assets/2024-year-in-music/albums/The-Unforgettable-Fire.jpg", alt: "The Unforgettable Fire by U2" },
+      { src: "/assets/2024-year-in-music/albums/Nothings-Shocking.jpg", alt: "Nothing's Shocking by Jane's Addiction" },
+      { src: "/assets/2024-year-in-music/albums/Invisible-Touch.jpg", alt: "Invisible Touch by Genesis" },
+      { src: "/assets/2024-year-in-music/albums/The-Dark-Third.jpg", alt: "The Dark Third by Pure Reason Revolution" },
+      { src: "/assets/2024-year-in-music/albums/The-Division-Bell.jpg", alt: "The Division Bell by Pink Floyd" },
+      { src: "/assets/2025-01-20-listened-to-this-week/albums/The-Wall.jpg", alt: "The Wall by Pink Floyd" },
+      { src: "/assets/2024-03-25-listened-to-this-week/albums/Graceland.jpg", alt: "Graceland by Paul Simon" },
+      { src: "/assets/2022-year-in-music/albums/Doubt.jpg", alt: "Doubt by Jesus Jones" },
+      { src: "/assets/2023-06-26-listened-to-this-week/albums/Fashion-Nugget.jpg", alt: "Fashion Nugget by Cake" },
+      { src: "/assets/2023-year-in-music/albums/Ten.jpg", alt: "Ten by Pearl Jam" },
+      { src: "/assets/2023-08-07-listened-to-this-week/albums/Dirt.jpg", alt: "Dirt by Alice in Chains" },
+      { src: "/assets/2024-06-24-listened-to-this-week/albums/Definitely-Maybe.jpg", alt: "Definitely Maybe by Oasis" },
+      { src: "/assets/2023-06-12-listened-to-this-week/albums/Greatest-Hits.jpg", alt: "Greatest Hits by The Police" },
+      { src: "/assets/2024-02-26-listened-to-this-week/albums/Born-in-the-U-S-A.jpg", alt: "Born in the U.S.A. by Bruce Springsteen" },
+      { src: "/assets/2023-07-03-listened-to-this-week/albums/The-Very-Very-Best-of-Crowded-House.jpg", alt: "The Very Very Best of Crowded House by Crowded House" },
+      { src: "/assets/2024-03-11-listened-to-this-week/albums/Best-Of-Pixies-Wave-Of-Mutilation.jpg", alt: "Best Of Pixies by Pixies" },
+      { src: "/assets/2023-08-21-listened-to-this-week/albums/Set-Yourself-on-Fire.jpg", alt: "Set Yourself on Fire by Stars" },
+      { src: "/assets/2024-01-22-listened-to-this-week/albums/Siamese-Dream.jpg", alt: "Siamese Dream by The Smashing Pumpkins" },
+      { src: "/assets/2023-year-in-music/albums/Singles.jpg", alt: "Singles by New Order" },
+      { src: "/assets/2024-year-in-music/albums/Angel-Dust.jpg", alt: "Angel Dust by Faith No More" },
+      { src: "/assets/2025-03-03-listened-to-this-week/albums/Sparkle-in-the-Rain.jpg", alt: "Sparkle in the Rain by Simple Minds" },
+      { src: "/assets/2022-year-in-music/albums/A-Momentary-Lapse-of-Reason.jpg", alt: "A Momentary Lapse of Reason by Pink Floyd" },
+      { src: "/assets/2021-year-in-music/albums/Misplaced-Childhood.jpg", alt: "Misplaced Childhood by Marillion" },
+      { src: "/assets/2024-02-05-listened-to-this-week/albums/All-Over-The-World-The-Very-Best-Of.jpg", alt: "All Over The World - The Very Best Of by Electric Light Orchestra" },
+      { src: "/assets/2024-03-11-listened-to-this-week/albums/Tango-in-the-Night.jpg", alt: "Tango in the Night by Fleetwood Mac" },
+      { src: "/assets/2022-year-in-music/albums/Echo-Street.jpg", alt: "Echo Street by Amplifier" },
+      { src: "/assets/2024-07-15-listened-to-this-week/albums/Bill-Withers-Live-At-Carnegie-Hall.jpg", alt: "Bill Withers Live At Carnegie Hall by Bill Withers" },
+      { src: "/assets/2023-06-12-listened-to-this-week/albums/Distant-Satellites-Tour-Edition.jpg", alt: "Distant Satellites by Anathema" },
+      { src: "/assets/2023-year-in-music/albums/Duke.jpg", alt: "Duke by Genesis" },
+      { src: "/assets/2023-07-03-listened-to-this-week/albums/The-Complete-Singles.jpg", alt: "The Complete Singles by Inspiral Carpets" },
+      { src: "/assets/2024-year-in-music/albums/Abacab.jpg", alt: "Abacab by Genesis" },
+      { src: "/assets/2024-year-in-music/albums/Purple-Rain.jpg", alt: "Purple Rain by Prince & The Revolution" },
+      { src: "/assets/2024-year-in-music/albums/Insider.jpg", alt: "Insider by Amplifier" },
+      { src: "/assets/2024-year-in-music/albums/Temple-of-the-Dog.jpg", alt: "Temple of the Dog by Temple of the Dog" },
+      { src: "/assets/2024-year-in-music/albums/Hatful-of-Hollow.jpg", alt: "Hatful of Hollow by The Smiths" }
     ]
   }}
 />
@@ -216,13 +261,11 @@ This album earned the top spot with **20 plays** (0.2% of my listening). It was 
 
 </details>
 
----
+</section>
 
-## Monthly Breakdown
+<section class="year-months">
 
-Heres how my listening habits shifted throughout the year:
-
-![Monthly listening activity chart](/assets/2024-year-in-music/charts/monthly-activity.svg)
+## 📅 Monthly Breakdown
 
 **Most active month:** August (1,168 plays)
 
@@ -250,16 +293,13 @@ Heres how my listening habits shifted throughout the year:
 
 </details>
 
----
+</section>
 
-## Genre Breakdown
+<section class="year-ranking year-genres">
 
-My top genres based on album metadata from my collection:
+## 🎸 Genre Breakdown
 
-![Genre breakdown bar chart](/assets/2024-year-in-music/charts/genre-breakdown.svg)
-
-<details>
-<summary>View as text list</summary>
+My top genres by plays and share of the year, based on album metadata from my collection.
 
 - **1. Rock** - 663 plays (7.4%)
 - **2. Alternative** - 354 plays (3.9%)
@@ -272,25 +312,25 @@ My top genres based on album metadata from my collection:
 - **9. Indie Rock** - 152 plays (1.7%)
 - **10. Arena Rock** - 121 plays (1.3%)
 
-</details>
+</section>
 
----
+<section class="year-shelf year-gems">
 
-## Hidden Gems
+## 💎 Hidden Gems
 
 These albums might not have topped the charts, but they earned a special place in my rotation:
 
 <LightGallery
-    layout={{
-        imgs: [
-            { src: "/assets/2024-year-in-music/albums/Hatful-of-Hollow.jpg", alt: "Hatful of Hollow by The Smiths" },
-            { src: "/assets/2024-year-in-music/albums/Temple-of-the-Dog.jpg", alt: "Temple of the Dog by Temple of the Dog" },
-            { src: "/assets/2024-year-in-music/albums/Insider.jpg", alt: "Insider by Amplifier" },
-            { src: "/assets/2024-year-in-music/albums/Purple-Rain.jpg", alt: "Purple Rain by Prince & The Revolution" },
-            { src: "/assets/2024-year-in-music/albums/Angel-Dust.jpg", alt: "Angel Dust by Faith No More" },
-            { src: "/assets/2024-year-in-music/albums/Abacab.jpg", alt: "Abacab by Genesis" }
-        ]
-    }}
+  layout={{
+    imgs: [
+      { src: "/assets/2024-year-in-music/albums/Hatful-of-Hollow.jpg", alt: "Hatful of Hollow by The Smiths" },
+      { src: "/assets/2024-year-in-music/albums/Temple-of-the-Dog.jpg", alt: "Temple of the Dog by Temple of the Dog" },
+      { src: "/assets/2024-year-in-music/albums/Insider.jpg", alt: "Insider by Amplifier" },
+      { src: "/assets/2024-year-in-music/albums/Purple-Rain.jpg", alt: "Purple Rain by Prince & The Revolution" },
+      { src: "/assets/2024-year-in-music/albums/Angel-Dust.jpg", alt: "Angel Dust by Faith No More" },
+      { src: "/assets/2024-year-in-music/albums/Abacab.jpg", alt: "Abacab by Genesis" }
+    ]
+  }}
 />
 
 - ["Hatful of Hollow"](https://www.russ.fm/album/hatful-of-hollow-4418602/) by [The Smiths](https://www.russ.fm/artist/the-smiths/)
@@ -300,35 +340,37 @@ These albums might not have topped the charts, but they earned a special place i
 - ["Angel Dust"](https://www.russ.fm/album/angel-dust-7410902/) by [Faith No More](https://www.russ.fm/artist/faith-no-more/)
 - ["Abacab"](https://www.russ.fm/album/abacab-2294111/) by [Genesis](https://www.russ.fm/artist/genesis/)
 
+</section>
 
----
+<section class="year-shelf year-new">
 
-## New Discoveries (Released in 2024)
+## 🔎 New Discoveries (Released in 2024)
 
 These albums were released in 2024 and made their way into my rotation:
 
 <LightGallery
-    layout={{
-        imgs: [
-            { src: "/assets/2024-year-in-music/albums/A-Beginners-Guide.jpg", alt: "A Beginner&#39;s Guide by Orbital" },
-            { src: "/assets/2024-year-in-music/albums/Luck-and-Strange.jpg", alt: "Luck and Strange by David Gilmour" },
-            { src: "/assets/2024-year-in-music/albums/Songs-for-a-nervous-Planet.jpg", alt: "Songs for a nervous Planet by Tears for Fears" }
-        ]
-    }}
+  layout={{
+    imgs: [
+      { src: "/assets/2024-year-in-music/albums/A-Beginners-Guide.jpg", alt: "A Beginner's Guide by Orbital" },
+      { src: "/assets/2024-year-in-music/albums/Luck-and-Strange.jpg", alt: "Luck and Strange by David Gilmour" },
+      { src: "/assets/2024-year-in-music/albums/Songs-for-a-nervous-Planet.jpg", alt: "Songs for a nervous Planet by Tears for Fears" }
+    ]
+  }}
 />
 
 - ["A Beginner's Guide"](https://www.russ.fm/album/a-beginners-guide-32233383/) by [Orbital](https://www.russ.fm/artist/orbital/)
 - ["Luck and Strange"](https://www.russ.fm/album/luck-and-strange-31657538/) by [David Gilmour](https://www.russ.fm/artist/david-gilmour/)
 - ["Songs for a nervous Planet"](https://www.russ.fm/album/songs-for-a-nervous-planet-32086020/) by [Tears for Fears](https://www.russ.fm/artist/tears-for-fears/)
 
+</section>
 
----
+## 🌟 Featured Albums
 
-## Featured Albums
+<section class="year-story">
 
-## Premier Hits by Gary Numan 🎵
+## 🎵 Premier Hits by Gary Numan
 
-> **20 plays** in this year
+> **20 plays**
 
 <LightGallery
     layout={{
@@ -351,9 +393,13 @@ The impact of this work demonstrates why it became a staple in my rotation throu
 - View Premier Hits on [russ.fm](https://www.russ.fm/album/premier-hits-7341798/)
 - View Gary Numan on [russ.fm](https://www.russ.fm/artist/gary-numan/)
 
-## Hounds of Love by Kate Bush 🎵
+</section>
 
-> **11 plays** in this year
+<section class="year-story">
+
+## 🎵 Hounds of Love by Kate Bush
+
+> **11 plays**
 
 <LightGallery
     layout={{
@@ -376,9 +422,13 @@ The impact of this work demonstrates why it became a staple in my rotation throu
 - View Hounds of Love on [russ.fm](https://www.russ.fm/album/hounds-of-love-197163/)
 - View Kate Bush on [russ.fm](https://www.russ.fm/artist/kate-bush/)
 
-## Songs from the Big Chair by Tears for Fears 🎵
+</section>
 
-> **10 plays** in this year
+<section class="year-story">
+
+## 🎵 Songs from the Big Chair by Tears for Fears
+
+> **10 plays**
 
 <LightGallery
     layout={{
@@ -401,9 +451,13 @@ The impact of this work demonstrates why it became a staple in my rotation throu
 - View Songs from the Big Chair on [russ.fm](https://www.russ.fm/album/songs-from-the-big-chair-124187/)
 - View Tears for Fears on [russ.fm](https://www.russ.fm/artist/tears-for-fears/)
 
-## So by Peter Gabriel 🎵
+</section>
 
-> **8 plays** in this year
+<section class="year-story">
+
+## 🎵 So by Peter Gabriel
+
+> **8 plays**
 
 <LightGallery
     layout={{
@@ -426,9 +480,13 @@ The impact of this work demonstrates why it became a staple in my rotation throu
 - View So on [russ.fm](https://www.russ.fm/album/so-379036/)
 - View Peter Gabriel on [russ.fm](https://www.russ.fm/artist/peter-gabriel/)
 
-## Once Upon a Time by Simple Minds 🎵
+</section>
 
-> **7 plays** in this year
+<section class="year-story">
+
+## 🎵 Once Upon a Time by Simple Minds
+
+> **7 plays**
 
 <LightGallery
     layout={{
@@ -451,7 +509,9 @@ The impact of this work demonstrates why it became a staple in my rotation throu
 - View Once Upon a Time on [russ.fm](https://www.russ.fm/album/once-upon-a-time-762207/)
 - View Simple Minds on [russ.fm](https://www.russ.fm/artist/simple-minds/)
 
----
+</section>
+
+</YearInMusic>
 
 <NoteCallout title="Note">
 This year-end wrapped post was generated using Last.fm data and AI-assisted content. Statistics are based on scrobbles from January through December 2024. Album research is AI-generated and may not be 100% factual.

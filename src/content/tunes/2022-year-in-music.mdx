@@ -8,44 +8,32 @@ draft: false
 tags: ["listened", "yearend"]
 ---
 
-import { Icon } from "astro-icon/components"
+import YearInMusic from "../../components/tunes/YearInMusic.astro"
 
-## My 2022 Wrapped
+<YearInMusic year={2022}>
+
+## 🎧 My 2022 Wrapped
 
 What a year for music! In 2022, I scrobbled **346 tracks** across **41 different artists** and **51 albums**. That's roughly **20 hours** of music - or about **0.8 days** of non-stop listening. On average, the albums I listened to are **26 years old**.
 
-Pink Floyd earned the top spot with 60 plays (17.3% of your year).
+Pink Floyd earned the top spot with 60 plays (17.3% of my year).
 
-Lets dive into the numbers and see what made 2022 special.
+Let’s dive into the numbers and see what made 2022 special.
 
----
+## 📊 By the Numbers
 
-## By the Numbers
+<dl class="year-totals">
+  <div><dt>Scrobbles</dt><dd>346</dd></div>
+  <div><dt>Hours listened</dt><dd>20</dd></div>
+  <div><dt>Artists</dt><dd>41</dd></div>
+  <div><dt>Albums</dt><dd>51</dd></div>
+</dl>
 
-<div class="grid grid-cols-2 md:grid-cols-4 gap-4 my-8 not-prose">
-  <div class="bg-gray-100 dark:bg-gray-800 p-4 rounded-lg text-center">
-    <div class="text-3xl font-bold text-primary-600 dark:text-primary-400">346</div>
-    <div class="text-sm text-gray-600 dark:text-gray-400">Total Scrobbles</div>
-  </div>
-  <div class="bg-gray-100 dark:bg-gray-800 p-4 rounded-lg text-center">
-    <div class="text-3xl font-bold text-primary-600 dark:text-primary-400">20</div>
-    <div class="text-sm text-gray-600 dark:text-gray-400">Hours Listened</div>
-  </div>
-  <div class="bg-gray-100 dark:bg-gray-800 p-4 rounded-lg text-center">
-    <div class="text-3xl font-bold text-primary-600 dark:text-primary-400">41</div>
-    <div class="text-sm text-gray-600 dark:text-gray-400">Unique Artists</div>
-  </div>
-  <div class="bg-gray-100 dark:bg-gray-800 p-4 rounded-lg text-center">
-    <div class="text-3xl font-bold text-primary-600 dark:text-primary-400">51</div>
-    <div class="text-sm text-gray-600 dark:text-gray-400">Unique Albums</div>
-  </div>
-</div>
+That’s **0.8 days** of music, or roughly **1 track per day**. My peak listening month was **January** with 194 scrobbles.
 
-Thats **0.8 days** of music, or roughly **1 tracks per day**. My peak listening month was **January** with 194 scrobbles.
+<section class="year-award">
 
----
-
-## Artist of the Year
+## 🏆 Artist of the Year
 
 ### Pink Floyd
 
@@ -61,9 +49,11 @@ With **60 plays** (17.3% of my total listening), Pink Floyd dominated my 2022. T
 
 - View Pink Floyd on [russ.fm](https://www.russ.fm/artist/pink-floyd/)
 
----
+</section>
 
-## Album of the Year
+<section class="year-award year-record">
+
+## 💿 Album of the Year
 
 ### "A Momentary Lapse of Reason" by Pink Floyd
 
@@ -81,9 +71,11 @@ This album earned the top spot with **6 plays** (1.7% of my listening). It was m
 - View A Momentary Lapse of Reason on [russ.fm](https://www.russ.fm/album/a-momentary-lapse-of-reason-remixed-updated-20760595/)
 - View Pink Floyd on [russ.fm](https://www.russ.fm/artist/pink-floyd/)
 
----
+</section>
 
-## Top 25 Artists
+<section class="year-ranking year-artists">
+
+## 🎤 Top 25 Artists
 
 - 🥇 [Pink Floyd](https://www.russ.fm/artist/pink-floyd/) - 60 plays
 - 🥈 [The Smiths](https://www.russ.fm/artist/the-smiths/) - 38 plays
@@ -110,7 +102,20 @@ This album earned the top spot with **6 plays** (1.7% of my listening). It was m
       { src: "/assets/2022-year-in-music/artists/Rush.jpg", alt: "Rush" },
       { src: "/assets/2022-year-in-music/artists/The-Stone-Roses.jpg", alt: "The Stone Roses" },
       { src: "/assets/2022-year-in-music/artists/Riverside.jpg", alt: "Riverside" },
-      { src: "/assets/2022-year-in-music/artists/Faith-No-More.jpg", alt: "Faith No More" }
+      { src: "/assets/2022-year-in-music/artists/Faith-No-More.jpg", alt: "Faith No More" },
+      { src: "/assets/2022-year-in-music/artists/U2.jpg", alt: "U2" },
+      { src: "/assets/2023-06-12-listened-to-this-week/artists/Talk-Talk.jpg", alt: "Talk Talk" },
+      { src: "/assets/2021-year-in-music/artists/Steven-Wilson.jpg", alt: "Steven Wilson" },
+      { src: "/assets/2023-07-03-listened-to-this-week/artists/Big-Big-Train.jpg", alt: "Big Big Train" },
+      { src: "/assets/2022-year-in-music/artists/Lovage.jpg", alt: "Lovage" },
+      { src: "/assets/2023-10-09-listened-to-this-week/artists/Yes.jpg", alt: "Yes" },
+      { src: "/assets/2022-year-in-music/artists/Alice-in-Chains.jpg", alt: "Alice in Chains" },
+      { src: "/assets/2024-01-29-listened-to-this-week/artists/Metallica.jpg", alt: "Metallica" },
+      { src: "/assets/2022-year-in-music/artists/James.jpg", alt: "James" },
+      { src: "/assets/2026-08-24-listened-to-this-week/artists/Black-Sabbath.jpg", alt: "Black Sabbath" },
+      { src: "/assets/2023-09-18-listened-to-this-week/artists/The-Smashing-Pumpkins.jpg", alt: "The Smashing Pumpkins" },
+      { src: "/assets/2021-year-in-music/artists/New-Order.jpg", alt: "New Order" },
+      { src: "/assets/2022-year-in-music/artists/Blind-Ego.jpg", alt: "Blind Ego" }
     ]
   }}
 />
@@ -132,37 +137,80 @@ This album earned the top spot with **6 plays** (1.7% of my listening). It was m
 - **22.** [Black Sabbath](https://www.russ.fm/artist/black-sabbath/) - 5 plays
 - **23.** [The Smashing Pumpkins](https://www.russ.fm/artist/the-smashing-pumpkins/) - 4 plays
 - **24.** [New Order](https://www.russ.fm/artist/new-order/) - 2 plays
-- **25.** Blind Ego - 1 plays
+- **25.** Blind Ego - 1 play
 
 </details>
 
----
+</section>
 
-## Top 50 Albums
+<section class="year-ranking year-albums">
+
+## 📀 Top 50 Albums
 
 - 🥇 [A Momentary Lapse of Reason](https://www.russ.fm/album/a-momentary-lapse-of-reason-remixed-updated-20760595/) by [Pink Floyd](https://www.russ.fm/artist/pink-floyd/) - 6 plays
 - 🥈 [Attack of the Grey Lantern](https://www.russ.fm/album/attack-of-the-grey-lantern-12103408/) by [Mansun](https://www.russ.fm/artist/mansun/) - 4 plays
 - 🥉 James: The Best Of by [James](https://www.russ.fm/artist/james/) - 3 plays
 - **4.** [Doubt](https://www.russ.fm/album/doubt-564216/) by [Jesus Jones](https://www.russ.fm/artist/jesus-jones/) - 2 plays
 - **5.** [Hounds of Love](https://www.russ.fm/album/hounds-of-love-197163/) by [Kate Bush](https://www.russ.fm/artist/kate-bush/) - 2 plays
-- **6.** Long Hot Summers: The Story Of The Style Council by [The Style Council](https://www.russ.fm/artist/the-style-council/) - 2 plays
+- **6.** [Long Hot Summers: The Story Of The Style Council](https://www.russ.fm/album/long-hot-summers-the-story-of-the-style-council-16136664/) by [The Style Council](https://www.russ.fm/artist/the-style-council/) - 2 plays
 - **7.** Spirit Of Radio: Greatest Hits by [Rush](https://www.russ.fm/artist/rush/) - 2 plays
-- **8.** [Mellon Collie and the Infinite Sadness](https://www.russ.fm/album/mellon-collie-and-the-infinite-sadness-4091614/) by [The Smashing Pumpkins](https://www.russ.fm/artist/the-smashing-pumpkins/) - 1 plays
-- **9.** [Angel Dust](https://www.russ.fm/album/angel-dust-7410902/) by [Faith No More](https://www.russ.fm/artist/faith-no-more/) - 1 plays
-- **10.** [Animals](https://www.russ.fm/album/animals-2018-remix-24735206/) by [Pink Floyd](https://www.russ.fm/artist/pink-floyd/) - 1 plays
+- **8.** [Mellon Collie and the Infinite Sadness](https://www.russ.fm/album/mellon-collie-and-the-infinite-sadness-4091614/) by [The Smashing Pumpkins](https://www.russ.fm/artist/the-smashing-pumpkins/) - 1 play
+- **9.** [Angel Dust](https://www.russ.fm/album/angel-dust-7410902/) by [Faith No More](https://www.russ.fm/artist/faith-no-more/) - 1 play
+- **10.** [Animals](https://www.russ.fm/album/animals-2018-remix-24735206/) by [Pink Floyd](https://www.russ.fm/artist/pink-floyd/) - 1 play
 
 <LightGallery
   layout={{
     imgs: [
       { src: "/assets/2022-year-in-music/albums/A-Momentary-Lapse-of-Reason.jpg", alt: "A Momentary Lapse of Reason by Pink Floyd" },
       { src: "/assets/2022-year-in-music/albums/Attack-Of-The-Grey-Lantern.jpg", alt: "Attack of the Grey Lantern by Mansun" },
+      { src: "/assets/2021-year-in-music/albums/James-The-Best-Of.jpg", alt: "James: The Best Of by James" },
       { src: "/assets/2022-year-in-music/albums/Doubt.jpg", alt: "Doubt by Jesus Jones" },
       { src: "/assets/2022-year-in-music/albums/Hounds-of-Love.jpg", alt: "Hounds of Love by Kate Bush" },
+      { src: "/assets/2025-01-06-listened-to-this-week/albums/Long-Hot-Summers---The-Story-Of-The-Style-Council.jpg", alt: "Long Hot Summers: The Story Of The Style Council by The Style Council" },
+      { src: "/assets/2022-year-in-music/albums/Spirit-Of-Radio-Greatest-Hits.jpg", alt: "Spirit Of Radio: Greatest Hits by Rush" },
       { src: "/assets/2022-year-in-music/albums/Mellon-Collie-and-the-Infinite-Sadness.jpg", alt: "Mellon Collie and the Infinite Sadness by The Smashing Pumpkins" },
       { src: "/assets/2022-year-in-music/albums/Angel-Dust.jpg", alt: "Angel Dust by Faith No More" },
       { src: "/assets/2022-year-in-music/albums/Animals.jpg", alt: "Animals by Pink Floyd" },
       { src: "/assets/2022-year-in-music/albums/Central-Reservation.jpg", alt: "Central Reservation by Beth Orton" },
-      { src: "/assets/2022-year-in-music/albums/Amplifier.jpg", alt: "Amplifier by Amplifier" }
+      { src: "/assets/2022-year-in-music/albums/Amplifier.jpg", alt: "Amplifier by Amplifier" },
+      { src: "/assets/2022-year-in-music/albums/Greatest-Hits-Black-Sabbath.jpg", alt: "Greatest Hits by Black Sabbath" },
+      { src: "/assets/2022-year-in-music/albums/Shrine-of-New-Generation-Slaves.jpg", alt: "Shrine of New Generation Slaves by Riverside" },
+      { src: "/assets/2022-year-in-music/albums/Wasteland.jpg", alt: "Wasteland by Riverside" },
+      { src: "/assets/2022-year-in-music/albums/All-This-Will-Be-Yours.jpg", alt: "All This Will Be Yours by Bruce Soord" },
+      { src: "/assets/2022-year-in-music/albums/Insurgentes.jpg", alt: "Insurgentes by Steven Wilson" },
+      { src: "/assets/2022-year-in-music/albums/Hand-Cannot-Erase.jpg", alt: "Hand Cannot Erase by Steven Wilson" },
+      { src: "/assets/2022-year-in-music/albums/Echo-Street.jpg", alt: "Echo Street by Amplifier" },
+      { src: "/assets/2022-year-in-music/albums/Highlights-The-Very-Best-of-Yes.jpg", alt: "Highlights - The Very Best of Yes by Yes" },
+      { src: "/assets/2022-year-in-music/albums/Beyond-Beliefs.jpg", alt: "Beyond Beliefs by Ben Böhmer" },
+      { src: "/assets/2026-02-09-listened-to-this-week/albums/Spirit-of-Eden.jpg", alt: "Spirit of Eden by Talk Talk" },
+      { src: "/assets/2026-09-07-listened-to-this-week/albums/The-Colour-of-Spring.jpg", alt: "The Colour of Spring by Talk Talk" },
+      { src: "/assets/2024-02-12-listened-to-this-week/albums/And-Justice-For-All.jpg", alt: "...and Justice for All by Metallica" },
+      { src: "/assets/2022-year-in-music/albums/Music-To-Make-Love-To-Your-Old-Lady-By.jpg", alt: "Lovage: Music To Make Love To Your Old Lady By by Lovage" },
+      { src: "/assets/2022-year-in-music/albums/Please.jpg", alt: "Please by Pet Shop Boys" },
+      { src: "/assets/2022-year-in-music/albums/The-Age-of-Consent.jpg", alt: "The Age of Consent by Bronski Beat" },
+      { src: "/assets/2024-01-08-listened-to-this-week/albums/Purple-Rain.jpg", alt: "Purple Rain by Prince" },
+      { src: "/assets/2025-03-03-listened-to-this-week/albums/Sparkle-in-the-Rain.jpg", alt: "Sparkle in the Rain by Simple Minds" },
+      { src: "/assets/2023-06-12-listened-to-this-week/albums/The-Unforgettable-Fire.jpg", alt: "The Unforgettable Fire by U2" },
+      { src: "/assets/2023-12-11-listened-to-this-week/albums/Meddle.jpg", alt: "Meddle by Pink Floyd" },
+      { src: "/assets/2024-07-22-listened-to-this-week/albums/Moving-Pictures.jpg", alt: "Moving Pictures by Rush" },
+      { src: "/assets/2024-03-11-listened-to-this-week/albums/Metallica.jpg", alt: "Metallica by Metallica" },
+      { src: "/assets/2023-05-22-listened-to-this-week/albums/The-Sun-Is-Often-Out.jpg", alt: "The Sun Is Often Out by Longpigs" },
+      { src: "/assets/2022-year-in-music/albums/Kick-Up-The-Fire-And-Let-The-Flames-Break-Loose.jpg", alt: "Kick Up The Fire, And Let The Flames Break Loose by The Cooper Temple Clause" },
+      { src: "/assets/2026-08-03-listened-to-this-week/albums/Elastica.jpg", alt: "Elastica by Elastica" },
+      { src: "/assets/2022-year-in-music/albums/All-Change.jpg", alt: "All Change by Cast" },
+      { src: "/assets/2022-year-in-music/albums/Six.jpg", alt: "Six by Mansun" },
+      { src: "/assets/2023-10-02-listened-to-this-week/albums/Get-The-Message-The-Best-of-Electronic.jpg", alt: "Get The Message - The Best Of Electronic by Electronic" },
+      { src: "/assets/2024-04-08-listened-to-this-week/albums/Forever-Delayed---The-Greatest-Hits.jpg", alt: "Forever Delayed by Manic Street Preachers" },
+      { src: "/assets/2022-year-in-music/albums/Republic.jpg", alt: "Republic by New Order" },
+      { src: "/assets/2025-12-29-listened-to-this-week/albums/Loveless.jpg", alt: "Loveless by my bloody valentine" },
+      { src: "/assets/2022-year-in-music/albums/Grace.jpg", alt: "Grace by Jeff Buckley" },
+      { src: "/assets/2022-year-in-music/albums/Second-Coming.jpg", alt: "Second Coming by The Stone Roses" },
+      { src: "/assets/2022-year-in-music/albums/The-Joshua-Tree.jpg", alt: "The Joshua Tree by U2" },
+      { src: "/assets/2022-year-in-music/albums/Greatest-Hits-Alice-in-Chains.jpg", alt: "Greatest Hits by Alice in Chains" },
+      { src: "/assets/2022-year-in-music/albums/The-Stone-Roses.jpg", alt: "The Stone Roses by The Stone Roses" },
+      { src: "/assets/2022-year-in-music/albums/No-Decoder.jpg", alt: "No Decoder by Yogi Lang" },
+      { src: "/assets/2022-year-in-music/albums/Liquid.jpg", alt: "Liquid by Blind Ego" },
+      { src: "/assets/2022-year-in-music/albums/Tales-From-Outer-Space.jpg", alt: "Tales From Outer Space by RPWL" }
     ]
   }}
 />
@@ -170,56 +218,54 @@ This album earned the top spot with **6 plays** (1.7% of my listening). It was m
 <details>
 <summary>View albums 11-50</summary>
 
-- **11.** [Central Reservation](https://www.russ.fm/album/central-reservation-23031092/) by [Beth Orton](https://www.russ.fm/artist/beth-orton/) - 1 plays
-- **12.** [Amplifier](https://www.russ.fm/album/amplifier-9479697/) by [Amplifier](https://www.russ.fm/artist/amplifier/) - 1 plays
-- **13.** Greatest Hits by [Black Sabbath](https://www.russ.fm/artist/black-sabbath/) - 1 plays
-- **14.** Shrine of New Generation Slaves by [Riverside](https://www.russ.fm/artist/riverside/) - 1 plays
-- **15.** [Wasteland](https://www.russ.fm/album/wasteland-12587923/) by [Riverside](https://www.russ.fm/artist/riverside/) - 1 plays
-- **16.** [All This Will Be Yours](https://www.russ.fm/album/all-this-will-be-yours-14311736/) by [Bruce Soord](https://www.russ.fm/artist/bruce-soord/) - 1 plays
-- **17.** [Insurgentes](https://www.russ.fm/album/insurgentes-1710444/) by [Steven Wilson](https://www.russ.fm/artist/steven-wilson/) - 1 plays
-- **18.** Hand Cannot Erase by [Steven Wilson](https://www.russ.fm/artist/steven-wilson/) - 1 plays
-- **19.** [Echo Street](https://www.russ.fm/album/echo-street-4379512/) by [Amplifier](https://www.russ.fm/artist/amplifier/) - 1 plays
-- **20.** Highlights - The Very Best of Yes by [Yes](https://www.russ.fm/artist/yes/) - 1 plays
-- **21.** Beyond Beliefs by Ben Böhmer - 1 plays
-- **22.** [Spirit of Eden](https://www.russ.fm/album/spirit-of-eden-3552909/) by [Talk Talk](https://www.russ.fm/artist/talk-talk/) - 1 plays
-- **23.** [The Colour of Spring](https://www.russ.fm/album/the-colour-of-spring-3616436/) by [Talk Talk](https://www.russ.fm/artist/talk-talk/) - 1 plays
-- **24.** ...and Justice for All by [Metallica](https://www.russ.fm/artist/metallica/) - 1 plays
-- **25.** Lovage: Music To Make Love To Your Old Lady By by [Lovage](https://www.russ.fm/artist/lovage/) - 1 plays
-- **26.** [Please](https://www.russ.fm/album/please-11643866/) by [Pet Shop Boys](https://www.russ.fm/artist/pet-shop-boys/) - 1 plays
-- **27.** The Age of Consent by Bronski Beat - 1 plays
-- **28.** [Purple Rain](https://www.russ.fm/album/purple-rain-3021810/) by [Prince](https://www.russ.fm/artist/prince/) - 1 plays
-- **29.** [Sparkle in the Rain](https://www.russ.fm/album/sparkle-in-the-rain-32376702/) by [Simple Minds](https://www.russ.fm/artist/simple-minds/) - 1 plays
-- **30.** [The Unforgettable Fire](https://www.russ.fm/album/the-unforgettable-fire-204237/) by [U2](https://www.russ.fm/artist/u2/) - 1 plays
-- **31.** [Meddle](https://www.russ.fm/album/meddle-4137493/) by [Pink Floyd](https://www.russ.fm/artist/pink-floyd/) - 1 plays
-- **32.** [Moving Pictures](https://www.russ.fm/album/moving-pictures-7258897/) by [Rush](https://www.russ.fm/artist/rush/) - 1 plays
-- **33.** [Metallica](https://www.russ.fm/album/metallica-6007719/) by [Metallica](https://www.russ.fm/artist/metallica/) - 1 plays
-- **34.** [The Sun Is Often Out](https://www.russ.fm/album/the-sun-is-often-out-15537055/) by [Longpigs](https://www.russ.fm/artist/longpigs/) - 1 plays
-- **35.** Kick Up The Fire, And Let The Flames Break Loose by The Cooper Temple Clause - 1 plays
-- **36.** [Elastica](https://www.russ.fm/album/elastica-11175695/) by [Elastica](https://www.russ.fm/artist/elastica/) - 1 plays
-- **37.** All Change by Cast - 1 plays
-- **38.** [Six](https://www.russ.fm/album/six-13372907/) by [Mansun](https://www.russ.fm/artist/mansun/) - 1 plays
-- **39.** Get The Message - The Best Of Electronic by [Electronic](https://www.russ.fm/artist/electronic/) - 1 plays
-- **40.** Forever Delayed by [Manic Street Preachers](https://www.russ.fm/artist/manic-street-preachers/) - 1 plays
-- **41.** [Republic](https://www.russ.fm/album/republic-7515852/) by [New Order](https://www.russ.fm/artist/new-order/) - 1 plays
-- **42.** [Loveless](https://www.russ.fm/album/loveless-18793696/) by [my bloody valentine](https://www.russ.fm/artist/my-bloody-valentine/) - 1 plays
-- **43.** [Grace](https://www.russ.fm/album/grace-6106287/) by [Jeff Buckley](https://www.russ.fm/artist/jeff-buckley/) - 1 plays
-- **44.** [Second Coming](https://www.russ.fm/album/second-coming-3852822/) by [The Stone Roses](https://www.russ.fm/artist/the-stone-roses/) - 1 plays
-- **45.** [The Joshua Tree](https://www.russ.fm/album/the-joshua-tree-10391869/) by [U2](https://www.russ.fm/artist/u2/) - 1 plays
-- **46.** Greatest Hits by [Alice in Chains](https://www.russ.fm/artist/alice-in-chains/) - 1 plays
-- **47.** [The Stone Roses](https://www.russ.fm/album/the-stone-roses-5581078/) by [The Stone Roses](https://www.russ.fm/artist/the-stone-roses/) - 1 plays
-- **48.** No Decoder by Yogi Lang - 1 plays
-- **49.** Liquid by Blind Ego - 1 plays
-- **50.** Tales From Outer Space by RPWL - 1 plays
+- **11.** [Central Reservation](https://www.russ.fm/album/central-reservation-23031092/) by [Beth Orton](https://www.russ.fm/artist/beth-orton/) - 1 play
+- **12.** [Amplifier](https://www.russ.fm/album/amplifier-9479697/) by [Amplifier](https://www.russ.fm/artist/amplifier/) - 1 play
+- **13.** Greatest Hits by [Black Sabbath](https://www.russ.fm/artist/black-sabbath/) - 1 play
+- **14.** Shrine of New Generation Slaves by [Riverside](https://www.russ.fm/artist/riverside/) - 1 play
+- **15.** [Wasteland](https://www.russ.fm/album/wasteland-12587923/) by [Riverside](https://www.russ.fm/artist/riverside/) - 1 play
+- **16.** [All This Will Be Yours](https://www.russ.fm/album/all-this-will-be-yours-14311736/) by [Bruce Soord](https://www.russ.fm/artist/bruce-soord/) - 1 play
+- **17.** [Insurgentes](https://www.russ.fm/album/insurgentes-1710444/) by [Steven Wilson](https://www.russ.fm/artist/steven-wilson/) - 1 play
+- **18.** [Hand Cannot Erase](https://www.russ.fm/album/hand-cannot-erase-34684266/) by [Steven Wilson](https://www.russ.fm/artist/steven-wilson/) - 1 play
+- **19.** [Echo Street](https://www.russ.fm/album/echo-street-4379512/) by [Amplifier](https://www.russ.fm/artist/amplifier/) - 1 play
+- **20.** Highlights - The Very Best of Yes by [Yes](https://www.russ.fm/artist/yes/) - 1 play
+- **21.** Beyond Beliefs by Ben Böhmer - 1 play
+- **22.** [Spirit of Eden](https://www.russ.fm/album/spirit-of-eden-3552909/) by [Talk Talk](https://www.russ.fm/artist/talk-talk/) - 1 play
+- **23.** [The Colour of Spring](https://www.russ.fm/album/the-colour-of-spring-3616436/) by [Talk Talk](https://www.russ.fm/artist/talk-talk/) - 1 play
+- **24.** [...and Justice for All](https://www.russ.fm/album/and-justice-for-all-29674207/) by [Metallica](https://www.russ.fm/artist/metallica/) - 1 play
+- **25.** [Lovage: Music To Make Love To Your Old Lady By](https://www.russ.fm/album/music-to-make-love-to-your-old-lady-by-23894969/) by [Lovage](https://www.russ.fm/artist/lovage/) - 1 play
+- **26.** [Please](https://www.russ.fm/album/please-11643866/) by [Pet Shop Boys](https://www.russ.fm/artist/pet-shop-boys/) - 1 play
+- **27.** The Age of Consent by Bronski Beat - 1 play
+- **28.** [Purple Rain](https://www.russ.fm/album/purple-rain-3021810/) by [Prince](https://www.russ.fm/artist/prince/) - 1 play
+- **29.** [Sparkle in the Rain](https://www.russ.fm/album/sparkle-in-the-rain-32376702/) by [Simple Minds](https://www.russ.fm/artist/simple-minds/) - 1 play
+- **30.** [The Unforgettable Fire](https://www.russ.fm/album/the-unforgettable-fire-204237/) by [U2](https://www.russ.fm/artist/u2/) - 1 play
+- **31.** [Meddle](https://www.russ.fm/album/meddle-4137493/) by [Pink Floyd](https://www.russ.fm/artist/pink-floyd/) - 1 play
+- **32.** [Moving Pictures](https://www.russ.fm/album/moving-pictures-7258897/) by [Rush](https://www.russ.fm/artist/rush/) - 1 play
+- **33.** [Metallica](https://www.russ.fm/album/metallica-6007719/) by [Metallica](https://www.russ.fm/artist/metallica/) - 1 play
+- **34.** [The Sun Is Often Out](https://www.russ.fm/album/the-sun-is-often-out-15537055/) by [Longpigs](https://www.russ.fm/artist/longpigs/) - 1 play
+- **35.** Kick Up The Fire, And Let The Flames Break Loose by The Cooper Temple Clause - 1 play
+- **36.** [Elastica](https://www.russ.fm/album/elastica-11175695/) by [Elastica](https://www.russ.fm/artist/elastica/) - 1 play
+- **37.** All Change by Cast - 1 play
+- **38.** [Six](https://www.russ.fm/album/six-13372907/) by [Mansun](https://www.russ.fm/artist/mansun/) - 1 play
+- **39.** [Get The Message - The Best Of Electronic](https://www.russ.fm/album/get-the-message-the-best-of-electronic-27115494/) by [Electronic](https://www.russ.fm/artist/electronic/) - 1 play
+- **40.** [Forever Delayed](https://www.russ.fm/album/forever-delayed-the-greatest-hits-3368048/) by [Manic Street Preachers](https://www.russ.fm/artist/manic-street-preachers/) - 1 play
+- **41.** [Republic](https://www.russ.fm/album/republic-7515852/) by [New Order](https://www.russ.fm/artist/new-order/) - 1 play
+- **42.** [Loveless](https://www.russ.fm/album/loveless-18793696/) by [my bloody valentine](https://www.russ.fm/artist/my-bloody-valentine/) - 1 play
+- **43.** [Grace](https://www.russ.fm/album/grace-6106287/) by [Jeff Buckley](https://www.russ.fm/artist/jeff-buckley/) - 1 play
+- **44.** [Second Coming](https://www.russ.fm/album/second-coming-3852822/) by [The Stone Roses](https://www.russ.fm/artist/the-stone-roses/) - 1 play
+- **45.** [The Joshua Tree](https://www.russ.fm/album/the-joshua-tree-10391869/) by [U2](https://www.russ.fm/artist/u2/) - 1 play
+- **46.** Greatest Hits by [Alice in Chains](https://www.russ.fm/artist/alice-in-chains/) - 1 play
+- **47.** [The Stone Roses](https://www.russ.fm/album/the-stone-roses-5581078/) by [The Stone Roses](https://www.russ.fm/artist/the-stone-roses/) - 1 play
+- **48.** No Decoder by Yogi Lang - 1 play
+- **49.** Liquid by Blind Ego - 1 play
+- **50.** Tales From Outer Space by RPWL - 1 play
 
 </details>
 
----
+</section>
 
-## Monthly Breakdown
+<section class="year-months">
 
-Heres how my listening habits shifted throughout the year:
-
-![Monthly listening activity chart](/assets/2022-year-in-music/charts/monthly-activity.svg)
+## 📅 Monthly Breakdown
 
 **Most active month:** January (194 plays)
 
@@ -247,16 +293,13 @@ Heres how my listening habits shifted throughout the year:
 
 </details>
 
----
+</section>
 
-## Genre Breakdown
+<section class="year-ranking year-genres">
 
-My top genres based on album metadata from my collection:
+## 🎸 Genre Breakdown
 
-![Genre breakdown bar chart](/assets/2022-year-in-music/charts/genre-breakdown.svg)
-
-<details>
-<summary>View as text list</summary>
+My top genres by plays and share of the year, based on album metadata from my collection.
 
 - **1. Rock** - 39 plays (11.3%)
 - **2. Alternative** - 17 plays (4.9%)
@@ -269,21 +312,25 @@ My top genres based on album metadata from my collection:
 - **9. Indie Rock** - 9 plays (2.6%)
 - **10. Art Rock** - 8 plays (2.3%)
 
-</details>
+</section>
 
----
+<section class="year-shelf year-gems">
 
-## Hidden Gems
+## 💎 Hidden Gems
 
 These albums might not have topped the charts, but they earned a special place in my rotation:
 
 <LightGallery
-    layout={{
-        imgs: [
-            { src: "/assets/2022-year-in-music/albums/The-Stone-Roses.jpg", alt: "The Stone Roses by The Stone Roses" },
-            { src: "/assets/2022-year-in-music/albums/The-Joshua-Tree.jpg", alt: "The Joshua Tree by U2" }
-        ]
-    }}
+  layout={{
+    imgs: [
+      { src: "/assets/2022-year-in-music/albums/Tales-From-Outer-Space.jpg", alt: "Tales From Outer Space by RPWL" },
+      { src: "/assets/2022-year-in-music/albums/Liquid.jpg", alt: "Liquid by Blind Ego" },
+      { src: "/assets/2022-year-in-music/albums/No-Decoder.jpg", alt: "No Decoder by Yogi Lang" },
+      { src: "/assets/2022-year-in-music/albums/The-Stone-Roses.jpg", alt: "The Stone Roses by The Stone Roses" },
+      { src: "/assets/2022-year-in-music/albums/Greatest-Hits-Alice-in-Chains.jpg", alt: "Greatest Hits by Alice in Chains" },
+      { src: "/assets/2022-year-in-music/albums/The-Joshua-Tree.jpg", alt: "The Joshua Tree by U2" }
+    ]
+  }}
 />
 
 - "Tales From Outer Space" by RPWL
@@ -293,20 +340,23 @@ These albums might not have topped the charts, but they earned a special place i
 - "Greatest Hits" by [Alice in Chains](https://www.russ.fm/artist/alice-in-chains/)
 - ["The Joshua Tree"](https://www.russ.fm/album/the-joshua-tree-10391869/) by [U2](https://www.russ.fm/artist/u2/)
 
+</section>
 
----
+<section class="year-shelf year-new">
 
-## New Discoveries (Released in 2022)
+## 🔎 New Discoveries (Released in 2022)
 
 No albums released in 2022 made it into my top 100 this year.
 
----
+</section>
 
-## Featured Albums
+## 🌟 Featured Albums
 
-## A Momentary Lapse of Reason by Pink Floyd 🎵
+<section class="year-story">
 
-> **6 plays** in this year
+## 🎵 A Momentary Lapse of Reason by Pink Floyd
+
+> **6 plays**
 
 <LightGallery
     layout={{
@@ -329,9 +379,13 @@ The impact of this work demonstrates why it became a staple in my rotation throu
 - View A Momentary Lapse of Reason on [russ.fm](https://www.russ.fm/album/a-momentary-lapse-of-reason-remixed-updated-20760595/)
 - View Pink Floyd on [russ.fm](https://www.russ.fm/artist/pink-floyd/)
 
-## Attack of the Grey Lantern by Mansun 🎵
+</section>
 
-> **4 plays** in this year
+<section class="year-story">
+
+## 🎵 Attack of the Grey Lantern by Mansun
+
+> **4 plays**
 
 <LightGallery
     layout={{
@@ -354,16 +408,21 @@ The impact of this work demonstrates why it became a staple in my rotation throu
 - View Attack of the Grey Lantern on [russ.fm](https://www.russ.fm/album/attack-of-the-grey-lantern-12103408/)
 - View Mansun on [russ.fm](https://www.russ.fm/artist/mansun/)
 
-## James: The Best Of by James 🎵
+</section>
 
-> **3 plays** in this year
+<section class="year-story">
+
+## 🎵 James: The Best Of by James
+
+> **3 plays**
 
 <LightGallery
-    layout={{
-        imgs: [
-            { src: "/assets/2022-year-in-music/artists/James.jpg", alt: "James" }
-        ]
-    }}
+  layout={{
+    imgs: [
+      { src: "/assets/2021-year-in-music/albums/James-The-Best-Of.jpg", alt: "James: The Best Of by James" },
+      { src: "/assets/2022-year-in-music/artists/James.jpg", alt: "James" }
+    ]
+  }}
 />
 
 
@@ -377,9 +436,13 @@ The impact of this work demonstrates why it became a staple in my rotation throu
 
 - View James on [russ.fm](https://www.russ.fm/artist/james/)
 
-## Doubt by Jesus Jones 🎵
+</section>
 
-> **2 plays** in this year
+<section class="year-story">
+
+## 🎵 Doubt by Jesus Jones
+
+> **2 plays**
 
 <LightGallery
     layout={{
@@ -402,9 +465,13 @@ The impact of this work demonstrates why it became a staple in my rotation throu
 - View Doubt on [russ.fm](https://www.russ.fm/album/doubt-564216/)
 - View Jesus Jones on [russ.fm](https://www.russ.fm/artist/jesus-jones/)
 
-## Hounds of Love by Kate Bush 🎵
+</section>
 
-> **2 plays** in this year
+<section class="year-story">
+
+## 🎵 Hounds of Love by Kate Bush
+
+> **2 plays**
 
 <LightGallery
     layout={{
@@ -427,7 +494,9 @@ The impact of this work demonstrates why it became a staple in my rotation throu
 - View Hounds of Love on [russ.fm](https://www.russ.fm/album/hounds-of-love-197163/)
 - View Kate Bush on [russ.fm](https://www.russ.fm/artist/kate-bush/)
 
----
+</section>
+
+</YearInMusic>
 
 <NoteCallout title="Note">
 This year-end wrapped post was generated using Last.fm data and AI-assisted content. Statistics are based on scrobbles from January through December 2022. Album research is AI-generated and may not be 100% factual.

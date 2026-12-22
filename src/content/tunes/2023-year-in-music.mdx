@@ -8,44 +8,32 @@ draft: false
 tags: ["listened", "yearend"]
 ---
 
-import { Icon } from "astro-icon/components"
+import YearInMusic from "../../components/tunes/YearInMusic.astro"
 
-## My 2023 Wrapped
+<YearInMusic year={2023}>
+
+## 🎧 My 2023 Wrapped
 
 What a year for music! In 2023, I scrobbled **5,522 tracks** across **392 different artists** and **568 albums**. That's roughly **322 hours** of music - or about **13.4 days** of non-stop listening. On average, the albums I listened to are **26 years old**.
 
-Radiohead earned the top spot with 117 plays (2.1% of your year).
+Radiohead earned the top spot with 117 plays (2.1% of my year).
 
-Lets dive into the numbers and see what made 2023 special.
+Let’s dive into the numbers and see what made 2023 special.
 
----
+## 📊 By the Numbers
 
-## By the Numbers
+<dl class="year-totals">
+  <div><dt>Scrobbles</dt><dd>5,522</dd></div>
+  <div><dt>Hours listened</dt><dd>322</dd></div>
+  <div><dt>Artists</dt><dd>392</dd></div>
+  <div><dt>Albums</dt><dd>568</dd></div>
+</dl>
 
-<div class="grid grid-cols-2 md:grid-cols-4 gap-4 my-8 not-prose">
-  <div class="bg-gray-100 dark:bg-gray-800 p-4 rounded-lg text-center">
-    <div class="text-3xl font-bold text-primary-600 dark:text-primary-400">5,522</div>
-    <div class="text-sm text-gray-600 dark:text-gray-400">Total Scrobbles</div>
-  </div>
-  <div class="bg-gray-100 dark:bg-gray-800 p-4 rounded-lg text-center">
-    <div class="text-3xl font-bold text-primary-600 dark:text-primary-400">322</div>
-    <div class="text-sm text-gray-600 dark:text-gray-400">Hours Listened</div>
-  </div>
-  <div class="bg-gray-100 dark:bg-gray-800 p-4 rounded-lg text-center">
-    <div class="text-3xl font-bold text-primary-600 dark:text-primary-400">392</div>
-    <div class="text-sm text-gray-600 dark:text-gray-400">Unique Artists</div>
-  </div>
-  <div class="bg-gray-100 dark:bg-gray-800 p-4 rounded-lg text-center">
-    <div class="text-3xl font-bold text-primary-600 dark:text-primary-400">568</div>
-    <div class="text-sm text-gray-600 dark:text-gray-400">Unique Albums</div>
-  </div>
-</div>
+That’s **13.4 days** of music, or roughly **15 tracks per day**. My peak listening month was **June** with 1,051 scrobbles.
 
-Thats **13.4 days** of music, or roughly **15 tracks per day**. My peak listening month was **June** with 1,051 scrobbles.
+<section class="year-award">
 
----
-
-## Artist of the Year
+## 🏆 Artist of the Year
 
 ### Radiohead
 
@@ -61,9 +49,11 @@ With **117 plays** (2.1% of my total listening), Radiohead dominated my 2023. Th
 
 - View Radiohead on [russ.fm](https://www.russ.fm/artist/radiohead/)
 
----
+</section>
 
-## Album of the Year
+<section class="year-award year-record">
+
+## 💿 Album of the Year
 
 ### "Core" by Stone Temple Pilots
 
@@ -81,9 +71,11 @@ This album earned the top spot with **5 plays** (0.1% of my listening).
 - View Core on [russ.fm](https://www.russ.fm/album/core-4798781/)
 - View Stone Temple Pilots on [russ.fm](https://www.russ.fm/artist/stone-temple-pilots/)
 
----
+</section>
 
-## Top 25 Artists
+<section class="year-ranking year-artists">
+
+## 🎤 Top 25 Artists
 
 - 🥇 [Radiohead](https://www.russ.fm/artist/radiohead/) - 117 plays
 - 🥈 [The Beatles](https://www.russ.fm/artist/the-beatles/) - 102 plays
@@ -110,7 +102,20 @@ This album earned the top spot with **5 plays** (0.1% of my listening).
       { src: "/assets/2023-year-in-music/artists/New-Order.jpg", alt: "New Order" },
       { src: "/assets/2023-year-in-music/artists/Genesis.jpg", alt: "Genesis" },
       { src: "/assets/2023-year-in-music/artists/Pearl-Jam.jpg", alt: "Pearl Jam" },
-      { src: "/assets/2023-year-in-music/artists/Peter-Gabriel.jpg", alt: "Peter Gabriel" }
+      { src: "/assets/2023-year-in-music/artists/Peter-Gabriel.jpg", alt: "Peter Gabriel" },
+      { src: "/assets/2023-07-03-listened-to-this-week/artists/Deacon-Blue.jpg", alt: "Deacon Blue" },
+      { src: "/assets/2023-year-in-music/artists/Depeche-Mode.jpg", alt: "Depeche Mode" },
+      { src: "/assets/2023-08-21-listened-to-this-week/artists/Stars.jpg", alt: "Stars" },
+      { src: "/assets/2023-06-05-listened-to-this-week/artists/Tori-Amos.jpg", alt: "Tori Amos" },
+      { src: "/assets/2023-05-22-listened-to-this-week/artists/The-Cure.jpg", alt: "The Cure" },
+      { src: "/assets/2023-year-in-music/artists/The-Decemberists.jpg", alt: "The Decemberists" },
+      { src: "/assets/2023-06-19-listened-to-this-week/artists/Pet-Shop-Boys.jpg", alt: "Pet Shop Boys" },
+      { src: "/assets/2023-year-in-music/artists/Tears-for-Fears.jpg", alt: "Tears for Fears" },
+      { src: "/assets/2021-year-in-music/artists/Crowded-House.jpg", alt: "Crowded House" },
+      { src: "/assets/2023-year-in-music/artists/Steven-Wilson.jpg", alt: "Steven Wilson" },
+      { src: "/assets/2023-06-26-listened-to-this-week/artists/Tom-Petty-and-The-Heartbreakers.jpg", alt: "Tom Petty and The Heartbreakers" },
+      { src: "/assets/2023-11-06-listened-to-this-week/artists/Cardiacs.jpg", alt: "Cardiacs" },
+      { src: "/assets/2021-year-in-music/artists/INXS.jpg", alt: "INXS" }
     ]
   }}
 />
@@ -136,16 +141,18 @@ This album earned the top spot with **5 plays** (0.1% of my listening).
 
 </details>
 
----
+</section>
 
-## Top 50 Albums
+<section class="year-ranking year-albums">
+
+## 📀 Top 50 Albums
 
 - 🥇 [Core](https://www.russ.fm/album/core-4798781/) by [Stone Temple Pilots](https://www.russ.fm/artist/stone-temple-pilots/) - 5 plays
 - 🥈 [Songs from the Big Chair](https://www.russ.fm/album/songs-from-the-big-chair-124187/) by [Tears for Fears](https://www.russ.fm/artist/tears-for-fears/) - 5 plays
 - 🥉 [Duke](https://www.russ.fm/album/duke-773021/) by [Genesis](https://www.russ.fm/artist/genesis/) - 5 plays
 - **4.** [Once Upon a Time](https://www.russ.fm/album/once-upon-a-time-762207/) by [Simple Minds](https://www.russ.fm/artist/simple-minds/) - 5 plays
 - **5.** [Ten](https://www.russ.fm/album/ten-1704831/) by [Pearl Jam](https://www.russ.fm/artist/pearl-jam/) - 5 plays
-- **6.** Beautiful Ones: The Best of Suede 1992-2018 by [Suede](https://www.russ.fm/artist/suede/) - 5 plays
+- **6.** [Beautiful Ones: The Best of Suede 1992-2018](https://www.russ.fm/album/the-best-of-suede-beautiful-ones-1992-2018-16032926/) by [Suede](https://www.russ.fm/artist/suede/) - 5 plays
 - **7.** [The Sun Is Often Out](https://www.russ.fm/album/the-sun-is-often-out-15537055/) by [Longpigs](https://www.russ.fm/artist/longpigs/) - 4 plays
 - **8.** [The Very Best Of](https://www.russ.fm/album/the-very-best-of-33378491/) by [Talk Talk](https://www.russ.fm/artist/talk-talk/) - 4 plays
 - **9.** Right on Time by Hepcat - 4 plays
@@ -159,11 +166,51 @@ This album earned the top spot with **5 plays** (0.1% of my listening).
       { src: "/assets/2023-year-in-music/albums/Duke.jpg", alt: "Duke by Genesis" },
       { src: "/assets/2023-year-in-music/albums/Once-Upon-a-Time.jpg", alt: "Once Upon a Time by Simple Minds" },
       { src: "/assets/2023-year-in-music/albums/Ten.jpg", alt: "Ten by Pearl Jam" },
+      { src: "/assets/2024-03-18-listened-to-this-week/albums/The-Best-Of-Suede-Beautiful-Ones-1992-2018.jpg", alt: "Beautiful Ones: The Best of Suede 1992-2018 by Suede" },
       { src: "/assets/2023-year-in-music/albums/The-Sun-Is-Often-Out.jpg", alt: "The Sun Is Often Out by Longpigs" },
       { src: "/assets/2023-year-in-music/albums/The-Very-Best-Of.jpg", alt: "The Very Best Of by Talk Talk" },
+      { src: "/assets/2023-year-in-music/albums/Right-on-Time.jpg", alt: "Right on Time by Hepcat" },
       { src: "/assets/2023-year-in-music/albums/Angel-Dust.jpg", alt: "Angel Dust by Faith No More" },
       { src: "/assets/2023-year-in-music/albums/KID-A-MNESIA.jpg", alt: "KID A MNESIA by Radiohead" },
-      { src: "/assets/2023-year-in-music/albums/Lost-in-the-Dream.jpg", alt: "Lost in the Dream by The War on Drugs" }
+      { src: "/assets/2023-year-in-music/albums/Lost-in-the-Dream.jpg", alt: "Lost in the Dream by The War on Drugs" },
+      { src: "/assets/2023-year-in-music/albums/Rotten-Apples-Greatest-Hits.jpg", alt: "Rotten Apples: Greatest Hits by The Smashing Pumpkins" },
+      { src: "/assets/2023-year-in-music/albums/Fresh-As-A-Daisy-The-Singles.jpg", alt: "Fresh As A Daisy - The Singles by James" },
+      { src: "/assets/2023-year-in-music/albums/Ill-Be-Your-Girl.jpg", alt: "I'll Be Your Girl by The Decemberists" },
+      { src: "/assets/2023-year-in-music/albums/The-Joshua-Tree.jpg", alt: "The Joshua Tree by U2" },
+      { src: "/assets/2023-year-in-music/albums/i-o.jpg", alt: "i/o by Peter Gabriel" },
+      { src: "/assets/2023-year-in-music/albums/Greatest-Hits.jpg", alt: "Greatest Hits by Tom Petty and The Heartbreakers" },
+      { src: "/assets/2023-year-in-music/albums/Singles.jpg", alt: "Singles by New Order" },
+      { src: "/assets/2023-year-in-music/albums/Amplifier.jpg", alt: "Amplifier by Amplifier" },
+      { src: "/assets/2023-09-11-listened-to-this-week/albums/Little-Earthquakes-Remastered.jpg", alt: "Little Earthquakes by Tori Amos" },
+      { src: "/assets/2024-12-02-listened-to-this-week/albums/The-Best-of-OMD.jpg", alt: "The Best of Orchestral Manoeuvres in the Dark by Orchestral Manoeuvres in the Dark" },
+      { src: "/assets/2023-11-06-listened-to-this-week/albums/The-Rise-and-Fall-of-Ziggy-Stardust-and-the-Spiders-from-Mars-2012-Remaster.jpg", alt: "The Rise and Fall of Ziggy Stardust and the Spiders from Mars by David Bowie" },
+      { src: "/assets/2022-year-in-music/albums/Hounds-of-Love.jpg", alt: "Hounds of Love by Kate Bush" },
+      { src: "/assets/2023-08-21-listened-to-this-week/albums/Set-Yourself-on-Fire.jpg", alt: "Set Yourself on Fire by Stars" },
+      { src: "/assets/2023-year-in-music/albums/Ziggy-Stardub.jpg", alt: "Ziggy Stardub by Easy Star All-Stars" },
+      { src: "/assets/2023-year-in-music/albums/Ziggy-Stardub.jpg", alt: "Ziggy Stardub by Easy Star All-Stars & Maxi Priest" },
+      { src: "/assets/2023-year-in-music/albums/Ziggy-Stardub.jpg", alt: "Ziggy Stardub by Easy Star All-Stars & Naomi Cowan" },
+      { src: "/assets/2023-year-in-music/albums/Ziggy-Stardub.jpg", alt: "Ziggy Stardub by Easy Star All-Stars & Steel Pulse" },
+      { src: "/assets/2023-08-14-listened-to-this-week/albums/Quadrophenia-2013-Remaster.jpg", alt: "Quadrophenia by The Who" },
+      { src: "/assets/2023-06-12-listened-to-this-week/albums/The-Unforgettable-Fire.jpg", alt: "The Unforgettable Fire by U2" },
+      { src: "/assets/2023-05-22-listened-to-this-week/albums/Gold-Against-the-Soul-Remastered.jpg", alt: "Gold Against the Soul by Manic Street Preachers" },
+      { src: "/assets/2024-02-26-listened-to-this-week/albums/So-Special-Edition.jpg", alt: "So by Peter Gabriel" },
+      { src: "/assets/2023-year-in-music/albums/Retrospective-II.jpg", alt: "Retrospective II by Rush" },
+      { src: "/assets/2023-year-in-music/albums/Retrospective-I.jpg", alt: "Retrospective I by Rush" },
+      { src: "/assets/2026-04-20-listened-to-this-week/albums/Greatest-Hits.jpg", alt: "The Cure: Greatest Hits by The Cure" },
+      { src: "/assets/2023-year-in-music/albums/Songs-of-Faith-and-Devotion.jpg", alt: "Songs of Faith and Devotion by Depeche Mode" },
+      { src: "/assets/2023-year-in-music/albums/Redlight.jpg", alt: "Redlight by The Slackers" },
+      { src: "/assets/2023-year-in-music/albums/The-Crane-Wife.jpg", alt: "The Crane Wife by The Decemberists" },
+      { src: "/assets/2023-year-in-music/albums/Hand-Cannot-Erase.jpg", alt: "Hand. Cannot. Erase. by Steven Wilson" },
+      { src: "/assets/2023-year-in-music/albums/Simple-Things.jpg", alt: "Simple Things by Zero 7" },
+      { src: "/assets/2023-year-in-music/albums/Led-Zeppelin-II.jpg", alt: "Led Zeppelin II by Led Zeppelin" },
+      { src: "/assets/2023-08-07-listened-to-this-week/albums/Resident-Alien.jpg", alt: "Resident Alien by Spacehog" },
+      { src: "/assets/2024-01-01-listened-to-this-week/albums/Woodface.jpg", alt: "Woodface by Crowded House" },
+      { src: "/assets/2024-01-01-listened-to-this-week/albums/Where-You-Been.jpg", alt: "Where You Been by Dinosaur Jr." },
+      { src: "/assets/2024-01-01-listened-to-this-week/albums/OK-Computer-OKNOTOK-1997-2017.jpg", alt: "OK Computer OKNOTOK 1997 2017 by Radiohead" },
+      { src: "/assets/2023-07-17-listened-to-this-week/albums/Peaches-The-Very-Best-of-the-Stranglers.jpg", alt: "Peaches: The Very Best of the Stranglers by The Stranglers" },
+      { src: "/assets/2023-10-30-listened-to-this-week/albums/Rearviewmirror-Greatest-Hits-1991-2003-Volume-1.jpg", alt: "Rearviewmirror by Pearl Jam" },
+      { src: "/assets/2023-05-29-listened-to-this-week/albums/Mary-Star-of-the-Sea.jpg", alt: "Mary Star of the Sea by Zwan" },
+      { src: "/assets/2025-02-03-listened-to-this-week/albums/The-Singles-Collection-1979-2012.jpg", alt: "Singles Collection 1979 - 2012 by Killing Joke" }
     ]
   }}
 />
@@ -182,7 +229,7 @@ This album earned the top spot with **5 plays** (0.1% of my listening).
 - **19.** [Singles](https://www.russ.fm/album/singles-9017905/) by [New Order](https://www.russ.fm/artist/new-order/) - 3 plays
 - **20.** [Amplifier](https://www.russ.fm/album/amplifier-9479697/) by [Amplifier](https://www.russ.fm/artist/amplifier/) - 3 plays
 - **21.** [Little Earthquakes](https://www.russ.fm/album/little-earthquakes-6886034/) by [Tori Amos](https://www.russ.fm/artist/tori-amos/) - 3 plays
-- **22.** The Best of Orchestral Manoeuvres in the Dark by [Orchestral Manoeuvres in the Dark](https://www.russ.fm/artist/orchestral-manoeuvres-in-the-dark/) - 3 plays
+- **22.** [The Best of Orchestral Manoeuvres in the Dark](https://www.russ.fm/album/the-best-of-omd-522821/) by [Orchestral Manoeuvres in the Dark](https://www.russ.fm/artist/orchestral-manoeuvres-in-the-dark/) - 3 plays
 - **23.** [The Rise and Fall of Ziggy Stardust and the Spiders from Mars](https://www.russ.fm/album/the-rise-and-fall-of-ziggy-stardust-and-the-spiders-from-mars-23595440/) by [David Bowie](https://www.russ.fm/artist/david-bowie/) - 3 plays
 - **24.** [Hounds of Love](https://www.russ.fm/album/hounds-of-love-197163/) by [Kate Bush](https://www.russ.fm/artist/kate-bush/) - 3 plays
 - **25.** [Set Yourself on Fire](https://www.russ.fm/album/set-yourself-on-fire-4062521/) by [Stars](https://www.russ.fm/artist/stars/) - 3 plays
@@ -196,7 +243,7 @@ This album earned the top spot with **5 plays** (0.1% of my listening).
 - **33.** [So](https://www.russ.fm/album/so-379036/) by [Peter Gabriel](https://www.russ.fm/artist/peter-gabriel/) - 3 plays
 - **34.** Retrospective II by [Rush](https://www.russ.fm/artist/rush/) - 3 plays
 - **35.** Retrospective I by [Rush](https://www.russ.fm/artist/rush/) - 3 plays
-- **36.** The Cure: Greatest Hits by [The Cure](https://www.russ.fm/artist/the-cure/) - 3 plays
+- **36.** [The Cure: Greatest Hits](https://www.russ.fm/album/greatest-hits-37097508/) by [The Cure](https://www.russ.fm/artist/the-cure/) - 3 plays
 - **37.** [Songs of Faith and Devotion](https://www.russ.fm/album/songs-of-faith-and-devotion-5349924/) by [Depeche Mode](https://www.russ.fm/artist/depeche-mode/) - 3 plays
 - **38.** [Redlight](https://www.russ.fm/album/redlight-10018831/) by [The Slackers](https://www.russ.fm/artist/the-slackers/) - 3 plays
 - **39.** [The Crane Wife](https://www.russ.fm/album/the-crane-wife-7762976/) by [The Decemberists](https://www.russ.fm/artist/the-decemberists/) - 3 plays
@@ -210,17 +257,15 @@ This album earned the top spot with **5 plays** (0.1% of my listening).
 - **47.** [Peaches: The Very Best of the Stranglers](https://www.russ.fm/album/peaches-the-very-best-of-the-stranglers-16274027/) by [The Stranglers](https://www.russ.fm/artist/the-stranglers/) - 2 plays
 - **48.** [Rearviewmirror](https://www.russ.fm/album/rearviewmirror-greatest-hits-1991-2003-volume-1-22421005/) by [Pearl Jam](https://www.russ.fm/artist/pearl-jam/) - 2 plays
 - **49.** [Mary Star of the Sea](https://www.russ.fm/album/mary-star-of-the-sea-892155/) by [Zwan](https://www.russ.fm/artist/zwan/) - 2 plays
-- **50.** Singles Collection 1979 - 2012 by [Killing Joke](https://www.russ.fm/artist/killing-joke/) - 2 plays
+- **50.** [Singles Collection 1979 - 2012](https://www.russ.fm/album/the-singles-collection-1979-2012-16415823/) by [Killing Joke](https://www.russ.fm/artist/killing-joke/) - 2 plays
 
 </details>
 
----
+</section>
 
-## Monthly Breakdown
+<section class="year-months">
 
-Heres how my listening habits shifted throughout the year:
-
-![Monthly listening activity chart](/assets/2023-year-in-music/charts/monthly-activity.svg)
+## 📅 Monthly Breakdown
 
 **Most active month:** June (1,051 plays)
 
@@ -248,16 +293,13 @@ Heres how my listening habits shifted throughout the year:
 
 </details>
 
----
+</section>
 
-## Genre Breakdown
+<section class="year-ranking year-genres">
 
-My top genres based on album metadata from my collection:
+## 🎸 Genre Breakdown
 
-![Genre breakdown bar chart](/assets/2023-year-in-music/charts/genre-breakdown.svg)
-
-<details>
-<summary>View as text list</summary>
+My top genres by plays and share of the year, based on album metadata from my collection.
 
 - **1. Rock** - 377 plays (6.8%)
 - **2. Alternative** - 216 plays (3.9%)
@@ -270,25 +312,25 @@ My top genres based on album metadata from my collection:
 - **9. Pop Rock** - 85 plays (1.5%)
 - **10. Arena Rock** - 70 plays (1.3%)
 
-</details>
+</section>
 
----
+<section class="year-shelf year-gems">
 
-## Hidden Gems
+## 💎 Hidden Gems
 
 These albums might not have topped the charts, but they earned a special place in my rotation:
 
 <LightGallery
-    layout={{
-        imgs: [
-            { src: "/assets/2023-year-in-music/albums/Led-Zeppelin-II.jpg", alt: "Led Zeppelin II by Led Zeppelin" },
-            { src: "/assets/2023-year-in-music/albums/Simple-Things.jpg", alt: "Simple Things by Zero 7" },
-            { src: "/assets/2023-year-in-music/albums/Hand-Cannot-Erase.jpg", alt: "Hand. Cannot. Erase. by Steven Wilson" },
-            { src: "/assets/2023-year-in-music/albums/The-Crane-Wife.jpg", alt: "The Crane Wife by The Decemberists" },
-            { src: "/assets/2023-year-in-music/albums/Redlight.jpg", alt: "Redlight by The Slackers" },
-            { src: "/assets/2023-year-in-music/albums/Songs-of-Faith-and-Devotion.jpg", alt: "Songs of Faith and Devotion by Depeche Mode" }
-        ]
-    }}
+  layout={{
+    imgs: [
+      { src: "/assets/2023-year-in-music/albums/Led-Zeppelin-II.jpg", alt: "Led Zeppelin II by Led Zeppelin" },
+      { src: "/assets/2023-year-in-music/albums/Simple-Things.jpg", alt: "Simple Things by Zero 7" },
+      { src: "/assets/2023-year-in-music/albums/Hand-Cannot-Erase.jpg", alt: "Hand. Cannot. Erase. by Steven Wilson" },
+      { src: "/assets/2023-year-in-music/albums/The-Crane-Wife.jpg", alt: "The Crane Wife by The Decemberists" },
+      { src: "/assets/2023-year-in-music/albums/Redlight.jpg", alt: "Redlight by The Slackers" },
+      { src: "/assets/2023-year-in-music/albums/Songs-of-Faith-and-Devotion.jpg", alt: "Songs of Faith and Devotion by Depeche Mode" }
+    ]
+  }}
 />
 
 - ["Led Zeppelin II"](https://www.russ.fm/album/led-zeppelin-ii-5734489/) by [Led Zeppelin](https://www.russ.fm/artist/led-zeppelin/)
@@ -298,23 +340,24 @@ These albums might not have topped the charts, but they earned a special place i
 - ["Redlight"](https://www.russ.fm/album/redlight-10018831/) by [The Slackers](https://www.russ.fm/artist/the-slackers/)
 - ["Songs of Faith and Devotion"](https://www.russ.fm/album/songs-of-faith-and-devotion-5349924/) by [Depeche Mode](https://www.russ.fm/artist/depeche-mode/)
 
+</section>
 
----
+<section class="year-shelf year-new">
 
-## New Discoveries (Released in 2023)
+## 🔎 New Discoveries (Released in 2023)
 
 These albums were released in 2023 and made their way into my rotation:
 
 <LightGallery
-    layout={{
-        imgs: [
-            { src: "/assets/2023-year-in-music/albums/Rotten-Apples-Greatest-Hits.jpg", alt: "Rotten Apples: Greatest Hits by The Smashing Pumpkins" },
-            { src: "/assets/2023-year-in-music/albums/Ziggy-Stardub.jpg", alt: "Ziggy Stardub by Easy Star All-Stars" },
-            { src: "/assets/2023-year-in-music/albums/Hologram.jpg", alt: "Hologram by Amplifier" },
-            { src: "/assets/2023-year-in-music/albums/everything-is-alive.jpg", alt: "everything is alive by Slowdive" },
-            { src: "/assets/2023-year-in-music/albums/Yay.jpg", alt: "Yay! by Motorpsycho" }
-        ]
-    }}
+  layout={{
+    imgs: [
+      { src: "/assets/2023-year-in-music/albums/Rotten-Apples-Greatest-Hits.jpg", alt: "Rotten Apples: Greatest Hits by The Smashing Pumpkins" },
+      { src: "/assets/2023-year-in-music/albums/Ziggy-Stardub.jpg", alt: "Ziggy Stardub by Easy Star All-Stars" },
+      { src: "/assets/2023-year-in-music/albums/Hologram.jpg", alt: "Hologram by Amplifier" },
+      { src: "/assets/2023-year-in-music/albums/everything-is-alive.jpg", alt: "everything is alive by Slowdive" },
+      { src: "/assets/2023-year-in-music/albums/Yay.jpg", alt: "Yay! by Motorpsycho" }
+    ]
+  }}
 />
 
 - ["Rotten Apples: Greatest Hits"](https://www.russ.fm/album/rotten-apples-greatest-hits-31416686/) by [The Smashing Pumpkins](https://www.russ.fm/artist/the-smashing-pumpkins/)
@@ -323,14 +366,15 @@ These albums were released in 2023 and made their way into my rotation:
 - ["everything is alive"](https://www.russ.fm/album/everything-is-alive-28131346/) by [Slowdive](https://www.russ.fm/artist/slowdive/)
 - ["Yay!"](https://www.russ.fm/album/yay-27379731/) by [Motorpsycho](https://www.russ.fm/artist/motorpsycho/)
 
+</section>
 
----
+## 🌟 Featured Albums
 
-## Featured Albums
+<section class="year-story">
 
-## Core by Stone Temple Pilots 🎵
+## 🎵 Core by Stone Temple Pilots
 
-> **5 plays** in this year
+> **5 plays**
 
 <LightGallery
     layout={{
@@ -353,9 +397,13 @@ The impact of this work demonstrates why it became a staple in my rotation throu
 - View Core on [russ.fm](https://www.russ.fm/album/core-4798781/)
 - View Stone Temple Pilots on [russ.fm](https://www.russ.fm/artist/stone-temple-pilots/)
 
-## Songs from the Big Chair by Tears for Fears 🎵
+</section>
 
-> **5 plays** in this year
+<section class="year-story">
+
+## 🎵 Songs from the Big Chair by Tears for Fears
+
+> **5 plays**
 
 <LightGallery
     layout={{
@@ -378,9 +426,13 @@ The impact of this work demonstrates why it became a staple in my rotation throu
 - View Songs from the Big Chair on [russ.fm](https://www.russ.fm/album/songs-from-the-big-chair-124187/)
 - View Tears for Fears on [russ.fm](https://www.russ.fm/artist/tears-for-fears/)
 
-## Duke by Genesis 🎵
+</section>
 
-> **5 plays** in this year
+<section class="year-story">
+
+## 🎵 Duke by Genesis
+
+> **5 plays**
 
 <LightGallery
     layout={{
@@ -403,9 +455,13 @@ The impact of this work demonstrates why it became a staple in my rotation throu
 - View Duke on [russ.fm](https://www.russ.fm/album/duke-773021/)
 - View Genesis on [russ.fm](https://www.russ.fm/artist/genesis/)
 
-## Once Upon a Time by Simple Minds 🎵
+</section>
 
-> **5 plays** in this year
+<section class="year-story">
+
+## 🎵 Once Upon a Time by Simple Minds
+
+> **5 plays**
 
 <LightGallery
     layout={{
@@ -428,9 +484,13 @@ The impact of this work demonstrates why it became a staple in my rotation throu
 - View Once Upon a Time on [russ.fm](https://www.russ.fm/album/once-upon-a-time-762207/)
 - View Simple Minds on [russ.fm](https://www.russ.fm/artist/simple-minds/)
 
-## Ten by Pearl Jam 🎵
+</section>
 
-> **5 plays** in this year
+<section class="year-story">
+
+## 🎵 Ten by Pearl Jam
+
+> **5 plays**
 
 <LightGallery
     layout={{
@@ -453,7 +513,9 @@ The impact of this work demonstrates why it became a staple in my rotation throu
 - View Ten on [russ.fm](https://www.russ.fm/album/ten-1704831/)
 - View Pearl Jam on [russ.fm](https://www.russ.fm/artist/pearl-jam/)
 
----
+</section>
+
+</YearInMusic>
 
 <NoteCallout title="Note">
 This year-end wrapped post was generated using Last.fm data and AI-assisted content. Statistics are based on scrobbles from January through December 2023. Album research is AI-generated and may not be 100% factual.

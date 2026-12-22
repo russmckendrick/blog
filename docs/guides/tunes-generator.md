@@ -775,6 +775,8 @@ tags: []
 <!-- Customize layout here -->
 ```
 
+The Tunes contents rail moves heading emojis to the front of each label. Weekly Top Artists and Top Albums labels default to 🎤 and 📀 when the heading has no emoji. Weekly H2s use the same formatting at display time. The source MDX and heading links stay unchanged.
+
 ### Available Template Variables
 
 - `{{title}}` - Generated title
@@ -893,7 +895,7 @@ pnpm run wrapped -- --year=2026 --cover-only
 - **New Discoveries**: Albums released in the target year that made it into rotation
 
 **Featured Albums (Deep Dives):**
-- Top 15 albums get AI-researched detailed sections
+- The first five albums get detailed sections by default
 - Same content generation pipeline as weekly posts
 - LightGallery integration for album/artist artwork
 - Links to russ.fm collection
@@ -934,8 +936,8 @@ src/assets/2025-year-in-music/
    - Genre breakdown from collection metadata
 
 4. **Download Artwork**: Fetches from russ.fm collection
-   - Top 12 artist images, plus artists for featured albums, hidden gems, and new discoveries
-   - Top 20 album covers (galleries and cover candidates), plus featured albums, hidden gems, and new discoveries
+   - Start with 20 album covers for the hero, 12 artist portraits and the images for features, hidden gems and discoveries.
+   - For the full rankings, reuse annual files and weekly images from `src/data/tunes-index.json` before fetching missing sleeves or portraits. Album matches include the artist. A missing image leaves a text entry, and a missing collection URL leaves a plain label. No sibling checkout is required.
 
 5. **AI Research**: Uses existing ContentGenerator
    - Same two-phase classification + research pipeline
@@ -945,10 +947,10 @@ src/assets/2025-year-in-music/
 6. **Generate Cover**: Runs the weekly header pipeline in Year in Music mode with the year built into the scene - see [Year in Music Cover](#year-in-music-cover)
 
 7. **Render MDX**: Comprehensive year-end post
-   - Stats dashboard with Tailwind styling
-   - Monthly activity table with visual bars
-   - Top 25/50 lists with russ.fm links
-   - Featured album sections with galleries
+   - The annual MDX imports `YearInMusic.astro` inside the usual Tunes article. Each review links to the other published reviews and shows previous chart positions for its winners.
+   - Start each H2 with an emoji followed by a nonbreaking space. This keeps the emoji with the first word in the article and “On this page” without adding a leading hyphen to the heading link.
+   - The monthly table, genre list and ranked Markdown lists supply the graphs. Select a month to see its count. A comparison is available when the previous review covers the same months. Static SVG files from earlier runs are no longer needed for rendering.
+   - The first ten artists and albums are visible initially. Expand each list for the remaining ranks. Hidden gems and new releases pair names, artwork and russ.fm links. Featured albums keep their full text and galleries.
 
 ### Architecture
 
@@ -970,6 +972,9 @@ src/assets/2025-year-in-music/
   - `getGenreBreakdown()` - Genre statistics
   - `getNewDiscoveries()` - Albums released in target year
 - `scripts/year-wrapped-template.mdx` - MDX template
+- `scripts/lib/wrapped-media.js` - annual and weekly artwork lookup, links, ranked lists and album shelves
+- `src/components/tunes/YearInMusic.astro` and `ListeningMonths.astro` - review layout and interactive monthly chart
+- `src/utils/music-review.ts` - reads earlier rankings and monthly counts from the Tunes collection
 
 **Reused Components:**
 - `ContentGenerator` - AI album research
@@ -1039,19 +1044,15 @@ TAVILY_API_KEY=your-key
 
 ```javascript
 const CONFIG = {
-  featuredAlbums: 15,        // Albums to get AI deep dives
+  featuredAlbums: 5,         // Albums to get AI deep dives
   topArtistsToShow: 25,      // Top artists in list
   topAlbumsToShow: 50,       // Top albums in list
-  hiddenGemsToShow: 5,       // Hidden gems to highlight
+  hiddenGemsToShow: 6,       // Hidden gems to highlight
   newDiscoveriesToShow: 10   // New releases to show
 }
 ```
 
-**Modify template** in `scripts/year-wrapped-template.mdx`:
-- Adjust stats dashboard layout
-- Change section ordering
-- Add/remove sections
-- Customize styling
+Edit section order and copy in `scripts/year-wrapped-template.mdx`. Keep the `year-*` section classes, rank markers and month table columns in sync with `src/utils/music-review.ts` and `src/components/tunes/arrange-review.ts`. Change shared presentation in `src/components/tunes/year-in-music.css` to update past years without regenerating them.
 
 ### Troubleshooting
 

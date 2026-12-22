@@ -8,44 +8,32 @@ draft: false
 tags: ["listened", "yearend"]
 ---
 
-import { Icon } from "astro-icon/components"
+import YearInMusic from "../../components/tunes/YearInMusic.astro"
 
-## My 2021 Wrapped
+<YearInMusic year={2021}>
+
+## 🎧 My 2021 Wrapped
 
 What a year for music! In 2021, I scrobbled **4,129 tracks** across **393 different artists** and **710 albums**. That's roughly **241 hours** of music - or about **10 days** of non-stop listening. On average, the albums I listened to are **28 years old**.
 
-Crowded House made their mark across January, March, November, making up 6% of your year.
+Crowded House made their mark across January, March, November, making up 6% of my year.
 
-Lets dive into the numbers and see what made 2021 special.
+Let’s dive into the numbers and see what made 2021 special.
 
----
+## 📊 By the Numbers
 
-## By the Numbers
+<dl class="year-totals">
+  <div><dt>Scrobbles</dt><dd>4,129</dd></div>
+  <div><dt>Hours listened</dt><dd>241</dd></div>
+  <div><dt>Artists</dt><dd>393</dd></div>
+  <div><dt>Albums</dt><dd>710</dd></div>
+</dl>
 
-<div class="grid grid-cols-2 md:grid-cols-4 gap-4 my-8 not-prose">
-  <div class="bg-gray-100 dark:bg-gray-800 p-4 rounded-lg text-center">
-    <div class="text-3xl font-bold text-primary-600 dark:text-primary-400">4,129</div>
-    <div class="text-sm text-gray-600 dark:text-gray-400">Total Scrobbles</div>
-  </div>
-  <div class="bg-gray-100 dark:bg-gray-800 p-4 rounded-lg text-center">
-    <div class="text-3xl font-bold text-primary-600 dark:text-primary-400">241</div>
-    <div class="text-sm text-gray-600 dark:text-gray-400">Hours Listened</div>
-  </div>
-  <div class="bg-gray-100 dark:bg-gray-800 p-4 rounded-lg text-center">
-    <div class="text-3xl font-bold text-primary-600 dark:text-primary-400">393</div>
-    <div class="text-sm text-gray-600 dark:text-gray-400">Unique Artists</div>
-  </div>
-  <div class="bg-gray-100 dark:bg-gray-800 p-4 rounded-lg text-center">
-    <div class="text-3xl font-bold text-primary-600 dark:text-primary-400">710</div>
-    <div class="text-sm text-gray-600 dark:text-gray-400">Unique Albums</div>
-  </div>
-</div>
+That’s **10 days** of music, or roughly **11 tracks per day**. My peak listening month was **January** with 971 scrobbles.
 
-Thats **10 days** of music, or roughly **11 tracks per day**. My peak listening month was **January** with 971 scrobbles.
+<section class="year-award">
 
----
-
-## Artist of the Year
+## 🏆 Artist of the Year
 
 ### Crowded House
 
@@ -61,9 +49,11 @@ With **246 plays** (6% of my total listening), Crowded House dominated my 2021. 
 
 - View Crowded House on [russ.fm](https://www.russ.fm/artist/crowded-house/)
 
----
+</section>
 
-## Album of the Year
+<section class="year-award year-record">
+
+## 💿 Album of the Year
 
 ### "Songs from the Big Chair" by Tears for Fears
 
@@ -81,9 +71,11 @@ This album earned the top spot with **16 plays** (0.4% of my listening). It was 
 - View Songs from the Big Chair on [russ.fm](https://www.russ.fm/album/songs-from-the-big-chair-124187/)
 - View Tears for Fears on [russ.fm](https://www.russ.fm/artist/tears-for-fears/)
 
----
+</section>
 
-## Top 25 Artists
+<section class="year-ranking year-artists">
+
+## 🎤 Top 25 Artists
 
 - 🥇 [Crowded House](https://www.russ.fm/artist/crowded-house/) - 246 plays
 - 🥈 [Pink Floyd](https://www.russ.fm/artist/pink-floyd/) - 209 plays
@@ -110,7 +102,20 @@ This album earned the top spot with **16 plays** (0.4% of my listening). It was 
       { src: "/assets/2021-year-in-music/artists/U2.jpg", alt: "U2" },
       { src: "/assets/2021-year-in-music/artists/Simple-Minds.jpg", alt: "Simple Minds" },
       { src: "/assets/2021-year-in-music/artists/Tears-for-Fears.jpg", alt: "Tears for Fears" },
-      { src: "/assets/2021-year-in-music/artists/The-Smiths.jpg", alt: "The Smiths" }
+      { src: "/assets/2021-year-in-music/artists/The-Smiths.jpg", alt: "The Smiths" },
+      { src: "/assets/2023-05-22-listened-to-this-week/artists/James.jpg", alt: "James" },
+      { src: "/assets/2023-12-18-listened-to-this-week/artists/Jesus-Jones.jpg", alt: "Jesus Jones" },
+      { src: "/assets/2021-year-in-music/artists/Oceansize.jpg", alt: "Oceansize" },
+      { src: "/assets/2024-03-25-listened-to-this-week/artists/Marillion.jpg", alt: "Marillion" },
+      { src: "/assets/2023-06-26-listened-to-this-week/artists/Kate-Bush.jpg", alt: "Kate Bush" },
+      { src: "/assets/2023-05-29-listened-to-this-week/artists/Suede.jpg", alt: "Suede" },
+      { src: "/assets/2021-year-in-music/artists/Primal-Scream.jpg", alt: "Primal Scream" },
+      { src: "/assets/2023-06-12-listened-to-this-week/artists/Radiohead.jpg", alt: "Radiohead" },
+      { src: "/assets/2024-02-26-listened-to-this-week/artists/Gary-Numan.jpg", alt: "Gary Numan" },
+      { src: "/assets/2023-11-27-listened-to-this-week/artists/XTC.jpg", alt: "XTC" },
+      { src: "/assets/2021-year-in-music/artists/The-War-on-Drugs.jpg", alt: "The War on Drugs" },
+      { src: "/assets/2021-year-in-music/artists/The-Stone-Roses.jpg", alt: "The Stone Roses" },
+      { src: "/assets/2023-09-18-listened-to-this-week/artists/The-Smashing-Pumpkins.jpg", alt: "The Smashing Pumpkins" }
     ]
   }}
 />
@@ -136,9 +141,11 @@ This album earned the top spot with **16 plays** (0.4% of my listening). It was 
 
 </details>
 
----
+</section>
 
-## Top 50 Albums
+<section class="year-ranking year-albums">
+
+## 📀 Top 50 Albums
 
 - 🥇 [Songs from the Big Chair](https://www.russ.fm/album/songs-from-the-big-chair-124187/) by [Tears for Fears](https://www.russ.fm/artist/tears-for-fears/) - 16 plays
 - 🥈 [The Very Very Best Of Crowded House](https://www.russ.fm/album/the-very-very-best-of-crowded-house-13869670/) by [Crowded House](https://www.russ.fm/artist/crowded-house/) - 12 plays
@@ -157,6 +164,7 @@ This album earned the top spot with **16 plays** (0.4% of my listening). It was 
       { src: "/assets/2021-year-in-music/albums/Songs-from-the-Big-Chair.jpg", alt: "Songs from the Big Chair by Tears for Fears" },
       { src: "/assets/2021-year-in-music/albums/The-Very-Very-Best-Of-Crowded-House.jpg", alt: "The Very Very Best Of Crowded House by Crowded House" },
       { src: "/assets/2021-year-in-music/albums/The-Stone-Roses.jpg", alt: "The Stone Roses by The Stone Roses" },
+      { src: "/assets/2021-year-in-music/albums/Bricks-Are-Heavy.jpg", alt: "Bricks Are Heavy by L7" },
       { src: "/assets/2021-year-in-music/albums/Screamadelica.jpg", alt: "Screamadelica by Primal Scream" },
       { src: "/assets/2021-year-in-music/albums/To-the-Bone.jpg", alt: "To the Bone by Steven Wilson" },
       { src: "/assets/2021-year-in-music/albums/Singles.jpg", alt: "Singles by New Order" },
@@ -164,7 +172,45 @@ This album earned the top spot with **16 plays** (0.4% of my listening). It was 
       { src: "/assets/2021-year-in-music/albums/Frames.jpg", alt: "Frames by Oceansize" },
       { src: "/assets/2021-year-in-music/albums/The-Joshua-Tree.jpg", alt: "The Joshua Tree by U2" },
       { src: "/assets/2021-year-in-music/albums/Hatful-of-Hollow.jpg", alt: "Hatful of Hollow by The Smiths" },
-      { src: "/assets/2021-year-in-music/albums/A-Momentary-Lapse-of-Reason.jpg", alt: "A Momentary Lapse of Reason by Pink Floyd" }
+      { src: "/assets/2021-year-in-music/albums/A-Momentary-Lapse-of-Reason.jpg", alt: "A Momentary Lapse of Reason by Pink Floyd" },
+      { src: "/assets/2021-year-in-music/albums/THE-FUTURE-BITES.jpg", alt: "THE FUTURE BITES by Steven Wilson" },
+      { src: "/assets/2021-year-in-music/albums/Misplaced-Childhood.jpg", alt: "Misplaced Childhood by Marillion" },
+      { src: "/assets/2021-year-in-music/albums/The-Singles-86-98.jpg", alt: "The Singles 86-98 by Depeche Mode" },
+      { src: "/assets/2021-year-in-music/albums/James-The-Best-Of.jpg", alt: "James: The Best Of by James" },
+      { src: "/assets/2021-year-in-music/albums/Copper-Blue.jpg", alt: "Copper Blue by Sugar" },
+      { src: "/assets/2026-04-13-listened-to-this-week/albums/Doolittle.jpg", alt: "Doolittle by Pixies" },
+      { src: "/assets/2021-year-in-music/albums/Last-Splash.jpg", alt: "Last Splash by The Breeders" },
+      { src: "/assets/2021-year-in-music/albums/Ten.jpg", alt: "Ten by Pearl Jam" },
+      { src: "/assets/2021-year-in-music/albums/Hounds-of-Love.jpg", alt: "Hounds of Love by Kate Bush" },
+      { src: "/assets/2024-01-15-listened-to-this-week/albums/Doubt.jpg", alt: "Doubt by Jesus Jones" },
+      { src: "/assets/2021-year-in-music/albums/Some-Friendly.jpg", alt: "Some Friendly by The Charlatans" },
+      { src: "/assets/2021-year-in-music/albums/Black-Sea.jpg", alt: "Black Sea by XTC" },
+      { src: "/assets/2021-year-in-music/albums/Songs-to-Learn-Sing.jpg", alt: "Songs to Learn & Sing by Echo & the Bunnymen" },
+      { src: "/assets/2021-year-in-music/albums/Electriclarryland.jpg", alt: "Electriclarryland by Butthole Surfers" },
+      { src: "/assets/2024-09-30-listened-to-this-week/albums/The-Last-Domino.jpg", alt: "The Last Domino by Genesis" },
+      { src: "/assets/2024-year-in-music/albums/Temple-of-the-Dog.jpg", alt: "Temple of the Dog by Temple of the Dog" },
+      { src: "/assets/2025-02-24-listened-to-this-week/albums/The-Best-Of-Volume-1.jpg", alt: "The Best of Depeche Mode, Vol. 1 by Depeche Mode" },
+      { src: "/assets/2021-year-in-music/albums/Greatest-Hits.jpg", alt: "Greatest Hits by Happy Mondays" },
+      { src: "/assets/2021-year-in-music/albums/The-Best-Of.jpg", alt: "The Best Of by Joy Division" },
+      { src: "/assets/2021-year-in-music/albums/Daydream-Nation.jpg", alt: "Daydream Nation by Sonic Youth" },
+      { src: "/assets/2021-year-in-music/albums/Crooked-Rain-Crooked-Rain.jpg", alt: "Crooked Rain, Crooked Rain by Pavement" },
+      { src: "/assets/2024-10-28-listened-to-this-week/albums/OK-Computer.jpg", alt: "OK Computer by Radiohead" },
+      { src: "/assets/2023-11-06-listened-to-this-week/albums/Effloresce-Remastered.jpg", alt: "Effloresce by Oceansize" },
+      { src: "/assets/2021-year-in-music/albums/Use-Your-Illusion-I.jpg", alt: "Use Your Illusion I by Guns N' Roses" },
+      { src: "/assets/2024-01-01-listened-to-this-week/albums/Woodface.jpg", alt: "Woodface by Crowded House" },
+      { src: "/assets/2023-11-20-listened-to-this-week/albums/Out-of-Time.jpg", alt: "Out Of Time by R.E.M." },
+      { src: "/assets/2024-08-05-listened-to-this-week/albums/Badmotorfinger.jpg", alt: "Badmotorfinger by Soundgarden" },
+      { src: "/assets/2021-year-in-music/albums/Blood-Sugar-Sex-Magik.jpg", alt: "Blood Sugar Sex Magik by Red Hot Chili Peppers" },
+      { src: "/assets/2021-year-in-music/albums/Forty-The-Best-of-Simple-Minds-1979-2019.jpg", alt: "Forty: The Best of Simple Minds 1979-2019 by Simple Minds" },
+      { src: "/assets/2021-year-in-music/albums/Lost-in-the-Dream.jpg", alt: "Lost in the Dream by The War on Drugs" },
+      { src: "/assets/2021-year-in-music/albums/The-Division-Bell.jpg", alt: "The Division Bell by Pink Floyd" },
+      { src: "/assets/2021-year-in-music/albums/Schubert-Dip.jpg", alt: "Schubert Dip by EMF" },
+      { src: "/assets/2021-year-in-music/albums/Everyone-Into-Position.jpg", alt: "Everyone Into Position by Oceansize" },
+      { src: "/assets/2021-year-in-music/albums/Angel-Dust.jpg", alt: "Angel Dust by Faith No More" },
+      { src: "/assets/2021-year-in-music/albums/Viva-Hate.jpg", alt: "Viva Hate by Morrissey" },
+      { src: "/assets/2021-year-in-music/albums/The-Hurting.jpg", alt: "The Hurting by Tears for Fears" },
+      { src: "/assets/2025-07-14-listened-to-this-week/albums/Star.jpg", alt: "Star by Belly" },
+      { src: "/assets/2021-year-in-music/albums/Peepshow.jpg", alt: "Peepshow by Siouxsie and the Banshees" }
     ]
   }}
 />
@@ -179,18 +225,18 @@ This album earned the top spot with **16 plays** (0.4% of my listening). It was 
 - **15.** The Singles 86-98 by [Depeche Mode](https://www.russ.fm/artist/depeche-mode/) - 8 plays
 - **16.** James: The Best Of by [James](https://www.russ.fm/artist/james/) - 7 plays
 - **17.** [Copper Blue](https://www.russ.fm/album/copper-blue-5251610/) by [Sugar](https://www.russ.fm/artist/sugar/) - 7 plays
-- **18.** Doolittle by [Pixies](https://www.russ.fm/artist/pixies/) - 7 plays
+- **18.** [Doolittle](https://www.russ.fm/album/doolittle-37029006/) by [Pixies](https://www.russ.fm/artist/pixies/) - 7 plays
 - **19.** Last Splash by [The Breeders](https://www.russ.fm/artist/the-breeders/) - 7 plays
 - **20.** [Ten](https://www.russ.fm/album/ten-1704831/) by [Pearl Jam](https://www.russ.fm/artist/pearl-jam/) - 7 plays
 - **21.** [Hounds of Love](https://www.russ.fm/album/hounds-of-love-197163/) by [Kate Bush](https://www.russ.fm/artist/kate-bush/) - 7 plays
 - **22.** [Doubt](https://www.russ.fm/album/doubt-564216/) by [Jesus Jones](https://www.russ.fm/artist/jesus-jones/) - 7 plays
 - **23.** Some Friendly by [The Charlatans](https://www.russ.fm/artist/the-charlatans/) - 7 plays
 - **24.** [Black Sea](https://www.russ.fm/album/black-sea-14153842/) by [XTC](https://www.russ.fm/artist/xtc/) - 6 plays
-- **25.** Songs to Learn & Sing by [Echo & the Bunnymen](https://www.russ.fm/artist/echo-the-bunnymen/) - 6 plays
+- **25.** [Songs to Learn & Sing](https://www.russ.fm/album/songs-to-learn-sing-37970427/) by [Echo & the Bunnymen](https://www.russ.fm/artist/echo-the-bunnymen/) - 6 plays
 - **26.** Electriclarryland by Butthole Surfers - 6 plays
-- **27.** The Last Domino by [Genesis](https://www.russ.fm/artist/genesis/) - 6 plays
+- **27.** [The Last Domino](https://www.russ.fm/album/the-last-domino-20264347/) by [Genesis](https://www.russ.fm/artist/genesis/) - 6 plays
 - **28.** [Temple of the Dog](https://www.russ.fm/album/temple-of-the-dog-5098793/) by [Temple of the Dog](https://www.russ.fm/artist/temple-of-the-dog/) - 6 plays
-- **29.** The Best of Depeche Mode, Vol. 1 by [Depeche Mode](https://www.russ.fm/artist/depeche-mode/) - 6 plays
+- **29.** [The Best of Depeche Mode, Vol. 1](https://www.russ.fm/album/the-best-of-volume-1-14907239/) by [Depeche Mode](https://www.russ.fm/artist/depeche-mode/) - 6 plays
 - **30.** Greatest Hits by [Happy Mondays](https://www.russ.fm/artist/happy-mondays/) - 6 plays
 - **31.** The Best Of by [Joy Division](https://www.russ.fm/artist/joy-division/) - 6 plays
 - **32.** Daydream Nation by [Sonic Youth](https://www.russ.fm/artist/sonic-youth/) - 5 plays
@@ -215,13 +261,11 @@ This album earned the top spot with **16 plays** (0.4% of my listening). It was 
 
 </details>
 
----
+</section>
 
-## Monthly Breakdown
+<section class="year-months">
 
-Heres how my listening habits shifted throughout the year:
-
-![Monthly listening activity chart](/assets/2021-year-in-music/charts/monthly-activity.svg)
+## 📅 Monthly Breakdown
 
 **Most active month:** January (971 plays)
 
@@ -249,16 +293,13 @@ Heres how my listening habits shifted throughout the year:
 
 </details>
 
----
+</section>
 
-## Genre Breakdown
+<section class="year-ranking year-genres">
 
-My top genres based on album metadata from my collection:
+## 🎸 Genre Breakdown
 
-![Genre breakdown bar chart](/assets/2021-year-in-music/charts/genre-breakdown.svg)
-
-<details>
-<summary>View as text list</summary>
+My top genres by plays and share of the year, based on album metadata from my collection.
 
 - **1. Rock** - 657 plays (15.9%)
 - **2. Alternative** - 426 plays (10.3%)
@@ -271,24 +312,25 @@ My top genres based on album metadata from my collection:
 - **9. Pop/Rock** - 166 plays (4%)
 - **10. Pop Rock** - 136 plays (3.3%)
 
-</details>
+</section>
 
----
+<section class="year-shelf year-gems">
 
-## Hidden Gems
+## 💎 Hidden Gems
 
 These albums might not have topped the charts, but they earned a special place in my rotation:
 
 <LightGallery
-    layout={{
-        imgs: [
-            { src: "/assets/2021-year-in-music/albums/Angel-Dust.jpg", alt: "Angel Dust by Faith No More" },
-            { src: "/assets/2021-year-in-music/albums/Everyone-Into-Position.jpg", alt: "Everyone Into Position by Oceansize" },
-            { src: "/assets/2021-year-in-music/albums/Schubert-Dip.jpg", alt: "Schubert Dip by EMF" },
-            { src: "/assets/2021-year-in-music/albums/The-Division-Bell.jpg", alt: "The Division Bell by Pink Floyd" },
-            { src: "/assets/2021-year-in-music/albums/Lost-in-the-Dream.jpg", alt: "Lost in the Dream by The War on Drugs" }
-        ]
-    }}
+  layout={{
+    imgs: [
+      { src: "/assets/2021-year-in-music/albums/Viva-Hate.jpg", alt: "Viva Hate by Morrissey" },
+      { src: "/assets/2021-year-in-music/albums/Angel-Dust.jpg", alt: "Angel Dust by Faith No More" },
+      { src: "/assets/2021-year-in-music/albums/Everyone-Into-Position.jpg", alt: "Everyone Into Position by Oceansize" },
+      { src: "/assets/2021-year-in-music/albums/Schubert-Dip.jpg", alt: "Schubert Dip by EMF" },
+      { src: "/assets/2021-year-in-music/albums/The-Division-Bell.jpg", alt: "The Division Bell by Pink Floyd" },
+      { src: "/assets/2021-year-in-music/albums/Lost-in-the-Dream.jpg", alt: "Lost in the Dream by The War on Drugs" }
+    ]
+  }}
 />
 
 - "Viva Hate" by [Morrissey](https://www.russ.fm/artist/morrissey/)
@@ -298,31 +340,33 @@ These albums might not have topped the charts, but they earned a special place i
 - ["The Division Bell"](https://www.russ.fm/album/the-division-bell-13718487/) by [Pink Floyd](https://www.russ.fm/artist/pink-floyd/)
 - ["Lost in the Dream"](https://www.russ.fm/album/lost-in-the-dream-22419418/) by [The War on Drugs](https://www.russ.fm/artist/the-war-on-drugs/)
 
+</section>
 
----
+<section class="year-shelf year-new">
 
-## New Discoveries (Released in 2021)
+## 🔎 New Discoveries (Released in 2021)
 
 These albums were released in 2021 and made their way into my rotation:
 
 <LightGallery
-    layout={{
-        imgs: [
-            { src: "/assets/2021-year-in-music/albums/THE-FUTURE-BITES.jpg", alt: "THE FUTURE BITES by Steven Wilson" }
-        ]
-    }}
+  layout={{
+    imgs: [
+      { src: "/assets/2021-year-in-music/albums/THE-FUTURE-BITES.jpg", alt: "THE FUTURE BITES by Steven Wilson" }
+    ]
+  }}
 />
 
 - ["THE FUTURE BITES"](https://www.russ.fm/album/the-future-bites-17162293/) by [Steven Wilson](https://www.russ.fm/artist/steven-wilson/)
 
+</section>
 
----
+## 🌟 Featured Albums
 
-## Featured Albums
+<section class="year-story">
 
-## Songs from the Big Chair by Tears for Fears 🎵
+## 🎵 Songs from the Big Chair by Tears for Fears
 
-> **16 plays** in this year
+> **16 plays**
 
 <LightGallery
     layout={{
@@ -345,9 +389,13 @@ The impact of this work demonstrates why it became a staple in my rotation throu
 - View Songs from the Big Chair on [russ.fm](https://www.russ.fm/album/songs-from-the-big-chair-124187/)
 - View Tears for Fears on [russ.fm](https://www.russ.fm/artist/tears-for-fears/)
 
-## The Very Very Best Of Crowded House by Crowded House 🎵
+</section>
 
-> **12 plays** in this year
+<section class="year-story">
+
+## 🎵 The Very Very Best Of Crowded House by Crowded House
+
+> **12 plays**
 
 <LightGallery
     layout={{
@@ -370,9 +418,13 @@ The impact of this work demonstrates why it became a staple in my rotation throu
 - View The Very Very Best Of Crowded House on [russ.fm](https://www.russ.fm/album/the-very-very-best-of-crowded-house-13869670/)
 - View Crowded House on [russ.fm](https://www.russ.fm/artist/crowded-house/)
 
-## The Stone Roses by The Stone Roses 🎵
+</section>
 
-> **11 plays** in this year
+<section class="year-story">
+
+## 🎵 The Stone Roses by The Stone Roses
+
+> **11 plays**
 
 <LightGallery
     layout={{
@@ -395,10 +447,21 @@ The impact of this work demonstrates why it became a staple in my rotation throu
 - View The Stone Roses on [russ.fm](https://www.russ.fm/album/the-stone-roses-5581078/)
 - View The Stone Roses on [russ.fm](https://www.russ.fm/artist/the-stone-roses/)
 
-## Bricks Are Heavy by L7 🎵
+</section>
 
-> **10 plays** in this year
+<section class="year-story">
 
+## 🎵 Bricks Are Heavy by L7
+
+> **10 plays**
+
+<LightGallery
+  layout={{
+    imgs: [
+      { src: "/assets/2021-year-in-music/albums/Bricks-Are-Heavy.jpg", alt: "Bricks Are Heavy by L7" }
+    ]
+  }}
+/>
 
 ### A Year-End Highlight 🎸
 
@@ -408,9 +471,13 @@ With **10 plays** this year, "Bricks Are Heavy" by L7 earned its place as one of
 
 The impact of this work demonstrates why it became a staple in my rotation throughout the year. Its staying power speaks to the quality of the music and its ability to connect.
 
-## Screamadelica by Primal Scream 🎵
+</section>
 
-> **10 plays** in this year
+<section class="year-story">
+
+## 🎵 Screamadelica by Primal Scream
+
+> **10 plays**
 
 <LightGallery
     layout={{
@@ -433,7 +500,9 @@ The impact of this work demonstrates why it became a staple in my rotation throu
 - View Screamadelica on [russ.fm](https://www.russ.fm/album/screamadelica-3194462/)
 - View Primal Scream on [russ.fm](https://www.russ.fm/artist/primal-scream/)
 
----
+</section>
+
+</YearInMusic>
 
 <NoteCallout title="Note">
 This year-end wrapped post was generated using Last.fm data and AI-assisted content. Statistics are based on scrobbles from January through December 2021. Album research is AI-generated and may not be 100% factual.

@@ -1,0 +1,313 @@
+/* Annual reviews live inside the usual .prose column, including both rails. */
+.music-review {
+  container-type: inline-size;
+  --review-line: 1px solid var(--rule);
+  --review-gap: clamp(18px, 4cqi, 32px);
+}
+
+.music-review h2 {
+  margin: 0 0 16px;
+  font-size: clamp(25px, 4.4cqi, 32px);
+  letter-spacing: -0.035em;
+}
+
+.music-review p { margin: 12px 0 0; }
+.music-review :is(#by-the-numbers, .year-albums, .year-genres) { margin-top: 36px; }
+.music-review :is(.review-years, .review-years div, .review-jumps) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.music-review .review-years { margin-bottom: 24px; }
+.music-review .review-jumps {
+  margin-block: 16px 24px;
+  padding-block: 6px;
+  border-block: var(--review-line);
+}
+
+@media (min-width: 1200px) {
+  .music-review .review-jumps { display: none; }
+}
+
+.music-review :is(.review-years, .review-jumps) a,
+.music-review .review-top {
+  display: inline-block;
+  padding: 8px 10px;
+  color: var(--ink-muted);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
+  border-radius: 24px;
+  text-decoration: none;
+}
+
+.music-review :is(.review-years, .review-jumps) a:hover,
+.music-review .review-top { background: var(--paper-tint); color: var(--ink); }
+.music-review .review-years [aria-current] { color: var(--paper); background: var(--ink); }
+
+.music-review .review-label,
+.music-review .year-award h2,
+.music-review .year-story blockquote {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 12px;
+  line-height: 1.4;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.music-review :is(.review-label, .year-award h2, .year-story blockquote)::before {
+  content: '';
+  width: 24px;
+  height: 4px;
+  background: var(--accent-fill);
+}
+
+.music-review :is(.review-chapter, .year-story) {
+  border-top: var(--review-line);
+  margin-top: 36px;
+  padding-top: 32px;
+}
+
+.music-review .review-chapter { color: var(--ink-muted); margin-bottom: 16px; }
+.music-review .year-totals {
+  margin: 18px 0 22px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  row-gap: 20px;
+  padding-block: 22px;
+  border-block: var(--review-line);
+}
+
+.music-review .year-totals div {
+  display: flex;
+  flex-direction: column-reverse;
+  font-size: 14px;
+  color: var(--ink-muted);
+}
+
+.music-review .year-totals div + div {
+  border-left: var(--review-line);
+  padding-left: 4cqi;
+}
+
+.music-review .year-totals dd {
+  margin: 0;
+  font-size: clamp(29px, 5.6cqi, 42px);
+  line-height: 1.16;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: -0.055em;
+}
+
+.music-review .year-award,
+.music-review .year-story {
+  display: grid;
+  gap: 14px var(--review-gap);
+  font-size: 17px;
+  line-height: 1.65;
+}
+
+.music-review .year-award { margin-top: 28px; }
+.music-review .year-award h3,
+.music-review .year-story h2 {
+  font-size: clamp(24px, 4.4cqi, 32px);
+  line-height: 1.12;
+  margin: 10px 0;
+  letter-spacing: -0.04em;
+}
+
+.music-review .year-story h2 span,
+.music-review .year-record h3 span {
+  display: block;
+  color: var(--ink-muted);
+  margin-top: 6px;
+  font-size: 0.68em;
+  letter-spacing: -0.02em;
+}
+.music-review .year-story h3 { font-size: 18px; margin: 22px 0 0; }
+.music-review .year-story h3 + p { margin-top: 4px; }
+.music-review .year-story blockquote {
+  margin: 0;
+  border: none;
+  padding: 0;
+  background: none;
+  font-style: normal;
+}
+
+.music-review .year-story blockquote p { margin: 0; }
+.music-review .year-copy { min-width: 0; }
+.music-review .year-copy .year-links {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.music-review .year-history { font-size: 13px; font-variant-numeric: tabular-nums; }
+.music-review .year-history div { display: flex; gap: 10px; align-items: center; margin-top: 4px; }
+.music-review .year-history a { color: var(--ink-muted); min-width: 74px; }
+.music-review .year-history i,
+.music-review .year-ranking li i {
+  display: block;
+  border-radius: 4px;
+  height: 5px;
+  background: var(--accent-fill);
+  transform-origin: left;
+}
+
+.music-review .has-art > .lightgallery-wrapper { margin: 0; width: 100%; min-width: 0; }
+.music-review .year-award > .lightgallery-wrapper { align-self: center; }
+.music-review .has-art .lightgallery-wrapper .astro-lightgallery-adaptive-container {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+}
+
+.music-review .has-art .astro-lightgallery-adaptive-item { border-radius: 7px; }
+.music-review .year-record .lightgallery-wrapper .astro-lightgallery-adaptive-container {
+  position: relative;
+  padding-right: 20%;
+  isolation: isolate;
+}
+
+/* The artist portrait is also in the album feature and stays in the lightbox. */
+.music-review .year-record .astro-lightgallery-adaptive-item + a { display: none; }
+.music-review .year-record .astro-lightgallery-adaptive-container::before {
+  content: '';
+  position: absolute;
+  width: 77%;
+  aspect-ratio: 1;
+  right: 0;
+  top: 2%;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(circle, #111 2%, var(--accent-fill) 3% 28%, transparent 29%),
+    repeating-radial-gradient(circle, #0004 0 1px, transparent 1px 3px),
+    conic-gradient(#111, #444, #121212, #222, #111, #444, #161616, #111);
+}
+
+@container (min-width: 560px) {
+  .music-review .has-art { grid-template-columns: 32% minmax(0, 1fr); }
+  .music-review .has-art > .lightgallery-wrapper { grid-column: 1; grid-row: 1 / 3; }
+  .music-review .year-record.has-art { grid-template-columns: minmax(0, 1fr) 36%; }
+  .music-review .year-record > .lightgallery-wrapper { grid-column: 2; }
+  .music-review .year-story .astro-lightgallery-adaptive-item + a { aspect-ratio: 1.65 !important; }
+}
+
+.music-review :is(.year-links, .year-ranking, .year-shelf) :is(ul, li),
+.music-review ul.year-links {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.music-review ul.year-links { margin-top: 16px; }
+.music-review .year-ranking li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-top: var(--review-line);
+  padding: 10px 0;
+  font-size: 15px;
+  line-height: 1.35;
+  font-weight: 600;
+}
+
+.music-review .year-ranking li > span:first-child {
+  color: var(--ink-muted);
+  font-size: 13px;
+  font-weight: 500;
+  min-width: 20px;
+}
+
+.music-review .year-ranking li > div:last-of-type { flex: 1; min-width: 0; }
+.music-review .year-ranking li > b { font-size: 13px; min-width: 65px; text-align: right; }
+.music-review .year-ranking li i { margin-top: 6px; }
+.music-review :is(.year-ranking, .year-shelf) .external-link-icon { display: none; }
+.music-review .year-ranking a { text-decoration: none; color: var(--ink); }
+.music-review .year-ranking a:hover { text-decoration: underline; text-decoration-color: var(--accent); }
+.music-review .year-photo { margin: 0; }
+.music-review .year-photo a { display: block; overflow: hidden; border-radius: 6px; }
+.music-review .year-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0;
+  aspect-ratio: 1;
+  border-radius: 0;
+  object-fit: cover;
+}
+
+.music-review .year-ranking .year-photo { width: 44px; flex: none; }
+.music-review details { margin: 16px 0 0; border: none; padding: 0; }
+.music-review summary {
+  background: var(--paper-tint);
+  border-radius: 6px;
+  padding: 12px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.music-review .year-genres ul {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  column-gap: 5%;
+  margin-top: 18px;
+}
+
+.music-review .year-genres li { font-size: 14px; gap: 6px; }
+.music-review .year-genres li:not(:first-child) i { background: var(--ink); }
+.music-review .year-genres li b { font-weight: 500; }
+.music-review .year-shelf ul {
+  margin-top: 20px;
+  display: grid;
+  gap: 24px 16px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.music-review .year-shelf li { font-size: 14px; line-height: 1.4; color: var(--ink-muted); }
+.music-review .year-shelf .year-photo { margin-bottom: 10px; }
+.music-review .year-shelf .year-title { display: block; font-size: 17px; font-weight: 700; color: var(--ink); }
+.music-review .year-shelf li:not(:has(.year-photo)) {
+  padding: 14px;
+  background: var(--paper-tint);
+  border-radius: 6px;
+  color: var(--ink);
+  font-weight: 600;
+  align-content: center;
+}
+.music-review .review-top { margin-top: 32px; }
+
+@container (max-width: 559px) {
+  .music-review .year-totals { grid-template-columns: repeat(2, 1fr); }
+  .music-review .year-totals div:nth-child(3) { padding: 0; border: none; }
+  .music-review .year-award > .lightgallery-wrapper { width: 75%; margin-inline: auto; }
+  .music-review .year-story .lightgallery-wrapper .astro-lightgallery-adaptive-container { grid-template-columns: 1fr 1fr; }
+  .music-review .year-ranking li { font-size: 14px; gap: 7px; }
+  .music-review .year-genres ul { grid-template-columns: 1fr; }
+  .music-review .year-shelf ul { grid-template-columns: 1fr 1fr; }
+  .music-review .year-shelf .year-title { font-size: 15px; }
+  .music-review .review-years a { padding: 8px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .music-review .year-photo img { transition: opacity 180ms; }
+  .music-review .year-photo a:hover img { opacity: 0.86; }
+  .music-review .year-record.in-view .astro-lightgallery-adaptive-container::before { animation: slide-record 1.8s ease-out; }
+  .music-review .year-record.in-view .astro-lightgallery-adaptive-container:hover::before { animation: spin-record 4s linear infinite; }
+  .music-review :is(.year-history, .year-ranking li).in-view i { animation: draw-rank 700ms ease-out; }
+}
+
+@keyframes slide-record { from { transform: translateX(-24%) rotate(-300deg); } }
+@keyframes spin-record { to { transform: rotate(360deg); } }
+@keyframes draw-rank { from { transform: scaleX(0); } }

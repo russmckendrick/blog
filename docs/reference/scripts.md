@@ -37,7 +37,7 @@ These are the scripts exposed through `package.json` and intended for regular us
 |------|--------|-------|
 | `scripts/new-post.js` | primary | Interactive blog post creator used by `pnpm run post`; scaffolds with a placeholder cover for `generate-cover.js` to replace |
 | `scripts/generate-tunes-post.js` | primary | Weekly Tunes orchestrator; uses Last.fm, collection metadata, AI research, templates, and image generation; accepts optional preconfigured `--cover-hint=<string>` and `--artist-hint=<string>` values with no interactive image-review step |
-| `scripts/generate-year-wrapped.js` | primary | Year-end wrapped orchestrator with statistics, charts, and cover generation (the cover uses `scripts/fal-tunes-cover.js` in Year in Music mode) |
+| `scripts/generate-year-wrapped.js` | primary | Year-end wrapped orchestrator with Markdown rankings, monthly data and cover generation (the cover uses `scripts/fal-tunes-cover.js` in Year in Music mode) |
 | `scripts/backfill-tunes-images.js` | manual/maintenance | Uses local `collection.json` to download missing older tunes album/artist artwork, generate compact album and artist galleries for no-gallery weekly posts, and repair resolvable russ.fm links across weekly tunes posts |
 | `scripts/publish-to-medium.js` | primary | Medium publishing CLI with optional Gist extraction for code blocks |
 | `scripts/fetch-reading-list.js` | primary | Fetches bookmarks from Instapaper API and writes `src/data/reading.json` |
@@ -357,8 +357,9 @@ These modules support the top-level CLIs and are not intended to be run directly
 | `scripts/lib/question-composer.js` | Builds contextual research questions for the tunes pipeline; promotes the artist-type questions ahead of the era/genre ones for `various-artists` releases so they survive the eight-question cap |
 | `scripts/lib/release-details.js` | Fetches the per-release JSON behind `json_detailed_release` and formats the prompt's Release Details block (labels, country, formats, Discogs link, and the tracklist with per-track performers for compilations). Best-effort, disk-cached in `scripts/.release-cache/` for 30 days |
 | `scripts/lib/search-cache.js` | Shared filesystem cache for research/classification results |
-| `scripts/lib/svg-chart-generator.js` | Generates SVG charts for wrapped posts |
+| `scripts/lib/svg-chart-generator.js` | Legacy SVG chart helpers. Year in Music now renders charts from the MDX data |
 | `scripts/lib/text-utils.js` | Shared normalization, lookup, and text helper functions. `lookupAlbumData` folds every spelling of the Various Artists credit onto itself (Last.fm says "Various Artists", the collection says "Various") and returns the full release metadata; `lookupArtistData` returns `null` for that credit so compilations never get an artist image, link or biography |
+| `scripts/lib/wrapped-media.js` | Matches annual and weekly artwork and links, then formats ranked lists and album shelves for Year in Music |
 | `scripts/lib/year-stats-calculator.js` | Computes annual wrapped insights and derived metrics |
 
 ## Related Docs

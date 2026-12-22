@@ -1,0 +1,124 @@
+---
+import type { Review } from '../../utils/music-review'
+
+interface Props {
+  current: Review
+  previous?: Review
+}
+
+const { current, previous } = Astro.props
+const months = current.months
+const prior = previous && months.every(m => previous.months.some(p => p.name === m.name))
+  ? previous : undefined
+const peak = Math.max(...months.map(m => m.plays))
+const busiest = months.findIndex(m => m.plays === peak)
+const average = Math.round(months.reduce((n, m) => n + m.plays, 0) / months.length)
+const maximum = Math.max(1, peak, ...prior?.months.map(m => m.plays) ?? [])
+const format = (n: number) => n.toLocaleString('en-GB')
+---
+<div class="listening-months" style={`--columns:${months.length}`}>
+  {prior && <label hidden><input type="checkbox" /> Compare with {prior.year}</label>}
+  <output aria-live="polite">{months[busiest].name} · {format(peak)} scrobbles · My busiest month</output>
+  <div class="month-chart">
+    {months.map(({ name, plays }, i) => {
+      const past = prior?.months.find(m => m.name === name)?.plays
+      const label = `${name} · ${format(plays)} scrobbles`
+      const summary = plays === peak ? 'My busiest month' : `${format(average)} monthly average`
+      const comparison = past !== undefined ? `${label} vs ${format(past)} in ${prior?.year}` : undefined
+      return (
+        <button type="button" data-summary={`${label} · ${summary}`} data-comparison={comparison}
+          aria-label={label} aria-pressed={i === busiest} style={`--delay:${32 * i}ms`}>
+          <span>
+            <i style={`--height:${96 * plays / Math.max(1, peak)}%;--relative:${96 * plays / maximum}%`}></i>
+            {past !== undefined && <i style={`--relative:${96 * past / maximum}%`}></i>}
+          </span>
+          {name.slice(0, 1)}<span>{name.slice(1, 3)}</span>
+        </button>
+      )
+    })}
+  </div>
+</div>
+<script>
+  for (const chart of document.querySelectorAll<HTMLElement>('.listening-months')) {
+    const compare = chart.querySelector('input')
+    const output = chart.querySelector('output')!
+    const buttons = chart.querySelectorAll('button')
+    let selected = chart.querySelector<HTMLButtonElement>('button[aria-pressed=true]')!
+
+    function update() {
+      chart.classList.toggle('comparing', !!compare?.checked)
+      for (const button of buttons) {
+        const text = compare?.checked ? button.dataset.comparison : button.dataset.summary
+        button.setAttribute('aria-pressed', String(button === selected))
+        button.setAttribute('aria-label', text!)
+        if (button === selected) output.textContent = text!
+      }
+    }
+    for (const button of buttons) {
+      button.addEventListener('click', () => {
+        selected = button
+        update()
+      })
+    }
+    if (compare) {
+      compare.closest('label')!.hidden = false
+      compare.addEventListener('change', update)
+    }
+    update()
+  }
+</script>
+
+<style>
+  .listening-months { font-size: 14px; }
+  label { float: right; cursor: pointer; margin-left: 12px; }
+  input { accent-color: var(--ink); vertical-align: middle; width: 16px; height: 16px; }
+  output { display: block; font-weight: 600; }
+  .month-chart {
+    clear: both;
+    margin: 22px 0;
+    display: grid;
+    grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+    background: repeating-linear-gradient(transparent 0 39px, var(--rule) 39px 40px) 0 0 / 100% 160px no-repeat;
+  }
+  button { cursor: pointer; padding: 0; color: var(--ink-muted); font-size: 13px; font-weight: 600; }
+  button > span:first-child {
+    display: flex;
+    height: 160px;
+    align-items: end;
+    justify-content: center;
+    gap: 2px;
+    margin-bottom: 8px;
+  }
+  i {
+    height: var(--height);
+    width: 58%;
+    background: var(--ink);
+    border-radius: 4px 4px 0 0;
+    transform-origin: bottom;
+    transition: height 300ms, width 300ms;
+  }
+  i + i { display: none; background: var(--ink-muted); }
+  .comparing i { display: block; height: var(--relative); width: 34%; }
+  button:is(:hover, [aria-pressed=true]) i:first-child { background: var(--accent-fill); }
+  button[aria-pressed=true] { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+  :global(.music-review .year-highlights) {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    font-size: 14px;
+  }
+  :global(.music-review .year-highlights strong) { display: block; color: var(--ink-muted); }
+  @container (max-width: 540px) {
+    label { float: none; margin: 0; }
+    button > span + span { display: none; }
+    :global(.music-review .year-highlights) { grid-template-columns: 1fr; gap: 0; }
+    :global(.music-review .year-highlights strong) { display: inline; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .in-view i { animation: rise 650ms ease-out var(--delay) both; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    i { transition: none; }
+  }
+  @keyframes rise { from { transform: scaleY(0); } }
+</style>

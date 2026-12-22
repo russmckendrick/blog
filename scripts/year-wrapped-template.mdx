@@ -8,96 +8,96 @@ draft: false
 tags: ["listened", "yearend"]
 ---
 
-import { Icon } from "astro-icon/components"
+import YearInMusic from "../../components/tunes/YearInMusic.astro"
 
-## My {{year}} Wrapped
+<YearInMusic year={{{year}}}>
+
+## 🎧 My {{year}} Wrapped
 
 {{introSection}}
 
----
+## 📊 By the Numbers
 
-## By the Numbers
+<dl class="year-totals">
+  <div><dt>Scrobbles</dt><dd>{{totalScrobbles}}</dd></div>
+  <div><dt>Hours listened</dt><dd>{{estimatedHours}}</dd></div>
+  <div><dt>Artists</dt><dd>{{uniqueArtists}}</dd></div>
+  <div><dt>Albums</dt><dd>{{uniqueAlbums}}</dd></div>
+</dl>
 
-<div class="grid grid-cols-2 md:grid-cols-4 gap-4 my-8 not-prose">
-  <div class="bg-gray-100 dark:bg-gray-800 p-4 rounded-lg text-center">
-    <div class="text-3xl font-bold text-primary-600 dark:text-primary-400">{{totalScrobbles}}</div>
-    <div class="text-sm text-gray-600 dark:text-gray-400">Total Scrobbles</div>
-  </div>
-  <div class="bg-gray-100 dark:bg-gray-800 p-4 rounded-lg text-center">
-    <div class="text-3xl font-bold text-primary-600 dark:text-primary-400">{{estimatedHours}}</div>
-    <div class="text-sm text-gray-600 dark:text-gray-400">Hours Listened</div>
-  </div>
-  <div class="bg-gray-100 dark:bg-gray-800 p-4 rounded-lg text-center">
-    <div class="text-3xl font-bold text-primary-600 dark:text-primary-400">{{uniqueArtists}}</div>
-    <div class="text-sm text-gray-600 dark:text-gray-400">Unique Artists</div>
-  </div>
-  <div class="bg-gray-100 dark:bg-gray-800 p-4 rounded-lg text-center">
-    <div class="text-3xl font-bold text-primary-600 dark:text-primary-400">{{uniqueAlbums}}</div>
-    <div class="text-sm text-gray-600 dark:text-gray-400">Unique Albums</div>
-  </div>
-</div>
+That’s **{{estimatedDays}} days** of music, or roughly **{{avgPerDay}} tracks per day**. {{peakMonthText}}
 
-Thats **{{estimatedDays}} days** of music, or roughly **{{avgPerDay}} tracks per day**. {{peakMonthText}}
+<section class="year-award">
 
----
-
-## Artist of the Year
+## 🏆 Artist of the Year
 
 {{artistOfTheYearSection}}
 
----
+</section>
 
-## Album of the Year
+<section class="year-award year-record">
+
+## 💿 Album of the Year
 
 {{albumOfTheYearSection}}
 
----
+</section>
 
-## Top 25 Artists
+<section class="year-ranking year-artists">
+
+## 🎤 Top 25 Artists
 
 {{top25ArtistsSection}}
 
----
+</section>
 
-## Top 50 Albums
+<section class="year-ranking year-albums">
+
+## 📀 Top 50 Albums
 
 {{top50AlbumsSection}}
 
----
+</section>
 
-## Monthly Breakdown
+<section class="year-months">
 
-Heres how my listening habits shifted throughout the year:
+## 📅 Monthly Breakdown
 
 {{monthlyBreakdownSection}}
 
----
+</section>
 
-## Genre Breakdown
+<section class="year-ranking year-genres">
+
+## 🎸 Genre Breakdown
 
 {{genreBreakdownSection}}
 
----
+</section>
 
-## Hidden Gems
+<section class="year-shelf year-gems">
+
+## 💎 Hidden Gems
 
 These albums might not have topped the charts, but they earned a special place in my rotation:
 
 {{hiddenGemsSection}}
 
----
+</section>
 
-## New Discoveries (Released in {{year}})
+<section class="year-shelf year-new">
+
+## 🔎 New Discoveries (Released in {{year}})
 
 {{newDiscoveriesSection}}
 
----
+</section>
 
-## Featured Albums
+## 🌟 Featured Albums
 
 {{albumSections}}
 
----
+</YearInMusic>
 
 <NoteCallout title="Note">
 This year-end wrapped post was generated using Last.fm data and AI-assisted content. Statistics are based on scrobbles from January through December {{year}}. Album research is AI-generated and may not be 100% factual.
