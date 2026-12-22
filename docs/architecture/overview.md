@@ -359,6 +359,7 @@ graph TD
 **Triggers**:
 - Push to `main` branch
 - Pull request builds (preview)
+- Daily schedule (05:17 UTC) and manual runs, so new Instapaper articles reach the reading list without a push
 - Weekly schedule (Sundays) for link preview refresh
 
 **Deployment Time**: ~3-5 minutes total

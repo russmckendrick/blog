@@ -11,11 +11,15 @@ This workflow handles building the Astro site and deploying it to Cloudflare Wor
 ### Triggers
 - **Push** to the `main` branch.
 - **Pull Request** targeting the `main` branch.
+- **Schedule**: Daily at 05:17 UTC (`17 5 * * *`). The reading list is fetched from Instapaper during the build and saving an article there triggers nothing in this repo, so this run is what publishes new articles on days without a push. It also picks up the weekly link preview commit, whose `GITHUB_TOKEN` push doesn't start a deploy.
+- **Manual**: Can be triggered manually via `workflow_dispatch`, for example to publish a newly saved article straight away.
+
+The `paths-ignore` filters apply only to pushes and pull requests.
 
 ### Process
 1.  **Setup**: Check out code, setup PNPM, and setup Node.js v24.
 2.  **Dependencies**: Install dependencies using `pnpm install --frozen-lockfile`.
-3.  **Audit**: Run `pnpm audit` to check for security vulnerabilities. Any advisory fails the deploy. The only exceptions are listed under `auditConfig.ignoreGhsas` in `pnpm-workspace.yaml`. Use that list only for advisories with no patched release that this site can't reach, give each entry a comment, and remove it once a fix ships. Anything with a fix should get a pinned `overrides` entry instead.
+3.  **Audit**: Run `pnpm audit` to check for security vulnerabilities. Any advisory fails the deploy, with one exception: a daily scheduled run only warns if its `pnpm-lock.yaml` matches the last successful `main` deploy, because those dependencies are already live. A push the audit blocked still can't go out on the next scheduled run, and the next push fails until the advisory is dealt with. The only ignored advisories are listed under `auditConfig.ignoreGhsas` in `pnpm-workspace.yaml`. Use that list only for advisories with no patched release that this site can't reach, give each entry a comment, and remove it once a fix ships. Anything with a fix should get a pinned `overrides` entry instead.
 4.  **Cache**: Restore `node_modules/.cache`, which holds the rendered OpenGraph cards (`og-images`, ~2.5 GB for ~2,000 cards at roughly a second each to render) plus the small hero-colour and link-preview caches. Restore and save are separate steps (`actions/cache/restore` before the build, `actions/cache/save` with `if: always()` after it) keyed on `og-cache-{os}-{run_id}`: the key never matches exactly, so restore falls through to the newest entry via `restore-keys` and save always writes a fresh one. A single `actions/cache` step keyed on a content hash only saves on a miss, which is how the Takumi migration (which re-salted every card) left CI hitting a stale cache and re-rendering all cards on every deploy - 28 minutes of a 30 minute run. Expect one slow run after any cache-invalidating change; the next run picks up the saved renders.
 5.  **Build**: Run `pnpm run build` which includes:
     - `prebuild` extracts hero colours, caches LinkPreview images, fetches the reading list and rebuilds the Tunes directories and [weekly video playlists](../guides/tunes-generator.md#watch-the-week). A failed TV catalogue fetch leaves the checked-in playlists in place.
@@ -32,7 +36,7 @@ This workflow handles building the Astro site and deploying it to Cloudflare Wor
 ### Secrets Required
 - `CLOUDFLARE_API_TOKEN`: Token for authenticating with Cloudflare.
 - `CLOUDFLARE_ACCOUNT_ID`: Your Cloudflare Account ID.
-- `INSTAPAPER_CONSUMER_KEY` / `INSTAPAPER_CONSUMER_SECRET` / `INSTAPAPER_USERNAME` / `INSTAPAPER_PASSWORD`: For fetching the reading list (local use only, not used during CI builds).
+- `INSTAPAPER_CONSUMER_KEY` / `INSTAPAPER_CONSUMER_SECRET` / `INSTAPAPER_USERNAME` / `INSTAPAPER_PASSWORD`: For fetching the reading list during `prebuild`, in CI as well as locally. If the key, secret or username is missing, the fetch is skipped and a fresh checkout builds with an empty list.
 
 ---
 

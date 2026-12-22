@@ -21,11 +21,18 @@ on:
       - '*.md'
       - 'LICENSE'
       - 'scripts/**'
+  # The reading list is fetched from Instapaper at build time, and saving an
+  # article there pushes nothing here. Without a daily build, new articles wait
+  # for the next unrelated push. Off the hour to avoid GitHub's busiest slots.
+  schedule:
+    - cron: '17 5 * * *'
+  workflow_dispatch:
 
 jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
     permissions:
+      actions: read
       contents: read
       deployments: write
       pull-requests: write
@@ -45,8 +52,26 @@ jobs:
       - name: 📦 Install dependencies
         run: pnpm install --frozen-lockfile
 
+      # Any advisory fails the run, with one exception: a daily run whose lockfile
+      # matches the last successful deploy only warns. Those dependencies are
+      # already live, so failing would just stop the reading list updating. The
+      # lockfile check stops a push the audit blocked going out the next morning.
       - name: 🔒 Security audit
-        run: pnpm audit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if pnpm audit; then exit 0; fi
+          if [ "$GITHUB_EVENT_NAME" = "schedule" ]; then
+            live=$(gh run list --workflow deploy.yml --branch main --status success --limit 1 --json headSha --jq '.[0].headSha // empty')
+            if [ -n "$live" ]; then
+              live_lock=$(gh api "repos/$GITHUB_REPOSITORY/contents/pnpm-lock.yaml?ref=$live" --jq .sha)
+              if [ "$live_lock" = "$(git rev-parse HEAD:pnpm-lock.yaml)" ]; then
+                echo "::warning::pnpm audit found advisories in dependencies that are already live. Deploying anyway, but the next push will fail until they are fixed."
+                exit 0
+              fi
+            fi
+          fi
+          exit 1
 
       # node_modules/.cache holds the OpenGraph cards rendered by Takumi
       # (og-images, ~2.5 GB for ~2,000 cards at about a second each to render)
