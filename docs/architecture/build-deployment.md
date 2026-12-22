@@ -21,17 +21,18 @@ The `paths-ignore` filters apply only to pushes and pull requests.
 2.  **Dependencies**: Install dependencies using `pnpm install --frozen-lockfile`.
 3.  **Audit**: Run `pnpm audit` to check for security vulnerabilities. Any advisory fails the deploy, with one exception: a daily scheduled run only warns if its `pnpm-lock.yaml` matches the last successful `main` deploy, because those dependencies are already live. A push the audit blocked still can't go out on the next scheduled run, and the next push fails until the advisory is dealt with. The only ignored advisories are listed under `auditConfig.ignoreGhsas` in `pnpm-workspace.yaml`. Use that list only for advisories with no patched release that this site can't reach, give each entry a comment, and remove it once a fix ships. Anything with a fix should get a pinned `overrides` entry instead.
 4.  **Cache**: Restore `node_modules/.cache`, which holds the rendered OpenGraph cards (`og-images`, ~2.5 GB for ~2,000 cards at roughly a second each to render) plus the small hero-colour and link-preview caches. Restore and save are separate steps (`actions/cache/restore` before the build, `actions/cache/save` with `if: always()` after it) keyed on `og-cache-{os}-{run_id}`: the key never matches exactly, so restore falls through to the newest entry via `restore-keys` and save always writes a fresh one. A single `actions/cache` step keyed on a content hash only saves on a miss, which is how the Takumi migration (which re-salted every card) left CI hitting a stale cache and re-rendering all cards on every deploy - 28 minutes of a 30 minute run. Expect one slow run after any cache-invalidating change; the next run picks up the saved renders.
-5.  **Build**: Run `pnpm run build` which includes:
+5.  **Reading list images**: Fetch the reading list and download preview images for new articles (see [Reading List Image Refresh](#reading-list-image-refresh)). Neither step can fail the deploy.
+6.  **Build**: Run `pnpm run build` which includes:
     - `prebuild` extracts hero colours, caches LinkPreview images, fetches the reading list and rebuilds the Tunes directories and [weekly video playlists](../guides/tunes-generator.md#watch-the-week). A failed TV catalogue fetch leaves the checked-in playlists in place.
     - `astro build`: Generate static assets and worker script
     - `scripts/generate-llms-markdown.js` (postbuild): Emit per-post markdown twins and `/llms.txt`
-6.  **Worker**: `worker/index.js` (entry in `wrangler.jsonc` `main`) serves static assets via the `ASSETS` binding, 301s the apex `russ.cloud` to `www.russ.cloud` (see [seo-implementation.md](seo-implementation.md#canonical-host)), adds `charset=utf-8` to HTML responses, handles `Accept: text/markdown` content negotiation for the Markdown-for-Agents check, and proxies Plausible first-party at `/js/pa.js` and `/api/event` (see [seo-implementation.md](seo-implementation.md#plausible-analytics)). `run_worker_first: true` in `wrangler.jsonc` is what lets it claim those routes ahead of the asset lookup.
+7.  **Worker**: `worker/index.js` (entry in `wrangler.jsonc` `main`) serves static assets via the `ASSETS` binding, 301s the apex `russ.cloud` to `www.russ.cloud` (see [seo-implementation.md](seo-implementation.md#canonical-host)), adds `charset=utf-8` to HTML responses, handles `Accept: text/markdown` content negotiation for the Markdown-for-Agents check, and proxies Plausible first-party at `/js/pa.js` and `/api/event` (see [seo-implementation.md](seo-implementation.md#plausible-analytics)). `run_worker_first: true` in `wrangler.jsonc` is what lets it claim those routes ahead of the asset lookup.
 
     Test the Worker locally with `pnpm run preview:worker` (`astro build && wrangler dev`). `pnpm run dev` and `pnpm run preview` do **not** run the Worker, so the markdown negotiation and the analytics proxy are absent there.
-7.  **Deploy**:
+8.  **Deploy**:
     - Uses `cloudflare/wrangler-action`.
     - Deploys to Cloudflare Workers using the API token and Account ID secrets.
-8.  **Notification**: If triggered by a PR, it posts a comment with the build summary.
+9.  **Notification**: If triggered by a PR, it posts a comment with the build summary.
 
 ### Secrets Required
 - `CLOUDFLARE_API_TOKEN`: Token for authenticating with Cloudflare.
@@ -105,20 +106,29 @@ This workflow refreshes cached Open Graph images for `<LinkPreview>` components 
 
 ## Reading List Image Refresh
 
-Reading list cards use the images and manifest committed to the repo. Maintain this cache **locally**. The CI build does not fetch or refresh reading images - this avoids overwriting locally-cached data from Medium and other Cloudflare-protected sites that require headless Chrome to fetch.
+Reading list cards use the images and manifest committed to the repo, topped up by the deploy workflow for articles that have none yet.
+
+### During Deploys
+Before the build, `deploy.yml` fetches the reading list and runs `cache-reading-images.js --force --limit 10` with a 5 minute limit:
+- Committed images are never re-fetched or overwritten.
+- Downloaded images aren't committed. They are kept in `node_modules/.cache/reading-previews/`, with their metadata in `node_modules/.cache/reading-image-cache.json`, so later deploys reuse them. If that cache is lost, they are downloaded again.
+- The step has no `INSTAPAPER_*` secrets on purpose, so it can't delete 404'd bookmarks.
+- An article whose image can't be fetched shows its publisher card. Medium and other protected sites may block GitHub's runners; use the local workflow for those.
 
 ### Local Workflow
+Optional: use it to fill in images the deploy couldn't fetch, or to commit images permanently.
 1.  Fetch latest bookmarks: `node scripts/fetch-reading-list.js`
 2.  Cache images: `node scripts/cache-reading-images.js --force` (or `pnpm reading-images`, which runs both steps with `--force --limit 10`)
 3.  Commit and push the updated images and cache JSON
 
 ### Script Features
+- Only processes articles the site shows, using the cutoff date in `src/data/reading-config.json` that `reading-filtered.ts` also reads. The older Instapaper archive is left alone; `--only <url>` can still reach it
 - Uses headless Chrome (Puppeteer) for 403s and Cloudflare JS challenges (Medium-affiliated domains and others). It launches Puppeteer's own Chrome if installed, otherwise the system Google Chrome (`channel: 'chrome'`), or `PUPPETEER_EXECUTABLE_PATH`; if none launches it stops trying after the first failure
 - Reads `og:image` (and its `secure_url`/`url` variants), falling back to `twitter:image`; relative image paths are resolved against the page URL
 - Medium posts that are hard-blocked even in headless Chrome (Cloudflare "Attention Required") fall back to a read-only Medium mirror (Freedium, `https://freedium-mirror.cfd` by default, override with `MEDIUM_MIRROR`) for the title, subtitle and cover-image id; the image itself is downloaded from Medium's CDN (`miro.medium.com`). The mirror renders on demand, so it has a 90s timeout
 - Sniffs downloaded bytes with `sharp` rather than trusting `Content-Type` (HTML responses are rejected), and rejects images narrower than 300px — favicons and logos standing in for an og:image — so the card shows the publisher domain and an amber bookmark
 - Retries with exponential backoff on 429/5xx errors (non-Medium URLs only)
-- Automatically deletes 404'd bookmarks from Instapaper and `reading.json`
+- Automatically deletes 404'd bookmarks from `reading.json`, and from Instapaper when the `INSTAPAPER_*` variables are set
 - Saves cache after each batch so progress survives cancellation
 - `--force`: re-fetches entries missing title, description, or image (skips complete ones). An entry that still isn't complete after 3 attempts is given up on (`attempts` and `lastError` are recorded in the manifest)
 - `--force --force-really-no-cache`: re-downloads everything from scratch

@@ -15,6 +15,9 @@
  *   node scripts/cache-reading-images.js --force --limit 0                # Dry run: list what needs work
  *   node scripts/cache-reading-images.js --only <url>                     # (Re)process one URL, whatever its state
  *
+ * Only articles the site shows are processed (see src/data/reading-config.json);
+ * --only reaches older ones.
+ *
  * --limit N always means "the next N URLs that need work" under the active
  * mode, newest first. A URL that keeps failing is given up on after
  * MAX_ATTEMPTS tries; --force-really-no-cache resets that.
@@ -44,6 +47,7 @@ const OUTPUT_DIR = path.join(PROJECT_ROOT, 'public/assets/reading-previews')
 const MANIFEST_FILE = path.join(PROJECT_ROOT, 'src/data/reading-image-cache.json')
 const CACHE_FILE = path.join(PROJECT_ROOT, 'node_modules/.cache/reading-image-cache.json')
 const READING_DATA = path.join(PROJECT_ROOT, 'src/data/reading.json')
+const READING_CONFIG = path.join(PROJECT_ROOT, 'src/data/reading-config.json')
 
 const STALE_DAYS = 7
 const CONCURRENCY = 1
@@ -480,6 +484,13 @@ async function downloadImage(imageUrl, localPath) {
   }
 }
 
+/** Write via a temp file so being killed mid-write can't leave broken JSON. */
+async function writeJson(file, data) {
+  await fs.mkdir(path.dirname(file), { recursive: true })
+  await fs.writeFile(`${file}.tmp`, JSON.stringify(data, null, 2))
+  await fs.rename(`${file}.tmp`, file)
+}
+
 async function loadCache() {
   try {
     const content = await fs.readFile(CACHE_FILE, 'utf-8')
@@ -490,8 +501,7 @@ async function loadCache() {
 }
 
 async function saveCache(cache) {
-  await fs.mkdir(path.dirname(CACHE_FILE), { recursive: true })
-  await fs.writeFile(CACHE_FILE, JSON.stringify(cache, null, 2))
+  await writeJson(CACHE_FILE, cache)
 }
 
 async function loadManifest() {
@@ -504,8 +514,7 @@ async function loadManifest() {
 }
 
 async function saveManifest(manifest) {
-  await fs.mkdir(path.dirname(MANIFEST_FILE), { recursive: true })
-  await fs.writeFile(MANIFEST_FILE, JSON.stringify(manifest, null, 2))
+  await writeJson(MANIFEST_FILE, manifest)
 }
 
 function isStale(entry) {
@@ -561,6 +570,23 @@ async function needsWork(url, entry) {
   return false
 }
 
+/**
+ * Bring the working cache (node_modules/.cache, kept between CI runs) and the
+ * committed manifest into line, so a fresh checkout doesn't re-fetch what is
+ * already committed, and a CI run reuses images an earlier run downloaded.
+ */
+async function reconcile(urls, cache, manifest) {
+  for (const url of urls) {
+    const committed = manifest[url]
+    const cached = cache.entries[url]
+    if (committed && (committed.localImage || !cached)) {
+      cache.entries[url] = committed
+    } else if (cached && (!cached.localImage || await fileExists(path.join(OUTPUT_DIR, `${getImageFilename(url)}.jpg`)))) {
+      manifest[url] = cached
+    }
+  }
+}
+
 async function main() {
   console.log('Reading List Image Cache\n')
 
@@ -594,12 +620,18 @@ async function main() {
     return
   }
 
-  // Extract unique URLs (reading.json is sorted newest first)
-  const allUrls = [...new Set(readingData.map(item => item.url))]
-  console.log(`Found ${allUrls.length} unique URLs in reading list`)
+  // Extract unique URLs the site shows (reading.json is sorted newest first).
+  // The rest of the archive is never rendered, and a 404 there would delete
+  // the bookmark from Instapaper for nothing.
+  const { cutoff } = JSON.parse(await fs.readFile(READING_CONFIG, 'utf-8'))
+  const allUrls = [...new Set(readingData
+    .filter(item => item.time >= cutoff || item.url === ONLY_URL)
+    .map(item => item.url))]
+  console.log(`Found ${allUrls.length} unique URLs shown on the site`)
 
   const cache = await loadCache()
   const manifest = await loadManifest()
+  await reconcile(allUrls, cache, manifest)
 
   // Work out what needs fetching up front (newest first), so --limit picks
   // the next N URLs that need work rather than the first N overall.
@@ -623,6 +655,9 @@ async function main() {
     pending.slice(0, 10).forEach(url => console.log(`  next: ${url}`))
     return
   }
+
+  await saveCache(cache)
+  await saveManifest(manifest)
 
   // Authenticate with Instapaper for 404 cleanup
   let instapaperReady = false

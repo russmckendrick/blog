@@ -93,6 +93,38 @@ jobs:
           restore-keys: |
             og-cache-${{ runner.os }}-
 
+      # Preview images for new reading list articles. Images already committed
+      # are left alone. Ones downloaded here are kept in the build cache rather
+      # than committed, so later deploys reuse them. Neither step can fail the
+      # deploy: an article without an image shows its publisher card.
+      - name: 📚 Fetch reading list
+        continue-on-error: true
+        run: node scripts/fetch-reading-list.js
+        env:
+          INSTAPAPER_CONSUMER_KEY: ${{ secrets.INSTAPAPER_CONSUMER_KEY }}
+          INSTAPAPER_CONSUMER_SECRET: ${{ secrets.INSTAPAPER_CONSUMER_SECRET }}
+          INSTAPAPER_USERNAME: ${{ secrets.INSTAPAPER_USERNAME }}
+          INSTAPAPER_PASSWORD: ${{ secrets.INSTAPAPER_PASSWORD }}
+
+      # No INSTAPAPER_* here on purpose: with them the script deletes bookmarks
+      # that return a 404.
+      - name: 🖼️ Cache reading list images
+        continue-on-error: true
+        run: |
+          store=node_modules/.cache/reading-previews
+          images=public/assets/reading-previews
+          mkdir -p "$store"
+          find "$store" -name '*.jpg' | while read -r file; do
+            [ -e "$images/$(basename "$file")" ] || cp "$file" "$images/"
+          done
+          timeout 5m node scripts/cache-reading-images.js --force --limit 10 ||
+            echo "::warning::Some reading list images were not fetched. Those articles show the publisher card."
+          # Keep only what isn't committed yet
+          rm -rf "$store" && mkdir -p "$store"
+          git ls-files --others --exclude-standard "$images" | while read -r file; do
+            cp "$file" "$store/"
+          done
+
       - name: 🏗️ Build site
         run: pnpm run build
         env:
