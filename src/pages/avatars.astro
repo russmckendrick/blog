@@ -1,33 +1,43 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import { readdirSync } from 'fs';
-import { join } from 'path';
+import { getAvatarImageUrl } from '../utils/avatars'
+import BaseLayout from '../layouts/BaseLayout.astro'
+import { readdirSync, statSync } from 'node:fs'
+import { join } from 'node:path'
 
-// Build avatar list at build time
-const avatarsDir = join(process.cwd(), 'public', 'images', 'avatars');
-const files = readdirSync(avatarsDir);
+const publicDir = join(process.cwd(), 'public')
+const siteUrl = 'https://www.russ.cloud'
+const avatarNames = readdirSync(join(publicDir, 'images/avatars'))
+  .filter(file => file.endsWith('.svg'))
+  .map(file => file.slice(0, -4))
+  .concat('avatar')
+  .sort()
 
-// Get unique avatar names (ignoring .DS_Store and duplicates)
-const avatarNames = Array.from(
-  new Set(
-    files
-      .filter(file => file !== '.DS_Store')
-      .map(file => file.replace(/\.(svg|png)$/, ''))
-  )
-).sort();
+const avatars = avatarNames.map(name => {
+  const classic = name === 'avatar'
+  const animated = classic ? '/images/avatar.svg' : `/images/avatars/${name}.svg`
+  const png = classic ? '/images/avatar-192x192.png' : `/images/avatars/${name}.png`
+  const links = [
+    { label: 'Static SVG', href: `/images/avatars/static/${name}.svg` },
+    { label: 'Animated SVG', href: animated },
+    { label: 'PNG', href: png }
+  ].map(link => ({
+    ...link,
+    size: Math.round(statSync(join(publicDir, link.href)).size / 1000)
+  }))
 
-const siteUrl = 'https://www.russ.cloud';
+  return { name, animated, png, links }
+})
 ---
 
 <BaseLayout title="Avatar contact sheet" description="Avatar reference sheet with all available avatars" noindex>
   <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
     <div class="mb-12 pt-4 pb-10 border-b" style="border-color: var(--color-outline-variant);">
       <h1 data-entrance>Avatar Contact Sheet</h1>
-      <p class="page-lede" data-entrance>Click an avatar to copy its name, or a URL to copy the full path</p>
+      <p class="page-lede" data-entrance>Play one animation at a time. Click a portrait to copy its name. Open a file below or copy its URL. Sizes show the original files before transfer compression.</p>
     </div>
 
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-      {avatarNames.map((name) => (
+      {avatars.map(({ name, animated, png, links }) => (
         <div class="avatar-card flex flex-col items-center p-6 border" style="border-color: var(--color-outline-variant);">
           <button
             type="button"
@@ -36,7 +46,9 @@ const siteUrl = 'https://www.russ.cloud';
             aria-label={`Copy ${name} to clipboard`}
           >
             <img
-              src={`/images/avatars/${name}.svg`}
+              src={getAvatarImageUrl(png, 192)}
+              data-animation={animated}
+              decoding="async"
               alt={name}
               class="w-48 h-48 object-contain"
               loading="lazy"
@@ -44,26 +56,24 @@ const siteUrl = 'https://www.russ.cloud';
           </button>
 
           <div class="text-center w-full space-y-2">
-            <p class="text-sm font-semibold text-on-surface break-words">{name}</p>
+            <div class="flex items-center justify-center gap-3">
+              <p class="text-sm font-semibold text-on-surface break-words">{name}</p>
+              <button type="button" class="preview-btn" aria-label={`Play ${name}`}>Play</button>
+            </div>
 
-            <div class="space-y-1">
-              <button
-                type="button"
-                class="copy-url-btn text-xs hover:underline break-all w-full text-left px-2 py-1 focus:outline-none"
-                style="color: var(--color-secondary);"
-                data-url={`${siteUrl}/images/avatars/${name}.svg`}
-              >
-                {`${siteUrl}/images/avatars/${name}.svg`}
-              </button>
-
-              <button
-                type="button"
-                class="copy-url-btn text-xs hover:underline break-all w-full text-left px-2 py-1 focus:outline-none"
-                style="color: var(--color-secondary);"
-                data-url={`${siteUrl}/images/avatars/${name}.png`}
-              >
-                {`${siteUrl}/images/avatars/${name}.png`}
-              </button>
+            <div class="text-sm">
+              {links.map(({ label, href, size }) => (
+                <div class="flex items-center gap-2 py-1">
+                  <a href={href} target="_blank" rel="noopener" class="underline underline-offset-2" aria-label={`Open ${name} ${label}`}>{label}</a>
+                  <span class="ml-auto text-xs tabular-nums" style="color: var(--color-secondary)">{size} kB</span>
+                  <button
+                    type="button"
+                    class="copy-url-btn cursor-pointer text-xs hover:underline py-2"
+                    data-url={siteUrl + href}
+                    aria-label={`Copy ${name} ${label} URL`}
+                  >Copy</button>
+                </div>
+              ))}
             </div>
           </div>
         </div>
@@ -113,6 +123,31 @@ const siteUrl = 'https://www.russ.cloud';
     }
 
     function setupEventListeners() {
+      let stopPreview: (() => void) | undefined
+      document.querySelectorAll<HTMLButtonElement>('.preview-btn').forEach(button => {
+        const image = button.closest('.avatar-card')?.querySelector('img')
+        const animation = image?.dataset.animation
+        if (!image || !animation || button.dataset.ready) return
+        button.dataset.ready = 'true'
+        const still = image.src
+        const stop = () => {
+          image.onerror = null
+          image.src = still
+          button.textContent = 'Play'
+          button.setAttribute('aria-label', 'Play ' + image.alt)
+          stopPreview = undefined
+        }
+        button.addEventListener('click', () => {
+          if (stopPreview === stop) return stop()
+          stopPreview?.()
+          stopPreview = stop
+          image.onerror = stop
+          image.src = animation
+          button.textContent = 'Stop'
+          button.setAttribute('aria-label', 'Stop ' + image.alt)
+        })
+      })
+
       // Copy avatar name
       document.querySelectorAll('.copy-name-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
@@ -146,6 +181,20 @@ const siteUrl = 'https://www.russ.cloud';
   </script>
 
   <style>
+    .preview-btn {
+      cursor: pointer;
+      border: 1px solid var(--color-outline-variant);
+      border-radius: 999px;
+      padding: 0.4rem 0.9rem;
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+
+    .preview-btn:is(:hover, :focus-visible) {
+      background: var(--accent-fill, #f2b544);
+      color: #0b0b0c;
+    }
+
     .avatar-card {
       border-radius: 4px;
     }

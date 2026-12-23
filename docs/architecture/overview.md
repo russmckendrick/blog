@@ -169,7 +169,7 @@ The [Watch the week](../guides/tunes-generator.md#watch-the-week) player uses To
 |------|----------|----------|
 | **Source Images** | `src/assets/YYYY-MM-DD-slug/` | Via Cloudflare Image Transformations |
 | **Public Assets** | `public/assets/` | Direct CDN delivery |
-| **Avatars** | `public/images/avatars/` | Direct CDN delivery |
+| **Avatars** | `public/images/avatars/` | Static and animated SVG links in the gallery, animated SVGs on About and on Play, resized PNGs for previews and small portraits |
 | **Cover Images** | `src/assets/YYYY-MM-DD-slug/cover.jpg` | Via Cloudflare Image Transformations |
 | **LinkPreview Images** | `public/assets/link-previews/` | Via Cloudflare Image Transformations |
 

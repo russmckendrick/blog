@@ -8,7 +8,7 @@ The blog uses **Cloudflare Image Transformations** for on-demand image optimizat
 
 **SVG exception**: SVG files are never routed through Cloudflare Image Transformations. `getCFImageUrl()` returns the raw asset path for any `.svg` source and `generateCFSrcSet()` returns no responsive variants, so SVGs are delivered byte-for-byte as static assets with no compression, sanitization, or format conversion anywhere in the pipeline (`scripts/optimize-images.js` also excludes SVGs).
 
-**Avatars are the exception to the exception**: the illustrated avatars in `public/images/avatars/` are detailed vector art — `laptop-02.svg` is ~90 KiB over the wire — so serving them raw meant a byline avatar under 40px outweighed the hero image and competed with it for bandwidth during the LCP window. Every avatar ships with a same-name `.png` twin, so avatar call sites go through `getAvatarImageUrl()` in `src/utils/avatars.ts`, which swaps to the PNG and resizes it to the rendered box. See [Avatar delivery](#avatar-delivery).
+**Illustrated avatars** ship as static SVGs, animated SVGs and PNG previews. About loads one animated SVG. The avatar gallery loads an SVG when a visitor presses Play. Small portraits use resized PNGs through Cloudflare to keep the full illustration out of the page’s critical loading path. See [Avatar delivery](#avatar-delivery).
 
 ## Architecture Comparison
 
@@ -233,11 +233,11 @@ export const CF_IMAGE_PRESETS = {
 
 ### Avatar delivery
 
-Avatar call sites never reference the `.svg` directly. `getAvatarImageUrl(avatarPath, renderedSize)`
+For small portraits, `getAvatarImageUrl(avatarPath, renderedSize)`
 in `src/utils/avatars.ts` swaps the `.svg` for its `.png` twin and asks Cloudflare for a
 square at `renderedSize * 2` (for high-DPI screens), using the `CF_IMAGE_PRESETS.avatar`
 quality, format, and `fit: 'cover'` — which mirrors the CSS `object-cover` the avatars are
-always drawn with, so framing is unchanged. The source illustrations are not square.
+always drawn with, so framing is unchanged. The current illustrations are square.
 
 ```astro
 ---
@@ -257,14 +257,13 @@ Current call sites:
 |---|---|---|
 | `src/layouts/BlogPost.astro` | 40px | Byline; passes the untransformed path to the `BlogPosting` schema so structured data keeps the full-size asset |
 | `src/layouts/BlogPost.astro` | 72px | Author card closing non-tunes posts (`arms-folded.png`; 56px below `sm`) |
-| `src/pages/about.astro` | Up to 360px | The initial portrait and its shuffle options use 720px PNG transformations. The button stores the resolved URLs in `data-avatars`. |
+| `src/pages/about.astro` | Up to 360px | The portrait and shuffle options use animated SVGs. The button stores their paths in `data-avatars` and loads one at a time. |
 | `src/pages/tags/index.astro` | 44px | Directory rows lazy-load 88px squares for the mapped topics. |
 | `src/pages/tags/[tag]/[...page].astro` | 60–80px | First pages request a 160px square for the heading. Numbered pages omit the avatar. |
 
-`src/pages/avatars.astro` is deliberately excluded — that gallery exists to expose the raw
-`.svg` and `.png` URLs for copying.
+The gallery at `src/pages/avatars.astro` uses lazy-loaded 192px PNG previews through `getAvatarImageUrl()` and lists the classic portrait alongside the named avatars. Each card links to a static SVG in `public/images/avatars/static/`, the animated SVG and the PNG. Each link has a separate Copy button for the production URL and a size in decimal kB from the original file. Keep the static SVG free of animation markup. Play swaps the selected preview for its SVG. Stop or starting another preview restores the previous PNG. Each SVG honours `prefers-reduced-motion` internally. Export the matching transparent PNG at 1024 × 1024 with reduced motion enabled. The standalone `public/images/avatar.svg` uses `public/images/avatar-192x192.png` for its small fallback.
 
-Every `.svg` in `public/images/avatars/` must keep its same-name `.png` twin (58 of each at
+Every `.svg` directly in `public/images/avatars/` must keep its same-name `.png` twin (58 of each at
 time of writing). `getAvatarImageUrl()` assumes the twin exists. The article byline also supplies an `onerror` fallback.
 
 ### Component Usage

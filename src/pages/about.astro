@@ -5,7 +5,7 @@ import BaseLayout from '../layouts/BaseLayout.astro'
 import HomeProjects from '../components/home/HomeProjects.astro'
 import Icon from '../components/ui/Icon.astro'
 import { SOCIAL_LABELS, SOCIAL_LINKS } from '../consts'
-import { getAvailableAvatars, getAvatarImageUrl } from '../utils/avatars'
+import { getAvailableAvatars } from '../utils/avatars'
 import { generateCFSrcSet, getCFImageUrl } from '../utils/cloudflare-images'
 import { createProfilePageSchema } from '../utils/schema'
 import { getAlbumCoversForPost, getAlbumTuneUrl } from '../utils/tunes-index'
@@ -16,10 +16,10 @@ const profileSchema = createProfilePageSchema(siteUrl, new URL('/about/', siteUr
 
 const avatarSize = 360
 const avatarFallback = '/images/avatar-192x192.png'
-const portrait = getAvatarImageUrl('/images/avatars/arms-folded.svg', avatarSize)
+const portrait = '/images/avatars/arms-folded.svg'
 const avatars = getAvailableAvatars()
   .filter(name => name.endsWith('.svg'))
-  .map(name => getAvatarImageUrl(`/images/avatars/${name}`, avatarSize))
+  .map(name => `/images/avatars/${name}`)
 
 const posts = await getCollection('blog', ({ data }) => !data.draft)
 const firstPost = posts.sort((a, b) => a.data.pubDate.valueOf() - b.data.pubDate.valueOf())[0]
