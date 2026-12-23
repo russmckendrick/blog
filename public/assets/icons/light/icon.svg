@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Russ.Cloud — Black frames monitor with rectangular glasses">
+  <defs>
+    <clipPath id="black-frames-panel"><path d="M44 54H468V344H44Z"/></clipPath>
+  </defs>
+  <g>
+    <path d="M5 146L39 109Q46 103 59 104V142L10 184Z" fill="#2c3e50"/>
+    <path d="M6 146L40 110Q46 105 55 105" fill="none" stroke="#95a5a5" stroke-width="3"/>
+    <g transform="translate(512) scale(-1 1)"><path d="M5 146L39 109Q46 103 59 104V142L10 184Z" fill="#2c3e50"/>
+    <path d="M6 146L40 110Q46 105 55 105" fill="none" stroke="#95a5a5" stroke-width="3"/></g>
+  </g>
+  <path fill="#bdc3c7" d="M205 378H307V439H329A7 7 0 0 1 329 453H183A7 7 0 0 1 183 439H205Z"/>
+  <path fill="#95a5a5" d="M205 391H307V403H205Z"/>
+  <rect x="44" y="54" width="424" height="337" rx="21" fill="#bdc3c7"/>
+  <path fill="#2c3e50" d="M44 331V75Q44 54 65 54H447Q468 54 468 75V331Z"/>
+  <path fill="#49647f" d="M64 74H448V311H64Z"/>
+  <circle cx="256" cy="361" r="9" fill="#35495e"/>
+  <g clip-path="url(#black-frames-panel)">
+    <use href="#black-frames-front" transform="translate(0 10)" opacity=".28" style="filter:brightness(0)"/>
+  </g>
+  <g id="black-frames-front" transform="translate(5 137) scale(0.9920948616600791)">
+    <path fill="#101011" stroke="#101011" stroke-width="6" stroke-linejoin="round" fill-rule="evenodd" d=" M4 6 Q60 0 123 0 C191 0 201 13 253 13 C305 13 315 0 383 0 Q446 0 502 6 Q506 6 506 11 L501 44 C500 52 489 49 485 62 C468 117 465 129 433 135 Q393 144 337 139 C307 137 300 128 290 101 L274 59 Q270 51 253 51 Q236 51 232 59 L216 101 C206 128 199 137 169 139 Q113 144 73 135 C41 129 38 117 21 62 C17 49 6 52 5 44 L0 11 Q0 6 4 6 Z M36 40 C36 19 56 16 111 16 C196 16 228 25 217 72 C206 119 199 125 165 127 Q106 131 74 123 C54 118 48 102 41 74 Q36 54 36 40 Z M470 40 C470 19 450 16 395 16 C310 16 278 25 289 72 C300 119 307 125 341 127 Q400 131 432 123 C452 118 458 102 465 74 Q470 54 470 40 Z"/>
+    <path d="M16 23L18 34 M490 23L488 34" stroke="#bdc3c7" stroke-width="6" stroke-linecap="round"/>
+  </g>
+</svg>

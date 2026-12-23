@@ -232,7 +232,7 @@ export default async function TunesRecord(
             style={{
               fontSize: "17px",
               fontWeight: 700,
-              color: INK,
+              color: PAPER,
               backgroundColor: ACCENT_FILL,
               padding: "6px 14px",
               borderRadius: "999px",

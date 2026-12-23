@@ -282,7 +282,7 @@ On topic pages the extra tiles for year filtering live in an inert `template`. T
 
 #### Reading list (ReadingList.astro)
 
-The Reading list and its topic pages use `src/utils/reading-preview.ts` to look up each bookmark URL in `src/data/reading-image-cache.json`. Cloudflare serves the cached JPEGs from `public/assets/reading-previews/` using the `linkPreview` preset. The first three cards load their previews eagerly, and the rest load lazily. A missing or failed preview shows the publisher domain and an amber bookmark in the same space.
+The Reading list and its topic pages use `src/utils/reading-preview.ts` to look up each bookmark URL in `src/data/reading-image-cache.json`. Cloudflare serves the cached JPEGs from `public/assets/reading-previews/` using the `linkPreview` preset. The first three cards load their previews eagerly, and the rest load lazily. A missing or failed preview shows the publisher domain and a blue bookmark in the same space.
 
 See [Reading List Image Refresh](./build-deployment.md#reading-list-image-refresh) for how the deploy and the local workflow fill this cache.
 

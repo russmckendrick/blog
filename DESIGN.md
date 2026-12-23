@@ -1,7 +1,7 @@
 ---
 version: "2.0"
 name: "Russ.Cloud — Workbench"
-description: "Clean, light-by-default design system for the Russ.Cloud Astro blog: one face (Geist), white page, near-black ink, an amber accent, and big cover art."
+description: "Clean, light-by-default design system for the Russ.Cloud Astro blog: one face (Geist), white page, near-black ink, a blue accent, and big cover art."
 colors:
   page: "#FFFFFF"
   tint: "#F4F4F5"
@@ -9,9 +9,9 @@ colors:
   mist: "#5E5E66"
   rule: "#E6E6E9"
   rule-strong: "#D4D4D8"
-  accent-fill: "#F2B544"
-  on-accent-fill: "#0B0B0C"
-  accent-text: "#8A5A00"
+  accent-fill: "#49647F"
+  on-accent-fill: "#FFFFFF"
+  accent-text: "#49647F"
   terminal: "#1B1D27"
   terminal-bar: "#14161E"
   dark-page: "#0B0B0C"
@@ -20,7 +20,8 @@ colors:
   dark-mist: "#A1A1A6"
   dark-rule: "#26262A"
   dark-rule-strong: "#333338"
-  dark-accent-text: "#F2B544"
+  dark-accent-fill: "#35495E"
+  dark-accent-text: "#A1BEDB"
   terminal-light-red: "#ED8796"
   terminal-light-amber: "#EED49F"
   terminal-light-green: "#A6DA95"
@@ -108,7 +109,7 @@ layout:
   text-column: 700px
   masthead: "68px / 116px below 768px / 132px below 480px"
   article-columns: "220px | 700px | 220px from 1200px"
-  logo-lockup: "28px-tall SVG, scales down to fit the row"
+  logo-lockup: "44px iMac box with the original 28px wordmark, scales down to fit the row"
 ---
 
 # Workbench — design system
@@ -116,7 +117,7 @@ layout:
 ## Overview
 
 Russ.Cloud as **a builder's workbench**: a clean white page, near-black type,
-one grey, one tint, and an amber accent, with the cover art finally given room
+one grey, one tint, and a blue accent, with the cover art finally given room
 to work. It replaced "The Reading Room" (Medium-calm paper and serif) in
 October 2026. The homepage opens with the newest post. Indexes keep titles
 and dates close together. Articles use a wide hero over a 700px text column
@@ -142,13 +143,10 @@ them, so older components restyle without edits.
   third text grey. Both pass 4.5:1 on page and tint in both themes.
 - **Rule** `#E6E6E9` for hairlines and outlined controls; **rule-strong**
   `#D4D4D8` for their hover state and the few outlines that must read on tint.
-- **Amber** comes in two tokens and they are not interchangeable:
-  - `--accent-fill` `#F2B544` is for **marks only** — the reading-progress
-    bar, the Latest dot, current section pill, the tombstone dots and
-    the prose link underline. It also fills the circle behind the About portrait. Text on it is `--on-accent-fill` (ink). It fails
-    contrast as text on white, so it never is.
-  - `--accent` is the **text-safe** shade: `#8A5A00` in light, `#F2B544` in
-    dark. Use it for link and title hovers, section links and warning callouts.
+- **Monitor blue** matches the iMac screen. Use `--accent-fill` for solid
+  fills (`#49647F` in light mode and `#35495E` in dark mode) with white
+  `--on-accent-fill` labels and icons. Use `--accent` for links, thin marks
+  and charts (`#49647F` in light mode and `#A1BEDB` in dark mode).
 - **Terminal** `#1B1D27` / bar `#14161E` keeps Expressive Code terminal
   frames dark in both themes with Catppuccin Macchiato colours.
 - **Radius:** 16px tiles, 22px lead/hero images and panels (16–18px below
@@ -186,23 +184,25 @@ Articles have a 700px reading column. Search and glossary terms use the
 left-aligned 760px `.page-frame--text` measure.
 
 Every page shares the same sticky **masthead**. The logo on the left combines
-the iMac mark, outlined wordmark and blinking cursor in one SVG. The dot and
+the iMac mark, outlined wordmark and blinking cursor in one SVG. The iMac and
+favicon wear black frames on `#49647F` in light mode and silver frames on
+`#35495E` in dark mode. The dot and
 cursor use screen blue `#35495E` in light mode and base grey `#BDC3C7` in dark.
 
 Writing, Tunes, Books, Reading list, Tags and Archive use 20px outline icons
-in mist. The current section pairs its icon with a bold label in an amber
+in mist. The current section pairs its icon with a bold label in a blue
 pill. Other labels appear below the icons on hover or keyboard focus without
 moving the row. A vertical rule separates About, Source, search and theme.
 
 The 68px row splits below 768px, with the six sections below the logo and
-utilities. Below 480px, the current label sits under its amber disc. Keep
+utilities. Below 480px, the current label sits under its blue disc. Keep
 the sticky A–Z bar and anchor offsets aligned with `--masthead-height`.
 
 The search icon opens the **search sheet** — a native dialog as a
 centred 720px panel (22px radius, hairline, no shadow; full screen on phones)
 over an ink-veiled page: an autofocused input, type filter pills with live
 counts, and result rows of 16:10 thumbnail, `Type · date · read time`, a
-700 title and an amber-marked excerpt, closed by a tint band of key hints.
+700 title and a blue-marked excerpt, closed by a tint band of key hints.
 `/search/` renders the same panel. `⌘K`/`Ctrl+K` or `/` opens it, `Esc`, the
 key cap or the veil closes it, and Pagefind lazy-loads on first focus.
 
@@ -210,7 +210,7 @@ key cap or the veil closes it, and Pagefind lazy-loads on first focus.
 
 The seven most recent blog posts form page one. `HomeLead` places the newest
 cover next to the date, read time, headline and description from 768px.
-Below that the 16:10 image sits above the text. A small amber dot marks
+Below that the 16:10 image sits above the text. A small blue dot marks
 Latest. `leadImageAttrs()` supplies matching preload and image attributes.
 
 Six `PostCard` tiles follow in `.post-grid`, one column on phones, two from
@@ -245,21 +245,21 @@ with seven posts and continue with nine per page.
   and the LCP element (preloaded with the same `HERO_SIZES`).
 - **Three columns from 1200px** (`.post-columns`: 220px | 700px | 220px): the
   left `ArticleRail part="contents"` is a sticky **On this page** list (13–14px
-  mist, the current section in ink 600 with an amber dot, only when
+  mist, the current section in ink 600 with a blue dot, only when
   `showToc`); the right `ArticleRail part="tools"` is a sticky **Use this
   post** stack (Use with AI · Suggest edits · RSS · Follow on Google). Below
   1200px both rails drop out and the `StoryBar` opens the text column with the
-  same tools; headings and the 2px amber **reading-progress bar** carry
+  same tools; headings and the 2px blue **reading-progress bar** carry
   wayfinding.
 - **Prose**: Geist 19px/1.75, 30px/700 section heads, ink links with a 2px
-  amber underline (amber text on hover). Callouts are rounded tint panels —
+  blue underline (blue text on hover). Callouts are rounded tint panels —
   no side bar — with a bold sans heading in the variant colour. Code blocks
   are 12px-radius Expressive Code frames in Geist Mono; terminal frames keep
   the macOS window treatment. Mermaid diagrams (rendered by Pele) sit in a
   14px-radius hairline frame with a tint control bar and ghost buttons; nodes
   are tint with rule-strong strokes, 8px corners, mist connectors and Geist
-  labels, and amber is kept for nodes marked `accent`.
-- **Close**: three amber tombstone dots, then (human posts) an **author
+  labels, and blue is kept for nodes marked `accent`.
+- **Close**: three blue tombstone dots, then (human posts) an **author
   card** on tint — avatar, name, one-line bio, an ink "About me" button —
   then share buttons, related glossary terms, "More from the archive",
   comments and previous/next.
@@ -272,7 +272,7 @@ with seven posts and continue with nine per page.
   and count. Sort by post count, name or recent activity. Terms sort alphabetically.
 - **Topic pages** use the wide frame. Pair the illustrated heading and date
   range with a feed link. The introduction and counted tag pills sit beside
-  the amber year chart from 960px. A ruled disclosure holds related resources
+  the blue year chart from 960px. A ruled disclosure holds related resources
   above the post grid. Keep later pages compact.
 - **Archive** lists years and counts for posts and tunes.
 - **Tunes** keeps Weeks, Artists, Albums and By year links alongside the
@@ -281,9 +281,9 @@ with seven posts and continue with nine per page.
   Years show artwork, week counts and review availability.
 - **Reading list** uses the wide post grid on every page and topic filter.
   Each link shows a cached preview, domain, date and title. A publisher tile
-  with an amber bookmark fills the space when artwork is unavailable.
+  with a blue bookmark fills the space when artwork is unavailable.
 - **About** pairs a short bio and contact links with a shuffleable illustrated
-  portrait on amber. Project tiles use cover art from the corresponding posts.
+  portrait on blue. Project tiles use cover art from the corresponding posts.
   Two shelves show recent books and records, followed by the remaining
   social profiles under “Find me elsewhere”.
 
@@ -302,15 +302,15 @@ right.
 ## OpenGraph cards
 
 `src/components/OpenGraph/` renders every card in the same system: white
-page, Geist 800 headlines, mist rubric, amber marks.
+page, Geist 800 headlines, mist rubric, blue marks.
 
 - **Cover card** (posts and hubs) — the cover
   inset 32px with a 28px radius, the lockup on a white pill in its top-left,
   and the headline plus `date · read time · tag` on a white panel cut into the
   cover's bottom-left corner. No scrim; the words sit on the page.
 - **Plate** (coverless fallback): white page, lockup, headline, standfirst,
-  and a tint footer band with an amber dot and the rubric.
-- **Tunes record** (albums and artists): sleeve and disc on white, an amber
+  and a tint footer band with a blue dot and the rubric.
+- **Tunes record** (albums and artists): sleeve and disc on white, a blue
   pill for `Album`/`Artist`, the name at 800.
 
 Bump the `og-design:` salt in the `*-og.png.ts` routes after any card
@@ -328,8 +328,7 @@ change, or CI's cache keeps serving the old renders.
 ## Do's and don'ts
 
 - Do keep everything that is not content in mist — a second grey is a bug.
-- Do use `--accent-fill` only for marks and `--accent` for text; never set
-  amber `#F2B544` text on white.
+- Use `--accent-fill` for solid backgrounds and `--accent` for text and thin marks.
 - Use a split lead on desktop, 16:10 home tiles and full-width article heroes.
 - Do keep the LCP image eager, `fetchpriority="high"`, preloaded with the
   exact `src`/`srcset`/`sizes` it renders with, and everything below it lazy.

@@ -97,7 +97,6 @@ const imageURL = image?.startsWith('http')
 		...(type === 'article' ? articleTags.map((tag) => ({ property: "article:tag", content: tag })) : [])
 	]}
 	additionalLinkTags={[
-		{ rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
 		{ rel: "icon", type: "image/x-icon", href: "/favicon.ico" },
 		{ rel: "icon", type: "image/png", sizes: "16x16", href: "/favicon-16x16.png" },
 		{ rel: "icon", type: "image/png", sizes: "32x32", href: "/favicon-32x32.png" },
@@ -110,6 +109,8 @@ const imageURL = image?.startsWith('http')
 		{ rel: "me", href: "https://social.mckendrick.io/@russ" }
 	]}
 />
+
+<link id="site-icon" rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg" />
 
 <!-- Browser chrome follows the reader's theme: page white, or the dark page -->
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
@@ -170,25 +171,20 @@ const imageURL = image?.startsWith('http')
 
 <!-- Theme initialization to prevent FOUC -->
 <script is:inline>
-	// Set theme immediately to prevent flash
-	function applyThemeImmediately() {
-		// Light by default; dark only once the reader has chosen it.
-		const isDark = localStorage.theme === 'dark';
+  function applySiteTheme(doc, dark) {
+    doc.documentElement.classList.toggle('dark', dark)
+    doc.documentElement.dataset.theme = dark ? 'dark' : 'light'
+    const icon = doc.getElementById('site-icon')
+    if (icon) icon.href = dark ? '/images/logo-dark.svg' : '/favicon.svg'
+  }
 
-		document.documentElement.classList.toggle('dark', isDark);
-		document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
-	}
-
-	// Apply on initial load
-	applyThemeImmediately();
-
-	// Apply before View Transitions swap to prevent flicker
-	document.addEventListener('astro:before-swap', (e) => {
-		// Get theme from current page
-		const isDark = document.documentElement.classList.contains('dark');
-
-		// Apply to new page before swap
-		e.newDocument.documentElement.classList.toggle('dark', isDark);
-		e.newDocument.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
-	});
+  applySiteTheme(document, localStorage.theme === 'dark')
+  document.addEventListener('astro:before-swap', event => {
+    applySiteTheme(event.newDocument, document.documentElement.classList.contains('dark'))
+  })
+  document.addEventListener('click', event => {
+    if (!(event.target instanceof Element) || !event.target.closest('#theme-toggle')) return
+    applySiteTheme(document, !document.documentElement.classList.contains('dark'))
+    localStorage.theme = document.documentElement.dataset.theme
+  })
 </script>

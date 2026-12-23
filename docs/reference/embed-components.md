@@ -376,7 +376,7 @@ flowchart TD
 **Zoom:** Pele's built-in zoom is always on - pinch or Ctrl/Cmd+scroll zooms at the pointer, drag pans a zoomed diagram, double-click zooms or resets, and `+`/`-`/`0`/arrow keys work when the diagram has focus. A plain scroll wheel still scrolls the page. Fullscreen mounts a second copy fitted to the viewport with the same controls; Escape closes it.
 
 **Styling:** the Workbench tokens are mapped onto Pele's `--pele-*` CSS variables in the component (tint nodes, `rule-strong` strokes, mist lines, Geist labels, 8px corners), so diagrams follow dark mode without re-rendering. Each diagram type's script loads on demand through `pele/lazy`. Highlight nodes with `class <ids> <name>` rather than colours - Pele keeps the class on the node, and the component styles three:
-- `accent` - amber wash, for the start or the step that matters
+- `accent` - blue wash, for the start or the step that matters
 - `ok` - green wash, for successful end states
 - `error` - red wash, for failure paths
 

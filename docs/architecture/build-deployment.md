@@ -126,7 +126,7 @@ Optional: use it to fill in images the deploy couldn't fetch, or to commit image
 - Uses headless Chrome (Puppeteer) for 403s and Cloudflare JS challenges (Medium-affiliated domains and others). It launches Puppeteer's own Chrome if installed, otherwise the system Google Chrome (`channel: 'chrome'`), or `PUPPETEER_EXECUTABLE_PATH`; if none launches it stops trying after the first failure
 - Reads `og:image` (and its `secure_url`/`url` variants), falling back to `twitter:image`; relative image paths are resolved against the page URL
 - Medium posts that are hard-blocked even in headless Chrome (Cloudflare "Attention Required") fall back to a read-only Medium mirror (Freedium, `https://freedium-mirror.cfd` by default, override with `MEDIUM_MIRROR`) for the title, subtitle and cover-image id; the image itself is downloaded from Medium's CDN (`miro.medium.com`). The mirror renders on demand, so it has a 90s timeout
-- Sniffs downloaded bytes with `sharp` rather than trusting `Content-Type` (HTML responses are rejected), and rejects images narrower than 300px — favicons and logos standing in for an og:image — so the card shows the publisher domain and an amber bookmark
+- Sniffs downloaded bytes with `sharp` rather than trusting `Content-Type` (HTML responses are rejected), and rejects images narrower than 300px — favicons and logos standing in for an og:image — so the card shows the publisher domain and a blue bookmark
 - Retries with exponential backoff on 429/5xx errors (non-Medium URLs only)
 - Automatically deletes 404'd bookmarks from `reading.json`, and from Instapaper when the `INSTAPAPER_*` variables are set
 - Saves cache after each batch so progress survives cancellation

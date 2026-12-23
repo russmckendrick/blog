@@ -65,7 +65,7 @@
   content: '';
   width: 24px;
   height: 4px;
-  background: var(--accent-fill);
+  background: var(--accent);
 }
 
 .music-review :is(.review-chapter, .year-story) {
@@ -158,7 +158,7 @@
   display: block;
   border-radius: 4px;
   height: 5px;
-  background: var(--accent-fill);
+  background: var(--accent);
   transform-origin: left;
 }
 
@@ -190,7 +190,7 @@
   top: 2%;
   z-index: -1;
   border-radius: 50%;
-  background: radial-gradient(circle, #111 2%, var(--accent-fill) 3% 28%, transparent 29%),
+  background: radial-gradient(circle, #111 2%, var(--accent) 3% 28%, transparent 29%),
     repeating-radial-gradient(circle, #0004 0 1px, transparent 1px 3px),
     conic-gradient(#111, #444, #121212, #222, #111, #444, #161616, #111);
 }

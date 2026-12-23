@@ -1,13 +1,13 @@
 # Russ.Cloud Style Guide
 
-This guide documents the visual and interaction conventions used across Russ.Cloud so future UI changes stay consistent with the current site direction: "Workbench" — a clean white page, near-black ink, one face (Geist) for everything, and an amber accent, with an image-led homepage and a wide article layout.
+This guide documents the visual and interaction conventions used across Russ.Cloud so future UI changes stay consistent with the current site direction: "Workbench" — a clean white page, near-black ink, one face (Geist) for everything, and a blue accent, with an image-led homepage and a wide article layout.
 
 ## Design Principles
 
 - Lead with cover art on the homepage and articles. Use small thumbnails for post indexes.
 - Two text colours only: ink for content, mist for everything that is not content. A second grey is a bug.
 - Separate content with 1px hairlines, the single `--paper-well` tint surface, or hairline-outlined tiles — never gradients, glass, coloured side bars or drop shadows. The exceptions are terminal figures and book covers, which carry a soft drop shadow.
-- Amber marks the reading-progress bar, Latest dot, active navigation, contents and prose links. It also frames the portrait on About. Use the text-safe `--accent` for coloured text.
+- Blue marks the reading-progress bar, Latest dot, active navigation, contents and prose links. It also frames the portrait on About. Use the text-safe `--accent` for coloured text.
 - Use the 1320px frame for wide content, the 960px measure for compact listings and 760px for search and glossary terms.
 - Motion is one authored moment (the page-load stagger) plus colour and tint hovers. No springs, bounces, zooms, or lifts.
 - Light is the default theme. Dark is opt-in from the toggle (stored in `localStorage.theme`) — the system `prefers-color-scheme` is not consulted.
@@ -18,7 +18,7 @@ This guide documents the visual and interaction conventions used across Russ.Clo
 - The wide frame is `max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-10` — masthead, footer, the homepage sections and the article's header, hero and three-column body.
 - Writing and Tunes use `.page-frame` with 16/24/40px gutters. `HomeLead` stacks below 768px. Six `PostCard variant="tile"` entries follow in `.post-grid` with one, two or three columns.
 - For compact indexes use `.index-frame`, a centred 960px measure with a short `.index-head` and a filter or tabs where needed. Keep headings left aligned. The Tags directory pairs its search with a sort menu.
-- Individual topics use `.page-frame`. Page one pairs the introduction and related topics with an amber year chart, then a native disclosure for resources. Keep the RSS link on every page. `BackLink` returns to the referring article across year selections.
+- Individual topics use `.page-frame`. Page one pairs the introduction and related topics with a blue year chart, then a native disclosure for resources. Keep the RSS link on every page. `BackLink` returns to the referring article across year selections.
 - Use the same grid for the following pages and other post listings. Set `priority` on the first two entries when the grid opens the page. Keep each tile a single link.
 - Use `.index-row` for text directories. The [hub page guide](./design-system.md#hub-pages) covers each index. Pagination shows available Newer and Older links around page numbers or a mobile page count.
 - Search and glossary terms use `.page-frame--text`. Article text stays at 700px with 220px rails from 1200px.
@@ -28,7 +28,7 @@ This guide documents the visual and interaction conventions used across Russ.Clo
 ### Header (masthead)
 
 - Use one opaque 68px row inside the 1320px frame with a 1px bottom hairline. Place the `Logo.astro` lockup on the left, followed by the six `MASTHEAD_ITEMS` links and a separate group for About, Source, search and theme.
-- Keep section icons at 20px in mist. Pair the current icon with its label in an amber pill using `--on-accent-fill` for both. Show the other labels below their icons on hover or keyboard focus so the links stay put.
+- Keep section icons at 20px in mist. Pair the current icon with its label in a blue pill using `--on-accent-fill` for both. Show the other labels below their icons on hover or keyboard focus so the links stay put.
 - The search trigger is an `<a href="/search/">` that JS upgrades to open the **search sheet** (`SearchOverlay.astro`) — a native `<dialog>` rendered as a centred 720px panel near the top of the viewport (full screen below 640px), with the rest of the page veiled in ink (`::backdrop`). Inside sits `SearchPanel.astro`: an autofocused input, type filter pills with live counts, and a results list that scrolls internally; the masthead itself contains no fake input. `/search/` renders the same panel and accepts `?q=` deep links (the homepage `SearchAction` points there).
 - The sheet opens on click, `⌘K`/`Ctrl+K`, or `/` (ignored while typing in a field), and closes on `Escape`, the X button, backdrop click, or `⌘K` again. Pagefind's JS lazy-loads the first time the panel takes focus, so pages cost nothing until search is used. On `/search/` itself the shortcuts focus the page's own input instead of opening the sheet.
 - Below 768px, keep the logo and utilities in the first row and show all six sections in a second row. Below 480px the label sits beneath the active icon. Use `--masthead-height` for sticky offsets.
@@ -43,6 +43,7 @@ This guide documents the visual and interaction conventions used across Russ.Clo
 - **Geist** is the one face for everything: UI, headings and article body. Headings are heavy and tight (h1 800 at −0.035em, h2 700 at −0.025em); meta is small (13px) and never tracked or uppercased. There is no serif.
 - Article body (`.prose`) is Geist 19px/1.75 (17px/1.7 on mobile), with in-body h2s at 30px/700.
 - **Geist Mono** is used for Expressive Code, inline code, terminal figures and project names on About.
+- Match the header and SVG favicon to the selected theme. Use black frames in light mode and silver frames in dark mode.
 - The masthead wordmark is baked Poppins outlines inside the logo SVG (`scripts/generate-logo.js`) — Poppins is never loaded as a font, so the Geist + Geist Mono pair holds for all live text.
 - Use `.rubric` for datelines, read times, and meta lines; `getTagColorClasses()` (which returns `.tag-editorial`) for tag links, with labels from `getTagName()` (no emoji).
 - Dates render day-first ("13 Jun 2026") via `FormattedDate.astro`.
@@ -51,8 +52,8 @@ This guide documents the visual and interaction conventions used across Russ.Clo
 ## Colour And Rules
 
 - Colours are CSS custom properties in `src/styles/global.css` with automatic light/dark adaptation. Never use raw hex values or Tailwind palette colours (`gray-*`, `blue-*`).
-- The single accent is amber. `--accent-fill` (`#F2B544`) is for fills only and never text — it fails contrast on white; `--accent` (aliased as `--color-secondary`) is the text-safe shade, `#8A5A00` in light and the full amber in dark.
-- Use 1px rules between entries and a 3px amber underline for the active index section.
+- Match solid fills to the monitor screen with `--accent-fill` and use white `--on-accent-fill` labels. Use `--accent` for text and fine details.
+- Use 1px rules between entries and a 3px blue underline for the active index section.
 - Post tiles use 16px corners. Lead images use 18px below 768px and 22px above. Directory sleeves have 8px corners and artist portraits are round.
 - Keep hover states to colour, tint or border changes.
 

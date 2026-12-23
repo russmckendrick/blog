@@ -23,13 +23,13 @@
   --ink-muted: #5e5e66;
   --rule: #e6e6e9;
   --rule-strong: #d4d4d8;
-  /* Amber: --accent-fill is for marks (progress bar, badges, bullets), never
-     text — it fails contrast on white. --accent is its text-safe shade. */
-  --accent-fill: #f2b544;
-  --on-accent-fill: #0b0b0c;
-  --accent: #8a5a00;
-  --accent-strong: #704900;
-  --accent-highlight: #8a5a00;
+  /* Solid fills match the iMac screen. Text and thin marks need a lighter
+     shade on dark surfaces. */
+  --accent-fill: #49647f;
+  --on-accent-fill: #fff;
+  --accent: #49647f;
+  --accent-strong: #35495e;
+  --accent-highlight: var(--accent);
   --pill: #f4f4f5;
   --pill-hover: #e6e6e9;
   /* The terminal figure is a dark window in both themes */
@@ -75,7 +75,7 @@
   --dur-page: 600ms;
 
   /* Reading progress */
-  --reading-progress-color: var(--accent-fill);
+  --reading-progress-color: var(--accent);
 }
 
 .dark {
@@ -91,9 +91,10 @@
   --ink-muted: #a1a1a6;
   --rule: #26262a;
   --rule-strong: #333338;
-  --accent: #f2b544;
-  --accent-strong: #f6c76c;
-  --accent-highlight: #f2b544;
+  --accent-fill: #35495e;
+  --accent: #a1bedb;
+  --accent-strong: #c7dcef;
+  --accent-highlight: var(--accent);
   --pill: #151517;
   --pill-hover: #1f1f22;
 
@@ -1105,7 +1106,7 @@ a:hover {
 .tombstone {
   margin-top: 3rem;
   text-align: center;
-  color: var(--accent-fill);
+  color: var(--accent);
   font-size: 0.875rem;
   letter-spacing: 0.5em;
   text-indent: 0.5em;
@@ -1135,7 +1136,7 @@ a:hover {
   @apply underline transition-colors;
   text-underline-offset: 3px;
   text-decoration-thickness: 2px;
-  text-decoration-color: var(--accent-fill);
+  text-decoration-color: var(--accent);
 }
 
 .prose a:hover {

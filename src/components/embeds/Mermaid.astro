@@ -272,7 +272,7 @@ const diagramId = `mermaid-${Math.random().toString(36).substring(2, 9)}`;
     --pele-surface: var(--paper-well);
     --pele-surface-alt: var(--paper);
     --pele-border: var(--rule-strong);
-    --pele-accent: var(--accent-fill);
+    --pele-accent: var(--accent);
     --pele-critical: var(--callout-caution);
     --pele-error: var(--callout-caution);
     --pele-font: var(--font-sans);
@@ -287,8 +287,8 @@ const diagramId = `mermaid-${Math.random().toString(36).substring(2, 9)}`;
   /* Posts mark nodes with `class <ids> accent|ok|error`. Pele keeps the class
      on the node group, so retint that node's shape and it follows the theme. */
   .mermaid-wrapper .pele-node.accent > :not(text, foreignObject) {
-    fill: color-mix(in srgb, var(--accent-fill) 18%, var(--paper));
-    stroke: var(--accent-fill);
+    fill: color-mix(in srgb, var(--accent) 18%, var(--paper));
+    stroke: var(--accent);
   }
 
   .mermaid-wrapper .pele-node.ok > :not(text, foreignObject) {
@@ -345,7 +345,7 @@ const diagramId = `mermaid-${Math.random().toString(36).substring(2, 9)}`;
   }
 
   .mermaid-btn:focus-visible {
-    outline: 2px solid var(--accent-fill);
+    outline: 2px solid var(--accent);
     outline-offset: 1px;
   }
 

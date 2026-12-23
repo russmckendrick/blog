@@ -116,7 +116,7 @@ export default defineConfig({
 
 ### 4. Navigation Links
 
-The brand link wraps an assistive-technology-hidden SVG and the visually hidden text “Russ.Cloud home”. Every page uses the same six `MASTHEAD_ITEMS` links. Use `aria-current="page"` for an exact match and `aria-current="true"` for the containing section. The active section shows its name alongside the amber highlight, so colour alone never has to identify it.
+The brand link wraps an assistive-technology-hidden SVG and the visually hidden text “Russ.Cloud home”. Every page uses the same six `MASTHEAD_ITEMS` links. Use `aria-current="page"` for an exact match and `aria-current="true"` for the containing section. The active section shows its name alongside the blue highlight, so colour alone never has to identify it.
 
 Other labels stay in the accessibility tree and appear on hover or keyboard focus. Escape dismisses them without moving focus. Reduced motion disables colour transitions and the logo blink. Below 768px the sections stay visible on a second row with 44px targets. Below 480px the active label sits under the icon.
 

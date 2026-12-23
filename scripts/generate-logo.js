@@ -9,15 +9,18 @@
  * webfont. Also refreshes the mark-only public/favicon.svg from the canonical
  * mark artwork in public/images/logo.svg.
  *
- * Outputs (both committed, never hand-edited):
+ * Outputs (generated, never hand-edited):
  *   - src/data/logo-lockup.json  consumed by src/components/layout/Logo.astro
+ *   - public/assets/icons/     SVG and PNG sets for each theme
+ *   - public/                  browser and mobile fallback icons
  *   - public/favicon.svg         the mark alone, preamble stripped
  *
  * The Poppins TTFs (SIL OFL) are fetched once from the google/fonts repo and
- * cached in node_modules/.cache/logo-poppins/. Re-run only if the wordmark
+ * cached in node_modules/.cache/logo-poppins/. Re-run if the mark or wordmark
  * design changes: pnpm run generate-logo
  */
 
+import sharp from 'sharp'
 import opentype from 'opentype.js';
 import { promises as fs } from 'fs';
 import path from 'path';
@@ -45,9 +48,19 @@ const CURSOR_HEIGHT = 90; // 0.9em, bottom flush with the visual bottom of the "
 const CURSOR_GAP = 10;    // 0.1em margin between the final "d" and the cursor (mock had 0.04em)
 const CURSOR_DROP = 4;    // 0.04em of undershoot below the "d" so the caret reads anchored, not floating
 const CURSOR_RADIUS = 2;  // ~1px at the mock's 52px reference size
-const MARK_HEIGHT_PX = 28; // rendered mark height in the masthead (parity with the old h-7 img)
+const MARK_HEIGHT_PX = 28; // base lockup height before the masthead enlarges its mark
 
-const MARK_VIEWBOX = { width: 441, height: 415 };
+const DARK_MARK_SVG = path.join(PROJECT_ROOT, 'public/images/logo-dark.svg')
+
+// Both source files are trusted, repository-owned artwork with distinct IDs.
+function markContents(svg) {
+  const start = svg.indexOf('<svg')
+  const end = svg.lastIndexOf('</svg>')
+  if (start < 0 || end < start || !svg.includes('viewBox="0 0 512 512"')) {
+    throw new Error('Expected a 512 × 512 SVG logo')
+  }
+  return svg.slice(svg.indexOf('>', start) + 1, end).trim()
+}
 
 const round = (value, places = 2) => {
   const f = 10 ** places;
@@ -108,6 +121,54 @@ function layoutSegment(font, text, startX, baselineY) {
   return { paths, bboxes, endX: x };
 }
 
+// ICO directory entries point at the same PNG payloads as the standalone files.
+function faviconBundle(images) {
+  const sizes = [16, 32, 48]
+  const directory = Buffer.alloc(6 + sizes.length * 16)
+  directory.writeUInt16LE(1, 2)
+  directory.writeUInt16LE(sizes.length, 4)
+  let offset = directory.length
+  for (const [index, size] of sizes.entries()) {
+    const entry = 6 + index * 16
+    directory[entry] = directory[entry + 1] = size
+    directory.writeUInt16LE(1, entry + 4)
+    directory.writeUInt16LE(32, entry + 6)
+    directory.writeUInt32LE(images.get(size).length, entry + 8)
+    directory.writeUInt32LE(offset, entry + 12)
+    offset += images.get(size).length
+  }
+  return Buffer.concat([directory, ...sizes.map(size => images.get(size))])
+}
+
+async function exportIcons(theme, svg) {
+  const root = path.join(PROJECT_ROOT, 'public')
+  const dir = path.join(root, 'assets', 'icons', theme)
+  await fs.mkdir(dir, { recursive: true })
+  await fs.writeFile(path.join(dir, 'icon.svg'), svg)
+  const sizes = [16, 24, 32, 48, 57, 60, 64, 72, 76, 96, 114, 120, 128, 144, 150, 152, 167, 180, 192, 256, 270, 384, 512, 1024]
+  const images = new Map()
+  const source = sharp(Buffer.from(svg), { density: 288 })
+  for (const size of sizes) {
+    const png = await source.clone().resize(size).png().toBuffer()
+    images.set(size, png)
+    await fs.writeFile(path.join(dir, `icon-${size}x${size}.png`), png)
+  }
+
+  if (theme !== 'light') return
+  const write = (name, data) => fs.writeFile(path.join(root, name), data)
+  await write('favicon.ico', faviconBundle(images))
+  for (const size of [16, 32]) await write(`favicon-${size}x${size}.png`, images.get(size))
+  for (const size of [192, 512]) await write(`android-chrome-${size}x${size}.png`, images.get(size))
+  await write('mstile-150x150.png', images.get(270))
+  for (const size of [57, 60, 72, 76, 114, 120, 144, 152, 180]) {
+    const png = await sharp(images.get(size)).flatten({ background: '#fff' }).png().toBuffer()
+    for (const suffix of ['', '-precomposed']) {
+      await write(`apple-touch-icon-${size}x${size}${suffix}.png`, png)
+      if (size === 180) await write(`apple-touch-icon${suffix}.png`, png)
+    }
+  }
+}
+
 async function main() {
   const [heavy, light] = await Promise.all([loadFont(FONT_HEAVY), loadFont(FONT_LIGHT)]);
 
@@ -142,16 +203,19 @@ async function main() {
   const height = round(MARK_BOX - minY, 2);
   const pxPerUnit = MARK_HEIGHT_PX / MARK_BOX;
 
-  // Letterbox the 441x415 mark artwork into the MARK_BOX square, centred.
-  const markScale = round(MARK_BOX / MARK_VIEWBOX.width, 6);
-  const markOffsetY = round((MARK_BOX - MARK_VIEWBOX.height * markScale) / 2, 2);
+  const markSource = await fs.readFile(MARK_SVG, 'utf8')
+  const darkSource = await fs.readFile(DARK_MARK_SVG, 'utf8')
 
   const lockup = {
     generatedBy: 'scripts/generate-logo.js',
     viewBox: `0 ${minY} ${width} ${height}`,
     width: round(width * pxPerUnit, 2),
     height: round(height * pxPerUnit, 2),
-    mark: { transform: `translate(0 ${markOffsetY}) scale(${markScale})` },
+    mark: {
+      transform: `scale(${MARK_BOX / 512})`,
+      light: markContents(markSource),
+      dark: markContents(darkSource)
+    },
     wordmark: {
       russ: russ.paths.join(' '),
       dot: dotCloud.paths[0],
@@ -163,13 +227,9 @@ async function main() {
   await fs.writeFile(OUTPUT_JSON, `${JSON.stringify(lockup, null, 2)}\n`);
   console.log(`Wrote ${path.relative(PROJECT_ROOT, OUTPUT_JSON)} (${width}x${height} units, renders ${lockup.width}x${lockup.height}px)`);
 
-  // Favicon: the mark alone, with the XML/DOCTYPE preamble stripped.
-  const markSource = await fs.readFile(MARK_SVG, 'utf8');
-  const svgStart = markSource.indexOf('<svg');
-  if (svgStart === -1) {
-    throw new Error(`No <svg> element found in ${MARK_SVG}`);
-  }
-  await fs.writeFile(FAVICON_SVG, `${markSource.slice(svgStart).trim()}\n`);
+  await exportIcons('light', markSource)
+  await exportIcons('dark', darkSource)
+  await fs.writeFile(FAVICON_SVG, markSource.slice(markSource.indexOf('<svg')))
   console.log(`Wrote ${path.relative(PROJECT_ROOT, FAVICON_SVG)}`);
 }
 

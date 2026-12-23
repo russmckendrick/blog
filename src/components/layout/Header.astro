@@ -143,7 +143,7 @@ function current(url: string) {
     bottom: 0;
     width: 18px;
     height: 3px;
-    background: var(--accent-fill);
+    background: var(--accent);
   }
 
   /* Keep the link text accessible without moving neighbours on hover. */
@@ -255,16 +255,6 @@ function current(url: string) {
 </style>
 
 <script>
-  // BaseHead applies the stored theme before paint and carries it across swaps.
-  document.addEventListener('click', event => {
-    if (!(event.target instanceof Element) || !event.target.closest('#theme-toggle')) return
-
-    const root = document.documentElement
-    const dark = root.classList.toggle('dark')
-    root.dataset.theme = dark ? 'dark' : 'light'
-    localStorage.theme = root.dataset.theme
-  })
-
   document.addEventListener('keydown', event => {
     if (event.key !== 'Escape') return
     document.querySelectorAll('#site-header .nav-item:is(:hover, :focus-visible):not([data-dismissed])').forEach(item => {
