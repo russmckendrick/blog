@@ -23,7 +23,7 @@ onlyBuiltDependencies:
   - workerd
 catalog:
   # Single openai major for us, @langchain/openai, langsmith and exa-js (via override below)
-  openai: ^7.71.0
+  openai: ^7.80.0
 overrides:
   css-what@7.0.0: 8.1.0
   exa-js>openai: 'catalog:'
@@ -32,6 +32,8 @@ overrides:
   astro@>=2.10.10 <5.18.1: '>=5.18.1'
   devalue@<=5.6.2: '>=5.6.3'
   diff@<8.0.3: '>=8.0.3'
+  # svgo>css-select@6 and linkedom>htmlparser2@10 still ask for domutils ^3; no 3.x fix exists
+  domutils@<4.0.3: ^4.1.2
   esbuild@>=0.17.0 <0.28.1: '>=0.28.1'
   esbuild@>=0.27.3 <0.28.1: '>=0.28.1'
   fast-xml-parser@<5.7.0: '>=5.7.0'
