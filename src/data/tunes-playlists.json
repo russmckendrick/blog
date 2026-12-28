@@ -18011,5 +18011,29 @@
         }
       }
     ]
+  },
+  "2026-12-28-listened-to-this-week": {
+    "number": "52",
+    "portrait": "/assets/2026-12-28-listened-to-this-week/artists/The-Verve.jpg",
+    "channels": {
+      "kdTzmIgRuQ0": "artist",
+      "X45hWP_QKt0": "artist"
+    },
+    "tracks": [
+      {
+        "uri": "/album/this-is-music-the-singles-32937474/",
+        "id": "kdTzmIgRuQ0",
+        "title": "Love Is Noise",
+        "played": true,
+        "artist": "The Verve",
+        "album": "This Is Music: The Singles",
+        "image": "/assets/2026-12-28-listened-to-this-week/albums/This-Is-Music-The-Singles.jpg",
+        "backup": {
+          "id": "X45hWP_QKt0",
+          "title": "Slide Away",
+          "played": true
+        }
+      }
+    ]
   }
 }

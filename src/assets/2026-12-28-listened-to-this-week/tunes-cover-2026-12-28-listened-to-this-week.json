@@ -1,0 +1,107 @@
+{
+  "version": 2,
+  "date": "2026-12-28",
+  "type": "cover",
+  "lane": null,
+  "setting": "interior",
+  "lighting": "overcast window light",
+  "composition": "low angle, foreground object dominant",
+  "cast": [],
+  "closeUps": [],
+  "castCrops": [],
+  "peopleAudit": {
+    "expected": 0,
+    "counted": 0,
+    "retried": false
+  },
+  "shootDirection": null,
+  "colourTreatment": null,
+  "concept": "Neon relic beside the cascade",
+  "medium": "daylight location photography",
+  "creativeDirection": "Daylight location photography in a real indoor pool hall, translating the waterfall sleeve into a physically plausible stone-lined interior with the neon tube as the main subject and the graphic sleeve reduced to architectural paintwork.",
+  "scene": "A disused Victorian indoor plunge pool or spring house rebuilt as a stone water room: shallow turquoise water runs over dark rock ledges into a narrow indoor cascade beneath tall frosted windows, with damp masonry, worn concrete edges, and no people present. A glowing red neon tube lies diagonally across the wet rocks at the lip of the small fall, its light catching on the water. On a side wall or pool edging, restrained red, black, and white ornamental scroll bands are painted as part of the room's old decoration.",
+  "elements": [
+    {
+      "source": 1,
+      "role": "lead",
+      "element": "the rocky cascade, turquoise water, and glowing red neon tube placed across the stones"
+    },
+    {
+      "source": 2,
+      "role": "support",
+      "element": "painted red, black, and white scrollwork band integrated into the pool room wall decoration"
+    }
+  ],
+  "palette": [
+    "turquoise",
+    "cyan",
+    "red",
+    "black",
+    "white",
+    "brown stone"
+  ],
+  "mood": "strange, crisp, quietly charged",
+  "coverSummaries": [
+    {
+      "source": 1,
+      "filename": "This-Is-Music-The-Singles.jpg",
+      "album": "This Is Music The Singles",
+      "artist": "The Verve",
+      "description": "A colour photograph of a rocky hillside stream with a small waterfall rendered in long exposure, turning the water into smooth turquoise-blue streaks. A glowing red neon tube object lies across the rocks in the middle of the cascade, with a pale light trail extending downward. Along the ridge at the top right are five tiny standing human figures silhouetted against a bright overcast sky. The scene is framed from low near the water, with dark rocks and blurred water dominating the foreground and grassy slopes behind.",
+      "signatureMotif": "glowing red neon tube object in a waterfall",
+      "medium": "photograph",
+      "people": "five distant people standing along the hill ridge",
+      "place": "An outdoor rocky stream on a grassy hillside, with layered stone ledges, flowing water, rough moorland vegetation, and a bright washed-out sky above the ridge.",
+      "moderationRisk": "",
+      "peopleBox": [
+        0.72,
+        0.03,
+        0.96,
+        0.12
+      ],
+      "faceHeight": null,
+      "faceBoxes": [],
+      "peopleCount": 5,
+      "minors": false,
+      "strength": 5,
+      "palette": [
+        "turquoise",
+        "cyan",
+        "red",
+        "brown",
+        "green"
+      ]
+    },
+    {
+      "source": 2,
+      "filename": "A-Best-Of-Split-Enz-History-Never-Repeats.jpg",
+      "album": "A Best Of Split Enz History Never Repeats",
+      "artist": "Split Enz",
+      "description": "A flat graphic design made of four horizontal panels filled with ornate curling shapes and sweeping lines. The composition uses bold red and black fields separated and outlined by thick white borders, all enclosed within a black rectangular frame on a white background. The forms are highly stylised and decorative, with large scrolls, loops, and wave-like strokes arranged symmetrically across the panels.",
+      "signatureMotif": "ornate white scrollwork over red and black panels",
+      "medium": "graphic design",
+      "people": "none",
+      "place": "",
+      "moderationRisk": "",
+      "peopleBox": null,
+      "faceHeight": null,
+      "faceBoxes": [],
+      "peopleCount": null,
+      "minors": false,
+      "strength": 4,
+      "palette": [
+        "red",
+        "black",
+        "white"
+      ]
+    }
+  ],
+  "hint": null,
+  "composeBackend": "nano-banana-3",
+  "model": "google/nano-banana-3/edit",
+  "prompt": "A low, near-water view inside a disused Victorian indoor plunge pool or spring house, the camera close to dark wet rock ledges as shallow turquoise water spills over them into a narrow indoor cascade; no people. The primary subject is the glowing red neon tube from reference image 1, lying diagonally across the rocks at the lip of the fall, physically present and casting a clean red glow onto the water and stone. Include the rocky cascade and cyan-turquoise water character from reference image 1, but set entirely indoors beneath tall frosted windows; add a restrained painted band of ornate white scrollwork over red and black panels from reference image 2 as built-in wall decoration along one side of the pool room, small but recognisable on second look. Photorealistic daylight location photography, crisp editorial detail, physically plausible masonry, wet stone, flowing water, and real neon. Low angle with the foreground rocks and neon dominant, the cascade receding only slightly behind, no symmetrical tableau, no corridor feel. Light the room with bright overcast window light from the high windows, clean and even, with enough contrast to keep the red tube vivid and the colours readable at small size. Palette of turquoise, cyan, red, black, white, and brown stone; mood strange, still, and quietly electric. Nobody from reference image 1 appears in the picture: use those images only for colour, setting, and objects, and add no figures, faces, or silhouettes from them. Hard constraints (override any conflicting source material): Create a single cohesive 16:9 image, not a grid, contact sheet, row of covers, or collage of separate panels. Do not reproduce the album sleeves as framed thumbnails, posters, record covers, or pictures on a screen, monitor, or television. A sleeve's abstract graphics, shapes, patterns, and colours may be painted onto the walls, doors, floor, or objects of the place as part of its decoration, without any lettering. Show no sleeve's faces, heads, or figures as a picture, mural, display, sign, relief, or silhouette anywhere; transform the sleeves' non-text visual motifs into one original composition. Include no readable text or lettering of any kind: no words, letters, numbers, code, glyphs, captions, titles, logos, watermarks, labels, or signage. Feature only adults and avoid gore, wounds, body horror, medical or anatomical imagery, blank or milky eyes, nudity, sexual content, weapons, and hate symbols; reinterpret any sensitive source motif abstractly. When a source includes a person, closely match their visible appearance and likeness to the reference image, preserving recognisable facial features, hair, skin tone, clothing, and styling, and their apparent age: every person is shown as the adult they are on the sleeve, never younger, smoothed, or more boyish or girlish. Keep each reference person in the pose, expression, and gaze the sleeve shows, and keep every identifiable face sharp, lit, unobscured, and in focus: no motion blur, long-exposure smearing, steam, fog, shadow, crowding, or shallow depth of field over a reference person's face. Expose the image cleanly whatever the light: every person's face well lit and readable, shadows that hold detail, and clear colour, with no murky underexposure, crushed blacks, heavy film grain, digital noise, or dust-and-scratches texture. Add no incidental plants: no flowers, potted plants, planters, climbing vines, ivy, hanging foliage, hedges, lawns, flower beds, or greenery framing the edges or carpeting the floor, unless the description above explicitly asks for that plant as part of a source motif or the year treatment. Dress the scene with the materials of the place itself - stone, metal, concrete, wood, fabric, glass, water, equipment - rather than vegetation. Everyone in the picture is photographed in the same place, at the same moment, under the same light as the rest of the scene, in full colour and with the same lens and grain: do not carry over a sleeve's own backdrop, studio lighting, backlit flare, monochrome, colour cast, or print texture onto the person. Each person stands inside the scene at the scale of the space around them, never as an oversized cropped head or bust looming at the edge of the frame over a distant scene, and never washed in red, blue, or other coloured light. Depict each identifiable reference person only once in the entire composition; do not repeat or clone them as another figure, reflection, mirror portrait, poster, billboard, screen, photograph, painting, silhouette, or background face. The only exception is repetition visibly intrinsic to one source cover: keep that repetition within that single source motif and do not echo the person elsewhere. The image contains no people at all: no figures, faces, hands, limbs, silhouettes, reflections, or shadows of people, in the foreground or the background.",
+  "inputs": [
+    "This-Is-Music-The-Singles.jpg",
+    "A-Best-Of-Split-Enz-History-Never-Repeats.jpg"
+  ]
+}
