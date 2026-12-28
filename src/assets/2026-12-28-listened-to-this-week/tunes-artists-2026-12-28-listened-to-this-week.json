@@ -1,0 +1,118 @@
+{
+  "version": 2,
+  "date": "2026-12-28",
+  "type": "artist",
+  "lane": null,
+  "lighting": null,
+  "shootDirection": null,
+  "colourTreatment": null,
+  "concept": "Yellow-backdrop shoulder lean",
+  "creativeDirection": "A polished medium-close studio portrait that uses the bright yellow seamless as a bold graphic setting while bringing the two men into a tight, layered shared pose.",
+  "scene": "Inside the bright yellow gradient studio, frame the pair medium-close rather than full-body, letting the seamless backdrop fill the image with no added props or new environment. Stage them close together with slight overlap and different heights so it feels like a single candid pause within a controlled promo shoot.",
+  "locationSource": 1,
+  "locationSetting": "Plain studio backdrop with a smooth bright yellow gradient and no visible furniture or environmental features.",
+  "locationEvidence": "Source 1 shows a clearly identifiable bright yellow gradient studio backdrop with smooth seamless surface and even promotional lighting, making it the most distinctive visible location available.",
+  "locationReference": 3,
+  "locationInput": "Split-Enz.jpg",
+  "cast": [
+    {
+      "source": 1,
+      "person": "Light-skinned clean-shaven man with a tall sculpted dark hairstyle flaring outward, long narrow face, and a light suit with bold black abstract patches, white shirt, black ribbon tie, and stylized eye makeup.",
+      "placement": "Placed slightly behind and to the right, torso angled subtly inward, leaning one shoulder toward the other man; his head stays forward with his existing direct gaze landing on the camera."
+    },
+    {
+      "source": 2,
+      "person": "Light-skinned man with tousled medium dark hair, dark sunglasses, a dark pinstriped blazer over a dark shirt, and a cigarette raised near his mouth.",
+      "placement": "Placed slightly in front and to the left, body turned three-quarters inward with one arm folded as photographed; he leans back lightly into the shared space, cigarette still near his mouth, with his existing head angle and concealed gaze maintained behind the sunglasses."
+    }
+  ],
+  "selection": [
+    1,
+    2
+  ],
+  "palette": [
+    "bright yellow",
+    "black",
+    "soft white",
+    "charcoal",
+    "muted skin tones"
+  ],
+  "mood": "cool, poised, graphic",
+  "artistSummaries": [
+    {
+      "source": 1,
+      "filename": "Split-Enz.jpg",
+      "artist": "Split Enz",
+      "faceHeight": 0.19,
+      "subjectBox": [
+        0.61,
+        0,
+        0.98,
+        0.57
+      ],
+      "description": "Five light-skinned adult men pose in a tightly framed color studio group portrait against a bright yellow gradient background. All wear matching light suits with bold black abstract patches, white shirts, and narrow black ribbon ties. Several have heavy green eye makeup and purple-toned lipstick. The most prominent man stands at upper right, facing forward with a tall sculpted dark hairstyle that flares outward, a long narrow face, and a direct expression. Another man at upper left has a receding slicked-back hairstyle and touches his head while looking down. The upper middle man is in side profile with dark waved hair and green eye shadow. The lower left man has thick curly dark hair and a serious forward gaze. The lower middle man has neatly combed dark hair and sits angled slightly right. The lower right man has slicked dark hair, wide eyes emphasized by makeup, and faces forward. Lighting is even and bright, with a polished studio promotional look.",
+      "primarySubject": "The light-skinned man at upper right with a tall sculpted dark hairstyle flaring outward, clean-shaven face, and matching patterned light suit facing the camera.",
+      "visiblePeople": [
+        "Upper-left light-skinned man with receding slicked-back dark hair, clean-shaven, looking down with one hand at his head",
+        "Upper-middle light-skinned man with dark waved hair, side profile, clean-shaven, wearing green eye shadow",
+        "Upper-right light-skinned man with tall sculpted dark hair, clean-shaven, facing forward",
+        "Lower-left light-skinned man with thick curly dark hair, clean-shaven, facing forward",
+        "Lower-middle light-skinned man with neatly combed dark hair, clean-shaven, seated and angled slightly right",
+        "Lower-right light-skinned man with slicked dark hair, clean-shaven, wide-eyed forward stare"
+      ],
+      "wardrobe": "Matching light-colored suits with large black abstract shapes, white dress shirts, and black ribbon ties.",
+      "photoStyle": "Color studio band portrait, tightly cropped, evenly lit, stylized makeup, polished promotional image.",
+      "setting": "Plain studio backdrop with a smooth bright yellow gradient and no visible furniture or environmental features.",
+      "settingStrength": "weak"
+    },
+    {
+      "source": 2,
+      "filename": "The-Verve.jpg",
+      "artist": "The Verve",
+      "faceHeight": 0.11,
+      "subjectBox": [
+        0.45,
+        0.11,
+        0.69,
+        0.86
+      ],
+      "description": "Four light-skinned adult men stand spaced apart in a full-body black-and-white studio portrait on a seamless white background. The most prominent figure stands near center front wearing dark sunglasses, a dark pinstriped blazer over a dark shirt, jeans, and light shoes; he holds a cigarette near his mouth with one arm folded. At far left, a slim man with medium-length dark hair falling forward wears a dark military-style jacket, dark trousers, and casual shoes, looking downward with one hand in a pocket. Left of center, a bald or closely shaved man in a dark short-sleeve polo shirt and dark trousers faces forward with a neutral stance. At right, a man with medium-length wavy hair wears a dark patterned button-up shirt and loose trousers, standing with arms crossed and body angled sideways. Lighting is soft and even, creating faint floor shadows.",
+      "primarySubject": "The center-front light-skinned man in dark sunglasses with tousled medium dark hair, a dark blazer, and a cigarette raised near his mouth.",
+      "visiblePeople": [
+        "Far-left slim light-skinned man with medium-length dark hair hanging forward, looking down, in a dark jacket and trousers",
+        "Left-center light-skinned bald or closely shaved man in a dark polo shirt and dark trousers facing forward",
+        "Center-front light-skinned man with tousled medium dark hair, sunglasses, dark blazer, cigarette near mouth, one arm folded",
+        "Right light-skinned man with medium-length wavy hair, dark patterned shirt, loose trousers, arms crossed, body angled sideways"
+      ],
+      "wardrobe": "Dark casual and semi-formal clothing: military-style jacket, polo shirt, pinstriped blazer over dark shirt, patterned button-up shirt, dark trousers or jeans, casual sneakers/shoes.",
+      "photoStyle": "Black-and-white full-body studio band portrait with seamless background and soft even lighting.",
+      "setting": "Minimal photo studio with a seamless white backdrop and visible floor, no furniture or location-specific features.",
+      "settingStrength": "weak"
+    }
+  ],
+  "hint": null,
+  "composeBackend": "nano-banana-3",
+  "model": "google/nano-banana-3/edit",
+  "prompt": "LOCATION ANCHOR — HIGHEST PRIORITY: Attached reference image 3, the last one, is the sole authority for the physical setting: Plain studio backdrop with a smooth bright yellow gradient and no visible furniture or environmental features.. It is a setting reference only: the one cast member from that photo has their own cast reference above, and nobody else visible in it appears. Recreate that recognisable location faithfully and stage every selected person there. Preserve its visible architecture, spatial layout, surfaces, fixtures, furniture or landscape, ambient conditions, and lighting logic. Extend only what would plausibly continue immediately beyond the photographed frame. Do not invent, replace, genericise, relocate, or combine this setting with any other reference location. Ignore any conflicting location in the creative direction. Take the place from it, not its camera distance: if it is a wide, distant, or aerial view, move the camera in within that same place. Medium-close 16:9 group portrait inside a real photo studio with a smooth bright yellow gradient seamless backdrop filling the frame, camera brought in close within that same space. Two adult men stand shoulder to shoulder in a tight layered pose: a light-skinned clean-shaven man with a tall sculpted dark hairstyle, long narrow face, stylized green eye makeup, and a light suit with bold black abstract patches, white shirt, and black ribbon tie stands slightly behind at right, leaning inward with his direct gaze fixed on the camera; a light-skinned man with tousled dark hair, dark sunglasses, a dark pinstriped blazer over a dark shirt, and a cigarette raised near his mouth stands slightly in front at left with one arm folded, leaning back into him, keeping his existing head angle and expression. Compose them with slight overlap and unequal height, avoiding a lineup, shot on a normal-to-short portrait lens with crisp facial detail and shallow but not extreme depth of field. Light both evenly with the studio’s soft frontal key and clean fill so the yellow backdrop glows smoothly and the light falls on both subjects alike. Rich color image with bold yellow, black, and soft neutral tones, polished promotional realism, cool poised graphic mood. Attached cast plan: Attached reference image 1: portray only Light-skinned clean-shaven man with a tall sculpted dark hairstyle flaring outward, long narrow face, and a light suit with bold black abstract patches, white shirt, black ribbon tie, and stylized eye makeup.; Placed slightly behind and to the right, torso angled subtly inward, leaning one shoulder toward the other man; his head stays forward with his existing direct gaze landing on the camera.. Attached reference image 2: portray only Light-skinned man with tousled medium dark hair, dark sunglasses, a dark pinstriped blazer over a dark shirt, and a cigarette raised near his mouth.; Placed slightly in front and to the left, body turned three-quarters inward with one arm folded as photographed; he leans back lightly into the shared space, cigarette still near his mouth, with his existing head angle and concealed gaze maintained behind the sunglasses.. Hard constraints (override any conflicting creative direction): Create one cohesive photorealistic 16:9 group photograph in a single real-world scene, not a grid, contact sheet, row, montage, or collection of separate panels. Portray exactly one adult from each attached cast reference image and no one else; when a cast reference shows more than one person, use only the one specifically described cast member. The setting reference contributes the place only and never a person. Depict each selected person exactly once in the entire composition. Never duplicate or clone anyone as another figure, reflection, mirror portrait, poster, billboard, screen, photograph, painting, silhouette, or background face. Keep every selected person closely recognisable and faithful to their reference photo, preserving facial features, skin tone, hair, facial hair, eyewear, clothing, styling, and overall likeness. FACE LOCK: copy each person's face from their reference as photographed - the same expression, mouth, eyes, eyewear, and head angle, turned by no more than a few degrees. Never invent a smile, grin, laugh, open mouth, squint, raised brow, or new head tilt that the reference does not show. A neutral or serious reference face stays neutral or serious. A cast reference fixes the face, not the light or the grade. Never carry over a reference's lighting direction, coloured or stage light, colour cast, black-and-white treatment, contrast, grain, sharpness, background fragments, or cut-out edges. Render the photograph in full natural colour, always - including when the setting reference or any cast reference is black-and-white, monochrome, or tinted. Take the place and the faces from such references and supply true-to-life colour for both. This is one photograph taken in one exposure through one lens. Light every person with the single light of the location: the same direction, softness, colour temperature, and shadow density on every face, with the location's bounce and reflections on skin, hair, and clothing. Give everyone the same colour grade, grain, perspective, and depth of field, sized by their distance from the camera. Unify the group through bodies and placement, not faces: stand or sit them shoulder to shoulder, overlapping and partly occluding one another, leaning on each other or on the same surface, with contact shadows and real weight on the ground. Turn and place each body so that the gaze their reference already has lands on the camera or on another person. Do not average, beautify, de-age, substitute, invent, merge, blend, morph, or distort faces or bodies, and do not add a background crowd, extra limbs, or deformed hands. Frame the group close or medium-close so every face is large, sharp, unobstructed, and richly detailed. Allow natural, source-grounded readable text or logos on clothing, screens, signs, labels, instruments, or props. Do not add editorial captions, titles, credits, borders, or watermarks. This generation has 2 attached cast reference images (images 1 to 2) followed by one setting reference, and the final image must contain exactly 2 visible adults total, no more and no fewer. Omit any person described in the creative direction who does not have an attached cast reference.",
+  "reuseWeeks": 6,
+  "reuseBlocked": [],
+  "reuseRelaxed": [],
+  "inputs": [
+    "Split-Enz.jpg",
+    "The-Verve.jpg"
+  ],
+  "closeUps": {
+    "Split-Enz.jpg": [
+      0.554,
+      0,
+      1,
+      0.655
+    ],
+    "The-Verve.jpg": [
+      0.414,
+      0,
+      0.726,
+      0.972
+    ]
+  }
+}
