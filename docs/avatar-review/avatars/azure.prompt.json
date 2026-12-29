@@ -1,0 +1,59 @@
+{
+  "pose": "azure",
+  "wardrobe": {
+    "colour": "ink navy",
+    "base": "#182747",
+    "stage": "ImageGen prompt",
+    "options": [
+      "ink navy",
+      "deep midnight blue",
+      "blue charcoal"
+    ]
+  },
+  "generator": "OpenAI image_gen",
+  "transparent_background": true,
+  "currentVersion": 1,
+  "generatedFile": "exec-825a3181-3cff-4412-aece-d9e016a389e6.png",
+  "steps": [
+    {
+      "version": 1,
+      "prompt": "Generate ONE new square transparent portrait base layer for this series. Inputs 1 and 2 are the exact illustration style, palette and likeness to match. Ignore those props. Photo 3 is the same man for identity and age. Image 4 is only a guide for outfit and pose. IMPORTANT: omit ALL eyeglasses for this layer. Glasses will be fitted separately. No headphones, laptop or scenery.\nDraw Russ wearing a plain ink navy (#182747) crew-neck T-shirt. This exact shirt colour overrides all reference shirts. Microsoft Azure. Match the open forest green and black buffalo plaid overshirt framing his dark T-shirt, with a clear collar and two buttoned breast pockets. Leave an uninterrupted plain shirt area between the open lapels at centre chest for the Azure symbol I will add in SVG. Head occupies upper 56% of canvas. Both arms at sides with hands out of frame. He is thinking through a cloud architecture problem, relaxed level brows, calm neutral closed mouth, gaze directly ahead. No reflection or logo yet.\nComposition: centred dead straight towards the viewer, eyes open, both ears visible, level head, shoulders square to camera, one person. High forehead, short thinning brown hair, receding at temples, grey green eyes, clean upper lip, lightly stubbled rounded jaw, realistic natural nose and chin. Match his features. No exaggerated brows, no forced smile. Use the same tapered dark ink outlines, strong flat graphic blocks of burnt sienna shadow, peach midtone and cream highlights modelling the cheeks and chin, very thin cyan edge lighting on shoulders. Clean shapes for vector tracing, no grain, airbrush, shading gradients or tiny specks. Full head with a small clear gap above, straight crop along bottom of square canvas. No text, logos or borders. Transparent background.",
+      "references": [
+        "laptop-01 v4 base",
+        "headphones-base v1",
+        "photo 2",
+        "azure original blog pose"
+      ],
+      "output": "layers/azure-base.svg"
+    }
+  ],
+  "vectoriser": "VTracer 1.0.0",
+  "systemPrompt": "../system-prompt.md",
+  "motion": {
+    "action": "Following a deployment from the first node to the last",
+    "periodSeconds": 5,
+    "review": "The blue route lights up across the lenses. The Azure mark sits between the open sides of the checked shirt."
+  },
+  "layers": {
+    "drawing": "layers/azure-base.svg",
+    "frames": "layers/frames.svg",
+    "placement": [
+      629,
+      386,
+      0,
+      0.258,
+      0.28
+    ]
+  },
+  "files": {
+    "animated": "azure.svg",
+    "static": "static/azure.svg",
+    "fallback": "azure.png"
+  },
+  "revision": {
+    "nextPrompt": "Hold the eyes level at rest, then follow the reflected deployment across both lenses. Leave the ink navy shirt visible between the green check overshirt panels.",
+    "vectorEdits": "Fit the shared frames and clip the moving irises to the eyelids. Draw a deployment route, four nodes and a final check mark in the lenses. Place the fixed blue Azure symbol between the lapels.",
+    "source": "../batch-three.mjs",
+    "framesPrompt": "layers/frames.prompt.json"
+  }
+}

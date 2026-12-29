@@ -1,0 +1,82 @@
+{
+  "pose": "hoodie-up",
+  "wardrobe": {
+    "colour": "rust",
+    "base": "#b45434",
+    "stage": "ImageGen prompt",
+    "options": [
+      "moss green",
+      "golden tan",
+      "rust"
+    ]
+  },
+  "generator": "OpenAI image_gen",
+  "transparent_background": true,
+  "currentVersion": 3,
+  "generatedFile": "exec-a2b5c073-ba65-451f-8d1e-01d84573e92f.png",
+  "steps": [
+    {
+      "version": 1,
+      "prompt": "Generate ONE new square transparent portrait base layer for this series. Inputs 1 and 2 give the exact illustration style, lighting, and likeness to match. Ignore their props. Photo 3 shows the same man for identity and age. Input 4 guides the pose and outfit only. IMPORTANT: omit ALL eyeglasses for this layer, the shared black glasses will be fitted separately. No scenery. Ignore equipment from inputs 1 and 2.\nDraw Russ wearing a rust (#b45434) crew-neck T-shirt. This exact colour overrides reference shirts. Centre any T-shirt graphic precisely below the midpoint of the neckline. Open navy blue zip hoodie OVER the tee, hood pulled UP fully framing face, white drawstrings down either side. Centre of inner shirt plain blank for a retro geometric print later. Thoughtful slightly downward gaze and straight mouth. Head and hood upper 64%. Hands offscreen.\nComposition: centred dead straight towards the viewer, eyes open, level head, shoulders square to camera, one person. High forehead, short thinning brown hair, receding at temples, grey green eyes, clean upper lip, lightly stubbled rounded jaw, realistic natural nose and chin. Match his features. No exaggerated brows, no forced grin. Use the same tapered dark ink outlines, strong flat graphic blocks of burnt sienna shadow, peach midtone and cream highlights modelling the cheeks and chin, very thin cyan edge lighting on shoulders. Clean shapes for vector tracing, no grain, airbrush, shading gradients or tiny specks. Full head with a small clear gap above, straight crop along bottom of square canvas. No watermarks or borders. No text unless explicitly requested. Transparent background.",
+      "references": [
+        "laptop-01 v4 base",
+        "headphones-base v1",
+        "photo 2",
+        "hoodie-up original blog pose"
+      ],
+      "output": "exec-4755a47f-544c-49af-98f3-d7e89570f62b.png"
+    },
+    {
+      "version": 2,
+      "prompt": "Generate ONE new square transparent portrait base layer for this series. Inputs 1 and 2 give the exact illustration style, lighting, and likeness to match. Ignore their props. Photo 3 shows the same man for identity and age. Input 4 is the old concept being replaced. Ignore its accessories. IMPORTANT: omit ALL eyeglasses for this layer, the shared black glasses will be fitted separately. No scenery. Ignore equipment from inputs 1 and 2.\nKeep the rust #b45434 top. Rethink as a contemporary streetwear editorial portrait of Russ in a heather grey heavyweight cotton zip hoodie in light rain, hood UP. Hood must have realistic soft irregular draping, wide double stitched folded fabric rim curving just above his eyebrows, bunched heavy folds framing jaw and meeting at the base of neck. Soft warm grey lining visible snug against both temples. Short grey cords, metal zip. No black empty space between face and hood. No point, rigid arch, second hood or cyan band. Open slightly to show the rust T-shirt below neck. He has a mischievous small smile looking slightly upwards. A few small water beads on fabric. No falling rain yet, I add that later. Head including hood occupies upper 74%.\nComposition: centred dead straight towards the viewer, eyes open, level head, shoulders square to camera, one person. High forehead, short thinning brown hair, receding at temples, grey green eyes, clean upper lip, lightly stubbled rounded jaw, realistic natural nose and chin. Match his features. No exaggerated brows, no forced grin. Use the same tapered dark ink outlines, strong flat graphic blocks of burnt sienna shadow, peach midtone and cream highlights modelling the cheeks and chin, very thin cyan edge lighting on shoulders. Clean shapes for vector tracing, no grain, airbrush, shading gradients or tiny specks. Full head with a small clear gap above, straight crop along bottom of square canvas. No watermarks or borders. No text unless explicitly requested. Transparent background.",
+      "references": [
+        "laptop-01 v4 base",
+        "headphones-base v1",
+        "photo 2",
+        "hoodie-up original blog pose"
+      ],
+      "output": "exec-92b8e49d-ee11-464d-a419-e8e6b32b8182.png"
+    },
+    {
+      "version": 3,
+      "prompt": "Generate ONE new square transparent portrait base layer for this series. Inputs 1 and 2 give the exact illustration style, lighting, and likeness to match. Ignore their props. Photo 3 shows the same man for identity and age. Input 4 shows the fit and cloth of an open hoodie. Input 5 is the reference for the cut and fit of the hood pulled low, look at its silhouette. IMPORTANT: omit ALL eyeglasses for this layer, the shared black glasses will be fitted separately. No scenery. Ignore equipment from inputs 1 and 2.\nRuss wearing a fitted, worn-in dark navy zip-up sweatshirt, hood pulled UP and forward in the breeze. Rust #b45434 crew-neck T-shirt under it. Extreme close-up with head including hood covering upper 77% of image, almost all face, and a little bit of shoulders. Eyes up at viewer, leaning in a bit with wry closed smile. Draw the opening of the hood tight to the cheeks. Let the soft cloth drape asymmetrically LOW just above brows, hiding most of the hair, as though protecting against wind, a cluster of soft compressed folds and a small shadow on one temple, going down to a high bunched collar. Cloth should look like heavy soft navy jersey, dark navy lining, soft rim. NO outlined arch or rim light around hood, NO contrast seam, NO shiny texture, NO straight edges or point on crown. Short drawstrings and understated zip. Show no other props, no raindrops or weather.\nComposition: centred dead straight towards the viewer, eyes open, level head, shoulders square to camera, one person. High forehead, short thinning brown hair, receding at temples, grey green eyes, clean upper lip, lightly stubbled rounded jaw, realistic natural nose and chin. Match his features. No exaggerated brows, no forced grin. Use the same tapered dark ink outlines, strong flat graphic blocks of burnt sienna shadow, peach midtone and cream highlights modelling the cheeks and chin, very thin cyan edge lighting on shoulders. Clean shapes for vector tracing, no grain, airbrush, shading gradients or tiny specks. Full head with a small clear gap above, straight crop along bottom of square canvas. No watermarks or borders. No text unless explicitly requested. Transparent background.",
+      "references": [
+        "laptop-01 v4 base",
+        "headphones-base v1",
+        "photo 2",
+        "hoodie-up original blog pose",
+        "hacker v1 hood silhouette"
+      ],
+      "output": "layers/hoodie-up-base.svg"
+    }
+  ],
+  "vectoriser": "VTracer 1.0.0",
+  "revision": {
+    "nextPrompt": "Russ wearing a fitted, worn-in dark navy zip-up sweatshirt, hood pulled UP and forward in the breeze. Rust #b45434 crew-neck T-shirt under it. Extreme close-up with head including hood covering upper 77% of image, almost all face, and a little bit of shoulders. Eyes up at viewer, leaning in a bit with wry closed smile. Draw the opening of the hood tight to the cheeks. Let the soft cloth drape asymmetrically LOW just above brows, hiding most of the hair, as though protecting against wind, a cluster of soft compressed folds and a small shadow on one temple, going down to a high bunched collar. Cloth should look like heavy soft navy jersey, dark navy lining, soft rim. NO outlined arch or rim light around hood, NO contrast seam, NO shiny texture, NO straight edges or point on crown. Short drawstrings and understated zip. Show no other props, no raindrops or weather.",
+    "vectorEdits": "A brief glance to the side under the shadow of the hood. The folds, drawcords and zip stay still.",
+    "source": "../batch-nine.mjs",
+    "framesPrompt": "layers/frames.prompt.json"
+  },
+  "systemPrompt": "../system-prompt.md",
+  "motion": {
+    "action": "Looking out from under a folded navy hood",
+    "periodSeconds": 5,
+    "review": "A brief glance to the side under the shadow of the hood. The folds, drawcords and zip stay still."
+  },
+  "layers": {
+    "drawing": "layers/hoodie-up-base.svg",
+    "frames": "layers/frames.svg",
+    "placement": [
+      624,
+      546,
+      0,
+      0.319,
+      0.344
+    ]
+  },
+  "files": {
+    "animated": "hoodie-up.svg",
+    "static": "static/hoodie-up.svg",
+    "fallback": "hoodie-up.png"
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "pose": "keyboard",
+  "wardrobe": {
+    "colour": "dark turquoise",
+    "base": "#136365",
+    "stage": "ImageGen prompt",
+    "options": [
+      "denim blue",
+      "dark turquoise",
+      "mulberry"
+    ]
+  },
+  "generator": "OpenAI image_gen",
+  "transparent_background": true,
+  "currentVersion": 1,
+  "generatedFile": "exec-1f14cd50-d1d3-4408-ae3e-6b8db87761d6.png",
+  "steps": [
+    {
+      "version": 1,
+      "prompt": "Generate ONE new square transparent portrait base layer for this series. Inputs 1 and 2 give the exact illustration style, lighting, and likeness to match. Ignore their props. Photo 3 shows the same man for identity and age. Input 4 guides the pose and outfit only. IMPORTANT: omit ALL eyeglasses for this layer, the shared black glasses will be fitted separately. No headphones, laptop or scenery.\nDraw Russ wearing a plain dark turquoise (#136365) pullover hoodie. This exact colour overrides all reference shirts. Typing on a low mechanical keyboard. Hood down, two drawstrings. Show both hands from the back hovering naturally over the keys at bottom foreground as in input 4, arranged in TWO GROUPS OF FOUR fingertips resting on individual keys. Thumbs tucked behind towards Russ, barely visible. Clear anatomy and individual nails. Relaxed wrists coming from the two sleeves. A straight horizontal, dark navy slim keyboard with orderly rows of blank blue and turquoise keycaps seen edge-on and slightly from above, fills bottom 12% of image. Show full front edge of keyboard at the bottom. No text, characters, mouse, monitor or laptop. Head fills upper 51% of square, eyes concentrating slightly downward on a screen, lips gently closed with a slight hint of a smile.\nComposition: centred dead straight towards the viewer, eyes open, level head, shoulders square to camera, one person. High forehead, short thinning brown hair, receding at temples, grey green eyes, clean upper lip, lightly stubbled rounded jaw, realistic natural nose and chin. Match his features. No exaggerated brows, no forced grin. Use the same tapered dark ink outlines, strong flat graphic blocks of burnt sienna shadow, peach midtone and cream highlights modelling the cheeks and chin, very thin cyan edge lighting on shoulders. Clean shapes for vector tracing, no grain, airbrush, shading gradients or tiny specks. Full head with a small clear gap above, straight crop along bottom of square canvas. No lettering, watermarks, logos or borders. Transparent background.",
+      "references": [
+        "laptop-01 v4 base",
+        "headphones-base v1",
+        "photo 1",
+        "keyboard original blog pose"
+      ],
+      "output": "layers/keyboard-base.svg"
+    }
+  ],
+  "vectoriser": "VTracer 1.0.0",
+  "systemPrompt": "../system-prompt.md",
+  "motion": {
+    "action": "Typing in short bursts on a mechanical keyboard",
+    "periodSeconds": 4.2,
+    "review": "Four fingers press individual keys in staggered bursts. Watch the blue keycaps sink and return while the sleeves stay still."
+  },
+  "layers": {
+    "drawing": "layers/keyboard-base.svg",
+    "frames": "layers/frames.svg",
+    "placement": [
+      629,
+      350,
+      0,
+      0.219,
+      0.239
+    ]
+  },
+  "files": {
+    "animated": "keyboard.svg",
+    "static": "static/keyboard.svg",
+    "fallback": "keyboard.png"
+  },
+  "revision": {
+    "nextPrompt": "Keep the dark turquoise hoodie with hood down. Focus on the mechanical keyboard with four relaxed fingertips resting on separate keys on each side, thumbs behind.",
+    "vectorEdits": "Clip the index and middle fingertips on both hands, pair them with four keycaps and stagger the keystrokes. Draw a consistent foreground row. Leave the cuffs and fabric still.",
+    "source": "../batch-five.mjs",
+    "framesPrompt": "layers/frames.prompt.json"
+  }
+}

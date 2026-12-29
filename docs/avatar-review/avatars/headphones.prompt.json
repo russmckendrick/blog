@@ -1,0 +1,59 @@
+{
+  "pose": "headphones",
+  "generator": "OpenAI image_gen",
+  "transparent_background": true,
+  "currentVersion": 2,
+  "generatedFile": "exec-05b969bb-3a15-4a13-a3df-0b32b43e11af.png",
+  "steps": [
+    {
+      "version": 1,
+      "prompt": "Make ONE square avatar illustration in the same series as input 1. Image 1 (russ.social portrait) is the precise drawing style, palette, outfit, smile and character model. The intervening photos are identity references of this same real man. Use them to improve his likeness. The LAST image is ONLY for the pose, crop and props. Disregard its face and its shirt colour. Pose: Headphones. Tight centred head & shoulders exactly as the FIRST image, listening with eyes gently CLOSED, happy little smile. Big black studio headphones with cyan edge lights and padded headband. Include whole headband. No hands. Head almost fills the square.\nMatch the man in the photos with his tall round forehead, short thinning brown hair receding at temples, full cheeks and softly rounded chin, faint stubble, distinctive very wide glossy black chunky rectangular prescription glasses with tiny silver corner pins, warm thin-lipped closed-mouth smile with slight dimples. Relaxed kind expression, grey-green eyes when open. Do not square off jaw, add beard or frown. Plain bright coral vermilion short-sleeved crew-neck shirt, rib collar, no logo. Render exactly in image 1's clean hand-inked vector pop portrait style: expressive tapered near-black linework, strong graphic angular blocks of flat warm burnt sienna shadow, peach midtones, pale cream highlights, thin bright cyan rim light on shoulders and glasses. Restrained flat spot colours, clean smooth shapes for SVG tracing. No texture, gradients, stippling, airbrush or grain. Single isolated cutout on transparent alpha background. Full head with 3% clear space above, fit sides inside canvas, straight crop at bottom of square, no sticker border, text, circle, furniture or scenery.",
+      "references": [
+        "russ.social main portrait",
+        "photo 1",
+        "photo 5",
+        "photo 6",
+        "headphones original blog pose"
+      ]
+    },
+    {
+      "version": 2,
+      "prompt": "Edit the FIRST portrait. Keep the exact same drawing of Russ, same recognisable likeness, facial proportions, receding short hair, smile, stubble, glasses, coral crew neck shirt, pose, warm graphic colour blocks and tapered ink outlines. Make exactly two changes:\n1. Open both eyes naturally behind the glasses and have him look warmly directly at us. Use images 2 and 3 to see his actual open grey-green eyes and face. Image 4 is the same character with open eyes for style.\n2. Replace the black studio headphones with recognisable Apple AirPods Max in silver. A slim arched pale mesh canopy spanning the crown on white rails, polished slim telescoping metal arms, very characteristic smooth large round-rectangular matte aluminium silver earcups with rounded bevels, light grey padded fabric cushions, tiny Digital Crown on top of one cup. Use crisp pale cyan rim glints and blocky cool grey shadows, dark outer ink contour. No cords, logos, black DJ headphones or earbuds.\nMaintain exactly the same tight head-and-shoulders portrait as image 1, square, bottom edge crop, leave air above entire headband. Clean vector illustration, isolated on transparent alpha.",
+      "references": [
+        "headphones v1",
+        "photo 5",
+        "photo 3",
+        "record-01 v1"
+      ]
+    }
+  ],
+  "motion": {
+    "action": "A smile, a nod and a pulse on each beat",
+    "periodSeconds": 2.4,
+    "review": "The headband clears the crop, both lens openings are clear and the earcups move with the head."
+  },
+  "layers": {
+    "drawing": "layers/headphones-base.svg",
+    "frames": "layers/frames.svg",
+    "placement": [
+      617,
+      488,
+      -0.8,
+      0.302,
+      0.32
+    ]
+  },
+  "files": {
+    "animated": "headphones.svg",
+    "static": "static/headphones.svg",
+    "fallback": "headphones.png"
+  },
+  "revision": {
+    "nextPrompt": "Open eyes and an easy smile. Let the rhythm come through in the earcups and the nod.",
+    "vectorEdits": "Fit the shared frames over the unobstructed eyes. Keep the silver AirPods Max, glasses and beat marks aligned as the head turns.",
+    "source": "../motion.mjs",
+    "framesPrompt": "layers/frames.prompt.json",
+    "basePrompt": "layers/headphones-base.prompt.json"
+  },
+  "systemPrompt": "../system-prompt.md"
+}

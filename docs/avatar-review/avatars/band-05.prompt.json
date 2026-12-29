@@ -1,0 +1,82 @@
+{
+  "pose": "band-05",
+  "wardrobe": {
+    "colour": "deep indigo",
+    "base": "#282857",
+    "stage": "ImageGen prompt",
+    "options": [
+      "ink black",
+      "deep indigo",
+      "charcoal"
+    ]
+  },
+  "generator": "OpenAI image_gen",
+  "transparent_background": true,
+  "currentVersion": 3,
+  "generatedFile": "exec-4d562843-bea4-4c8c-b0c6-33bee5ef5fa3.png",
+  "steps": [
+    {
+      "version": 1,
+      "prompt": "Generate ONE new square transparent portrait base layer for this series. Inputs 1 and 2 give the exact illustration style, lighting, and likeness to match. Ignore their props. Photo 3 shows the same man for identity and age. Input 4 guides the pose and outfit only. IMPORTANT: omit ALL eyeglasses for this layer, the shared black glasses will be fitted separately. No scenery. Ignore equipment from inputs 1 and 2.\nDraw Russ wearing a deep indigo (#282857) crew-neck T-shirt. This exact colour overrides reference shirts. Centre any T-shirt graphic precisely below the midpoint of the neckline. Rock music fan wearing open red black checked flannel shirt over the tee. On flannel sew a small black band patch that says LED ZEPPELIN on viewer left and red rectangular patch THE WHO with a round mod target badge on viewer right. T-shirt underneath plain BLANK with enough unbroken area to add Pink Floyd print separately. Direct gaze, understated smile. Hands below crop. Head upper half.\nComposition: centred dead straight towards the viewer, eyes open, level head, shoulders square to camera, one person. High forehead, short thinning brown hair, receding at temples, grey green eyes, clean upper lip, lightly stubbled rounded jaw, realistic natural nose and chin. Match his features. No exaggerated brows, no forced grin. Use the same tapered dark ink outlines, strong flat graphic blocks of burnt sienna shadow, peach midtone and cream highlights modelling the cheeks and chin, very thin cyan edge lighting on shoulders. Clean shapes for vector tracing, no grain, airbrush, shading gradients or tiny specks. Full head with a small clear gap above, straight crop along bottom of square canvas. No watermarks or borders. No text unless explicitly requested. Transparent background.",
+      "references": [
+        "laptop-01 v4 base",
+        "headphones-base v1",
+        "photo 1",
+        "band-05 original blog pose"
+      ],
+      "output": "exec-1a567b4a-d3cf-4b18-8e33-1ecb4da04cdd.png"
+    },
+    {
+      "version": 2,
+      "prompt": "Generate ONE new square transparent portrait base layer for this series. Inputs 1 and 2 give the exact illustration style, lighting, and likeness to match. Ignore their props. Photo 3 shows the same man for identity and age. Input 4 is the old concept being replaced. Ignore its accessories. IMPORTANT: omit ALL eyeglasses for this layer, the shared black glasses will be fitted separately. No scenery. Ignore equipment from inputs 1 and 2.\nKeep the deep indigo #282857 top. IGNORE ALL outfits from the references. Bold 2000s iPod advertisement. Nearly black solid ink silhouette of Russ in plain tee, subtle deep indigo rim and minimal indigo face planes picking out just his familiar features. Dynamic head tilted slightly in rhythm. Classic bright white wired Apple earbuds in both ears. On viewer LEFT he holds up a white iPod classic with visible grey click wheel, centre button and dark small screen facing viewer. Clearly defined black hand naturally wrapped around edges of player only. Thin white earbud cables connect the player top to BOTH ears. Clean solid shapes perfect for vector tracing. Transparent background. No red, flannel, logos, text or patches. I will add colour behind later.\nOne person. Square transparent background. Retain Russ’s high forehead, receding hairline and rounded jaw silhouette. Keep head and iPod inside crop. No text, no border.",
+      "references": [
+        "laptop-01 v4 base",
+        "headphones-base v1",
+        "photo 1",
+        "band-05 original blog pose"
+      ],
+      "output": "exec-23eeb881-cb49-429d-b0ba-313d165de53e.png"
+    },
+    {
+      "version": 3,
+      "prompt": "Generate ONE new square transparent portrait base layer for this series. Inputs 1 and 2 give the exact illustration style, lighting, and likeness to match. Ignore their props. Photo 3 shows the same man for identity and age. Input 4 guides the wardrobe only. Input 5 guides the pose, device and cables ONLY. Its silhouette colouring is wrong. Use the full warm natural colours, face, skin and normal lighting of images 1, 2, 3, 4. IMPORTANT: omit ALL eyeglasses for this layer, the shared black glasses will be fitted separately. No scenery. Ignore equipment from inputs 1 and 2.\nRuss enjoying a song. Full natural peach skin, OPEN grey green eyes, brown hair, relaxed dimpled closed smile, deep indigo #282857 tee under an open red and black buffalo plaid shirt worn loose. Viewer LEFT his right hand holds up a classic WHITE iPod with a grey click wheel and a small dark display facing viewer. Finger grip edges, keep screen visible. Thin WHITE wired earbuds. One cable from player goes up via a Y split to both ears. No large headphones. No badges, no text, no printed design. NO silhouette, NO solid background. Transparent.\nComposition: centred dead straight towards the viewer, eyes open, level head, shoulders square to camera, one person. High forehead, short thinning brown hair, receding at temples, grey green eyes, clean upper lip, lightly stubbled rounded jaw, realistic natural nose and chin. Match his features. No exaggerated brows, no forced grin. Use the same tapered dark ink outlines, strong flat graphic blocks of burnt sienna shadow, peach midtone and cream highlights modelling the cheeks and chin, very thin cyan edge lighting on shoulders. Clean shapes for vector tracing, no grain, airbrush, shading gradients or tiny specks. Full head with a small clear gap above, straight crop along bottom of square canvas. No watermarks or borders. No text unless explicitly requested. Transparent background.",
+      "references": [
+        "laptop-01 v4 base",
+        "headphones-base v1",
+        "photo 1",
+        "band-05 original blog pose",
+        "iPod v2 player and cables"
+      ],
+      "output": "layers/band-05-base.svg"
+    }
+  ],
+  "vectoriser": "VTracer 1.0.0",
+  "revision": {
+    "nextPrompt": "Russ enjoying a song. Full natural peach skin, OPEN grey green eyes, brown hair, relaxed dimpled closed smile, deep indigo #282857 tee under an open red and black buffalo plaid shirt worn loose. Viewer LEFT his right hand holds up a classic WHITE iPod with a grey click wheel and a small dark display facing viewer. Finger grip edges, keep screen visible. Thin WHITE wired earbuds. One cable from player goes up via a Y split to both ears. No large headphones. No badges, no text, no printed design. NO silhouette, NO solid background. Transparent.",
+    "vectorEdits": "The bars move on the player screen. White cables connect the player and earbuds over a red check shirt. The background is transparent.",
+    "source": "../batch-eight.mjs",
+    "framesPrompt": "layers/frames.prompt.json"
+  },
+  "systemPrompt": "../system-prompt.md",
+  "motion": {
+    "action": "Turning up the music on a white click-wheel iPod",
+    "periodSeconds": 5,
+    "review": "The bars move on the player screen. White cables connect the player and earbuds over a red check shirt. The background is transparent."
+  },
+  "layers": {
+    "drawing": "layers/band-05-base.svg",
+    "frames": "layers/frames.svg",
+    "placement": [
+      637,
+      391,
+      0,
+      0.269,
+      0.29
+    ]
+  },
+  "files": {
+    "animated": "band-05.svg",
+    "static": "static/band-05.svg",
+    "fallback": "band-05.png"
+  }
+}

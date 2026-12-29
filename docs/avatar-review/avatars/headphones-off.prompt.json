@@ -1,0 +1,59 @@
+{
+  "pose": "headphones-off",
+  "wardrobe": {
+    "colour": "deep mustard",
+    "base": "#b57927",
+    "stage": "ImageGen prompt",
+    "options": [
+      "brick red",
+      "deep mustard",
+      "pine green"
+    ]
+  },
+  "generator": "OpenAI image_gen",
+  "transparent_background": true,
+  "currentVersion": 1,
+  "generatedFile": "exec-c5388a58-aac6-45e2-83d9-251b4821fb3c.png",
+  "steps": [
+    {
+      "version": 1,
+      "prompt": "Generate ONE new square transparent portrait base layer for this series. Inputs 1 and 2 give the exact illustration style, lighting, and likeness to match. Ignore their props. Photo 3 shows the same man for identity and age. Input 4 guides the pose and outfit only. IMPORTANT: omit ALL eyeglasses for this layer, the shared black glasses will be fitted separately. No scenery. Ignore equipment from inputs 1 and 2.\nDraw Russ wearing a deep mustard (#b57927) crew-neck T-shirt. This exact colour overrides reference shirts. Centre any T-shirt graphic precisely below the midpoint of the neckline. Taking a break from music. Large space-grey Apple AirPods Max resting around neck, headband BEHIND neck with two large aluminium oval earcups and padded dark cushions facing viewer on collarbones. Bare ears. Slight smile and an easy glance towards viewer right. Hands out of frame. Head occupies 64%.\nComposition: centred dead straight towards the viewer, eyes open, level head, shoulders square to camera, one person. High forehead, short thinning brown hair, receding at temples, grey green eyes, clean upper lip, lightly stubbled rounded jaw, realistic natural nose and chin. Match his features. No exaggerated brows, no forced grin. Use the same tapered dark ink outlines, strong flat graphic blocks of burnt sienna shadow, peach midtone and cream highlights modelling the cheeks and chin, very thin cyan edge lighting on shoulders. Clean shapes for vector tracing, no grain, airbrush, shading gradients or tiny specks. Full head with a small clear gap above, straight crop along bottom of square canvas. No watermarks or borders. No text unless explicitly requested. Transparent background.",
+      "references": [
+        "laptop-01 v4 base",
+        "headphones-base v1",
+        "photo 1",
+        "headphones-off original blog pose"
+      ],
+      "output": "layers/headphones-off-base.svg"
+    }
+  ],
+  "vectoriser": "VTracer 1.0.0",
+  "revision": {
+    "nextPrompt": "Draw Russ wearing a deep mustard (#b57927) crew-neck T-shirt. This exact colour overrides reference shirts. Centre any T-shirt graphic precisely below the midpoint of the neckline. Taking a break from music. Large space-grey Apple AirPods Max resting around neck, headband BEHIND neck with two large aluminium oval earcups and padded dark cushions facing viewer on collarbones. Bare ears. Slight smile and an easy glance towards viewer right. Hands out of frame. Head occupies 64%.",
+    "vectorEdits": "The level meters in the glasses fall silent and a pause symbol appears. The headphones rest on the neck.",
+    "source": "../batch-seven.mjs",
+    "framesPrompt": "layers/frames.prompt.json"
+  },
+  "systemPrompt": "../system-prompt.md",
+  "motion": {
+    "action": "Pausing the track to listen to someone else",
+    "periodSeconds": 5,
+    "review": "The level meters in the glasses fall silent and a pause symbol appears. The headphones rest on the neck."
+  },
+  "layers": {
+    "drawing": "layers/headphones-off-base.svg",
+    "frames": "layers/frames.svg",
+    "placement": [
+      628,
+      425,
+      0,
+      0.287,
+      0.31
+    ]
+  },
+  "files": {
+    "animated": "headphones-off.svg",
+    "static": "static/headphones-off.svg",
+    "fallback": "headphones-off.png"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "pose": "headphones-omnisvg-4b",
+  "generator": "OmniSVG 1.1 4B",
+  "source": "https://huggingface.co/OmniSVG/OmniSVG1.1_4B",
+  "revision": "117d4c4541839e02943554fe71c0a0d54fcef819",
+  "processor": "Qwen/Qwen2.5-VL-3B-Instruct",
+  "processorRevision": "66285546d2b821cf421d4f5eb2576359d3770cd3",
+  "runtime": "Local Apple Metal, PyTorch 2.11.0, transformers 4.51.3, bfloat16",
+  "input": "headphones v2, composited on white and resized to 448 × 448",
+  "task": "image-to-svg",
+  "system": "You are an expert SVG code generator. \nGenerate precise, valid SVG path commands that accurately represent the described scene or object.\nFocus on capturing key shapes, spatial relationships, and visual composition.",
+  "prompt": "Generate SVG code that accurately represents this image:",
+  "parameters": {
+    "seed": 42,
+    "num_return_sequences": 3,
+    "temperature": 0.75,
+    "top_p": 0.95,
+    "top_k": 50,
+    "repetition_penalty": 1.09,
+    "no_repeat_ngram_size": 10,
+    "max_new_tokens": 2048
+  },
+  "previousAttempt": "The initial run at temperature 0.3, top_p 0.9 and repetition penalty 1.05 produced repeated curves in all three candidates. Stopped after checking the first 1000 tokens."
+}

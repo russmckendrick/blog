@@ -1,0 +1,61 @@
+{
+  "pose": "ansible",
+  "generator": "OpenAI image_gen",
+  "transparent_background": true,
+  "currentVersion": 1,
+  "generatedFile": "exec-bf409a86-d839-4224-82a7-1ba1067ce201.png",
+  "steps": [
+    {
+      "version": 1,
+      "prompt": "Make one square transparent portrait layer in the same illustrated series as images 1 and 2. Use those for this exact man’s face, colours and illustration style, ignore their props. Photo 3 for his likeness and age. Reference 4 is only a guide for composition, clothes and pose.\nAnsible automation. Closely match framing of the final reference. He wears a plain light sky blue short sleeved crewneck t-shirt. He's looking up at the viewer with a calm, quietly confident neutral mouth. Head occupies top 60% of canvas. He holds a slim small blank warm white playbook slightly tilted anticlockwise against his chest on viewer LEFT, top edge well above lower crop, its lower part cropped at the bottom, a single thumb naturally crossing the very bottom of the visible blank cover with remaining fingers fully behind the book. The cover needs enough flat space for two lines of text. Keep the middle of the chest empty so we can add a red Ansible circle on viewer RIGHT. Do not render text, badge, lanyard, symbols or logos, those come later.\nIMPORTANT: Generate the base WITHOUT ANY GLASSES. I will add the shared black frames myself as a separate SVG layer later. No headphones or laptop. Centre Russ on the vertical axis facing straight ahead, both ears visible, level head and shoulders square to camera. Keep his high forehead, short receding brown hair, grey-green eyes, lightly stubbled rounded jaw, distinct cheek and chin shading, natural mouth, clear skin under the nose. Strong tapered near-black outlines, clean flat graphic blocks of warm burnt sienna shadows, peach midtones and cream highlights, delicate cyan edge light on shoulders. Keep it clean for vector tracing, no grain or gradients. Clear gap above hair, fit within square, straight crop along bottom, isolated on transparent alpha. No scenery, sticker outlines or text.",
+      "references": [
+        "laptop-01 v4 base",
+        "headphones-base v1",
+        "photo 2",
+        "ansible original blog pose"
+      ],
+      "output": "layers/ansible-base.svg"
+    }
+  ],
+  "vectoriser": "VTracer 1.0.0",
+  "systemPrompt": "../system-prompt.md",
+  "motion": {
+    "action": "A quick lift of the playbook to show the cover",
+    "periodSeconds": 5.2,
+    "review": "The thumb follows the playbook and stays below the lettering. The red Ansible mark stays on the shirt."
+  },
+  "layers": {
+    "drawing": "layers/ansible-base.svg",
+    "frames": "layers/frames.svg",
+    "placement": [
+      629,
+      393,
+      0,
+      0.27,
+      0.292
+    ]
+  },
+  "files": {
+    "animated": "ansible.svg",
+    "static": "static/ansible.svg",
+    "fallback": "ansible.png"
+  },
+  "wardrobe": {
+    "colour": "mist grey",
+    "base": "#D8E3EC",
+    "shadow": "#94A9BD",
+    "deep": "#475A6E",
+    "stage": "SVG generation",
+    "options": [
+      "light grey",
+      "mist grey",
+      "pearl grey"
+    ]
+  },
+  "revision": {
+    "nextPrompt": "Present a cream Ansible playbook with a confident level gaze. Leave room for the red A mark and a two-line title. Use a mist grey top. Keep the fabric and print still.",
+    "vectorEdits": "Add a static red Ansible print. Extend the grip and cover to lift together, with the thumb below the outlined title. Centre the Ansible mark below the neckline at x=627 and size it to clear the raised playbook.",
+    "source": "../batch-two.mjs",
+    "framesPrompt": "layers/frames.prompt.json"
+  }
+}

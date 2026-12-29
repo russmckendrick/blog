@@ -1,0 +1,69 @@
+{
+  "pose": "3am",
+  "wardrobe": {
+    "colour": "dark mulberry",
+    "base": "#5c2746",
+    "stage": "ImageGen prompt",
+    "options": [
+      "slate blue",
+      "dark mulberry",
+      "midnight teal"
+    ]
+  },
+  "generator": "OpenAI image_gen",
+  "transparent_background": true,
+  "currentVersion": 2,
+  "generatedFile": "exec-dec82b32-9cdf-4ccd-8f34-ea59fad7f2b8.png",
+  "steps": [
+    {
+      "version": 1,
+      "prompt": "Generate ONE new square transparent portrait base layer for this series. Inputs 1 and 2 give the exact illustration style, lighting, and likeness to match. Ignore their props. Photo 3 shows the same man for identity and age. Input 4 guides the pose and outfit only. IMPORTANT: omit ALL eyeglasses for this layer, the shared black glasses will be fitted separately. No scenery. Ignore equipment from inputs 1 and 2.\nDraw Russ wearing a dark mulberry (#5c2746) crew-neck T-shirt. This exact colour overrides reference shirts. Centre any T-shirt graphic precisely below the midpoint of the neckline. Bleary-eyed on-call engineer. Visible eye bags, sleepy open eyes looking down at a small black rectangular pager in hand at viewer LEFT, deadpan mouth. Pager screen is a blank lime horizontal rectangle facing the viewer. At viewer RIGHT he grips a white mug of black coffee by its handle, blank broad front reserved for later slogan. No text yet. A few dark patch cords snake across desk at bottom. Realistic fingers wrapping around pager and mug. Show both props completely. Head in top half.\nComposition: centred dead straight towards the viewer, eyes open, level head, shoulders square to camera, one person. High forehead, short thinning brown hair, receding at temples, grey green eyes, clean upper lip, lightly stubbled rounded jaw, realistic natural nose and chin. Match his features. No exaggerated brows, no forced grin. Use the same tapered dark ink outlines, strong flat graphic blocks of burnt sienna shadow, peach midtone and cream highlights modelling the cheeks and chin, very thin cyan edge lighting on shoulders. Clean shapes for vector tracing, no grain, airbrush, shading gradients or tiny specks. Full head with a small clear gap above, straight crop along bottom of square canvas. No watermarks or borders. No text unless explicitly requested. Transparent background.",
+      "references": [
+        "laptop-01 v4 base",
+        "headphones-base v1",
+        "photo 2",
+        "3am original blog pose"
+      ],
+      "output": "exec-5e135aff-6a0f-41b7-a282-4807da5e29f2.png"
+    },
+    {
+      "version": 2,
+      "prompt": "Draw ONE new square transparent portrait base for an existing set. Match the line work, face and shading of illustrations 1 and 2 very closely. Photo 3 shows Russ for age and likeness. IMPORTANT: like references 1 and 2 OMIT ALL EYEGLASSES, as the thick black frames are a separate SVG layer added later. No headphones. Follow the new scene below. One front-facing man, facing the viewer squarely, symmetrical level shoulders, looking ONLY with his eyes. High forehead, thinning short brown hair, subtle stubble, grey-green eyes. Broad graphic blocks of peach, burnt sienna and cream highlights, fine black outlines with the thinnest cyan shoulder rim, solid flat ink shapes like screen-printed comic art. Well-defined cheeks and chin. No dots, no grain, no extra props. Chest-up crop across bottom. Clear margin above head and along sides. No slogans, panels, lettering, numbers, badges, backgrounds or scenery. Transparent background. Clean for vector tracing.\nThe exhausted 3 a.m. production deployment. Russ has heavy eyelids with eyes open looking down, tired eye bags, subtle stubble, a tiny bit of bedhead. Night lighting: moody indigo shadows and pale cold blue screen light on his face from below. Dark mulberry #5c2746 T-shirt. His right elbow is resting on the desk on the VIEWER'S LEFT, with his cheek propped heavily on his closed fist, knuckles supporting the jaw BELOW the glasses line. His other hand is hidden typing BEHIND an open space black Apple MacBook Pro with a small black Apple logo on back, screen facing Russ, we see the back lid only. Laptop occupies lower right two thirds. Lower left corner is reserved for ONE large low wide physical digital alarm clock on the desk in front of his resting elbow. Entire clock visible. Clock face is a wide empty matte black panel with a thick rounded pewter rim, perfectly horizontal, about a third of the whole canvas width, absolutely blank since I'll add our animated digits later. No other objects. No coffee, no pager. His head fills top 55%.",
+      "references": [
+        "laptop-01 v4 base",
+        "headphones-base v1",
+        "photo 2"
+      ],
+      "output": "layers/3am-base.svg"
+    }
+  ],
+  "vectoriser": "VTracer 1.0.0",
+  "revision": {
+    "nextPrompt": "The exhausted 3 a.m. production deployment. Russ has heavy eyelids with eyes open looking down, tired eye bags, subtle stubble, a tiny bit of bedhead. Night lighting: moody indigo shadows and pale cold blue screen light on his face from below. Dark mulberry #5c2746 T-shirt. His right elbow is resting on the desk on the VIEWER'S LEFT, with his cheek propped heavily on his closed fist, knuckles supporting the jaw BELOW the glasses line. His other hand is hidden typing BEHIND an open space black Apple MacBook Pro with a small black Apple logo on back, screen facing Russ, we see the back lid only. Laptop occupies lower right two thirds. Lower left corner is reserved for ONE large low wide physical digital alarm clock on the desk in front of his resting elbow. Entire clock visible. Clock face is a wide empty matte black panel with a thick rounded pewter rim, perfectly horizontal, about a third of the whole canvas width, absolutely blank since I'll add our animated digits later. No other objects. No coffee, no pager. His head fills top 55%.",
+    "vectorEdits": "The alarm clock reads 03:00 as a build progresses across the lenses. A green tick confirms success. A rocket sticker marks the deploy laptop.",
+    "source": "../night-shift.mjs",
+    "framesPrompt": "layers/frames.prompt.json"
+  },
+  "systemPrompt": "../system-prompt.md",
+  "motion": {
+    "action": "Waiting for the production rollout at 03:00",
+    "periodSeconds": 5,
+    "review": "The alarm clock reads 03:00 as a build progresses across the lenses. A green tick confirms success. A rocket sticker marks the deploy laptop."
+  },
+  "layers": {
+    "drawing": "layers/3am-base.svg",
+    "frames": "layers/frames.svg",
+    "placement": [
+      630,
+      361,
+      -1.4,
+      0.218,
+      0.235
+    ]
+  },
+  "files": {
+    "animated": "3am.svg",
+    "static": "static/3am.svg",
+    "fallback": "3am.png"
+  }
+}

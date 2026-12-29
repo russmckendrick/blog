@@ -8,7 +8,7 @@ The blog uses **Cloudflare Image Transformations** for on-demand image optimizat
 
 **SVG exception**: SVG files are never routed through Cloudflare Image Transformations. `getCFImageUrl()` returns the raw asset path for any `.svg` source and `generateCFSrcSet()` returns no responsive variants, so SVGs are delivered byte-for-byte as static assets with no compression, sanitization, or format conversion anywhere in the pipeline (`scripts/optimize-images.js` also excludes SVGs).
 
-**Illustrated avatars** ship as static SVGs, animated SVGs and PNG previews. About loads one animated SVG. The avatar gallery loads an SVG when a visitor presses Play. Small portraits use resized PNGs through Cloudflare to keep the full illustration out of the page’s critical loading path. See [Avatar delivery](#avatar-delivery).
+**Illustrated avatars** ship as static SVGs, animated SVGs and PNG previews. About and the first page of each mapped topic load one animated SVG. The avatar gallery loads an SVG when a visitor presses Play. Small portraits use resized PNGs through Cloudflare to keep the full illustration out of the page’s critical loading path. See [Avatar delivery](#avatar-delivery).
 
 ## Architecture Comparison
 
@@ -233,7 +233,7 @@ export const CF_IMAGE_PRESETS = {
 
 ### Avatar delivery
 
-For small portraits, `getAvatarImageUrl(avatarPath, renderedSize)`
+For bylines, gallery previews and small portraits, `getAvatarImageUrl(avatarPath, renderedSize)`
 in `src/utils/avatars.ts` swaps the `.svg` for its `.png` twin and asks Cloudflare for a
 square at `renderedSize * 2` (for high-DPI screens), using the `CF_IMAGE_PRESETS.avatar`
 quality, format, and `fit: 'cover'` — which mirrors the CSS `object-cover` the avatars are
@@ -241,25 +241,27 @@ always drawn with, so framing is unchanged. The current illustrations are square
 
 ```astro
 ---
-import { getAvatarImageUrl } from '../utils/avatars';
+import { getAvatarImageUrl } from '../utils/avatars'
 
-// Byline avatar renders in a 40px box
-const avatarSrc = getAvatarImageUrl('/images/avatars/laptop-02.svg', 40);
-// → /cdn-cgi/image/width=80,height=80,quality=60,format=auto,fit=cover/images/avatars/laptop-02.png
+// Desktop bylines use a 128px circle
+const avatarSrc = getAvatarImageUrl('/images/avatars/laptop-02.svg', 128)
+// → /cdn-cgi/image/width=256,height=256,quality=60,format=auto,fit=cover/images/avatars/laptop-02.png?v=2
 ---
 ```
 
-Effect on the byline avatar (measured when it rendered at 36px): **89,797 bytes → 1,780 bytes** (AVIF), a 98% reduction.
+Public images have a one-year immutable cache lifetime. When replacing files in place, bump the query version in `avatarUrl()` in `src/utils/avatars.ts`. The gallery includes the version on download and copy links.
+
+`AvatarPortrait.astro` provides the blue circle on About, topic pages and post bylines. A circular mask clips the shoulders and arms to the blue background. A second, smaller circle exposes the top of the head. For [post bylines](../guides/using-tags.md#1-avatar-selection), the browser picks one of the distinct PNG URLs before the lazy image loads. The first option supplies the no-script image and its original path goes to the structured data.
 
 Current call sites:
 
 | Location | Rendered size | Notes |
 |---|---|---|
-| `src/layouts/BlogPost.astro` | 40px | Byline; passes the untransformed path to the `BlogPosting` schema so structured data keeps the full-size asset |
+| `src/layouts/BlogPost.astro` | 72px or 128px | The byline uses a 256px square above the right-hand tools from 1200px, or above the StoryBar on smaller screens. |
 | `src/layouts/BlogPost.astro` | 72px | Author card closing non-tunes posts (`arms-folded.png`; 56px below `sm`) |
-| `src/pages/about.astro` | Up to 360px | The portrait and shuffle options use animated SVGs. The button stores their paths in `data-avatars` and loads one at a time. |
+| `src/pages/about.astro` | Up to 360px | The image stores eligible SVG paths in `data-avatars`. The browser chooses one at random on load. Shuffle excludes the current portrait. Without JavaScript, About shows `arms-folded.svg`. |
 | `src/pages/tags/index.astro` | 44px | Directory rows lazy-load 88px squares for the mapped topics. |
-| `src/pages/tags/[tag]/[...page].astro` | 60–80px | First pages request a 160px square for the heading. Numbered pages omit the avatar. |
+| `src/pages/tags/[tag]/[...page].astro` | 96–144px | First pages show the animated primary SVG with a 288px PNG fallback. Numbered pages omit the avatar. |
 
 The gallery at `src/pages/avatars.astro` uses lazy-loaded 192px PNG previews through `getAvatarImageUrl()` and lists the classic portrait alongside the named avatars. Each card links to a static SVG in `public/images/avatars/static/`, the animated SVG and the PNG. Each link has a separate Copy button for the production URL and a size in decimal kB from the original file. Keep the static SVG free of animation markup. Play swaps the selected preview for its SVG. Stop or starting another preview restores the previous PNG. Each SVG honours `prefers-reduced-motion` internally. Export the matching transparent PNG at 1024 × 1024 with reduced motion enabled. The standalone `public/images/avatar.svg` uses `public/images/avatar-192x192.png` for its small fallback.
 

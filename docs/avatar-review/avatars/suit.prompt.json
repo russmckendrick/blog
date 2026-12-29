@@ -1,0 +1,70 @@
+{
+  "pose": "suit",
+  "wardrobe": {
+    "colour": "silver grey",
+    "base": "#d3dce0",
+    "stage": "ImageGen prompt",
+    "options": [
+      "powder blue",
+      "silver grey",
+      "chalk white"
+    ]
+  },
+  "generator": "OpenAI image_gen",
+  "transparent_background": true,
+  "currentVersion": 2,
+  "generatedFile": "exec-d9ab156f-13b2-44ee-9cab-b6c8cf82c377.png",
+  "steps": [
+    {
+      "version": 1,
+      "prompt": "Generate ONE new square transparent portrait base layer for this series. Inputs 1 and 2 give the exact illustration style, lighting, and likeness to match. Ignore their props. Photo 3 shows the same man for identity and age. Input 4 guides the pose and outfit only. IMPORTANT: omit ALL eyeglasses for this layer, the shared black glasses will be fitted separately. No scenery. Ignore equipment from inputs 1 and 2.\nDraw Russ wearing a silver grey (#d3dce0) formal collared dress shirt. This exact colour overrides reference shirts. Centre any T-shirt graphic precisely below the midpoint of the neckline. Tailored navy three-piece business suit with slim blue silk tie, pocket square. Wearing wide black and brushed steel over-ear studio headphones around neck, cups either side of tie. Bare ears. Slightly playful smile looking forward. No hands. Head upper 53%.\nComposition: centred dead straight towards the viewer, eyes open, level head, shoulders square to camera, one person. High forehead, short thinning brown hair, receding at temples, grey green eyes, clean upper lip, lightly stubbled rounded jaw, realistic natural nose and chin. Match his features. No exaggerated brows, no forced grin. Use the same tapered dark ink outlines, strong flat graphic blocks of burnt sienna shadow, peach midtone and cream highlights modelling the cheeks and chin, very thin cyan edge lighting on shoulders. Clean shapes for vector tracing, no grain, airbrush, shading gradients or tiny specks. Full head with a small clear gap above, straight crop along bottom of square canvas. No watermarks or borders. No text unless explicitly requested. Transparent background.",
+      "references": [
+        "laptop-01 v4 base",
+        "headphones-base v1",
+        "photo 1",
+        "suit original blog pose"
+      ],
+      "output": "exec-cd301eab-e988-49b9-a385-c1d9b5ee030b.png"
+    },
+    {
+      "version": 2,
+      "prompt": "Generate ONE new square transparent portrait base layer for this series. Inputs 1 and 2 give the exact illustration style, lighting, and likeness to match. Ignore their props. Photo 3 shows the same man for identity and age. Input 4 is the old concept being replaced. Ignore its accessories. IMPORTANT: omit ALL eyeglasses for this layer, the shared black glasses will be fitted separately. No scenery. Ignore equipment from inputs 1 and 2.\nKeep the silver grey #d3dce0 top. Smart dark navy tailored three piece suit with a blue silk tie, pale blue pocket square. IMPORTANT: the ONLY headphones are silver Apple AIRPODS MAX, like input 2 but worn AROUND THE NECK with ears completely free. Their two silver aluminium shells swivel FLAT against the lapels, side by side near collarbones. Each is a vertically oriented rounded RECTANGLE, smooth solid light silver face with huge rounded corners, slim telescopic steel stems rising from the tops curving behind the neck. No circular earcups, discs, metal rings or black plastic DJ headphones. The mesh headband is entirely behind neck. Soft self-assured smile. Hands out of frame, head fills upper half.\nComposition: centred dead straight towards the viewer, eyes open, level head, shoulders square to camera, one person. High forehead, short thinning brown hair, receding at temples, grey green eyes, clean upper lip, lightly stubbled rounded jaw, realistic natural nose and chin. Match his features. No exaggerated brows, no forced grin. Use the same tapered dark ink outlines, strong flat graphic blocks of burnt sienna shadow, peach midtone and cream highlights modelling the cheeks and chin, very thin cyan edge lighting on shoulders. Clean shapes for vector tracing, no grain, airbrush, shading gradients or tiny specks. Full head with a small clear gap above, straight crop along bottom of square canvas. No watermarks or borders. No text unless explicitly requested. Transparent background.",
+      "references": [
+        "laptop-01 v4 base",
+        "headphones-base v1",
+        "photo 1",
+        "suit original blog pose"
+      ],
+      "output": "layers/suit-base.svg"
+    }
+  ],
+  "vectoriser": "VTracer 1.0.0",
+  "revision": {
+    "nextPrompt": "Keep the silver grey #d3dce0 top. Smart dark navy tailored three piece suit with a blue silk tie, pale blue pocket square. IMPORTANT: the ONLY headphones are silver Apple AIRPODS MAX, like input 2 but worn AROUND THE NECK with ears completely free. Their two silver aluminium shells swivel FLAT against the lapels, side by side near collarbones. Each is a vertically oriented rounded RECTANGLE, smooth solid light silver face with huge rounded corners, slim telescopic steel stems rising from the tops curving behind the neck. No circular earcups, discs, metal rings or black plastic DJ headphones. The mesh headband is entirely behind neck. Soft self-assured smile. Hands out of frame, head fills upper half.",
+    "vectorEdits": "Light moves over the silver AirPods Max on the lapels. Both cups stay attached to the headband behind the collar.",
+    "source": "../batch-ten.mjs",
+    "framesPrompt": "layers/frames.prompt.json"
+  },
+  "systemPrompt": "../system-prompt.md",
+  "motion": {
+    "action": "Taking a listening break between meetings",
+    "periodSeconds": 5,
+    "review": "Light moves over the silver AirPods Max on the lapels. Both cups stay attached to the headband behind the collar."
+  },
+  "layers": {
+    "drawing": "layers/suit-base.svg",
+    "frames": "layers/frames.svg",
+    "placement": [
+      632,
+      346,
+      0,
+      0.24,
+      0.258
+    ]
+  },
+  "files": {
+    "animated": "suit.svg",
+    "static": "static/suit.svg",
+    "fallback": "suit.png"
+  }
+}

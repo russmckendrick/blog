@@ -1,0 +1,65 @@
+{
+  "pose": "record-01",
+  "generator": "OpenAI image_gen",
+  "transparent_background": true,
+  "currentVersion": 3,
+  "generatedFile": "exec-118d27c8-6cf6-4ff4-b909-e601f0ada894.png",
+  "steps": [
+    {
+      "version": 1,
+      "prompt": "Make ONE square avatar illustration in the same series as input 1. Image 1 (russ.social portrait) is the precise drawing style, palette, outfit, smile and character model. The intervening photos are identity references of this same real man. Use them to improve his likeness. The LAST image is ONLY for the pose, crop and props. Disregard its face and its shirt colour. Pose: Vinyl. Waist-up dead centre, both hands gently holding the outside edges of a single black vinyl record with a red centre label, horizontally just above a dark grey turntable across bottom edge, ready to drop it on the platter. Eyes open looking at us. Show the turntable and tonearm like the last image.\nMatch the man in the photos with his tall round forehead, short thinning brown hair receding at temples, full cheeks and softly rounded chin, faint stubble, distinctive very wide glossy black chunky rectangular prescription glasses with tiny silver corner pins, warm thin-lipped closed-mouth smile with slight dimples. Relaxed kind expression, grey-green eyes when open. Do not square off jaw, add beard or frown. Plain bright coral vermilion short-sleeved crew-neck shirt, rib collar, no logo. Render exactly in image 1's clean hand-inked vector pop portrait style: expressive tapered near-black linework, strong graphic angular blocks of flat warm burnt sienna shadow, peach midtones, pale cream highlights, thin bright cyan rim light on shoulders and glasses. Restrained flat spot colours, clean smooth shapes for SVG tracing. No texture, gradients, stippling, airbrush or grain. Single isolated cutout on transparent alpha background. Full head with 3% clear space above, fit sides inside canvas, straight crop at bottom of square, no sticker border, text, circle, furniture or scenery.",
+      "references": [
+        "russ.social main portrait",
+        "photo 1",
+        "photo 5",
+        "photo 3",
+        "record-01 original blog pose"
+      ]
+    },
+    {
+      "version": 2,
+      "prompt": "Correct the FIRST avatar of Russ at his turntable, preserving the exact same head, glasses, warm subtle smile, coral shirt, pose and vector style. Redraw lower part: a vinyl enthusiast carefully about to play a record. The single black vinyl LP with small bright red label now lies flat ON THE PLATTER, spindle through the centre. NO vinyl in hands. Hands rest on either side of turntable OUTSIDE THE RECORD, relaxed on table with fingertips beside the plinth. No fingers touching any part of vinyl. No extra disc. Clearly show the glossy black grooved record surface as an ellipse in perspective.\nCrucial: the deck faces Russ, so we see the BACK of the deck from the audience. Its tonearm assembly is on the viewer's LEFT of the platter. The heavy cylindrical pivot and short counterweight are nearest the VIEWER at bottom LEFT. The long silver arm is parked on its rest and points directly AWAY from us, from that pivot UP the left edge of the deck towards Russ's coral shirt, with a small black cartridge at the far upper end. Make sure the pivot is at the bottom and the cartridge at the top. Allow space on the left for the parked arm. Keep controls minimal, no writing or logos. \nSame square transparent alpha background, same character and face as first image, strong tapered ink lines and crisp graphic warm flat colours. Straight crop at bottom of square, transparent sides, head fully in frame.",
+      "references": [
+        "record-01 v1"
+      ]
+    },
+    {
+      "version": 3,
+      "prompt": "Make ONE new layer for the portrait series. Use the first illustration to guide the idea and the framing. Use image 2 to match the same illustrated man's true eye shape, stubble, proportions and colour palette WITHOUT GLASSES (ignore its headphones). Image 3 is his identity reference. The record collector is enjoying the moment he cues up his favourite record. A subtle satisfied closed-mouth smile as he looks DOWN towards the record, chin tipped down a touch with BOTH irises clearly lowered, his eyes OPEN. Keep the LP sitting on the platter, both hands resting safely on the table to either side, completely clear of the disc. The deck faces the character, tonearm to viewer left, counterweight nearest viewer. Keep the original shoulders, shirt and framing.\nImportant: NO eyeglasses at all, I will attach them as a separate layer. Include the full natural eyebrows, bridge of nose, grey-green eyes with small pupils and highlights, clean skin between nose and lips, NO dark markings there. NO headphones, NO accessories. Match his age, short thinning brown hair, high receding hairline and soft jaw. Maintain the first illustration's inked pop-art vector portrait style, minimal crisp flat planes of peach, burnt sienna and cream, dark outer line, very fine cyan shoulder rim, vermilion coral short sleeved crew shirt. Restrained skin detailing: no noise, texture or dots. Centered on square transparent alpha background, keep entire head and hair with a small clear gap above, straight crop at lower edge, no border, scenery or text.",
+      "references": [
+        "record-01 v2",
+        "headphones-base v1",
+        "photo 5"
+      ],
+      "output": "layers/record-01-base.svg"
+    }
+  ],
+  "motion": {
+    "action": "Watching the needle settle on a spinning LP",
+    "periodSeconds": 9,
+    "review": "Both hands stay clear. The cartridge and counterweight swing about the same bearing, with the stylus lifted for the return."
+  },
+  "layers": {
+    "drawing": "layers/record-01-base.svg",
+    "frames": "layers/frames.svg",
+    "placement": [
+      628,
+      320,
+      0,
+      0.193,
+      0.2
+    ]
+  },
+  "files": {
+    "animated": "record-01.svg",
+    "static": "static/record-01.svg",
+    "fallback": "record-01.png"
+  },
+  "revision": {
+    "nextPrompt": "Watch the stylus drop with a small, anticipatory smile. Hands clear of the vinyl. Show the deck from behind, with the pivot near the viewer on the left, and the parked cartridge pointing towards Russ.",
+    "vectorEdits": "Turn the LP at 33⅓ rpm. Mount the cartridge and counterweight on opposite ends of the same rotating assembly. Keep the bearing fixed. Lift the arm clear of the record before returning it to the rest.",
+    "source": "../motion.mjs",
+    "framesPrompt": "layers/frames.prompt.json"
+  },
+  "systemPrompt": "../system-prompt.md"
+}

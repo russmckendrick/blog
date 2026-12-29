@@ -1,0 +1,70 @@
+{
+  "pose": "record-02",
+  "wardrobe": {
+    "colour": "brick",
+    "base": "#9b4634",
+    "stage": "ImageGen prompt",
+    "options": [
+      "eggplant",
+      "petrol blue",
+      "brick"
+    ]
+  },
+  "generator": "OpenAI image_gen",
+  "transparent_background": true,
+  "currentVersion": 2,
+  "generatedFile": "exec-536c6899-d5ad-4448-8f2f-8497f01b590a.png",
+  "steps": [
+    {
+      "version": 1,
+      "prompt": "Generate ONE new square transparent portrait base layer for this series. Inputs 1 and 2 give the exact illustration style, lighting, and likeness to match. Ignore their props. Photo 3 shows the same man for identity and age. Input 4 guides the pose and outfit only. IMPORTANT: omit ALL eyeglasses for this layer, the shared black glasses will be fitted separately. No scenery. Ignore equipment from inputs 1 and 2.\nDraw Russ wearing a brick (#9b4634) crew-neck T-shirt. This exact colour overrides reference shirts. Centre any T-shirt graphic precisely below the midpoint of the neckline. Showing a favourite vinyl LP inside its colourful square graphic sleeve. Sleeve at viewer RIGHT held upright on lower edge by left hand. Cover has a printed illustration of a black record on a psychedelic geometric background, no text. NO actual record outside sleeve. His other hand at viewer left points a single index finger towards album cover. Warm smile, looking proudly towards it. Head top 48%.\nComposition: centred dead straight towards the viewer, eyes open, level head, shoulders square to camera, one person. High forehead, short thinning brown hair, receding at temples, grey green eyes, clean upper lip, lightly stubbled rounded jaw, realistic natural nose and chin. Match his features. No exaggerated brows, no forced grin. Use the same tapered dark ink outlines, strong flat graphic blocks of burnt sienna shadow, peach midtone and cream highlights modelling the cheeks and chin, very thin cyan edge lighting on shoulders. Clean shapes for vector tracing, no grain, airbrush, shading gradients or tiny specks. Full head with a small clear gap above, straight crop along bottom of square canvas. No watermarks or borders. No text unless explicitly requested. Transparent background.",
+      "references": [
+        "laptop-01 v4 base",
+        "headphones-base v1",
+        "photo 1",
+        "record-02 original blog pose"
+      ],
+      "output": "exec-42f49a76-bd24-4ae9-bd34-472afd608749.png"
+    },
+    {
+      "version": 2,
+      "prompt": "Make one square transparent new avatar base in this series. Illustrations 1 and 2 are references for Russ's face and exact ink and colour style. Likeness reference photo 3. Keep this man's identity, natural age, receding short brown hair, rounded chin and light stubble. MUST OMIT glasses like the illustrated references, as these will be fitted as a separate layer. No headphones. Completely replace the old activity and objects. Face straight towards the viewer with shoulders level, chest-up square crop. No tilt of head, no scenery. Thin bold ink outlines, warm cel-shaded peach face with well-defined natural colour blocks and cream highlights, the shadow on the left temple should be very subtle light warm peach, no lightning bolt on forehead. Subtle cyan edge light on shoulders. Clean and crisp flat vector styling without grain. Fully transparent negative space. Head fully inside the image with a small margin at top. No text, no loose vinyl disks, no circular records, no DJ equipment.\nRuss in brick red #9b4634 crew-neck T-shirt proudly showing the viewer his Led Zeppelin IV album jacket. Reference 4 is EXACTLY the square front cover design, illustrated to match style. No sticker or typography. Only the square paper jacket, record completely hidden inside. He holds this ONE large, firm, flat 12-inch album sleeve exactly upright, square and facing directly at us, centered right in front of his chest, JUST BELOW his chin. Both hands at the left and right edges, two thumbs visible on the front gripping only the outermost margins and fingers hidden BEHIND the jacket, forearms coming from each side. Keep all four corners of this square album in frame. Full sleeve approximately 51% canvas width, almost twice width of head, with bottom edge just clear of bottom of image. His face has an unmistakably delighted proud warm closed-mouth grin, dimples, open eyes making eye contact with viewer. Only two hands. Clearly show the man in a field carrying the bundle of sticks in the black frame on cream peeling wallpaper from image 4 on the jacket.",
+      "references": [
+        "record-02 v1 base",
+        "record-03 v1 base",
+        "photo 2",
+        "Led Zeppelin IV front cover supplied in chat"
+      ],
+      "output": "layers/record-02-base.svg"
+    }
+  ],
+  "vectoriser": "VTracer 1.0.0",
+  "revision": {
+    "nextPrompt": "Russ in brick red #9b4634 crew-neck T-shirt proudly showing the viewer his Led Zeppelin IV album jacket. Reference 4 is EXACTLY the square front cover design, illustrated to match style. No sticker or typography. Only the square paper jacket, record completely hidden inside. He holds this ONE large, firm, flat 12-inch album sleeve exactly upright, square and facing directly at us, centered right in front of his chest, JUST BELOW his chin. Both hands at the left and right edges, two thumbs visible on the front gripping only the outermost margins and fingers hidden BEHIND the jacket, forearms coming from each side. Keep all four corners of this square album in frame. Full sleeve approximately 51% canvas width, almost twice width of head, with bottom edge just clear of bottom of image. His face has an unmistakably delighted proud warm closed-mouth grin, dimples, open eyes making eye contact with viewer. Only two hands. Clearly show the man in a field carrying the bundle of sticks in the black frame on cream peeling wallpaper from image 4 on the jacket.",
+    "vectorEdits": "Both hands hold the jacket by its edges. The cover rises with the hands and catches a little light. The vinyl stays inside.",
+    "source": "../record-browsing.mjs",
+    "framesPrompt": "layers/frames.prompt.json"
+  },
+  "systemPrompt": "../system-prompt.md",
+  "motion": {
+    "action": "Lifting a favourite LP into view",
+    "periodSeconds": 5,
+    "review": "Both hands hold the jacket by its edges. The cover rises with the hands and catches a little light. The vinyl stays inside."
+  },
+  "layers": {
+    "drawing": "layers/record-02-base.svg",
+    "frames": "layers/frames.svg",
+    "placement": [
+      632,
+      270,
+      0,
+      0.187,
+      0.202
+    ]
+  },
+  "files": {
+    "animated": "record-02.svg",
+    "static": "static/record-02.svg",
+    "fallback": "record-02.png"
+  }
+}

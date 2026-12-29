@@ -1,0 +1,59 @@
+{
+  "pose": "founder",
+  "wardrobe": {
+    "colour": "warm stone",
+    "base": "#c7baa2",
+    "stage": "ImageGen prompt",
+    "options": [
+      "heather grey",
+      "warm stone",
+      "oatmeal"
+    ]
+  },
+  "generator": "OpenAI image_gen",
+  "transparent_background": true,
+  "currentVersion": 1,
+  "generatedFile": "exec-9db82f72-0b10-45b4-a957-d591d2d1a52b.png",
+  "steps": [
+    {
+      "version": 1,
+      "prompt": "Generate ONE new square transparent portrait base layer for this series. Inputs 1 and 2 are the exact illustration style, palette and likeness to match. Ignore those props. Photo 3 is the same man for identity and age. Image 4 is only a guide for outfit and pose. IMPORTANT: omit ALL eyeglasses for this layer. Glasses will be fitted separately. No headphones or scenery.\nDraw Russ wearing a plain warm stone (#c7baa2) pullover hoodie. This exact colour overrides the reference shirts. Infrastructure as code founder. Over the hoodie wear an open dark navy blue outdoor fleece Patagonia vest with raised collar. Leave a space for a small sewn brand label on viewer right chest. His right hand comes up from bottom LEFT of image, palm up horizontally, fingers gently together in a natural presenting gesture pointing towards viewer right, positioned in lower LEFT quadrant below shoulder, like balancing an invisible small floating hologram above the open palm. Draw the hand anatomically correct in side view, fingers slightly overlapping. Leave clear space above it. No hologram yet, I will add it in vector. Other hand out of view. Mouth closed and thoughtful, eyes glancing a little down towards his open palm. Head fills upper 54% of square.\nComposition: centred dead straight towards the viewer, eyes open, both ears visible, level head, shoulders square to camera, one person. High forehead, short thinning brown hair, receding at temples, grey green eyes, clean upper lip, lightly stubbled rounded jaw, realistic natural nose and chin. Match his features. No exaggerated brows, no forced smile. Use the same tapered dark ink outlines, strong flat graphic blocks of burnt sienna shadow, peach midtone and cream highlights modelling the cheeks and chin, very thin cyan edge lighting on shoulders. Clean shapes for vector tracing, no grain, airbrush, shading gradients or tiny specks. Full head with a small clear gap above, straight crop along bottom of square canvas. No lettering or borders. Transparent background.",
+      "references": [
+        "laptop-01 v4 base",
+        "headphones-base v1",
+        "photo 2",
+        "founder original blog pose"
+      ],
+      "output": "layers/founder-base.svg"
+    }
+  ],
+  "vectoriser": "VTracer 1.0.0",
+  "systemPrompt": "../system-prompt.md",
+  "motion": {
+    "action": "Building infrastructure in the palm of a hand",
+    "periodSeconds": 6,
+    "review": "Two servers connect to the top node. Watch the signal run down both links above the open palm."
+  },
+  "layers": {
+    "drawing": "layers/founder-base.svg",
+    "frames": "layers/frames.svg",
+    "placement": [
+      631,
+      377,
+      0,
+      0.24,
+      0.259
+    ]
+  },
+  "files": {
+    "animated": "founder.svg",
+    "static": "static/founder.svg",
+    "fallback": "founder.png"
+  },
+  "revision": {
+    "nextPrompt": "Keep the warm stone hoodie and navy fleece. Look down at three small connected servers suspended above the upturned right palm. Show a natural side view of the fingers together.",
+    "vectorEdits": "Add the outlined Patagonia patch and an isometric platform above the palm. Build the servers in sequence and light up both connections.",
+    "source": "../batch-four.mjs",
+    "framesPrompt": "layers/frames.prompt.json"
+  }
+}

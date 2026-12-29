@@ -1,0 +1,59 @@
+{
+  "pose": "anon",
+  "wardrobe": {
+    "colour": "plum",
+    "base": "#623355",
+    "stage": "ImageGen prompt",
+    "options": [
+      "vintage indigo",
+      "plum",
+      "olive green"
+    ]
+  },
+  "generator": "OpenAI image_gen",
+  "transparent_background": true,
+  "currentVersion": 1,
+  "generatedFile": "exec-57ba43ba-91a5-4b74-b1e9-a6a23e46faa3.png",
+  "steps": [
+    {
+      "version": 1,
+      "prompt": "Generate ONE new square transparent portrait base layer for this series. Inputs 1 and 2 give the exact illustration style, lighting, and likeness to match. Ignore their props. Photo 3 shows the same man for identity and age. Input 4 guides the pose and outfit only. IMPORTANT: omit ALL eyeglasses for this layer, the shared black glasses will be fitted separately. No scenery. Ignore equipment from inputs 1 and 2.\nDraw Russ wearing a plum (#623355) crew-neck T-shirt. This exact colour overrides reference shirts. Centre any T-shirt graphic precisely below the midpoint of the neckline. Anonymous joke portrait. Navy blue zip hoodie open with hood down, cream cartoon puffy cloud centred on T-shirt. Like input 4 the ENTIRE HEAD is hidden inside an upside-down brown paper grocery bag with creases, flat closed top, opening at neck. Two small round black eye holes. NO human features visible except neck. No eyeglasses yet. Bag occupies upper 65%. Arms down.\nComposition: centred dead straight towards the viewer, shoulders square, head fully hidden in bag. Use the same tapered dark ink outlines, strong flat graphic blocks of burnt sienna shadow, peach midtone and cream highlights modelling the cheeks and chin, very thin cyan edge lighting on shoulders. Clean shapes for vector tracing, no grain, airbrush, shading gradients or tiny specks. Full head with a small clear gap above, straight crop along bottom of square canvas. No watermarks or borders. No text unless explicitly requested. Transparent background.",
+      "references": [
+        "laptop-01 v4 base",
+        "headphones-base v1",
+        "photo 1",
+        "anon original blog pose"
+      ],
+      "output": "layers/anon-base.svg"
+    }
+  ],
+  "vectoriser": "VTracer 1.0.0",
+  "revision": {
+    "nextPrompt": "Draw Russ wearing a plum (#623355) crew-neck T-shirt. This exact colour overrides reference shirts. Centre any T-shirt graphic precisely below the midpoint of the neckline. Anonymous joke portrait. Navy blue zip hoodie open with hood down, cream cartoon puffy cloud centred on T-shirt. Like input 4 the ENTIRE HEAD is hidden inside an upside-down brown paper grocery bag with creases, flat closed top, opening at neck. Two small round black eye holes. NO human features visible except neck. No eyeglasses yet. Bag occupies upper 65%. Arms down.",
+    "vectorEdits": "Two curious eyes dart from side to side behind the cutouts.",
+    "source": "../batch-eleven.mjs",
+    "framesPrompt": "layers/frames.prompt.json"
+  },
+  "systemPrompt": "../system-prompt.md",
+  "motion": {
+    "action": "Peeking through a paper bag",
+    "periodSeconds": 5,
+    "review": "Two curious eyes dart from side to side behind the cutouts."
+  },
+  "layers": {
+    "drawing": "layers/anon-base.svg",
+    "frames": "layers/frames.svg",
+    "placement": [
+      626,
+      408,
+      0,
+      0.268,
+      0.289
+    ]
+  },
+  "files": {
+    "animated": "anon.svg",
+    "static": "static/anon.svg",
+    "fallback": "anon.png"
+  }
+}

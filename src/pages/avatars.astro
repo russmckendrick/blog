@@ -1,5 +1,5 @@
 ---
-import { getAvatarImageUrl } from '../utils/avatars'
+import { avatarUrl, getAvatarImageUrl } from '../utils/avatars'
 import BaseLayout from '../layouts/BaseLayout.astro'
 import { readdirSync, statSync } from 'node:fs'
 import { join } from 'node:path'
@@ -22,10 +22,11 @@ const avatars = avatarNames.map(name => {
     { label: 'PNG', href: png }
   ].map(link => ({
     ...link,
+    href: avatarUrl(link.href),
     size: Math.round(statSync(join(publicDir, link.href)).size / 1000)
   }))
 
-  return { name, animated, png, links }
+  return { name, animated: avatarUrl(animated), png, links }
 })
 ---
 

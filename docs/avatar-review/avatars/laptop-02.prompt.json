@@ -1,0 +1,59 @@
+{
+  "pose": "laptop-02",
+  "wardrobe": {
+    "colour": "plum wine",
+    "base": "#692747",
+    "stage": "ImageGen prompt",
+    "options": [
+      "plum wine",
+      "oxblood red",
+      "dark mulberry"
+    ]
+  },
+  "generator": "OpenAI image_gen",
+  "transparent_background": true,
+  "currentVersion": 1,
+  "generatedFile": "exec-1d9a2251-3d68-4775-afb0-e45aa2a60cfc.png",
+  "steps": [
+    {
+      "version": 1,
+      "prompt": "Generate ONE new square transparent portrait base layer for this series. Inputs 1 and 2 are the exact illustration style, palette and likeness to match. Ignore those props. Photo 3 is the same man for identity and age. Image 4 is only a guide for outfit and pose. IMPORTANT: omit ALL eyeglasses for this layer. Glasses will be fitted separately. No headphones or scenery.\nDraw Russ wearing a plain plum wine (#692747) pullover hoodie. This exact colour overrides the reference shirts. MacOS work break. Wear open quilted marine blue sleeveless puffer Patagonia vest over this hoodie. Seated behind a centred open space-grey Apple MacBook Pro on desk. Back of laptop lid facing the viewer dead straight, Apple logo in centre. Lid fills bottom 32% of canvas, slightly narrower than reference 1, with room to its right. Leave lid otherwise blank, I will add stickers later. One white mug of black coffee held by its handle in left hand on viewer RIGHT immediately beside laptop. Thumb resting on top of handle and fingers curl around handle. Other hand entirely hidden behind laptop. Head fills upper HALF. Eyes looking down reading his screen with a slight amused closed smile. No text.\nComposition: centred dead straight towards the viewer, eyes open, both ears visible, level head, shoulders square to camera, one person. High forehead, short thinning brown hair, receding at temples, grey green eyes, clean upper lip, lightly stubbled rounded jaw, realistic natural nose and chin. Match his features. No exaggerated brows, no forced smile. Use the same tapered dark ink outlines, strong flat graphic blocks of burnt sienna shadow, peach midtone and cream highlights modelling the cheeks and chin, very thin cyan edge lighting on shoulders. Clean shapes for vector tracing, no grain, airbrush, shading gradients or tiny specks. Full head with a small clear gap above, straight crop along bottom of square canvas. No lettering or borders. Transparent background.",
+      "references": [
+        "laptop-01 v4 base",
+        "headphones-base v1",
+        "photo 1",
+        "laptop-02 original blog pose"
+      ],
+      "output": "layers/laptop-02-base.svg"
+    }
+  ],
+  "vectoriser": "VTracer 1.0.0",
+  "systemPrompt": "../system-prompt.md",
+  "motion": {
+    "action": "Switching windows on the MacBook Pro over coffee",
+    "periodSeconds": 5.4,
+    "review": "The window reflections slide across the lenses. The Apple mark, Growth and gear stickers stay fixed on the lid."
+  },
+  "layers": {
+    "drawing": "layers/laptop-02-base.svg",
+    "frames": "layers/frames.svg",
+    "placement": [
+      606,
+      307,
+      0,
+      0.196,
+      0.211
+    ]
+  },
+  "files": {
+    "animated": "laptop-02.svg",
+    "static": "static/laptop-02.svg",
+    "fallback": "laptop-02.png"
+  },
+  "revision": {
+    "nextPrompt": "Keep the plum hoodie and blue gilet. Look down at a MacBook Pro with the back of the lid facing the viewer. Rest the white mug beside the computer with one hand around its handle.",
+    "vectorEdits": "Add the Patagonia badge and fixed Growth and gear stickers on either side of the Apple logo. Slide window reflections through the lenses and track the switch with both eyes. Animate steam above the coffee.",
+    "source": "../batch-four.mjs",
+    "framesPrompt": "layers/frames.prompt.json"
+  }
+}

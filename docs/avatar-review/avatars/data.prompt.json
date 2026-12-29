@@ -1,0 +1,59 @@
+{
+  "pose": "data",
+  "wardrobe": {
+    "colour": "petrol",
+    "base": "#185265",
+    "stage": "ImageGen prompt",
+    "options": [
+      "cobalt",
+      "plum",
+      "petrol"
+    ]
+  },
+  "generator": "OpenAI image_gen",
+  "transparent_background": true,
+  "currentVersion": 1,
+  "generatedFile": "exec-2b3536b7-2cf4-480e-8eda-70446f2fbfc4.png",
+  "steps": [
+    {
+      "version": 1,
+      "prompt": "Generate ONE new square transparent portrait base layer for this series. Inputs 1 and 2 give the exact illustration style, lighting, and likeness to match. Ignore their props. Photo 3 shows the same man for identity and age. Input 4 guides the pose and outfit only. IMPORTANT: omit ALL eyeglasses for this layer, the shared black glasses will be fitted separately. No scenery. Ignore equipment from inputs 1 and 2.\nDraw Russ wearing a petrol (#185265) crew-neck T-shirt. This exact colour overrides reference shirts. Centre any T-shirt graphic precisely below the midpoint of the neckline. Checking data. Holds a slim black smartphone upright in both hands at chest level, back with camera lenses facing viewer, fingers naturally wrapped, thumbs behind on screen. He reads the display with raised interest, eyes down and mouth slightly pursed. Head fills upper 55%, show forearms.\nComposition: centred dead straight towards the viewer, eyes open, level head, shoulders square to camera, one person. High forehead, short thinning brown hair, receding at temples, grey green eyes, clean upper lip, lightly stubbled rounded jaw, realistic natural nose and chin. Match his features. No exaggerated brows, no forced grin. Use the same tapered dark ink outlines, strong flat graphic blocks of burnt sienna shadow, peach midtone and cream highlights modelling the cheeks and chin, very thin cyan edge lighting on shoulders. Clean shapes for vector tracing, no grain, airbrush, shading gradients or tiny specks. Full head with a small clear gap above, straight crop along bottom of square canvas. No watermarks or borders. No text unless explicitly requested. Transparent background.",
+      "references": [
+        "laptop-01 v4 base",
+        "headphones-base v1",
+        "photo 1",
+        "data original blog pose"
+      ],
+      "output": "layers/data-base.svg"
+    }
+  ],
+  "vectoriser": "VTracer 1.0.0",
+  "revision": {
+    "nextPrompt": "Draw Russ wearing a petrol (#185265) crew-neck T-shirt. This exact colour overrides reference shirts. Centre any T-shirt graphic precisely below the midpoint of the neckline. Checking data. Holds a slim black smartphone upright in both hands at chest level, back with camera lenses facing viewer, fingers naturally wrapped, thumbs behind on screen. He reads the display with raised interest, eyes down and mouth slightly pursed. Head fills upper 55%, show forearms.",
+    "vectorEdits": "The bars reflected below each eye update independently. The phone stays in both hands.",
+    "source": "../batch-six.mjs",
+    "framesPrompt": "layers/frames.prompt.json"
+  },
+  "systemPrompt": "../system-prompt.md",
+  "motion": {
+    "action": "Reading a live chart on the phone",
+    "periodSeconds": 5,
+    "review": "The bars reflected below each eye update independently. The phone stays in both hands."
+  },
+  "layers": {
+    "drawing": "layers/data-base.svg",
+    "frames": "layers/frames.svg",
+    "placement": [
+      631,
+      356,
+      0,
+      0.233,
+      0.252
+    ]
+  },
+  "files": {
+    "animated": "data.svg",
+    "static": "static/data.svg",
+    "fallback": "data.png"
+  }
+}

@@ -37,7 +37,7 @@ title: "Installing Docker on Ubuntu 24.04"
 
 **Required**: Yes
 
-**Description**: Post description used in meta tags, OpenGraph, and post cards, and shown on the post page itself as the standfirst under the hero image. Critical for SEO.
+**Description**: Post description for meta tags, OpenGraph and listing cards. Listing tiles show up to three lines beneath the title. The article body opens without repeating this text.
 
 **Example**:
 ```yaml
@@ -89,7 +89,7 @@ tags: ["docker", "ubuntu", "devops", "containers"]
 **Best Practices**:
 - Use 2-5 tags per post
 - Use existing tags when possible
-- First tag determines avatar (if not specified)
+- All mapped tags contribute to the random byline portrait, including tags behind `+N`.
 - Tags affect related posts algorithm
 
 ---
@@ -240,7 +240,7 @@ howto:
 
 **Type**: `string`
 
-**Default**: Auto-selected based on first tag
+**Default**: [Random choice from the mapped tags and their title variants](../guides/using-tags.md#1-avatar-selection)
 
 **Description**: Override default avatar selection.
 
@@ -249,7 +249,7 @@ howto:
 avatar: "docker"
 ```
 
-**Available Avatars**: See [CLAUDE.md](../../CLAUDE.md#avatar-system) for full list.
+**Available Avatars**: Use a name from the [portrait gallery](https://www.russ.cloud/avatars/). Classic is named `avatar`.
 
 **Common Avatars**:
 - `docker`, `terminal`, `keyboard`, `cloud`, `python`

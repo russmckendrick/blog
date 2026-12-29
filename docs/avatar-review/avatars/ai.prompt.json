@@ -1,0 +1,80 @@
+{
+  "pose": "ai",
+  "wardrobe": {
+    "colour": "midnight blue",
+    "base": "#19244d",
+    "stage": "ImageGen prompt",
+    "options": [
+      "midnight blue",
+      "dark teal",
+      "graphite"
+    ]
+  },
+  "generator": "OpenAI image_gen",
+  "transparent_background": true,
+  "currentVersion": 3,
+  "generatedFile": "exec-37539ba4-adc5-4fbb-bd35-ea4792028a45.png",
+  "steps": [
+    {
+      "version": 1,
+      "prompt": "Generate ONE new square transparent portrait base layer for this series. Inputs 1 and 2 give the exact illustration style, lighting, and likeness to match. Ignore their props. Photo 3 shows the same man for identity and age. Input 4 guides the pose and outfit only. IMPORTANT: omit ALL eyeglasses for this layer, the shared black glasses will be fitted separately. No scenery. Ignore equipment from inputs 1 and 2.\nDraw Russ wearing a midnight blue (#19244d) pullover hoodie. This exact colour overrides reference shirts. Centre any T-shirt graphic precisely below the midpoint of the neckline. Listening to an AI assistant. Wearing black over-ear studio headphones, large padded earcups with cyan luminous ring and solid arc over hair. Hood down. Thin pale blue circuit-board traces printed evenly on both sides of chest of this hoodie. Centre seam. No microphone or other device. Face looking ahead with alert intrigued expression, lips closed, chin to top of headphones 61% of image. Arms down.\nComposition: centred dead straight towards the viewer, eyes open, level head, shoulders square to camera, one person. High forehead, short thinning brown hair, receding at temples, grey green eyes, clean upper lip, lightly stubbled rounded jaw, realistic natural nose and chin. Match his features. No exaggerated brows, no forced grin. Use the same tapered dark ink outlines, strong flat graphic blocks of burnt sienna shadow, peach midtone and cream highlights modelling the cheeks and chin, very thin cyan edge lighting on shoulders. Clean shapes for vector tracing, no grain, airbrush, shading gradients or tiny specks. Full head with a small clear gap above, straight crop along bottom of square canvas. No watermarks or borders. No text unless explicitly requested. Transparent background.",
+      "references": [
+        "laptop-01 v4 base",
+        "headphones-base v1",
+        "photo 2",
+        "ai original blog pose"
+      ],
+      "output": "exec-4b2430e1-cc7c-49ab-894c-40b965060792.png"
+    },
+    {
+      "version": 2,
+      "prompt": "Generate ONE new square transparent portrait base layer for this series. Inputs 1 and 2 give the exact illustration style, lighting, and likeness to match. Ignore their props. Photo 3 shows the same man for identity and age. Input 4 is the old concept being replaced. Ignore its accessories. IMPORTANT: omit ALL eyeglasses for this layer, the shared black glasses will be fitted separately. No scenery. Ignore equipment from inputs 1 and 2.\nKeep the midnight blue #19244d top. Listening to an AI assistant. Use EXACT same silver Apple AirPods Max as input 2 ON head, recognisable brushed aluminium smooth rounded rectangular earcups, slim telescoping metal arms, white mesh canopy conforming to the top of head with no air gap. NO gaming LEDs, no wires, no mic. Very plain solid midnight navy pullover hoodie with hood down and NO pattern, no logos, no embellishments. Interested, attentive slight smile, looking ahead. Hands outside crop.\nComposition: centred dead straight towards the viewer, eyes open, level head, shoulders square to camera, one person. High forehead, short thinning brown hair, receding at temples, grey green eyes, clean upper lip, lightly stubbled rounded jaw, realistic natural nose and chin. Match his features. No exaggerated brows, no forced grin. Use the same tapered dark ink outlines, strong flat graphic blocks of burnt sienna shadow, peach midtone and cream highlights modelling the cheeks and chin, very thin cyan edge lighting on shoulders. Clean shapes for vector tracing, no grain, airbrush, shading gradients or tiny specks. Full head with a small clear gap above, straight crop along bottom of square canvas. No watermarks or borders. No text unless explicitly requested. Transparent background.",
+      "references": [
+        "laptop-01 v4 base",
+        "headphones-base v1",
+        "photo 2",
+        "ai original blog pose"
+      ],
+      "output": "exec-bfe15d58-f0e7-472f-a85b-fec521109c9f.png"
+    },
+    {
+      "version": 3,
+      "prompt": "Draw ONE new square transparent portrait base for an existing set. Match the line work, face and shading of illustrations 1 and 2 very closely. Photo 3 shows Russ for age and likeness. IMPORTANT: like references 1 and 2 OMIT ALL EYEGLASSES, as the thick black frames are a separate SVG layer added later. No headphones. Follow the new scene below. One front-facing man, facing the viewer squarely, symmetrical level shoulders, looking ONLY with his eyes. High forehead, thinning short brown hair, subtle stubble, grey-green eyes. Broad graphic blocks of peach, burnt sienna and cream highlights, fine black outlines with the thinnest cyan shoulder rim, solid flat ink shapes like screen-printed comic art. Well-defined cheeks and chin. No dots, no grain, no extra props. Chest-up crop across bottom. Clear margin above head and along sides. No slogans, panels, lettering, numbers, badges, backgrounds or scenery. Transparent background. Clean for vector tracing.\nA friendly AI assistant. Plain midnight navy blue #19244d hoodie with hood DOWN, no pattern. Russ is smiling with a little surprise, eyes open looking down towards the VIEWER'S RIGHT at his small helpful desk robot. Face and shoulders dead straight front view, head taking 55% of the height. The adorable intelligent little white enamel desktop robot is in the foreground up to chest height on the VIEWER'S RIGHT close to him. It is looking slightly up towards Russ. It has a big rounded rectangular white head with a large wide empty glossy black visor, two white disk ear pieces with teal ring details, a short thin chrome neck stem on a compact white torso with tiny simple white arms and dark articulated joints on a broad stable white and teal base. NO wheels. Design an original friendly two-tone white and teal personal assistant device. IMPORTANT keep visor black and totally blank with no eyes or mouth, for animated LED expressions to be drawn later. The whole robot fits in the square, bottom on the desk at bottom of frame. On the viewer's left Russ casually rests his folded forearms on the desk in front of him behind the little robot. Simple believable anatomy. No other props, no laptops, no speech bubbles, no floating effects.",
+      "references": [
+        "laptop-01 v4 base",
+        "headphones-base v1",
+        "photo 2"
+      ],
+      "output": "layers/ai-base.svg"
+    }
+  ],
+  "vectoriser": "VTracer 1.0.0",
+  "revision": {
+    "nextPrompt": "A friendly AI assistant. Plain midnight navy blue #19244d hoodie with hood DOWN, no pattern. Russ is smiling with a little surprise, eyes open looking down towards the VIEWER'S RIGHT at his small helpful desk robot. Face and shoulders dead straight front view, head taking 55% of the height. The adorable intelligent little white enamel desktop robot is in the foreground up to chest height on the VIEWER'S RIGHT close to him. It is looking slightly up towards Russ. It has a big rounded rectangular white head with a large wide empty glossy black visor, two white disk ear pieces with teal ring details, a short thin chrome neck stem on a compact white torso with tiny simple white arms and dark articulated joints on a broad stable white and teal base. NO wheels. Design an original friendly two-tone white and teal personal assistant device. IMPORTANT keep visor black and totally blank with no eyes or mouth, for animated LED expressions to be drawn later. The whole robot fits in the square, bottom on the desk at bottom of frame. On the viewer's left Russ casually rests his folded forearms on the desk in front of him behind the little robot. Simple believable anatomy. No other props, no laptops, no speech bubbles, no floating effects.",
+    "vectorEdits": "Russ looks down at the assistant. Its eyes blink, the waveform follows its reply and the LEDs curl into a smile.",
+    "source": "../artificial-intelligence.mjs",
+    "framesPrompt": "layers/frames.prompt.json"
+  },
+  "systemPrompt": "../system-prompt.md",
+  "motion": {
+    "action": "Listening as a little desk robot answers",
+    "periodSeconds": 5,
+    "review": "Russ looks down at the assistant. Its eyes blink, the waveform follows its reply and the LEDs curl into a smile."
+  },
+  "layers": {
+    "drawing": "layers/ai-base.svg",
+    "frames": "layers/frames.svg",
+    "placement": [
+      631,
+      330,
+      -1,
+      0.21,
+      0.227
+    ]
+  },
+  "files": {
+    "animated": "ai.svg",
+    "static": "static/ai.svg",
+    "fallback": "ai.png"
+  }
+}

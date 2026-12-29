@@ -1,0 +1,59 @@
+{
+  "pose": "watch",
+  "wardrobe": {
+    "colour": "deep petrol blue",
+    "base": "#075670",
+    "stage": "ImageGen prompt",
+    "options": [
+      "deep petrol blue",
+      "ocean blue",
+      "cobalt blue"
+    ]
+  },
+  "generator": "OpenAI image_gen",
+  "transparent_background": true,
+  "currentVersion": 1,
+  "generatedFile": "exec-8e3e08c4-a286-4cdb-b57d-cd0fe8d7a02a.png",
+  "steps": [
+    {
+      "version": 1,
+      "prompt": "Generate ONE new square transparent portrait base layer for this series. Inputs 1 and 2 are the exact illustration style, palette and likeness to match. Ignore those props. Photo 3 is the same man for identity and age. Image 4 is only a guide for outfit and pose. IMPORTANT: omit ALL eyeglasses for this layer. Glasses will be fitted separately. No headphones or scenery.\nDraw Russ wearing a plain deep petrol blue (#075670) crew-neck T-shirt. This exact colour overrides the reference shirts. Checking the time on a large black Apple Watch. Copy the original crossed arm action. His left forearm extends horizontally in front of his lower chest from viewer RIGHT towards viewer left, a black smartwatch on top of the wrist with blank dark glass rectangular display tilted up and clearly visible to viewer. His right hand from viewer LEFT with its index finger poised a short distance above the watch face, other fingers naturally curled. Keep realistic anatomy and contact with wrist. Make watch easy to see, NO numbers. Eyes looking down at the watch, lips gently closed with slight impatient tension. Head fills upper half of canvas.\nComposition: centred dead straight towards the viewer, eyes open, both ears visible, level head, shoulders square to camera, one person. High forehead, short thinning brown hair, receding at temples, grey green eyes, clean upper lip, lightly stubbled rounded jaw, realistic natural nose and chin. Match his features. No exaggerated brows, no forced smile. Use the same tapered dark ink outlines, strong flat graphic blocks of burnt sienna shadow, peach midtone and cream highlights modelling the cheeks and chin, very thin cyan edge lighting on shoulders. Clean shapes for vector tracing, no grain, airbrush, shading gradients or tiny specks. Full head with a small clear gap above, straight crop along bottom of square canvas. No lettering or borders. Transparent background.",
+      "references": [
+        "laptop-01 v4 base",
+        "headphones-base v1",
+        "photo 2",
+        "watch original blog pose"
+      ],
+      "output": "layers/watch-base.svg"
+    }
+  ],
+  "vectoriser": "VTracer 1.0.0",
+  "systemPrompt": "../system-prompt.md",
+  "motion": {
+    "action": "Tapping the watch to check the activity rings",
+    "periodSeconds": 5,
+    "review": "The fingertip touches the glass before the dial switches to the rings. The display stays inside the bezel."
+  },
+  "layers": {
+    "drawing": "layers/watch-base.svg",
+    "frames": "layers/frames.svg",
+    "placement": [
+      630,
+      377,
+      0,
+      0.24,
+      0.259
+    ]
+  },
+  "files": {
+    "animated": "watch.svg",
+    "static": "static/watch.svg",
+    "fallback": "watch.png"
+  },
+  "revision": {
+    "nextPrompt": "Keep the petrol blue shirt. Focus on the black watch on the left wrist with the right index finger poised above the glass and the other fingers loosely curled.",
+    "vectorEdits": "Separate the index finger from the drawing at the knuckle. Fit the analogue dial and three activity rings to the plane of the display. Switch on contact, then tap again to return to the dial.",
+    "source": "../batch-four.mjs",
+    "framesPrompt": "layers/frames.prompt.json"
+  }
+}

@@ -1,0 +1,64 @@
+---
+import { avatarUrl, getAvatarImageUrl } from '../../utils/avatars'
+
+type Props = {
+  size: number
+  alt?: string
+} & ({ src: string, choices?: string[] } | { choices: string[], fallback: string })
+
+const props = Astro.props
+const { size, alt = '' } = props
+const choices = props.choices ?? []
+const src = 'src' in props ? avatarUrl(props.src) : choices[0]
+const fallback = 'fallback' in props ? props.fallback : getAvatarImageUrl(props.src, size)
+---
+
+<span class="portrait-frame">
+  <img
+    src={src}
+    data-avatars={choices.length > 1 ? JSON.stringify(choices) : undefined}
+    width={size}
+    height={size}
+    alt={alt}
+    loading={choices.length ? 'lazy' : 'eager'}
+    fetchpriority={'src' in props ? 'high' : 'auto'}
+    onerror={`this.onerror=null; this.src='${fallback}'`}
+  />
+  {choices.length > 1 && (
+    <script is:inline>
+      // Pick before the lazy image loads. Keep the original src without JS.
+      {
+        const image = document.currentScript.previousElementSibling
+        const choices = JSON.parse(image.dataset.avatars)
+        image.src = choices[Math.floor(Math.random() * choices.length)]
+      }
+    </script>
+  )}
+</span>
+
+<style>
+  .portrait-frame {
+    display: block;
+    position: relative;
+    flex: none;
+    width: var(--portrait-size, 100%);
+    aspect-ratio: 1;
+    container-type: inline-size;
+    border-radius: 50%;
+    background: var(--accent-fill);
+  }
+
+  /* Match the blue circle on all sides. The smaller, higher circle
+     gives the head room above it without exposing the square arm edges. */
+  img {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 110%;
+    object-fit: cover;
+    mask:
+      radial-gradient(circle 50cqw at 50% 60cqw, black calc(100% - 0.5px), transparent 100%),
+      radial-gradient(circle 35cqw at 50% 29cqw, black calc(100% - 0.5px), transparent 100%);
+  }
+</style>

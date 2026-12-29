@@ -1,0 +1,59 @@
+{
+  "pose": "linux",
+  "wardrobe": {
+    "colour": "eucalyptus green",
+    "base": "#57947c",
+    "stage": "ImageGen prompt",
+    "options": [
+      "eucalyptus green",
+      "muted sage green",
+      "jade green"
+    ]
+  },
+  "generator": "OpenAI image_gen",
+  "transparent_background": true,
+  "currentVersion": 1,
+  "generatedFile": "exec-e9ef6fa7-1b33-4c4d-9589-e6f1f1744096.png",
+  "steps": [
+    {
+      "version": 1,
+      "prompt": "Generate ONE new square transparent portrait base layer for this series. Inputs 1 and 2 are the exact illustration style, palette and likeness to match. Ignore those props. Photo 3 is the same man for identity and age. Image 4 is only a guide for outfit and pose. IMPORTANT: omit ALL eyeglasses for this layer. Glasses will be fitted separately. No headphones or scenery.\nDraw Russ wearing a plain eucalyptus green (#57947c) crew-neck T-shirt. This exact colour overrides the reference shirts. Linux coffee break. Follow the original. On viewer RIGHT grip the handle of a white mug of black coffee low at the bottom edge, thumb over the handle, other fingers curl naturally through handle. Show dark coffee surface. Keep centre of T-shirt visible for a Tux penguin print to be added separately. On viewer LEFT the right hand is lifted to his temple with one fingertip touching the temple level with the outer corner of his eye, ready to nudge his glasses. Other fingers curled naturally away from eye. No glasses in this layer. Match realistic hands and wrists. Relaxed, knowing small closed smile and clear forward gaze. Head fills upper half of canvas.\nComposition: centred dead straight towards the viewer, eyes open, both ears visible, level head, shoulders square to camera, one person. High forehead, short thinning brown hair, receding at temples, grey green eyes, clean upper lip, lightly stubbled rounded jaw, realistic natural nose and chin. Match his features. No exaggerated brows, no forced smile. Use the same tapered dark ink outlines, strong flat graphic blocks of burnt sienna shadow, peach midtone and cream highlights modelling the cheeks and chin, very thin cyan edge lighting on shoulders. Clean shapes for vector tracing, no grain, airbrush, shading gradients or tiny specks. Full head with a small clear gap above, straight crop along bottom of square canvas. No lettering or borders. Transparent background.",
+      "references": [
+        "laptop-01 v4 base",
+        "headphones-base v1",
+        "photo 1",
+        "linux original blog pose"
+      ],
+      "output": "layers/linux-base.svg"
+    }
+  ],
+  "vectoriser": "VTracer 1.0.0",
+  "systemPrompt": "../system-prompt.md",
+  "motion": {
+    "action": "Nudging the glasses up over a fresh coffee",
+    "periodSeconds": 5.4,
+    "review": "The right index finger follows the hinge up and back. Steam rises in front of the Tux print."
+  },
+  "layers": {
+    "drawing": "layers/linux-base.svg",
+    "frames": "layers/frames.svg",
+    "placement": [
+      643,
+      307,
+      0,
+      0.208,
+      0.226
+    ]
+  },
+  "files": {
+    "animated": "linux.svg",
+    "static": "static/linux.svg",
+    "fallback": "linux.png"
+  },
+  "revision": {
+    "nextPrompt": "Keep the green shirt and slight smile. Touch the glasses hinge at the right temple and hold the mug low enough to see the penguin.",
+    "vectorEdits": "Place Tux behind the mug. Mask out the raised hand at the wrist, keep the fingertip in front of the hinge and lift the frames with it. Add curling steam and a small ripple. Centre Tux below the neckline at x=660 and mask the print behind the coffee cup.",
+    "source": "../batch-four.mjs",
+    "framesPrompt": "layers/frames.prompt.json"
+  }
+}

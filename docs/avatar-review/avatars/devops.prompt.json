@@ -1,0 +1,61 @@
+{
+  "pose": "devops",
+  "generator": "OpenAI image_gen",
+  "transparent_background": true,
+  "currentVersion": 1,
+  "generatedFile": "exec-c8f49dd5-eaeb-4c0d-a873-2b941101b9be.png",
+  "steps": [
+    {
+      "version": 1,
+      "prompt": "Make one square transparent portrait layer in the same illustrated series as images 1 and 2. Use those for this exact man’s face, colours and illustration style, ignore their props. Photo 3 for his likeness and age. Reference 4 is only a guide for composition, clothes and pose.\nDevOps. Recreate the folded arms and dark navy t-shirt of last image. Waist up, head occupies upper 42% of image. Arms folded loosely low across abdomen, just below chest, leaving a large clean uninterrupted plain navy area between collar and arms for the slogan I will add separately. Short sleeves. One resting hand visible tucked around opposite bicep with thumb hidden, at most four visible fingers, other hand tucked away. Amused knowing expression, lips closed, just a hint of a wry smirk at one corner, eyes open looking directly at viewer, eyebrows low and relaxed, not a big grin. Shirt must have NO lettering, no text, no emblems or graphics.\nIMPORTANT: Generate the base WITHOUT ANY GLASSES. I will add the shared black frames myself as a separate SVG layer later. No headphones or laptop. Centre Russ on the vertical axis facing straight ahead, both ears visible, level head and shoulders square to camera. Keep his high forehead, short receding brown hair, grey-green eyes, lightly stubbled rounded jaw, distinct cheek and chin shading, natural mouth, clear skin under the nose. Strong tapered near-black outlines, clean flat graphic blocks of warm burnt sienna shadows, peach midtones and cream highlights, delicate cyan edge light on shoulders. Keep it clean for vector tracing, no grain or gradients. Clear gap above hair, fit within square, straight crop along bottom, isolated on transparent alpha. No scenery, sticker outlines or text.",
+      "references": [
+        "laptop-01 v4 base",
+        "headphones-base v1",
+        "photo 1",
+        "devops original blog pose"
+      ],
+      "output": "layers/devops-base.svg"
+    }
+  ],
+  "vectoriser": "VTracer 1.0.0",
+  "systemPrompt": "../system-prompt.md",
+  "motion": {
+    "action": "A knowing wink to go with the T-shirt",
+    "periodSeconds": 4.6,
+    "review": "The wink closes one eye behind the glasses. The folded arms and printed slogan stay still."
+  },
+  "layers": {
+    "drawing": "layers/devops-base.svg",
+    "frames": "layers/frames.svg",
+    "placement": [
+      628,
+      309,
+      0,
+      0.206,
+      0.225
+    ]
+  },
+  "files": {
+    "animated": "devops.svg",
+    "static": "static/devops.svg",
+    "fallback": "devops.png"
+  },
+  "wardrobe": {
+    "colour": "graphite",
+    "base": "#383C4A",
+    "shadow": "#212635",
+    "deep": "#151926",
+    "stage": "SVG generation",
+    "options": [
+      "graphite",
+      "midnight blue",
+      "charcoal"
+    ]
+  },
+  "revision": {
+    "nextPrompt": "Fold arms low across the abdomen, leaving the chest clear for the separate slogan. Keep a wry smile, natural eyebrows and a plain graphite T-shirt. Keep fabric and print still.",
+    "vectorEdits": "Use bold custom cream block capitals on three lines, “IT WORKS”, “ON MY” and “MACHINE”. Set the middle line smaller between cyan stripes. Leave room between the print, collar and folded arms. Keep all lettering fixed through the wink.",
+    "source": "../batch-two.mjs",
+    "framesPrompt": "layers/frames.prompt.json"
+  }
+}

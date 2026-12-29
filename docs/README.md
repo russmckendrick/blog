@@ -36,6 +36,7 @@ Technical architecture and design documentation:
 
 Component and API reference documentation:
 
+- **[Avatar review](./avatar-review/README.md)** - All 59 illustrated portraits, the offline comparison page, SVG sources and reusable generation brief
 - **[Embed Components](./reference/embed-components.md)** - Complete embed component reference
 - **[Frontmatter Fields](./reference/frontmatter-fields.md)** - Blog post frontmatter schema
 - **[LightGallery Meta Plugin](./reference/lightgallery-meta.md)** - Image caption system

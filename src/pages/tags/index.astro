@@ -4,21 +4,20 @@ import BaseLayout from '../../layouts/BaseLayout.astro'
 import IndexDirectory from '../../components/layout/IndexDirectory.astro'
 import { getTagMetadata, getTagName, getTagUrl } from '../../utils/tags'
 import { getTagPosts } from '../../utils/tag-posts'
-import { getAvatarImageUrl } from '../../utils/avatars'
-import { TAG_AVATAR_MAP } from '../../consts'
+import { getAvatarImageUrl, tagAvatar } from '../../utils/avatars'
 
 const { groups, total } = await getTagPosts()
 const terms = await getCollection('glossary', ({ data }) => !data.draft)
 const glossary = new Map(terms.map(term => [term.id, term.data]))
 const tags = Array.from(groups, ([slug, posts]) => {
   const term = glossary.get(slug)
-  const avatar = TAG_AVATAR_MAP[slug]
+  const avatar = tagAvatar(slug)
   return {
     name: getTagName(slug),
     href: getTagUrl(slug),
     count: posts.length,
     latest: posts[0].data.pubDate,
-    avatar: avatar && getAvatarImageUrl(`/images/avatars/${avatar}`, 44),
+    avatar: avatar && getAvatarImageUrl(avatar, 44),
     aliases: [
       slug, ...(getTagMetadata(slug).aliases ?? []),
       ...(term ? [term.term, term.abbreviation ?? '', ...term.aliases] : [])

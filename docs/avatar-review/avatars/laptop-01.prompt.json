@@ -1,0 +1,75 @@
+{
+  "pose": "laptop-01",
+  "generator": "OpenAI image_gen",
+  "transparent_background": true,
+  "currentVersion": 4,
+  "generatedFile": "exec-466237ed-daea-421e-b51a-7014cf20d096.png",
+  "steps": [
+    {
+      "version": 1,
+      "prompt": "Make ONE square avatar illustration in the same series as input 1. Image 1 (russ.social portrait) is the precise drawing style, palette, outfit, smile and character model. The intervening photos are identity references of this same real man. Use them to improve his likeness. The LAST image is ONLY for the pose, crop and props. Disregard its face and its shirt colour. Pose: Laptop. Waist-up shifted towards right side, turned very slightly towards image left, typing at an open plain dark blue laptop at bottom left, hands on keyboard, face looking up at us, eyes open. Only laptop and man.\nMatch the man in the photos with his tall round forehead, short thinning brown hair receding at temples, full cheeks and softly rounded chin, faint stubble, distinctive very wide glossy black chunky rectangular prescription glasses with tiny silver corner pins, warm thin-lipped closed-mouth smile with slight dimples. Relaxed kind expression, grey-green eyes when open. Do not square off jaw, add beard or frown. Plain bright coral vermilion short-sleeved crew-neck shirt, rib collar, no logo. Render exactly in image 1's clean hand-inked vector pop portrait style: expressive tapered near-black linework, strong graphic angular blocks of flat warm burnt sienna shadow, peach midtones, pale cream highlights, thin bright cyan rim light on shoulders and glasses. Restrained flat spot colours, clean smooth shapes for SVG tracing. No texture, gradients, stippling, airbrush or grain. Single isolated cutout on transparent alpha background. Full head with 3% clear space above, fit sides inside canvas, straight crop at bottom of square, no sticker border, text, circle, furniture or scenery.",
+      "references": [
+        "russ.social main portrait",
+        "photo 1",
+        "photo 5",
+        "photo 4",
+        "laptop-01 original blog pose"
+      ]
+    },
+    {
+      "version": 2,
+      "prompt": "Edit image 1, ONLY change facial expression. Remove the smile entirely. Focused on his work, both eyes looking slightly down and left at the laptop screen, mouth closed relaxed and straight, mildly intent. Keep the head angle. See photos 2 and 3 of the same real man for his natural unsmiling face. Keep it human and understated, no angry scowl or exaggerated frown. Preserve his exact likeness, age, the same drawing style, same big chunky rectangular glossy black frames, same receding short hair, strong tapered ink, warm planes of flat colour, cyan rim light. Preserve the entire composition and pose, hands, coral red shirt, crop and proportions of the first image. Exactly the same square avatar on transparent alpha.",
+      "references": [
+        "laptop-01 v1",
+        "photo 2",
+        "photo 4"
+      ]
+    },
+    {
+      "version": 3,
+      "prompt": "Revise the FIRST avatar with TWO surgical fixes. Keep the subject's identical position, likeness, focused neutral expression, eyes down at laptop, shirt, lighting, pose, transparency and square crop. Image 2 is a reference of the same man to see his nose. \n1. Redraw the nose with two SMALL simple nostrils on the underside, a smooth clean skin-coloured philtrum and single simple warm peach skin plane above upper lip. Remove all dark marks, brown streaks, black squiggles, moustache or noise between nose and lips. No shadows running from nostrils toward mouth. Simple broad flat colour shapes around the nose and clean upper lip. \n2. The current fingers are wrong. Recompose as a larger open dark navy laptop across foreground with its back to viewer: its upper edge crosses the lower third of the coral shirt, its right edge is just past the middle of the man's chest. The screen should hide BOTH hands and keyboard, ALL fingers are completely BEHIND the laptop lid. Just show the near bare forearm leading from right sleeve towards keyboard disappearing behind laptop lid. Nothing on laptop. No other objects. Clean precise vector pop illustration in the exact same palette, black tapered lines and bright cyan rim accents. Transparent alpha square.",
+      "references": [
+        "laptop-01 v2",
+        "photo 3"
+      ]
+    },
+    {
+      "version": 4,
+      "prompt": "Create a new transparent square avatar layer for a front-facing portrait series. Edit reference 1 to show Russ coding behind a MacBook Pro instead of a turntable. Use reference 2 for the same man's illustration style and distinctive face shading (ignore the headphones) and photo 3 for likeness and age. STRICT CAMERA: face and shoulders square to camera exactly like reference 1, head centred on vertical axis, both ears visible, no sideways turn. Chest up, head a little larger than reference 1. Eyes OPEN, irises aimed down toward centre of screen, relaxed focused gaze, faintly furrowed normal fine eyebrows, closed easy NEUTRAL mouth with natural lips, no smile, no frown. NO glasses because I will add the reusable glasses as a separate layer. Keep short receding brown hair and high round forehead, light stubble, distinct shadows and highlights around the cheekbones, under the lower lip and on the chin. No smudges under the nose. Define the face with crisp distinct flat shapes of warm sienna, peach and cream like reference 2. Avoid a flat uniform pink lower face.\n\nRemove the deck and both visible hands entirely. Add the back of a large open space-black MacBook Pro in front of him. We see the OUTSIDE of its lid straight on, dead centre, horizontal parallel to bottom edge, with a dark glossy Apple silhouette logo centred on the metal. Lid is about 70 percent of canvas width at bottom centre. The top of the lid sits at his chest, well below chin. The full width of the base rests at the bottom edge of the image. Both forearms extend inwards BEHIND the laptop to type. Elbows visible left and right, absolutely no fingers or hands visible past the lid. Plain bright coral short-sleeve crewneck. Match the graphic pop ink work in the references, tapered near-black contours, tiny cyan rim light around shoulders, a restrained high contrast palette, no rendered gradients. Isolated cutout, no scene, no desk, no border, leave a clear gap around hair. No text. No headphones, turntable, records, or other objects.",
+      "references": [
+        "record-01 v3 base",
+        "headphones-base v1",
+        "photo 2"
+      ],
+      "output": "layers/laptop-01-base.svg"
+    }
+  ],
+  "motion": {
+    "action": "A focused gaze, typing in bursts and screen reflections",
+    "periodSeconds": 4.2,
+    "review": "The back of the MacBook faces the viewer. Both wrists move behind the lid and the reflected lines stay below the pupils."
+  },
+  "layers": {
+    "drawing": "layers/laptop-01-base.svg",
+    "frames": "layers/frames.svg",
+    "placement": [
+      629,
+      337,
+      0,
+      0.216,
+      0.226
+    ]
+  },
+  "files": {
+    "animated": "laptop-01.svg",
+    "static": "static/laptop-01.svg",
+    "fallback": "laptop-01.png"
+  },
+  "revision": {
+    "nextPrompt": "Face directly forward with level shoulders and ears visible. Keep the space-black MacBook Pro centred, its rear lid and Apple logo facing the viewer, both hands hidden. Gaze down to the screen. Relax the closed lips, keep the upper lip clean, model the cheeks, chin and jaw with distinct planes of light and shadow. Leave the eyes clear for the shared black frames.",
+    "vectorEdits": "Soften the traced shadow under the nose. Fit the front frames, alternate the two wrist movements behind the lid and type short reflected lines below each pupil.",
+    "source": "../motion.mjs",
+    "framesPrompt": "layers/frames.prompt.json"
+  },
+  "systemPrompt": "../system-prompt.md"
+}

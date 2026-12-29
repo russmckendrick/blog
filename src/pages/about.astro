@@ -4,8 +4,9 @@ import { Schema } from 'astro-seo-schema'
 import BaseLayout from '../layouts/BaseLayout.astro'
 import HomeProjects from '../components/home/HomeProjects.astro'
 import Icon from '../components/ui/Icon.astro'
+import AvatarPortrait from '../components/ui/AvatarPortrait.astro'
 import { SOCIAL_LABELS, SOCIAL_LINKS } from '../consts'
-import { getAvailableAvatars } from '../utils/avatars'
+import { avatarUrl, getAvailableAvatars } from '../utils/avatars'
 import { generateCFSrcSet, getCFImageUrl } from '../utils/cloudflare-images'
 import { createProfilePageSchema } from '../utils/schema'
 import { getAlbumCoversForPost, getAlbumTuneUrl } from '../utils/tunes-index'
@@ -14,12 +15,10 @@ import { getPostUrl } from '../utils/url'
 const siteUrl = Astro.site?.toString() || 'https://www.russ.cloud/'
 const profileSchema = createProfilePageSchema(siteUrl, new URL('/about/', siteUrl).toString())
 
-const avatarSize = 360
-const avatarFallback = '/images/avatar-192x192.png'
 const portrait = '/images/avatars/arms-folded.svg'
 const avatars = getAvailableAvatars()
   .filter(name => name.endsWith('.svg'))
-  .map(name => `/images/avatars/${name}`)
+  .map(name => avatarUrl(`/images/avatars/${name}`))
 
 const posts = await getCollection('blog', ({ data }) => !data.draft)
 const firstPost = posts.sort((a, b) => a.data.pubDate.valueOf() - b.data.pubDate.valueOf())[0]
@@ -70,15 +69,8 @@ const elsewhere = SOCIAL_LINKS.filter(link => !featured.includes(link.name))
   <Schema slot="head" item={profileSchema} />
   <div class="page-frame about">
     <section class="intro" aria-labelledby="about-title">
-      <button type="button" class="portrait" data-avatars={JSON.stringify(avatars)} aria-label="Change the avatar" title="Change the avatar" disabled>
-        <img
-          src={portrait}
-          width={avatarSize}
-          height={avatarSize}
-          alt="Illustrated portrait of Russ McKendrick"
-          fetchpriority="high"
-          onerror={`this.onerror=null; this.src='${avatarFallback}'`}
-        />
+      <button type="button" class="portrait" aria-label="Change the avatar" title="Change the avatar" disabled>
+        <AvatarPortrait src={portrait} choices={avatars} size={360} alt="Illustrated portrait of Russ McKendrick" />
         <span class="shuffle" aria-hidden="true">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M3 6h2c5 0 8 12 13 12h3m-3-3 3 3-3 3M3 18h2c2 0 3.5-2 5-4m4-4c1.5-2 2.5-4 4-4h3m-3-3 3 3-3 3" />
@@ -180,15 +172,7 @@ const elsewhere = SOCIAL_LINKS.filter(link => !featured.includes(link.name))
     width: clamp(140px, 36vw, 200px);
     aspect-ratio: 1;
     border-radius: 50%;
-    background: var(--accent-fill);
     cursor: pointer;
-  }
-
-  .portrait img {
-    width: 100%;
-    height: 100%;
-    border-radius: inherit;
-    object-fit: cover;
   }
 
   .shuffle {
@@ -369,11 +353,11 @@ const elsewhere = SOCIAL_LINKS.filter(link => !featured.includes(link.name))
 
 <script>
   function initPortrait() {
-    const button = document.querySelector<HTMLButtonElement>('.portrait[data-avatars]')
+    const button = document.querySelector<HTMLButtonElement>('button.portrait')
     const image = button?.querySelector('img')
     if (!button || !image || !button.disabled) return
 
-    const avatars: string[] = JSON.parse(button.dataset.avatars ?? '[]')
+    const avatars: string[] = JSON.parse(image.dataset.avatars ?? '[]')
     if (avatars.length < 2) return
 
     button.disabled = false

@@ -1,0 +1,58 @@
+{
+  "pose": "coffee",
+  "generator": "OpenAI image_gen",
+  "transparent_background": true,
+  "currentVersion": 2,
+  "generatedFile": "exec-bea3f033-5bb6-40f6-b300-dcea62e22e63.png",
+  "steps": [
+    {
+      "version": 1,
+      "prompt": "Make ONE square avatar illustration in the same series as input 1. Image 1 (russ.social portrait) is the precise drawing style, palette, outfit, smile and character model. The intervening photos are identity references of this same real man. Use them to improve his likeness. The LAST image is ONLY for the pose, crop and props. Disregard its face and its shirt colour. Pose: Coffee. Waist-up frontal, his right arm bends up from the lower left and hand holds a small dark brown hot coffee mug by its handle at chest level just right of centre, other arm hanging down. No steam. Eyes open looking at us.\nMatch the man in the photos with his tall round forehead, short thinning brown hair receding at temples, full cheeks and softly rounded chin, faint stubble, distinctive very wide glossy black chunky rectangular prescription glasses with tiny silver corner pins, warm thin-lipped closed-mouth smile with slight dimples. Relaxed kind expression, grey-green eyes when open. Do not square off jaw, add beard or frown. Plain bright coral vermilion short-sleeved crew-neck shirt, rib collar, no logo. Render exactly in image 1's clean hand-inked vector pop portrait style: expressive tapered near-black linework, strong graphic angular blocks of flat warm burnt sienna shadow, peach midtones, pale cream highlights, thin bright cyan rim light on shoulders and glasses. Restrained flat spot colours, clean smooth shapes for SVG tracing. No texture, gradients, stippling, airbrush or grain. Single isolated cutout on transparent alpha background. Full head with 3% clear space above, fit sides inside canvas, straight crop at bottom of square, no sticker border, text, circle, furniture or scenery.",
+      "references": [
+        "russ.social main portrait",
+        "photo 1",
+        "photo 5",
+        "photo 3",
+        "coffee original blog pose"
+      ]
+    },
+    {
+      "version": 2,
+      "prompt": "Make ONE new layer for the portrait series. Use the first illustration to guide the idea and the framing. Use image 2 to match the same illustrated man's true eye shape, stubble, proportions and colour palette WITHOUT GLASSES (ignore its headphones). Image 3 is his identity reference. Draw the clean background body layer for a first-coffee-of-the-morning animation. Half-awake, a slightly amused sleepy half-smile, cheeks relaxed, eyelids a little heavy but both eyes clearly open and looking warmly out at the viewer, head upright. Remove the entire coffee mug AND the raised hand and forearm from this layer, revealing his unbroken coral shirt chest underneath. BOTH short sleeves in view, arms resting down at his sides, bare upper arms leading straight down outside torso and cropped at the bottom, NO hands visible. The mug and arm will be added back in a separate layer. Keep his shoulders, collar, shirt and face close to the same positions.\nImportant: NO eyeglasses at all, I will attach them as a separate layer. Include the full natural eyebrows, bridge of nose, grey-green eyes with small pupils and highlights, clean skin between nose and lips, NO dark markings there. NO headphones, NO accessories. Match his age, short thinning brown hair, high receding hairline and soft jaw. Maintain the first illustration's inked pop-art vector portrait style, minimal crisp flat planes of peach, burnt sienna and cream, dark outer line, very fine cyan shoulder rim, vermilion coral short sleeved crew shirt. Restrained skin detailing: no noise, texture or dots. Centered on square transparent alpha background, keep entire head and hair with a small clear gap above, straight crop at lower edge, no border, scenery or text.",
+      "references": [
+        "coffee v1",
+        "headphones-base v1",
+        "photo 1"
+      ],
+      "output": "layers/coffee-base.svg"
+    }
+  ],
+  "motion": {
+    "action": "A slow blink and a lift of the steaming mug",
+    "periodSeconds": 5.6,
+    "review": "The thumb rests on the handle above four curled fingers. The wrist keeps the mug upright through the lift."
+  },
+  "layers": {
+    "drawing": "layers/coffee-base.svg",
+    "frames": "layers/frames.svg",
+    "placement": [
+      634,
+      338,
+      -0.9,
+      0.218,
+      0.234
+    ]
+  },
+  "files": {
+    "animated": "coffee.svg",
+    "static": "static/coffee.svg",
+    "fallback": "coffee.png"
+  },
+  "revision": {
+    "nextPrompt": "Make this the first mug of the morning. Give Russ slightly heavy eyelids and a sleepy half-smile.",
+    "vectorEdits": "Draw the handle, steam, thumb, four curled fingers and forearm as separate SVG elements. Keep the mug upright as the hand rises.",
+    "source": "../motion.mjs",
+    "framesPrompt": "layers/frames.prompt.json"
+  },
+  "systemPrompt": "../system-prompt.md"
+}

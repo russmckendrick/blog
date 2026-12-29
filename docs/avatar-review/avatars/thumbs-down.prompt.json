@@ -1,0 +1,60 @@
+{
+  "pose": "thumbs-down",
+  "wardrobe": {
+    "colour": "deep purple",
+    "base": "#4d285f",
+    "stage": "ImageGen prompt",
+    "options": [
+      "wine",
+      "charcoal",
+      "deep purple"
+    ]
+  },
+  "generator": "OpenAI image_gen",
+  "transparent_background": true,
+  "currentVersion": 1,
+  "generatedFile": "exec-3b004a0c-4599-4ae7-b38e-a5a224876c9b.png",
+  "steps": [
+    {
+      "version": 1,
+      "prompt": "Generate ONE new square transparent portrait base layer for this series. Inputs 1 and 2 give the exact illustration style, lighting, and likeness to match. Ignore their props. Photo 3 shows the same man for identity and age. Input 4 guides the pose and outfit only. IMPORTANT: omit ALL eyeglasses for this layer, the shared black glasses will be fitted separately. No scenery. Ignore equipment from inputs 1 and 2.\nDraw Russ wearing a deep purple (#4d285f) crew-neck T-shirt. This exact colour overrides reference shirts. Centre any T-shirt graphic precisely below the midpoint of the neckline. Clear emphatic THUMBS DOWN gesture at viewer LEFT, right fist to side of head near shoulder with exactly four fingers curled, one thumb extended vertically DOWN. Bare forearm continuous from short sleeve. Face unimpressed, slightly downturned lips and squint. Other arm down. Leave room around hand. Head upper 58%.\nComposition: centred dead straight towards the viewer, eyes open, level head, shoulders square to camera, one person. High forehead, short thinning brown hair, receding at temples, grey green eyes, clean upper lip, lightly stubbled rounded jaw, realistic natural nose and chin. Match his features. No exaggerated brows, no forced grin. Use the same tapered dark ink outlines, strong flat graphic blocks of burnt sienna shadow, peach midtone and cream highlights modelling the cheeks and chin, very thin cyan edge lighting on shoulders. Clean shapes for vector tracing, no grain, airbrush, shading gradients or tiny specks. Full head with a small clear gap above, straight crop along bottom of square canvas. No watermarks or borders. No text unless explicitly requested. Transparent background.",
+      "references": [
+        "laptop-01 v4 base",
+        "headphones-base v1",
+        "photo 2",
+        "thumbs-down original blog pose"
+      ],
+      "output": "layers/thumbs-down-base.svg"
+    }
+  ],
+  "vectoriser": "VTracer 1.0.0",
+  "revision": {
+    "nextPrompt": "Draw Russ wearing a deep purple (#4d285f) crew-neck T-shirt. This exact colour overrides reference shirts. Centre any T-shirt graphic precisely below the midpoint of the neckline. Clear emphatic THUMBS DOWN gesture at viewer LEFT, right fist to side of head near shoulder with exactly four fingers curled, one thumb extended vertically DOWN. Bare forearm continuous from short sleeve. Face unimpressed, slightly downturned lips and squint. Other arm down. Leave room around hand. Head upper 58%.",
+    "vectorEdits": "The arm pivots from the elbow over a clean shirt. The thumb stays fixed to the fist and the blink switches to opaque lids.",
+    "source": "../batch-nine.mjs",
+    "framesPrompt": "layers/frames.prompt.json"
+  },
+  "systemPrompt": "../system-prompt.md",
+  "motion": {
+    "action": "Giving an emphatic no",
+    "periodSeconds": 5,
+    "review": "The arm pivots from the elbow over a clean shirt. The thumb stays fixed to the fist and the blink switches to opaque lids."
+  },
+  "layers": {
+    "drawing": "layers/thumbs-down-base.svg",
+    "frames": "layers/frames.svg",
+    "placement": [
+      703,
+      390,
+      0,
+      0.25,
+      0.27
+    ],
+    "arm": "layers/thumbs-down-arm.svg"
+  },
+  "files": {
+    "animated": "thumbs-down.svg",
+    "static": "static/thumbs-down.svg",
+    "fallback": "thumbs-down.png"
+  }
+}

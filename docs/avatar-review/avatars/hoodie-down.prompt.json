@@ -1,0 +1,59 @@
+{
+  "pose": "hoodie-down",
+  "wardrobe": {
+    "colour": "indigo blue",
+    "base": "#353575",
+    "stage": "ImageGen prompt",
+    "options": [
+      "brick red",
+      "indigo blue",
+      "rust brown"
+    ]
+  },
+  "generator": "OpenAI image_gen",
+  "transparent_background": true,
+  "currentVersion": 1,
+  "generatedFile": "exec-fd86ac39-9d70-4012-b331-bd1565f812a7.png",
+  "steps": [
+    {
+      "version": 1,
+      "prompt": "Generate ONE new square transparent portrait base layer for this series. Inputs 1 and 2 give the exact illustration style, lighting, and likeness to match. Ignore their props. Photo 3 shows the same man for identity and age. Input 4 guides the pose and outfit only. IMPORTANT: omit ALL eyeglasses for this layer, the shared black glasses will be fitted separately. No headphones, laptop or scenery.\nDraw Russ wearing a plain indigo blue (#353575) crew-neck T-shirt. This exact colour overrides all reference shirts. Packer build engineer with the hood DOWN around the neck. Add a wide open ink-navy zip hoodie with light grey hood lining, pale drawstrings and metal zip teeth over the T-shirt. Keep plenty of blank shirt visible between the open sides, I will add a retro sunset graphic separately. Arms at sides and hands off screen. Head fills the upper 60% of the canvas. Patient and faintly amused expression with a small asymmetric closed smile as he waits for a build, eyes straight ahead.\nComposition: centred dead straight towards the viewer, eyes open, level head, shoulders square to camera, one person. High forehead, short thinning brown hair, receding at temples, grey green eyes, clean upper lip, lightly stubbled rounded jaw, realistic natural nose and chin. Match his features. No exaggerated brows, no forced grin. Use the same tapered dark ink outlines, strong flat graphic blocks of burnt sienna shadow, peach midtone and cream highlights modelling the cheeks and chin, very thin cyan edge lighting on shoulders. Clean shapes for vector tracing, no grain, airbrush, shading gradients or tiny specks. Full head with a small clear gap above, straight crop along bottom of square canvas. No lettering, watermarks, logos or borders. Transparent background.",
+      "references": [
+        "laptop-01 v4 base",
+        "headphones-base v1",
+        "photo 1",
+        "hoodie-down original blog pose"
+      ],
+      "output": "layers/hoodie-down-base.svg"
+    }
+  ],
+  "vectoriser": "VTracer 1.0.0",
+  "systemPrompt": "../system-prompt.md",
+  "motion": {
+    "action": "Watching a machine image build, one block at a time",
+    "periodSeconds": 5.4,
+    "review": "Follow the build across the glasses to the check mark. The sunset and Packer emblem stay inside the open zip."
+  },
+  "layers": {
+    "drawing": "layers/hoodie-down-base.svg",
+    "frames": "layers/frames.svg",
+    "placement": [
+      630,
+      397,
+      0,
+      0.269,
+      0.29
+    ]
+  },
+  "files": {
+    "animated": "hoodie-down.svg",
+    "static": "static/hoodie-down.svg",
+    "fallback": "hoodie-down.png"
+  },
+  "revision": {
+    "nextPrompt": "Keep the indigo tee, navy hoodie with the hood down and a quiet smile. Watch a Packer image build with eyes open and focused, leaving the lower halves of both lenses clear.",
+    "vectorEdits": "Draw the fixed Packer emblem against a striped sunset between the open sides of the hoodie. Reflect eight progress blocks and a completion tick in the glasses.",
+    "source": "../batch-five.mjs",
+    "framesPrompt": "layers/frames.prompt.json"
+  }
+}

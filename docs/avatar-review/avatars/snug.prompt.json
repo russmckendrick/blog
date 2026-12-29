@@ -1,0 +1,59 @@
+{
+  "pose": "snug",
+  "wardrobe": {
+    "colour": "ivory",
+    "base": "#f3e6d1",
+    "stage": "ImageGen prompt",
+    "options": [
+      "ivory",
+      "ochre",
+      "pale stone"
+    ]
+  },
+  "generator": "OpenAI image_gen",
+  "transparent_background": true,
+  "currentVersion": 1,
+  "generatedFile": "exec-ff17733f-4aa2-41d8-8409-2b19ca71f0c8.png",
+  "steps": [
+    {
+      "version": 1,
+      "prompt": "Generate ONE new square transparent portrait base layer for this series. Inputs 1 and 2 give the exact illustration style, lighting, and likeness to match. Ignore their props. Photo 3 shows the same man for identity and age. Input 4 guides the pose and outfit only. IMPORTANT: omit ALL eyeglasses for this layer, the shared black glasses will be fitted separately. No scenery. Ignore equipment from inputs 1 and 2.\nDraw Russ wearing a ivory (#f3e6d1) crew-neck T-shirt. This exact colour overrides reference shirts. Centre any T-shirt graphic precisely below the midpoint of the neckline. Cosy outdoors. Forest-green chunky knit open cardigan with thick shawl collar, brown leather cross-body strap over it. Underneath, T-shirt with centred rectangular landscape illustration of snowy mountain, setting sun and pine trees printed directly under collar, partly covered by strap. Contented smile and rosy cheeks. Head upper half. Hands out of view.\nComposition: centred dead straight towards the viewer, eyes open, level head, shoulders square to camera, one person. High forehead, short thinning brown hair, receding at temples, grey green eyes, clean upper lip, lightly stubbled rounded jaw, realistic natural nose and chin. Match his features. No exaggerated brows, no forced grin. Use the same tapered dark ink outlines, strong flat graphic blocks of burnt sienna shadow, peach midtone and cream highlights modelling the cheeks and chin, very thin cyan edge lighting on shoulders. Clean shapes for vector tracing, no grain, airbrush, shading gradients or tiny specks. Full head with a small clear gap above, straight crop along bottom of square canvas. No watermarks or borders. No text unless explicitly requested. Transparent background.",
+      "references": [
+        "laptop-01 v4 base",
+        "headphones-base v1",
+        "photo 1",
+        "snug original blog pose"
+      ],
+      "output": "layers/snug-base.svg"
+    }
+  ],
+  "vectoriser": "VTracer 1.0.0",
+  "revision": {
+    "nextPrompt": "Draw Russ wearing a ivory (#f3e6d1) crew-neck T-shirt. This exact colour overrides reference shirts. Centre any T-shirt graphic precisely below the midpoint of the neckline. Cosy outdoors. Forest-green chunky knit open cardigan with thick shawl collar, brown leather cross-body strap over it. Underneath, T-shirt with centred rectangular landscape illustration of snowy mountain, setting sun and pine trees printed directly under collar, partly covered by strap. Contented smile and rosy cheeks. Head upper half. Hands out of view.",
+    "vectorEdits": "Snowflakes drift around the cardigan and shoulder strap. The mountain scene under the strap stays still.",
+    "source": "../batch-ten.mjs",
+    "framesPrompt": "layers/frames.prompt.json"
+  },
+  "systemPrompt": "../system-prompt.md",
+  "motion": {
+    "action": "Looking up as the first snow falls",
+    "periodSeconds": 5,
+    "review": "Snowflakes drift around the cardigan and shoulder strap. The mountain scene under the strap stays still."
+  },
+  "layers": {
+    "drawing": "layers/snug-base.svg",
+    "frames": "layers/frames.svg",
+    "placement": [
+      627,
+      349,
+      0,
+      0.247,
+      0.267
+    ]
+  },
+  "files": {
+    "animated": "snug.svg",
+    "static": "static/snug.svg",
+    "fallback": "snug.png"
+  }
+}

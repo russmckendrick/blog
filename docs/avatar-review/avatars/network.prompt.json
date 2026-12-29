@@ -1,0 +1,59 @@
+{
+  "pose": "network",
+  "wardrobe": {
+    "colour": "forest green",
+    "base": "#265145",
+    "stage": "ImageGen prompt",
+    "options": [
+      "petrol blue",
+      "smoke grey",
+      "forest green"
+    ]
+  },
+  "generator": "OpenAI image_gen",
+  "transparent_background": true,
+  "currentVersion": 1,
+  "generatedFile": "exec-0b26ec63-301c-46d7-8684-d1f527ca068b.png",
+  "steps": [
+    {
+      "version": 1,
+      "prompt": "Generate ONE new square transparent portrait base layer for this series. Inputs 1 and 2 give the exact illustration style, lighting, and likeness to match. Ignore their props. Photo 3 shows the same man for identity and age. Input 4 guides the pose and outfit only. IMPORTANT: omit ALL eyeglasses for this layer, the shared black glasses will be fitted separately. No scenery. Ignore equipment from inputs 1 and 2.\nDraw Russ wearing a forest green (#265145) crew-neck T-shirt. This exact colour overrides reference shirts. Centre any T-shirt graphic precisely below the midpoint of the neckline. He presents a slim metal dark grey network switch at chest height with both hands supporting the underside from each end, thumbs along the top edges. Its level, straight rectangular blank front panel faces viewer and fills centre bottom width. I will add the ethernet ports and lights separately. No cables. Look straight ahead with a quietly proud smile. Head occupies upper half.\nComposition: centred dead straight towards the viewer, eyes open, level head, shoulders square to camera, one person. High forehead, short thinning brown hair, receding at temples, grey green eyes, clean upper lip, lightly stubbled rounded jaw, realistic natural nose and chin. Match his features. No exaggerated brows, no forced grin. Use the same tapered dark ink outlines, strong flat graphic blocks of burnt sienna shadow, peach midtone and cream highlights modelling the cheeks and chin, very thin cyan edge lighting on shoulders. Clean shapes for vector tracing, no grain, airbrush, shading gradients or tiny specks. Full head with a small clear gap above, straight crop along bottom of square canvas. No watermarks or borders. No text unless explicitly requested. Transparent background.",
+      "references": [
+        "laptop-01 v4 base",
+        "headphones-base v1",
+        "photo 1",
+        "network original blog pose"
+      ],
+      "output": "layers/network-base.svg"
+    }
+  ],
+  "vectoriser": "VTracer 1.0.0",
+  "revision": {
+    "nextPrompt": "Draw Russ wearing a forest green (#265145) crew-neck T-shirt. This exact colour overrides reference shirts. Centre any T-shirt graphic precisely below the midpoint of the neckline. He presents a slim metal dark grey network switch at chest height with both hands supporting the underside from each end, thumbs along the top edges. Its level, straight rectangular blank front panel faces viewer and fills centre bottom width. I will add the ethernet ports and lights separately. No cables. Look straight ahead with a quietly proud smile. Head occupies upper half.",
+    "vectorEdits": "Sixteen port indicators blink in sequence. The switch stays level between both hands.",
+    "source": "../batch-seven.mjs",
+    "framesPrompt": "layers/frames.prompt.json"
+  },
+  "systemPrompt": "../system-prompt.md",
+  "motion": {
+    "action": "Watching a switch run its power-on test",
+    "periodSeconds": 5,
+    "review": "Sixteen port indicators blink in sequence. The switch stays level between both hands."
+  },
+  "layers": {
+    "drawing": "layers/network-base.svg",
+    "frames": "layers/frames.svg",
+    "placement": [
+      631,
+      313,
+      0,
+      0.222,
+      0.239
+    ]
+  },
+  "files": {
+    "animated": "network.svg",
+    "static": "static/network.svg",
+    "fallback": "network.png"
+  }
+}

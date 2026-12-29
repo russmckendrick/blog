@@ -1,0 +1,59 @@
+{
+  "pose": "github",
+  "wardrobe": {
+    "colour": "midnight violet",
+    "base": "#342449",
+    "stage": "ImageGen prompt",
+    "options": [
+      "blackberry purple",
+      "deep indigo",
+      "midnight violet"
+    ]
+  },
+  "generator": "OpenAI image_gen",
+  "transparent_background": true,
+  "currentVersion": 1,
+  "generatedFile": "exec-7d66b2bf-2847-494f-bac3-1a5a19242b13.png",
+  "steps": [
+    {
+      "version": 1,
+      "prompt": "Generate ONE new square transparent portrait base layer for this series. Inputs 1 and 2 are the exact illustration style, palette and likeness to match. Ignore those props. Photo 3 is the same man for identity and age. Image 4 is only a guide for outfit and pose. IMPORTANT: omit ALL eyeglasses for this layer. Glasses will be fitted separately. No headphones or scenery.\nDraw Russ wearing a plain midnight violet (#342449) crew-neck T-shirt. This exact colour overrides the reference shirts. GitHub maintainer approving a pull request. A subtle satisfied lopsided smile, direct bright attentive eyes, natural brows. Head occupies top 55% of image, visible upper arms to sides. Chest area broad, unbroken and plain, leave space for a separate white Octocat print I will add later. Arms relaxed at sides, no hands, no equipment.\nComposition: centred dead straight towards the viewer, eyes open, both ears visible, level head, shoulders square to camera, one person. High forehead, short thinning brown hair, receding at temples, grey green eyes, clean upper lip, lightly stubbled rounded jaw, realistic natural nose and chin. Match his features. No exaggerated brows, no forced smile. Use the same tapered dark ink outlines, strong flat graphic blocks of burnt sienna shadow, peach midtone and cream highlights modelling the cheeks and chin, very thin cyan edge lighting on shoulders. Clean shapes for vector tracing, no grain, airbrush, shading gradients or tiny specks. Full head with a small clear gap above, straight crop along bottom of square canvas. No lettering or borders. Transparent background.",
+      "references": [
+        "laptop-01 v4 base",
+        "headphones-base v1",
+        "photo 1",
+        "github original blog pose"
+      ],
+      "output": "layers/github-base.svg"
+    }
+  ],
+  "vectoriser": "VTracer 1.0.0",
+  "systemPrompt": "../system-prompt.md",
+  "motion": {
+    "action": "Checking a diff and merging a pull request",
+    "periodSeconds": 5,
+    "review": "The red and green lines give way to a merged branch in the other lens. Check the Octocat whiskers at small sizes."
+  },
+  "layers": {
+    "drawing": "layers/github-base.svg",
+    "frames": "layers/frames.svg",
+    "placement": [
+      627,
+      348,
+      0,
+      0.233,
+      0.254
+    ]
+  },
+  "files": {
+    "animated": "github.svg",
+    "static": "static/github.svg",
+    "fallback": "github.png"
+  },
+  "revision": {
+    "nextPrompt": "Keep the violet tee and the small approving smile. Look from one side of a code review to the other, leaving room below the eyes for reflections.",
+    "vectorEdits": "Draw a white Octocat on the chest. Reflect red and green diff lines in one lens, a Git branch and approval tick in the other. Move both irises under the lids in time with the merge.",
+    "source": "../batch-four.mjs",
+    "framesPrompt": "layers/frames.prompt.json"
+  }
+}

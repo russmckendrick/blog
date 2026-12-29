@@ -1,0 +1,69 @@
+{
+  "pose": "record-03",
+  "wardrobe": {
+    "colour": "wine red",
+    "base": "#7c2846",
+    "stage": "ImageGen prompt",
+    "options": [
+      "navy blue",
+      "wine red",
+      "plum"
+    ]
+  },
+  "generator": "OpenAI image_gen",
+  "transparent_background": true,
+  "currentVersion": 2,
+  "generatedFile": "exec-481c1f62-c627-4824-b6af-513abdc8554b.png",
+  "steps": [
+    {
+      "version": 1,
+      "prompt": "Generate ONE new square transparent portrait base layer for this series. Inputs 1 and 2 give the exact illustration style, lighting, and likeness to match. Ignore their props. Photo 3 shows the same man for identity and age. Input 4 guides the pose and outfit only. IMPORTANT: omit ALL eyeglasses for this layer, the shared black glasses will be fitted separately. No scenery. Ignore equipment from inputs 1 and 2.\nDraw Russ wearing a wine red (#7c2846) crew-neck T-shirt. This exact colour overrides reference shirts. Centre any T-shirt graphic precisely below the midpoint of the neckline. DJ with silver studio headphones around neck. Looking down, pleased and focused. Black turntable on desk in front, perspective viewed from audience, record on left side and mixer on right. Right hand touching only the centre paper label, fingers together, well clear of the grooves. Left hand operating mixer slider. Leave out tonearm, I will add the arm separately. Keep entire deck in frame, head upper 44%.\nComposition: centred dead straight towards the viewer, eyes open, level head, shoulders square to camera, one person. High forehead, short thinning brown hair, receding at temples, grey green eyes, clean upper lip, lightly stubbled rounded jaw, realistic natural nose and chin. Match his features. No exaggerated brows, no forced grin. Use the same tapered dark ink outlines, strong flat graphic blocks of burnt sienna shadow, peach midtone and cream highlights modelling the cheeks and chin, very thin cyan edge lighting on shoulders. Clean shapes for vector tracing, no grain, airbrush, shading gradients or tiny specks. Full head with a small clear gap above, straight crop along bottom of square canvas. No watermarks or borders. No text unless explicitly requested. Transparent background.",
+      "references": [
+        "laptop-01 v4 base",
+        "headphones-base v1",
+        "photo 1",
+        "record-03 original blog pose"
+      ],
+      "output": "exec-2876b840-c31a-4095-a9c8-dbffb12f01f1.png"
+    },
+    {
+      "version": 2,
+      "prompt": "Make one square transparent new avatar base in this series. Illustrations 1 and 2 are references for Russ's face and exact ink and colour style. Likeness reference photo 3. Keep this man's identity, natural age, receding short brown hair, rounded chin and light stubble. MUST OMIT glasses like the illustrated references, as these will be fitted as a separate layer. No headphones. Completely replace the old activity and objects. Face straight towards the viewer with shoulders level, chest-up square crop. No tilt of head, no scenery. Thin bold ink outlines, warm cel-shaded peach face with well-defined natural colour blocks and cream highlights, the shadow on the left temple should be very subtle light warm peach, no lightning bolt on forehead. Subtle cyan edge light on shoulders. Clean and crisp flat vector styling without grain. Fully transparent negative space. Head fully inside the image with a small margin at top. No text, no loose vinyl disks, no circular records, no DJ equipment.\nRuss in wine red #7c2846 crew-neck T-shirt crate digging in a record shop. Very intent eyes looking DOWN into a wooden record bin and a slight curious smile. Face straight on. Top of head to chin about 43% of canvas. Forearms reach down on both sides of a realistic honey oak wooden open-topped record shop bin full of lots of square LP cardboard jackets, centered at the bottom. Square-on symmetrical one-point perspective looking slightly down into the bin. One single orderly deep row of upright tightly packed vinyl album covers side by side front to back like a filing cabinet, with parallel horizontal top edges spanning about HALF the width of the picture. Cream, ochre, rust, petrol blue and black paper edges showing. His right hand on viewer LEFT is just hooking two fingertips over the upper LEFT of ONE cream coloured sleeve top edge to flip it, while his other hand at viewer RIGHT steadies the forward stack by its side edge. We are opposite him, so jackets face HIM, viewer sees the backs. A small gap between the two stacks makes it clear he is browsing. Leave the top edges visible. Natural elbows and wrists joining the hands, only two arms, plausible finger anatomy. Sturdy wooden front wall of bin with a single dark rounded rectangle cutout handle and simple animated-illustration wood grain, cropped at bottom edge of square. No text or labels, no dividers. No disks visible anywhere!",
+      "references": [
+        "record-02 v1 base",
+        "record-03 v1 base",
+        "photo 2"
+      ],
+      "output": "layers/record-03-base.svg"
+    }
+  ],
+  "vectoriser": "VTracer 1.0.0",
+  "revision": {
+    "nextPrompt": "Russ in wine red #7c2846 crew-neck T-shirt crate digging in a record shop. Very intent eyes looking DOWN into a wooden record bin and a slight curious smile. Face straight on. Top of head to chin about 43% of canvas. Forearms reach down on both sides of a realistic honey oak wooden open-topped record shop bin full of lots of square LP cardboard jackets, centered at the bottom. Square-on symmetrical one-point perspective looking slightly down into the bin. One single orderly deep row of upright tightly packed vinyl album covers side by side front to back like a filing cabinet, with parallel horizontal top edges spanning about HALF the width of the picture. Cream, ochre, rust, petrol blue and black paper edges showing. His right hand on viewer LEFT is just hooking two fingertips over the upper LEFT of ONE cream coloured sleeve top edge to flip it, while his other hand at viewer RIGHT steadies the forward stack by its side edge. We are opposite him, so jackets face HIM, viewer sees the backs. A small gap between the two stacks makes it clear he is browsing. Leave the top edges visible. Natural elbows and wrists joining the hands, only two arms, plausible finger anatomy. Sturdy wooden front wall of bin with a single dark rounded rectangle cutout handle and simple animated-illustration wood grain, cropped at bottom edge of square. No text or labels, no dividers. No disks visible anywhere!",
+    "vectorEdits": "Two jackets tip forward in sequence under the fingertips. The other hand steadies the stack. Both lower edges stay inside the bin.",
+    "source": "../record-browsing.mjs",
+    "framesPrompt": "layers/frames.prompt.json"
+  },
+  "systemPrompt": "../system-prompt.md",
+  "motion": {
+    "action": "Flipping through the LPs",
+    "periodSeconds": 5,
+    "review": "Two jackets tip forward in sequence under the fingertips. The other hand steadies the stack. Both lower edges stay inside the bin."
+  },
+  "layers": {
+    "drawing": "layers/record-03-base.svg",
+    "frames": "layers/frames.svg",
+    "placement": [
+      628,
+      315,
+      0,
+      0.188,
+      0.203
+    ]
+  },
+  "files": {
+    "animated": "record-03.svg",
+    "static": "static/record-03.svg",
+    "fallback": "record-03.png"
+  }
+}

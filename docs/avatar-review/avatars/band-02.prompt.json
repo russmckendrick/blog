@@ -1,0 +1,59 @@
+{
+  "pose": "band-02",
+  "wardrobe": {
+    "colour": "slate grey",
+    "base": "#394352",
+    "stage": "ImageGen prompt",
+    "options": [
+      "coal black",
+      "slate grey",
+      "oxblood"
+    ]
+  },
+  "generator": "OpenAI image_gen",
+  "transparent_background": true,
+  "currentVersion": 1,
+  "generatedFile": "exec-4404d397-c003-4ae3-a368-b7381feb1349.png",
+  "steps": [
+    {
+      "version": 1,
+      "prompt": "Generate ONE new square transparent portrait base layer for this series. Inputs 1 and 2 give the exact illustration style, lighting, and likeness to match. Ignore their props. Photo 3 shows the same man for identity and age. Input 4 guides the pose and outfit only. IMPORTANT: omit ALL eyeglasses for this layer, the shared black glasses will be fitted separately. No scenery. Ignore equipment from inputs 1 and 2.\nDraw Russ wearing a slate grey (#394352) crew-neck T-shirt. This exact colour overrides reference shirts. Centre any T-shirt graphic precisely below the midpoint of the neckline. Heavy metal fan. Intense deadpan direct stare with hint of a smirk, eyebrows level. Large head upper 60%. Show enough blank T-shirt chest for separate Metallica print. No hands. No equipment.\nComposition: centred dead straight towards the viewer, eyes open, level head, shoulders square to camera, one person. High forehead, short thinning brown hair, receding at temples, grey green eyes, clean upper lip, lightly stubbled rounded jaw, realistic natural nose and chin. Match his features. No exaggerated brows, no forced grin. Use the same tapered dark ink outlines, strong flat graphic blocks of burnt sienna shadow, peach midtone and cream highlights modelling the cheeks and chin, very thin cyan edge lighting on shoulders. Clean shapes for vector tracing, no grain, airbrush, shading gradients or tiny specks. Full head with a small clear gap above, straight crop along bottom of square canvas. No watermarks or borders. No text unless explicitly requested. Transparent background.",
+      "references": [
+        "laptop-01 v4 base",
+        "headphones-base v1",
+        "photo 2",
+        "band-02 original blog pose"
+      ],
+      "output": "layers/band-02-base.svg"
+    }
+  ],
+  "vectoriser": "VTracer 1.0.0",
+  "revision": {
+    "nextPrompt": "Draw Russ wearing a slate grey (#394352) crew-neck T-shirt. This exact colour overrides reference shirts. Centre any T-shirt graphic precisely below the midpoint of the neckline. Heavy metal fan. Intense deadpan direct stare with hint of a smirk, eyebrows level. Large head upper 60%. Show enough blank T-shirt chest for separate Metallica print. No hands. No equipment.",
+    "vectorEdits": "A bolt traces across each lens in turn. The white wordmark is centred below the collar.",
+    "source": "../batch-eight.mjs",
+    "framesPrompt": "layers/frames.prompt.json"
+  },
+  "systemPrompt": "../system-prompt.md",
+  "motion": {
+    "action": "Watching lightning cross the stage",
+    "periodSeconds": 5,
+    "review": "A bolt traces across each lens in turn. The white wordmark is centred below the collar."
+  },
+  "layers": {
+    "drawing": "layers/band-02-base.svg",
+    "frames": "layers/frames.svg",
+    "placement": [
+      628,
+      416,
+      0,
+      0.287,
+      0.31
+    ]
+  },
+  "files": {
+    "animated": "band-02.svg",
+    "static": "static/band-02.svg",
+    "fallback": "band-02.png"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "pose": "headphones-omnisvg",
+  "generator": "OmniSVG 1.1 8B",
+  "source": "https://huggingface.co/spaces/OmniSVG/OmniSVG-3B",
+  "input": "headphones v2",
+  "generatedFile": "headphones-omnisvg.svg",
+  "task": "image-to-svg",
+  "demoPrompt": "Generate SVG code that accurately represents this image:",
+  "parameters": {
+    "num_candidates": 1,
+    "temperature": 0.3,
+    "top_p": 0.9,
+    "top_k": 50,
+    "repetition_penalty": 1.05,
+    "max_length": 2048,
+    "replace_background": false
+  },
+  "notes": "The demo composited the transparent portrait over white and resized to 448 × 448. The only returned candidate has 26 paths and loses the portrait. Preserved unedited for comparison."
+}

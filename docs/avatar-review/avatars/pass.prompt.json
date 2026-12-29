@@ -1,0 +1,59 @@
+{
+  "pose": "pass",
+  "wardrobe": {
+    "colour": "sea green",
+    "base": "#1f6860",
+    "stage": "ImageGen prompt",
+    "options": [
+      "denim blue",
+      "sea green",
+      "charcoal"
+    ]
+  },
+  "generator": "OpenAI image_gen",
+  "transparent_background": true,
+  "currentVersion": 1,
+  "generatedFile": "exec-aa338f61-de21-483f-8cb8-552f0f2764f8.png",
+  "steps": [
+    {
+      "version": 1,
+      "prompt": "Generate ONE new square transparent portrait base layer for this series. Inputs 1 and 2 give the exact illustration style, lighting, and likeness to match. Ignore their props. Photo 3 shows the same man for identity and age. Input 4 guides the pose and outfit only. IMPORTANT: omit ALL eyeglasses for this layer, the shared black glasses will be fitted separately. No scenery. Ignore equipment from inputs 1 and 2.\nDraw Russ wearing a sea green (#1f6860) long sleeved crew-neck sweatshirt. This exact colour overrides reference shirts. Centre any T-shirt graphic precisely below the midpoint of the neckline. Conference delegate. Arms folded comfortably across lower chest, hands tucked under opposite upper arms. Around neck a black lanyard in long V with a blank white rectangular name pass in transparent plastic holder, clipped to end at centre chest, resting on fabric just ABOVE folded arms, enough clear space for title. Friendly confident smile, looking at viewer. Head upper 48%.\nComposition: centred dead straight towards the viewer, eyes open, level head, shoulders square to camera, one person. High forehead, short thinning brown hair, receding at temples, grey green eyes, clean upper lip, lightly stubbled rounded jaw, realistic natural nose and chin. Match his features. No exaggerated brows, no forced grin. Use the same tapered dark ink outlines, strong flat graphic blocks of burnt sienna shadow, peach midtone and cream highlights modelling the cheeks and chin, very thin cyan edge lighting on shoulders. Clean shapes for vector tracing, no grain, airbrush, shading gradients or tiny specks. Full head with a small clear gap above, straight crop along bottom of square canvas. No watermarks or borders. No text unless explicitly requested. Transparent background.",
+      "references": [
+        "laptop-01 v4 base",
+        "headphones-base v1",
+        "photo 1",
+        "pass original blog pose"
+      ],
+      "output": "layers/pass-base.svg"
+    }
+  ],
+  "vectoriser": "VTracer 1.0.0",
+  "revision": {
+    "nextPrompt": "Draw Russ wearing a sea green (#1f6860) long sleeved crew-neck sweatshirt. This exact colour overrides reference shirts. Centre any T-shirt graphic precisely below the midpoint of the neckline. Conference delegate. Arms folded comfortably across lower chest, hands tucked under opposite upper arms. Around neck a black lanyard in long V with a blank white rectangular name pass in transparent plastic holder, clipped to end at centre chest, resting on fabric just ABOVE folded arms, enough clear space for title. Friendly confident smile, looking at viewer. Head upper 48%.",
+    "vectorEdits": "The scanner crosses the barcode and the badge reader confirms entry.",
+    "source": "../batch-six.mjs",
+    "framesPrompt": "layers/frames.prompt.json"
+  },
+  "systemPrompt": "../system-prompt.md",
+  "motion": {
+    "action": "Scanning in at the conference",
+    "periodSeconds": 5,
+    "review": "The scanner crosses the barcode and the badge reader confirms entry."
+  },
+  "layers": {
+    "drawing": "layers/pass-base.svg",
+    "frames": "layers/frames.svg",
+    "placement": [
+      631,
+      311,
+      0,
+      0.212,
+      0.228
+    ]
+  },
+  "files": {
+    "animated": "pass.svg",
+    "static": "static/pass.svg",
+    "fallback": "pass.png"
+  }
+}

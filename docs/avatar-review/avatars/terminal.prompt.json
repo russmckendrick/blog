@@ -1,0 +1,59 @@
+{
+  "pose": "terminal",
+  "wardrobe": {
+    "colour": "dark teal",
+    "base": "#155466",
+    "stage": "ImageGen prompt",
+    "options": [
+      "deep petrol green",
+      "deep pine",
+      "dark teal"
+    ]
+  },
+  "generator": "OpenAI image_gen",
+  "transparent_background": true,
+  "currentVersion": 1,
+  "generatedFile": "exec-e4b205e6-53ea-4010-a374-2372f1bb7664.png",
+  "steps": [
+    {
+      "version": 1,
+      "prompt": "Generate ONE new square transparent portrait base layer for this series. Inputs 1 and 2 are the exact illustration style, palette and likeness to match. Ignore those props. Photo 3 is the same man for identity and age. Image 4 is only a guide for outfit and pose. IMPORTANT: omit ALL eyeglasses for this layer. Glasses will be fitted separately. No headphones, laptop or scenery.\nDraw Russ wearing a plain dark teal (#155466) crew-neck T-shirt. This exact shirt colour overrides all reference shirts. Terminal session. Close head and shoulders crop like image 4, whole hair visible. Head occupies about 70% of image. He is intently reading lines of code, both eyes open slightly down and facing forward, low very subtly knitted brows and composed unsmiling closed mouth. Short sleeve T-shirt. Arms out of shot. Do NOT draw glasses, reflections, accessories, computer or code. I will overlay the frames and moving green terminal reflections separately.\nComposition: centred dead straight towards the viewer, eyes open, both ears visible, level head, shoulders square to camera, one person. High forehead, short thinning brown hair, receding at temples, grey green eyes, clean upper lip, lightly stubbled rounded jaw, realistic natural nose and chin. Match his features. No exaggerated brows, no forced smile. Use the same tapered dark ink outlines, strong flat graphic blocks of burnt sienna shadow, peach midtone and cream highlights modelling the cheeks and chin, very thin cyan edge lighting on shoulders. Clean shapes for vector tracing, no grain, airbrush, shading gradients or tiny specks. Full head with a small clear gap above, straight crop along bottom of square canvas. No text, logos or borders. Transparent background.",
+      "references": [
+        "laptop-01 v4 base",
+        "headphones-base v1",
+        "photo 2",
+        "terminal original blog pose"
+      ],
+      "output": "layers/terminal-base.svg"
+    }
+  ],
+  "vectoriser": "VTracer 1.0.0",
+  "systemPrompt": "../system-prompt.md",
+  "motion": {
+    "action": "Reading the output as the next command appears",
+    "periodSeconds": 4.8,
+    "review": "The green lines scroll in both lenses. The centre stays clear so you can see the eyes scan the output."
+  },
+  "layers": {
+    "drawing": "layers/terminal-base.svg",
+    "frames": "layers/frames.svg",
+    "placement": [
+      641,
+      500,
+      0,
+      0.305,
+      0.328
+    ]
+  },
+  "files": {
+    "animated": "terminal.svg",
+    "static": "static/terminal.svg",
+    "fallback": "terminal.png"
+  },
+  "revision": {
+    "nextPrompt": "Keep the concentrated gaze slightly down with restrained brows, relaxed lips and a dark teal crew neck. Prepare a close crop for legible green reflections.",
+    "vectorEdits": "Fit the shared frames, clip the gaze to the eye openings and draw paired scrolling terminal lines, a prompt, input and block cursor with a clear central viewing area.",
+    "source": "../batch-three.mjs",
+    "framesPrompt": "layers/frames.prompt.json"
+  }
+}

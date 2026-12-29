@@ -1,0 +1,59 @@
+{
+  "pose": "speaker",
+  "wardrobe": {
+    "colour": "burnt apricot",
+    "base": "#E88D55",
+    "stage": "ImageGen prompt",
+    "options": [
+      "warm ochre",
+      "saffron gold",
+      "burnt apricot"
+    ]
+  },
+  "generator": "OpenAI image_gen",
+  "transparent_background": true,
+  "currentVersion": 1,
+  "generatedFile": "exec-70a14acf-f6c2-42f3-ac45-75b68255e4d6.png",
+  "steps": [
+    {
+      "version": 1,
+      "prompt": "Generate ONE new square transparent portrait base layer for this series. Inputs 1 and 2 are the exact illustration style, palette and likeness to match. Ignore those props. Photo 3 is the same man for identity and age. Image 4 is only a guide for outfit and pose. IMPORTANT: omit ALL eyeglasses for this layer. Glasses will be fitted separately. No headphones, laptop or scenery.\nDraw Russ wearing a plain burnt apricot (#E88D55) crew-neck T-shirt. This exact shirt colour overrides all reference shirts. Speaking at a tech conference. Wear a smart open tailored near-black charcoal blazer with notched lapels over the coloured T-shirt, exactly like the last picture. Leave enough room for a lanyard and conference badge to be added to the open centre of his chest later. Head occupies top 53%. Warm, engaging confident expression as he is about to speak to his audience. Eyes bright and looking directly at the audience, a gentle easy closed mouth, subtle lift at both corners. I will animate speech separately. Shoulders square to the camera. Hands out of frame, no lanyard, badge, mic or other accessories yet.\nComposition: centred dead straight towards the viewer, eyes open, both ears visible, level head, shoulders square to camera, one person. High forehead, short thinning brown hair, receding at temples, grey green eyes, clean upper lip, lightly stubbled rounded jaw, realistic natural nose and chin. Match his features. No exaggerated brows, no forced smile. Use the same tapered dark ink outlines, strong flat graphic blocks of burnt sienna shadow, peach midtone and cream highlights modelling the cheeks and chin, very thin cyan edge lighting on shoulders. Clean shapes for vector tracing, no grain, airbrush, shading gradients or tiny specks. Full head with a small clear gap above, straight crop along bottom of square canvas. No text, logos or borders. Transparent background.",
+      "references": [
+        "laptop-01 v4 base",
+        "headphones-base v1",
+        "photo 1",
+        "speaker original blog pose"
+      ],
+      "output": "layers/speaker-base.svg"
+    }
+  ],
+  "vectoriser": "VTracer 1.0.0",
+  "systemPrompt": "../system-prompt.md",
+  "motion": {
+    "action": "A few words into the headset, then a pause",
+    "periodSeconds": 5.6,
+    "review": "The microphone clears the mouth. The badge swings from its clip and settles between phrases."
+  },
+  "layers": {
+    "drawing": "layers/speaker-base.svg",
+    "frames": "layers/frames.svg",
+    "placement": [
+      632,
+      382,
+      0,
+      0.252,
+      0.27
+    ]
+  },
+  "files": {
+    "animated": "speaker.svg",
+    "static": "static/speaker.svg",
+    "fallback": "speaker.png"
+  },
+  "revision": {
+    "nextPrompt": "Look at the audience with a welcoming expression. Keep clear space on the burnt apricot top for the lanyard and badge. Wear an open charcoal blazer.",
+    "vectorEdits": "Fit the shared frames, add a microphone anchored to the ear, speaking mouth, lanyard, clip and outlined SPEAKER lettering. Pivot the badge from its clip as the mouth moves through short phrases.",
+    "source": "../batch-three.mjs",
+    "framesPrompt": "layers/frames.prompt.json"
+  }
+}

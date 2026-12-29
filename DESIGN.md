@@ -214,14 +214,15 @@ Below that the 16:10 image sits above the text. A small blue dot marks
 Latest. `leadImageAttrs()` supplies matching preload and image attributes.
 
 Six `PostCard` tiles follow in `.post-grid`, one column on phones, two from
-640px and three from 1024px. Each tile shows the cover, date, read time and
-title. The author introduction, books and projects live on About.
+640px and three from 1024px. Each tile shows the cover, date, read time,
+title and description. The author introduction, books and projects live on About.
 
 ## Listings and pagination
 
 Use `PostCard variant="tile"` in the same grid for Writing, Tunes, tag,
-year and author listings. Keep each cover, date and title together in one
-link. Show reading time for Writing and the AI credit for generated Tunes.
+year and author listings. Keep the cover, date, title and description in one
+link. Show up to three lines of description in 14px mist below each title.
+Include reading time for Writing and the AI credit for generated Tunes.
 Load the first two covers eagerly when the grid opens the page.
 
 `Pagination.astro` places Newer on the left and Older on the right. Show
@@ -235,11 +236,8 @@ with seven posts and continue with nine per page.
 
 - **Header** aligns to the hero’s left edge. Show four outlined tag pills
   and a native `+N` disclosure for additional tags, then the title at up to
-  64px/800. Under the hero, the text column opens with the post’s
-  `description` as a **standfirst** in mist and a byline with a 40px
-  tag-based cartoon avatar (the
-  illustrated set in `public/images/avatars/`, chosen per `TAG_AVATAR_MAP`;
-  there is no photo anywhere) beside `Russ McKendrick · date · read time`.
+  64px/800. The desktop reading column starts with the article body directly
+  below the hero. Use `description` for listings and metadata.
 - **Hero** at frame width — 16:10 on phones, 16:9 from 640px, a 560px
   letterbox from 1024px, 22px radius. It is still the lightbox's first item
   and the LCP element (preloaded with the same `HERO_SIZES`).
@@ -247,10 +245,12 @@ with seven posts and continue with nine per page.
   left `ArticleRail part="contents"` is a sticky **On this page** list (13–14px
   mist, the current section in ink 600 with a blue dot, only when
   `showToc`); the right `ArticleRail part="tools"` is a sticky **Use this
-  post** stack (Use with AI · Suggest edits · RSS · Follow on Google). Below
-  1200px both rails drop out and the `StoryBar` opens the text column with the
-  same tools; headings and the 2px blue **reading-progress bar** carry
-  wayfinding.
+  post** stack (Use with AI · Suggest edits · RSS · Follow on Google). Place
+  the 128px circular portrait, author, date and reading time above that stack.
+  Below 1200px, pair a 72px portrait with the same details above the
+  `StoryBar`. Pick one portrait per load from all mapped tags
+  unless a post specifies one or has Tunes attribution. Headings and the 2px
+  blue **reading-progress bar** carry wayfinding on smaller screens.
 - **Prose**: Geist 19px/1.75, 30px/700 section heads, ink links with a 2px
   blue underline (blue text on hover). Callouts are rounded tint panels —
   no side bar — with a bold sans heading in the variant colour. Code blocks
@@ -270,7 +270,7 @@ with seven posts and continue with nine per page.
 - **Tags and Glossary** share a filterable directory, two columns from
   640px. Tag rows pair a 44px illustration with the name, latest post date
   and count. Sort by post count, name or recent activity. Terms sort alphabetically.
-- **Topic pages** use the wide frame. Pair the illustrated heading and date
+- **Topic pages** use the wide frame. Pair the 96–144px animated portrait, heading and date
   range with a feed link. The introduction and counted tag pills sit beside
   the blue year chart from 960px. A ruled disclosure holds related resources
   above the post grid. Keep later pages compact.
@@ -282,8 +282,11 @@ with seven posts and continue with nine per page.
 - **Reading list** uses the wide post grid on every page and topic filter.
   Each link shows a cached preview, domain, date and title. A publisher tile
   with a blue bookmark fills the space when artwork is unavailable.
-- **About** pairs a short bio and contact links with a shuffleable illustrated
-  portrait on blue. Project tiles use cover art from the corresponding posts.
+- **About** pairs a short bio and contact links with a portrait on blue.
+  Pick one at random on each load and let readers shuffle to another.
+  On About, topic pages and bylines, let the head rise
+  above the circle and clip arms and shoulders to its outline. Project tiles use
+  cover art from the corresponding posts.
   Two shelves show recent books and records, followed by the remaining
   social profiles under “Find me elsewhere”.
 

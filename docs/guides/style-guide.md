@@ -7,7 +7,7 @@ This guide documents the visual and interaction conventions used across Russ.Clo
 - Lead with cover art on the homepage and articles. Use small thumbnails for post indexes.
 - Two text colours only: ink for content, mist for everything that is not content. A second grey is a bug.
 - Separate content with 1px hairlines, the single `--paper-well` tint surface, or hairline-outlined tiles — never gradients, glass, coloured side bars or drop shadows. The exceptions are terminal figures and book covers, which carry a soft drop shadow.
-- Blue marks the reading-progress bar, Latest dot, active navigation, contents and prose links. It also frames the portrait on About. Use the text-safe `--accent` for coloured text.
+- Blue marks the reading-progress bar, Latest dot, active navigation, contents and prose links. It frames the animated portraits on About and individual topic pages and the circular byline portrait. On desktop the byline sits above the right-hand tools and the centre column opens with the article body. Use the text-safe `--accent` for coloured text.
 - Use the 1320px frame for wide content, the 960px measure for compact listings and 760px for search and glossary terms.
 - Motion is one authored moment (the page-load stagger) plus colour and tint hovers. No springs, bounces, zooms, or lifts.
 - Light is the default theme. Dark is opt-in from the toggle (stored in `localStorage.theme`) — the system `prefers-color-scheme` is not consulted.
@@ -90,7 +90,7 @@ This guide documents the visual and interaction conventions used across Russ.Clo
 - Design system documentation: [Design System](./design-system.md)
 - Header: `src/components/layout/Header.astro`
 - Footer: `src/components/layout/Footer.astro`
-- Listing tiles use `src/components/blog/PostCard.astro`.
+- Listing tiles use `src/components/blog/PostCard.astro`. Place up to three lines of description below the title in 14px mist.
 - Writing and Tunes pair `src/components/home/HomeLead.astro` with `.post-grid`.
 - Shared frames, headings and rows live in `src/styles/global.css`.
 - Filterable lists use `src/components/layout/IndexDirectory.astro`.

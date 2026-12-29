@@ -1,0 +1,59 @@
+{
+  "pose": "hacker",
+  "wardrobe": {
+    "colour": "midnight navy",
+    "base": "#172542",
+    "stage": "ImageGen prompt",
+    "options": [
+      "midnight navy",
+      "deep aubergine",
+      "deep pine"
+    ]
+  },
+  "generator": "OpenAI image_gen",
+  "transparent_background": true,
+  "currentVersion": 1,
+  "generatedFile": "exec-0d26a8a4-ead0-498b-8eb4-cf0b73731034.png",
+  "steps": [
+    {
+      "version": 1,
+      "prompt": "Generate ONE new square transparent portrait base layer for this series. Inputs 1 and 2 give the exact illustration style, lighting, and likeness to match. Ignore their props. Photo 3 shows the same man for identity and age. Input 4 guides the pose and outfit only. IMPORTANT: omit ALL eyeglasses for this layer, the shared black glasses will be fitted separately. No headphones, laptop or scenery.\nDraw Russ wearing a plain midnight navy (#172542) pullover hoodie. This exact colour overrides all reference shirts. Security specialist with hood pulled UP, framing his face symmetrically. A dark hood interior with rich blue and black shadows. Strong dark triangular shadow across upper forehead, subtle turquoise monitor light from below on lower cheek planes, edge of hood and under chin. Focused and alert, steady forward gaze, lips closed, serious and determined but relaxed brow. Large head, top of hood to chin occupies 73% of the height. Leave breathing room above hood, shoulder ends cropped, arms down and both hands offscreen. NO other props, text, patterns, zips, cords or facial markings.\nComposition: centred dead straight towards the viewer, eyes open, level head, shoulders square to camera, one person. High forehead, short thinning brown hair, receding at temples, grey green eyes, clean upper lip, lightly stubbled rounded jaw, realistic natural nose and chin. Match his features. No exaggerated brows, no forced grin. Use the same tapered dark ink outlines, strong flat graphic blocks of burnt sienna shadow, peach midtone and cream highlights modelling the cheeks and chin, very thin cyan edge lighting on shoulders. Clean shapes for vector tracing, no grain, airbrush, shading gradients or tiny specks. Full head with a small clear gap above, straight crop along bottom of square canvas. No lettering, watermarks, logos or borders. Transparent background.",
+      "references": [
+        "laptop-01 v4 base",
+        "headphones-base v1",
+        "photo 2",
+        "hacker original blog pose"
+      ],
+      "output": "layers/hacker-base.svg"
+    }
+  ],
+  "vectoriser": "VTracer 1.0.0",
+  "systemPrompt": "../system-prompt.md",
+  "motion": {
+    "action": "Watching a security scan finish and the lock close",
+    "periodSeconds": 5.6,
+    "review": "A green line scans the left lens. The shackle drops into the lock on the right and a tick confirms the result."
+  },
+  "layers": {
+    "drawing": "layers/hacker-base.svg",
+    "frames": "layers/frames.svg",
+    "placement": [
+      626,
+      542,
+      0,
+      0.265,
+      0.29
+    ]
+  },
+  "files": {
+    "animated": "hacker.svg",
+    "static": "static/hacker.svg",
+    "fallback": "hacker.png"
+  },
+  "revision": {
+    "nextPrompt": "Keep the midnight navy hood up with a dark rim shadow, warm light on the cheekbones and cool reflected light along the jaw. Look directly ahead with a calm, concentrated expression.",
+    "vectorEdits": "Fit a tinted display inside the shared frames. Sweep the scan line in one lens, close the shackle in the other and reveal the verification tick.",
+    "source": "../batch-five.mjs",
+    "framesPrompt": "layers/frames.prompt.json"
+  }
+}

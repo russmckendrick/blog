@@ -1,0 +1,68 @@
+{
+  "pose": "docker",
+  "wardrobe": {
+    "colour": "ice blue",
+    "base": "#ADE3FA",
+    "stage": "ImageGen prompt",
+    "options": [
+      "ice blue",
+      "powder blue",
+      "pale seafoam"
+    ]
+  },
+  "generator": "OpenAI image_gen",
+  "transparent_background": true,
+  "currentVersion": 2,
+  "generatedFile": "exec-d6a09c37-e3e8-44c8-b0e8-87766a4b6e06.png",
+  "steps": [
+    {
+      "version": 1,
+      "prompt": "Generate ONE new square transparent portrait base layer for this series. Inputs 1 and 2 are the exact illustration style, palette and likeness to match. Ignore those props. Photo 3 is the same man for identity and age. Image 4 is only a guide for outfit and pose. IMPORTANT: omit ALL eyeglasses for this layer. Glasses will be fitted separately. No headphones, laptop or scenery.\nDraw Russ wearing a plain ice blue (#ADE3FA) crew-neck T-shirt. This exact shirt colour overrides all reference shirts. Docker. Same pose as last picture, head and upper chest, head occupies top 56% of image. Plain short sleeve T-shirt with clear area for adding the blue Docker whale at mid chest later. He has just successfully shipped some code and gives a small pleased knowing closed-mouth smile with both open eyes facing the viewer. Shoulders relaxed and level. Arms at his sides, no hands visible. Leave space beside him on viewer RIGHT above the shoulder where a separate animated thumbs-up gesture will be added, no hands in this layer.\nComposition: centred dead straight towards the viewer, eyes open, both ears visible, level head, shoulders square to camera, one person. High forehead, short thinning brown hair, receding at temples, grey green eyes, clean upper lip, lightly stubbled rounded jaw, realistic natural nose and chin. Match his features. No exaggerated brows, no forced smile. Use the same tapered dark ink outlines, strong flat graphic blocks of burnt sienna shadow, peach midtone and cream highlights modelling the cheeks and chin, very thin cyan edge lighting on shoulders. Clean shapes for vector tracing, no grain, airbrush, shading gradients or tiny specks. Full head with a small clear gap above, straight crop along bottom of square canvas. No text, logos or borders. Transparent background.",
+      "references": [
+        "laptop-01 v4 base",
+        "headphones-base v1",
+        "photo 1",
+        "docker original blog pose"
+      ]
+    },
+    {
+      "version": 2,
+      "prompt": "Create the new base layer for a playful Docker shipping port avatar. ONE square transparent editorial inked pop art portrait of the man from image 1, keeping his same ice blue #ADE3FA crewneck T-shirt and his real likeness from photo 3. Image 2 is an expression / framing reference only. Do NOT draw the mug or hands. Now he's the port supervisor watching cargo being loaded. Give him a bright golden yellow industrial hard hat on the head, with a curved brim and a broad clean yellow front panel left BLANK. Fit naturally, keep a little brown hair at his temples. His grey green eyes should be open and aimed DOWN and slightly to the viewer's RIGHT, tracking something in front of his chest. Warm wry closed-mouth smile with dimples, quietly delighted, modest brows and soft relaxed cheeks. NO eyeglasses on this base as the same black frames will be fitted later.\nKeep the perspective strictly front on, both ears visible, head level, face and shoulders square to camera. Zoom out a bit from image 1, full helmet and face together filling the top 55 percent of the square, helmet crown a little below the top edge with a clear gap. Keep him centred. His relaxed arms are down at sides, chest up with his short sleeves in view and CONTINUOUS clear ice blue tee down to bottom crop, hands OUT of frame. No thumbs up. I will add miniature shipping containers and crane separately in SVG across the bottom, so leave them out of this transparent layer. NO props besides his hard hat. No straps, vest, no logos or decoration. \nMatch the exact bold ink drawing style of both illustrations. Distinct tapered nearly black contours, flat angular forms of warm burnt sienna shadow, peach skin and cream highlights to model cheekbones, jaw and chin, restrained light stubble, upper lip clean, thin cyan rim on shoulders. Clear flat shapes for SVG, no grain or stipple. Transparent alpha, no scene, lines, text, circles or sticker border.",
+      "references": [
+        "docker v1 base",
+        "coffee-02 v1 base",
+        "photo 1"
+      ],
+      "output": "layers/docker-base.svg"
+    }
+  ],
+  "vectoriser": "VTracer 1.0.0",
+  "systemPrompt": "../system-prompt.md",
+  "motion": {
+    "action": "Watching a crane lower the Docker container into place",
+    "periodSeconds": 7.2,
+    "review": "The eyes follow the blue container. The spreader releases only once the corners line up on the stack."
+  },
+  "layers": {
+    "drawing": "layers/docker-base.svg",
+    "frames": "layers/frames.svg",
+    "placement": [
+      628,
+      442,
+      0,
+      0.224,
+      0.237
+    ]
+  },
+  "files": {
+    "animated": "docker.svg",
+    "static": "static/docker.svg",
+    "fallback": "docker.png"
+  },
+  "revision": {
+    "nextPrompt": "Russ in a golden yellow hard hat and ice-blue T-shirt watches a miniature port crane lower a shipping container, smiling slightly with eyes down towards the load. Keep both hands out of view and keep the hard hat and clothing still.",
+    "vectorEdits": "Fit the shared frames under the brim. Draw four ribbed shipping containers and a yellow crane with twin cables and a striped lifting frame. Place the white Docker whale on the blue container. Lower the box onto the yellow one, release and reconnect the frame, then lift it again. Follow the load with the eyes.",
+    "source": "../batch-three.mjs",
+    "framesPrompt": "layers/frames.prompt.json"
+  }
+}

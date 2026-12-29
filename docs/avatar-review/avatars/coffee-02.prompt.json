@@ -1,0 +1,59 @@
+{
+  "pose": "coffee-02",
+  "wardrobe": {
+    "colour": "rich burgundy",
+    "base": "#812946",
+    "stage": "ImageGen prompt",
+    "options": [
+      "oxblood red",
+      "dark raspberry",
+      "rich burgundy"
+    ]
+  },
+  "generator": "OpenAI image_gen",
+  "transparent_background": true,
+  "currentVersion": 1,
+  "generatedFile": "exec-2de21b6c-99f7-4db2-8a5c-2165206ab686.png",
+  "steps": [
+    {
+      "version": 1,
+      "prompt": "Generate ONE new square transparent portrait base layer for this series. Inputs 1 and 2 are the exact illustration style, palette and likeness to match. Ignore those props. Photo 3 is the same man for identity and age. Image 4 is only a guide for outfit and pose. IMPORTANT: omit ALL eyeglasses for this layer. Glasses will be fitted separately. No headphones, laptop or scenery.\nDraw Russ wearing a plain rich burgundy (#812946) crew-neck T-shirt. This exact shirt colour overrides all reference shirts. Two-handed coffee break. Waist up with short sleeves. He looks down into his cup, eyelids relaxed, gentle contented closed-mouth smile, eyes clearly open. His head occupies upper 44% of canvas. He cradles one plain ivory white ceramic mug filled with dark coffee centred at chest height with both hands, with a clear gap between the rim and chin. Viewer LEFT hand grips the handle, thumb on top and fingers curled around it. Viewer RIGHT hand cups the body of the mug, four relaxed visible fingers wrapping in front, thumb naturally hidden behind the cup. Check fingers, nail shape, wrists and elbows carefully. Show the top rim and beverage surface. No steam in this base, to be added separately.\nComposition: centred dead straight towards the viewer, eyes open, both ears visible, level head, shoulders square to camera, one person. High forehead, short thinning brown hair, receding at temples, grey green eyes, clean upper lip, lightly stubbled rounded jaw, realistic natural nose and chin. Match his features. No exaggerated brows, no forced smile. Use the same tapered dark ink outlines, strong flat graphic blocks of burnt sienna shadow, peach midtone and cream highlights modelling the cheeks and chin, very thin cyan edge lighting on shoulders. Clean shapes for vector tracing, no grain, airbrush, shading gradients or tiny specks. Full head with a small clear gap above, straight crop along bottom of square canvas. No text, logos or borders. Transparent background.",
+      "references": [
+        "laptop-01 v4 base",
+        "headphones-base v1",
+        "photo 1",
+        "coffee-02 original blog pose"
+      ],
+      "output": "layers/coffee-02-base.svg"
+    }
+  ],
+  "vectoriser": "VTracer 1.0.0",
+  "systemPrompt": "../system-prompt.md",
+  "motion": {
+    "action": "A long blink over a steaming cup held in both hands",
+    "periodSeconds": 6,
+    "review": "The fingers wrap around the cup and handle. The steam rises from the coffee, clear of the chin."
+  },
+  "layers": {
+    "drawing": "layers/coffee-02-base.svg",
+    "frames": "layers/frames.svg",
+    "placement": [
+      631,
+      344,
+      0,
+      0.217,
+      0.235
+    ]
+  },
+  "files": {
+    "animated": "coffee-02.svg",
+    "static": "static/coffee-02.svg",
+    "fallback": "coffee-02.png"
+  },
+  "revision": {
+    "nextPrompt": "Look down with an easy smile at a white mug of black coffee held in both hands. Keep the handle on the viewer’s left and the thumb behind the cup on the opposite side.",
+    "vectorEdits": "Fit the shared glasses, add a longer blink, three staggered wisps of steam and a ripple on the surface. Keep the two-handed grip and burgundy top still.",
+    "source": "../batch-three.mjs",
+    "framesPrompt": "layers/frames.prompt.json"
+  }
+}

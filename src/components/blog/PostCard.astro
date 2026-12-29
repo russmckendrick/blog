@@ -69,7 +69,9 @@ const transitionKey = href.replace(/[^a-zA-Z0-9]+/g, '-').replace(/^-|-$/g, '')
       )}
     </p>
     <HeadingTag class="post-tile-title" transition:name={`post-title-${transitionKey}`}>{post.data.title}</HeadingTag>
-    {variant === 'grid' && !compact && description && <p class="post-tile-desc">{description}</p>}
+    {!compact && description && (
+      <p class:list={['post-tile-desc', { 'post-tile-desc--small': variant === 'tile' }]}>{description}</p>
+    )}
   </a>
 </article>
 
@@ -128,6 +130,11 @@ const transitionKey = href.replace(/[^a-zA-Z0-9]+/g, '-').replace(/^-|-$/g, '')
     -webkit-line-clamp: 3;
     -webkit-box-orient: vertical;
     overflow: hidden;
+  }
+
+  .post-tile-desc--small {
+    font-size: 0.875rem;
+    line-height: 1.5;
   }
 
   .post-tile-link:hover .post-tile-title,

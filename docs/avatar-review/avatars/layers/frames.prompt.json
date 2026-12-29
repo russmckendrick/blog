@@ -1,0 +1,17 @@
+{
+  "pose": "frames",
+  "generator": "OpenAI image_gen",
+  "transparent_background": true,
+  "currentVersion": 1,
+  "generatedFile": "exec-5551ddc9-4435-4ea5-bae1-b4b411b179f5.png",
+  "steps": [
+    {
+      "version": 1,
+      "prompt": "Isolate ONLY the black rectangular prescription glasses frames from this portrait on a truly transparent alpha background as a single flat vector-style accessory. Keep their exact silhouette, proportions, dark ink, cyan rim highlights and tiny silver hinge pins on both sides of these exact frames. Straight-on front view, symmetric, wide chunky black eyeglass rims, as seen in original reference. No perspective. No temples or arms visible behind, ONLY the front frame with bridge intact. The lens openings must be completely punched out to transparent alpha, so the eyes will show through when composited. No people, eyes, skin, hair, headphones, lenses, tint, shadows, other objects or lettering. Center the single pair of frames fully visible with margin on all sides.",
+      "references": [
+        "headphones v2"
+      ]
+    }
+  ],
+  "vectoriser": "VTracer 1.0.0"
+}

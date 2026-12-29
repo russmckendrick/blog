@@ -1,0 +1,59 @@
+{
+  "pose": "matrix",
+  "wardrobe": {
+    "colour": "spruce",
+    "base": "#12311b",
+    "stage": "ImageGen prompt",
+    "options": [
+      "pine",
+      "dark olive",
+      "spruce"
+    ]
+  },
+  "generator": "OpenAI image_gen",
+  "transparent_background": true,
+  "currentVersion": 1,
+  "generatedFile": "exec-d26fd639-dc4e-4de0-baab-7b4df6ea86b1.png",
+  "steps": [
+    {
+      "version": 1,
+      "prompt": "Generate ONE new square transparent portrait base layer for this series. Inputs 1 and 2 give the exact illustration style, lighting, and likeness to match. Ignore their props. Photo 3 shows the same man for identity and age. Input 4 guides the pose and outfit only. IMPORTANT: omit ALL eyeglasses for this layer, the shared black glasses will be fitted separately. No scenery. Ignore equipment from inputs 1 and 2.\nDraw Russ wearing a spruce (#12311b) crew-neck T-shirt. This exact colour overrides reference shirts. Centre any T-shirt graphic precisely below the midpoint of the neckline. Use monochrome green and black ink palette on entire portrait. Russ with bare head, angular long black leather coat, collar turned up around jaw. Serious, lips closed, head upper 66%. No glasses or code yet. Hands out of view.\nComposition: centred dead straight towards the viewer, eyes open, level head, shoulders square to camera, one person. High forehead, short thinning brown hair, receding at temples, grey green eyes, clean upper lip, lightly stubbled rounded jaw, realistic natural nose and chin. Match his features. No exaggerated brows, no forced grin. Use the same tapered dark ink outlines, strong flat graphic shadows and highlights in the specific palette in input 4. Clean shapes for vector tracing, no grain, airbrush, shading gradients or tiny specks. Full head with a small clear gap above, straight crop along bottom of square canvas. No watermarks or borders. No text unless explicitly requested. Transparent background.",
+      "references": [
+        "laptop-01 v4 base",
+        "headphones-base v1",
+        "photo 2",
+        "matrix original blog pose"
+      ],
+      "output": "layers/matrix-base.svg"
+    }
+  ],
+  "vectoriser": "VTracer 1.0.0",
+  "revision": {
+    "nextPrompt": "Draw Russ wearing a spruce (#12311b) crew-neck T-shirt. This exact colour overrides reference shirts. Centre any T-shirt graphic precisely below the midpoint of the neckline. Use monochrome green and black ink palette on entire portrait. Russ with bare head, angular long black leather coat, collar turned up around jaw. Serious, lips closed, head upper 66%. No glasses or code yet. Hands out of view.",
+    "vectorEdits": "Columns of binary digits scroll at different speeds in the dark lenses.",
+    "source": "../batch-eleven.mjs",
+    "framesPrompt": "layers/frames.prompt.json"
+  },
+  "systemPrompt": "../system-prompt.md",
+  "motion": {
+    "action": "Reading streams of green code",
+    "periodSeconds": 5,
+    "review": "Columns of binary digits scroll at different speeds in the dark lenses."
+  },
+  "layers": {
+    "drawing": "layers/matrix-base.svg",
+    "frames": "layers/frames.svg",
+    "placement": [
+      628,
+      440,
+      0,
+      0.305,
+      0.329
+    ]
+  },
+  "files": {
+    "animated": "matrix.svg",
+    "static": "static/matrix.svg",
+    "fallback": "matrix.png"
+  }
+}

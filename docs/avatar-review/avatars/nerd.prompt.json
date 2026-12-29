@@ -1,0 +1,59 @@
+{
+  "pose": "nerd",
+  "wardrobe": {
+    "colour": "cream",
+    "base": "#f3ecd8",
+    "stage": "ImageGen prompt",
+    "options": [
+      "ice blue",
+      "cream",
+      "pearl grey"
+    ]
+  },
+  "generator": "OpenAI image_gen",
+  "transparent_background": true,
+  "currentVersion": 1,
+  "generatedFile": "exec-0951bead-52d4-4e54-a229-6cbc5f0ce840.png",
+  "steps": [
+    {
+      "version": 1,
+      "prompt": "Generate ONE new square transparent portrait base layer for this series. Inputs 1 and 2 give the exact illustration style, lighting, and likeness to match. Ignore their props. Photo 3 shows the same man for identity and age. Input 4 guides the pose and outfit only. IMPORTANT: omit ALL eyeglasses for this layer, the shared black glasses will be fitted separately. No scenery. Ignore equipment from inputs 1 and 2.\nDraw Russ wearing a cream (#f3ecd8) button-up shirt. This exact colour overrides reference shirts. Centre any T-shirt graphic precisely below the midpoint of the neckline. Wearing red patterned braces, copper bow tie. One breast pocket viewer RIGHT with clipped pen and small visible pocket calculator with blank pale green horizontal LCD and tiny buttons. Enthusiastic delighted smile, eyes wide. Head fills upper half. No hands.\nComposition: centred dead straight towards the viewer, eyes open, level head, shoulders square to camera, one person. High forehead, short thinning brown hair, receding at temples, grey green eyes, clean upper lip, lightly stubbled rounded jaw, realistic natural nose and chin. Match his features. No exaggerated brows, no forced grin. Use the same tapered dark ink outlines, strong flat graphic blocks of burnt sienna shadow, peach midtone and cream highlights modelling the cheeks and chin, very thin cyan edge lighting on shoulders. Clean shapes for vector tracing, no grain, airbrush, shading gradients or tiny specks. Full head with a small clear gap above, straight crop along bottom of square canvas. No watermarks or borders. No text unless explicitly requested. Transparent background.",
+      "references": [
+        "laptop-01 v4 base",
+        "headphones-base v1",
+        "photo 1",
+        "nerd original blog pose"
+      ],
+      "output": "layers/nerd-base.svg"
+    }
+  ],
+  "vectoriser": "VTracer 1.0.0",
+  "revision": {
+    "nextPrompt": "Draw Russ wearing a cream (#f3ecd8) button-up shirt. This exact colour overrides reference shirts. Centre any T-shirt graphic precisely below the midpoint of the neckline. Wearing red patterned braces, copper bow tie. One breast pocket viewer RIGHT with clipped pen and small visible pocket calculator with blank pale green horizontal LCD and tiny buttons. Enthusiastic delighted smile, eyes wide. Head fills upper half. No hands.",
+    "vectorEdits": "The LCD changes from 6 × 7 to 42. The pen, braces and bow tie stay in place.",
+    "source": "../batch-ten.mjs",
+    "framesPrompt": "layers/frames.prompt.json"
+  },
+  "systemPrompt": "../system-prompt.md",
+  "motion": {
+    "action": "Working out the answer on a pocket calculator",
+    "periodSeconds": 5,
+    "review": "The LCD changes from 6 × 7 to 42. The pen, braces and bow tie stay in place."
+  },
+  "layers": {
+    "drawing": "layers/nerd-base.svg",
+    "frames": "layers/frames.svg",
+    "placement": [
+      625,
+      376,
+      0,
+      0.256,
+      0.276
+    ]
+  },
+  "files": {
+    "animated": "nerd.svg",
+    "static": "static/nerd.svg",
+    "fallback": "nerd.png"
+  }
+}

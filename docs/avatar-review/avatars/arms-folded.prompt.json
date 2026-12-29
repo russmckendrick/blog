@@ -1,0 +1,67 @@
+{
+  "pose": "arms-folded",
+  "generator": "OpenAI image_gen",
+  "transparent_background": true,
+  "currentVersion": 3,
+  "generatedFile": "exec-90d4a626-830b-467e-bf25-ed9471aebdd2.png",
+  "steps": [
+    {
+      "version": 1,
+      "prompt": "Make ONE square avatar illustration in the same series as input 1. Image 1 (russ.social portrait) is the precise drawing style, palette, outfit, smile and character model. The intervening photos are identity references of this same real man. Use them to improve his likeness. The LAST image is ONLY for the pose, crop and props. Disregard its face and its shirt colour. Pose: Folded arms. Waist-up frontal, arms folded naturally across his chest with bare forearms and relaxed fingers tucked around opposite upper arm as shown. Eyes open looking at us.\nMatch the man in the photos with his tall round forehead, short thinning brown hair receding at temples, full cheeks and softly rounded chin, faint stubble, distinctive very wide glossy black chunky rectangular prescription glasses with tiny silver corner pins, warm thin-lipped closed-mouth smile with slight dimples. Relaxed kind expression, grey-green eyes when open. Do not square off jaw, add beard or frown. Plain bright coral vermilion short-sleeved crew-neck shirt, rib collar, no logo. Render exactly in image 1's clean hand-inked vector pop portrait style: expressive tapered near-black linework, strong graphic angular blocks of flat warm burnt sienna shadow, peach midtones, pale cream highlights, thin bright cyan rim light on shoulders and glasses. Restrained flat spot colours, clean smooth shapes for SVG tracing. No texture, gradients, stippling, airbrush or grain. Single isolated cutout on transparent alpha background. Full head with 3% clear space above, fit sides inside canvas, straight crop at bottom of square, no sticker border, text, circle, furniture or scenery.",
+      "references": [
+        "russ.social main portrait",
+        "photo 1",
+        "photo 5",
+        "photo 2",
+        "arms-folded original blog pose"
+      ]
+    },
+    {
+      "version": 2,
+      "prompt": "Edit image 1, ONLY change facial expression. Remove the smile entirely. Calm, self-assured and completely neutral resting face, eyes looking directly at viewer, relaxed brow, lips resting flat, no upturned corners or dimples. See photos 2 and 3 of the same real man for his natural unsmiling face. Keep it human and understated, no angry scowl or exaggerated frown. Preserve his exact likeness, age, the same drawing style, same big chunky rectangular glossy black frames, same receding short hair, strong tapered ink, warm planes of flat colour, cyan rim light. Preserve the entire composition and pose, hands, coral red shirt, crop and proportions of the first image. Exactly the same square avatar on transparent alpha.",
+      "references": [
+        "arms-folded v1",
+        "photo 2",
+        "photo 4"
+      ]
+    },
+    {
+      "version": 3,
+      "prompt": "Make ONE new layer for the portrait series. Use the first illustration to guide the idea and the framing. Use image 2 to match the same illustrated man's true eye shape, stubble, proportions and colour palette WITHOUT GLASSES (ignore its headphones). Image 3 is his identity reference. His arms are folded. Give him a subtle sceptical 'really?' expression. One eyebrow distinctly raised (the one on the viewer's right), opposite eyebrow slightly lowered, attentive eyes looking straight ahead, lips closed, level and unsmiling. Convey dry British scepticism. No clownish distortion. Keep the folded arm placement, shoulders, coral shirt and neat fingers on the opposite sleeve, thumb tucked out of sight. Leave plenty of room to see his expressive eyebrows.\nImportant: NO eyeglasses at all, I will attach them as a separate layer. Include the full natural eyebrows, bridge of nose, grey-green eyes with small pupils and highlights, clean skin between nose and lips, NO dark markings there. NO headphones, NO accessories. Match his age, short thinning brown hair, high receding hairline and soft jaw. Maintain the first illustration's inked pop-art vector portrait style, minimal crisp flat planes of peach, burnt sienna and cream, dark outer line, very fine cyan shoulder rim, vermilion coral short sleeved crew shirt. Restrained skin detailing: no noise, texture or dots. Centered on square transparent alpha background, keep entire head and hair with a small clear gap above, straight crop at lower edge, no border, scenery or text.",
+      "references": [
+        "arms-folded v2",
+        "headphones-base v1",
+        "photo 2"
+      ],
+      "output": "layers/arms-folded-base.svg"
+    }
+  ],
+  "motion": {
+    "action": "A sceptical glance and two impatient taps",
+    "periodSeconds": 4.5,
+    "review": "A slight lift of one brow accompanies the taps. Four fingers rest on the sleeve with the thumb tucked behind."
+  },
+  "layers": {
+    "drawing": "layers/arms-folded-base.svg",
+    "frames": "layers/frames.svg",
+    "placement": [
+      627,
+      327,
+      -1.1,
+      0.209,
+      0.22
+    ]
+  },
+  "files": {
+    "animated": "arms-folded.svg",
+    "static": "static/arms-folded.svg",
+    "fallback": "arms-folded.png"
+  },
+  "revision": {
+    "nextPrompt": "Give Russ a measured, mildly sceptical look with a neutral mouth. One slim brow sits just over the top rim of the glasses. Avoid a tall arch or a surprised expression.",
+    "vectorEdits": "Replace the oversized arch with a tapered brow that lifts just four drawing units. Pivot one index finger at the knuckle for two taps.",
+    "source": "../motion.mjs",
+    "framesPrompt": "layers/frames.prompt.json"
+  },
+  "systemPrompt": "../system-prompt.md"
+}

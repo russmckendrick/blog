@@ -148,7 +148,7 @@ The site builds several taxonomy and browse hubs from the content collections an
 | Route | Purpose | Source |
 |-------|---------|--------|
 | `/tags/` | Searchable directory with avatars, counts, latest dates and sorting | Blog tags, tag metadata and matching glossary aliases |
-| `/tags/{tag}/[page]/` | Topic introduction, related tags, year filter, resources and paginated tiles | `blog`, `books`, `glossary`, `TAG_METADATA`, `PROJECTS` and the filtered reading list |
+| `/tags/{tag}/[page]/` | Animated portrait and introduction on page one, related tags, year filter, resources and paginated tiles | `blog`, `books`, `glossary`, `TAG_METADATA`, `PROJECTS` and the filtered reading list |
 | `/tags/{tag}-og.png` | Per-tag OpenGraph image | Generated from tag title + description |
 | `/tags/{tag}/rss.xml` | Per-tag RSS feed | `blog` collection |
 | `/tunes/artist/` and `/tunes/artist/{slug}/[page]/` | Browse weekly posts by featured artist, with local artist images on the index page | `src/data/tunes-index.json` |
@@ -169,7 +169,7 @@ The [Watch the week](../guides/tunes-generator.md#watch-the-week) player uses To
 |------|----------|----------|
 | **Source Images** | `src/assets/YYYY-MM-DD-slug/` | Via Cloudflare Image Transformations |
 | **Public Assets** | `public/assets/` | Direct CDN delivery |
-| **Avatars** | `public/images/avatars/` | Static and animated SVG links in the gallery, animated SVGs on About and on Play, resized PNGs for previews and small portraits |
+| **Avatars** | `public/images/avatars/` | Animated SVGs on About, first topic pages and gallery playback. Resized PNGs for previews, directory rows and [randomised bylines](../guides/using-tags.md#1-avatar-selection) |
 | **Cover Images** | `src/assets/YYYY-MM-DD-slug/cover.jpg` | Via Cloudflare Image Transformations |
 | **LinkPreview Images** | `public/assets/link-previews/` | Via Cloudflare Image Transformations |
 

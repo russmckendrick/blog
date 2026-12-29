@@ -1,0 +1,61 @@
+{
+  "pose": "book",
+  "generator": "OpenAI image_gen",
+  "transparent_background": true,
+  "currentVersion": 1,
+  "generatedFile": "exec-ce3b372e-7083-40df-9fa1-3ebcd2c2eccb.png",
+  "steps": [
+    {
+      "version": 1,
+      "prompt": "Make one square transparent portrait layer in the same illustrated series as images 1 and 2. Use those for this exact man’s face, colours and illustration style, ignore their props. Photo 3 for his likeness and age. Reference 4 is only a guide for composition, clothes and pose.\nReading a book. Waist up in plain coral short sleeved t-shirt. He is immersed in reading the open book, eyes aimed DOWN at pages with a small contented smile. Full head occupies top 47 percent. A thick open navy cloth-bound hardback at chest height, front-on, spine down middle, top corners angled up towards left and right, several ivory page edges visible along top, as in last image. Leave plenty of coral shirt between chin and book. No text or graphics on the book. Hold it naturally with both hands at the outer lower corners of the covers, thumbs hidden INSIDE the book behind it, exactly FOUR natural curled fingers visible on each side over covers. The lower edge of book can crop off the bottom edge.\nIMPORTANT: Generate the base WITHOUT ANY GLASSES. I will add the shared black frames myself as a separate SVG layer later. No headphones or laptop. Centre Russ on the vertical axis facing straight ahead, both ears visible, level head and shoulders square to camera. Keep his high forehead, short receding brown hair, grey-green eyes, lightly stubbled rounded jaw, distinct cheek and chin shading, natural mouth, clear skin under the nose. Strong tapered near-black outlines, clean flat graphic blocks of warm burnt sienna shadows, peach midtones and cream highlights, delicate cyan edge light on shoulders. Keep it clean for vector tracing, no grain or gradients. Clear gap above hair, fit within square, straight crop along bottom, isolated on transparent alpha. No scenery, sticker outlines or text.",
+      "references": [
+        "laptop-01 v4 base",
+        "headphones-base v1",
+        "photo 1",
+        "book original blog pose"
+      ],
+      "output": "layers/book-base.svg"
+    }
+  ],
+  "vectoriser": "VTracer 1.0.0",
+  "systemPrompt": "../system-prompt.md",
+  "motion": {
+    "action": "A page lifts, curls over the spine and settles",
+    "periodSeconds": 5.4,
+    "review": "The page turns from the reader’s right to left. Both hands stay on the covers, thumbs inside."
+  },
+  "layers": {
+    "drawing": "layers/book-base.svg",
+    "frames": "layers/frames.svg",
+    "placement": [
+      629,
+      355,
+      0,
+      0.216,
+      0.233
+    ]
+  },
+  "files": {
+    "animated": "book.svg",
+    "static": "static/book.svg",
+    "fallback": "book.png"
+  },
+  "wardrobe": {
+    "colour": "sage",
+    "base": "#85AC99",
+    "shadow": "#598471",
+    "deep": "#2F5146",
+    "stage": "SVG generation",
+    "options": [
+      "sage",
+      "pine",
+      "eucalyptus"
+    ]
+  },
+  "revision": {
+    "nextPrompt": "Read a navy hardback with a small absorbed smile. Keep four fingers on each cover with the thumbs inside. Use a sage top. Keep the fabric and print still.",
+    "vectorEdits": "Place the gold quill on the cover. Move the eyes along the lines and turn a single page from the reader’s right.",
+    "source": "../batch-two.mjs",
+    "framesPrompt": "layers/frames.prompt.json"
+  }
+}

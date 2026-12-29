@@ -438,7 +438,7 @@ Automatically generates ToC from h2 and h3 headings:
 #### Details         # Not included
 ```
 
-With `showToc: true`, the headings render as the **contents rail** ("On this page") - an always-open, sticky list in the left column beside the article text on wide viewports (≥1200px), with the section currently being read in ink and marked by a blue dot. On narrower screens no table of contents renders; there is no inline ToC. The right-hand **tools rail** ("Use this post") does follow you down: below 1200px the **storybar** (`StoryBar.astro`) renders at the top of the text column, under the standfirst and byline, with the **Use with AI** menu, `Suggest edits`, `RSS` and `Follow on Google` (Google's preferred-source deeplink) as pill buttons (stacked full-width below 640px). Tags appear only as pills above the title. The Use with AI menu (`UseWithAI.astro`) copies or opens the post's markdown twin, or hands it to ChatGPT, Claude, Perplexity or Google AI Mode with a prefilled prompt — note the twins are generated postbuild, so those actions only work against a built site, not `pnpm run dev`.
+With `showToc: true`, the headings render as the **contents rail** ("On this page") - an always-open, sticky list in the left column beside the article text on wide viewports (≥1200px), with the section currently being read in ink and marked by a blue dot. On narrower screens no table of contents renders; there is no inline ToC. The right-hand **tools rail** ("Use this post") does follow you down: below 1200px the **storybar** (`StoryBar.astro`) renders at the top of the text column, under the byline, with the **Use with AI** menu, `Suggest edits`, `RSS` and `Follow on Google` (Google's preferred-source deeplink) as pill buttons (stacked full-width below 640px). Tags appear only as pills above the title. The Use with AI menu (`UseWithAI.astro`) copies or opens the post's markdown twin, or hands it to ChatGPT, Claude, Perplexity or Google AI Mode with a prefilled prompt — note the twins are generated postbuild, so those actions only work against a built site, not `pnpm run dev`.
 
 ## Avatars
 
@@ -446,12 +446,12 @@ The byline avatar is one of the illustrated cartoon avatars in `public/images/av
 
 ### Automatic Selection
 
-By default the avatar is chosen from the post's tags via `TAG_AVATAR_MAP` in `src/consts.ts`: the first tag (in frontmatter order) that has a mapping wins. Posts with no mapped tag fall back to `anon.svg`. A sample of the mappings:
+The byline randomly picks one distinct portrait per page load from all mapped tags, including those behind `+N`. Each tag contributes the first matching title variant or its primary portrait from `TAG_AVATAR_MAP` in `src/consts.ts`. For example, Docker contributes `network` for posts about networking. Without JavaScript the first mapped tag wins. With no matches the byline uses `anon`. See [avatar selection](./using-tags.md#1-avatar-selection).
 
-| Tag | Avatar |
+| Tag | Primary portrait |
 |-----|--------|
 | docker, containers, kubernetes, podman | docker.svg |
-| ai | ai-coffee.svg |
+| ai | ai.svg |
 | ansible | ansible.svg |
 | cloud, aws | cloud.svg |
 | azure | azure.svg |
@@ -463,7 +463,7 @@ By default the avatar is chosen from the post's tags via `TAG_AVATAR_MAP` in `sr
 | vinyl | record-01.svg |
 | listened | headphones.svg |
 
-See `TAG_AVATAR_MAP` in `src/consts.ts` for the full, current list. Tunes posts always use the AI author's avatar instead.
+See `TAG_AVATAR_MAP` in `src/consts.ts` for the full, current list. Tunes posts default to the AI author’s avatar.
 
 ### Manual Override
 
@@ -473,7 +473,7 @@ avatar: "terminal"  # Override automatic selection
 ---
 ```
 
-The `avatar:` field still wins over the tag-based default. Values can be a bare name (`"coffee"`, resolved to `/images/avatars/coffee.svg`) or a filename with extension (`"coffee.png"`). Available files: see `public/images/avatars/`.
+The `avatar:` field still wins over the tag-based default. Values can be a bare name (`"coffee"`, resolved to `/images/avatars/coffee.svg`) or a filename with extension (`"coffee.png"`). See the [portrait gallery](https://www.russ.cloud/avatars/) for names. Use `avatar` for Classic.
 
 ## SEO Best Practices
 

@@ -10,8 +10,9 @@ import TagResources from '../../../components/blog/TagResources.astro'
 import TagTimeline from '../../../components/blog/TagTimeline.astro'
 import BackLink from '../../../components/navigation/BackLink.astro'
 import Pagination from '../../../components/layout/Pagination.astro'
-import { PAGINATION_PAGE_SIZE, TAG_AVATAR_MAP } from '../../../consts'
-import { getAvatarImageUrl } from '../../../utils/avatars'
+import { PAGINATION_PAGE_SIZE } from '../../../consts'
+import { tagAvatar } from '../../../utils/avatars'
+import AvatarPortrait from '../../../components/ui/AvatarPortrait.astro'
 import { getTagPosts, relatedTags } from '../../../utils/tag-posts'
 import { getTagMetadata, getTagUrl, getTagName } from '../../../utils/tags'
 import { createCollectionPageSchema, createBreadcrumbSchema } from '../../../utils/schema'
@@ -39,7 +40,7 @@ const name = getTagName(tag)
 const hub = getTagUrl(tag)
 const firstPage = page.currentPage === 1
 const feed = `${hub}rss.xml`
-const avatar = TAG_AVATAR_MAP[tag]
+const avatar = tagAvatar(tag)
 const related = firstPage ? relatedTags(tag, posts) : []
 const month = new Intl.DateTimeFormat('en-GB', { month: 'short', year: 'numeric' })
 const start = month.format(posts[posts.length - 1].data.pubDate)
@@ -76,9 +77,7 @@ const headDescription = metaDescription(
   <section class="page-frame">
     <header class="topic-head">
       <div class="title">
-        {firstPage && avatar && (
-          <img src={getAvatarImageUrl(`/images/avatars/${avatar}`, 80)} width="80" height="80" alt="" />
-        )}
+        {firstPage && avatar && <AvatarPortrait src={avatar} size={144} />}
         <div>
           <h1>{name}</h1>
           <p class="rubric">
@@ -151,17 +150,9 @@ const headDescription = metaDescription(
   }
 
   .title {
+    --portrait-size: clamp(96px, 12vw, 144px);
     gap: clamp(0.875rem, 2vw, 1.5rem);
     min-width: 0;
-  }
-
-  .title img {
-    width: clamp(60px, 8vw, 80px);
-    aspect-ratio: 1;
-    flex: none;
-    object-fit: cover;
-    border-radius: 50%;
-    background: var(--accent);
   }
 
   h1 {
@@ -245,6 +236,10 @@ const headDescription = metaDescription(
 
     .actions {
       justify-content: space-between;
+    }
+
+    .title h1 {
+      font-size: clamp(1.5625rem, 7.8vw, 2.125rem);
     }
 
     .title p {

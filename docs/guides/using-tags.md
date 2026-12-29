@@ -106,13 +106,13 @@ tags: ["blog"]
 
 **2. Order tags by relevance**
 
-The first tag is special - it determines the default avatar:
+Put the main subject first. The first mapped tag supplies the byline portrait when JavaScript is off.
 
 ```yaml
-# Docker avatar will be used
+# Docker is the fallback topic
 tags: ["docker", "linux", "devops"]
 
-# Linux avatar will be used
+# Linux is the fallback topic
 tags: ["linux", "docker", "devops"]
 ```
 
@@ -141,25 +141,30 @@ tags: ["docker-containers"]  # Wrong format
 
 ### 1. Avatar Selection
 
-The **first tag** in your tags array automatically determines the post avatar (unless you specify a custom avatar):
+An explicit `avatar` in frontmatter wins. Tunes default to the AI author. For other posts, `postAvatars()` in `src/utils/avatars.ts` collects one portrait from each mapped tag, including tags behind `+N`. It lowercases the tag and replaces spaces with hyphens before looking it up in `TAG_AVATAR_MAP`. Each entry uses the first variant matching the visible post title, or its primary portrait if none match.
+
+The browser picks once per page load, giving each distinct portrait an equal chance. Docker and Containers can both contribute `docker`, which counts once. A reload can repeat the same portrait. The first available portrait supplies the structured data and the image without JavaScript. If there are no matches, the byline uses `anon`.
+
+For example, the Tools tag contributes `jobs` to “Going Native” because the title matches `apple|native`. The Tools directory row and topic page always use its primary portrait, `cables`.
 
 ```yaml
 ---
-tags: ["docker", "linux"]  # Uses Docker avatar (🐳)
+tags: ["docker", "linux"]  # Both tags contribute a choice
 ---
 ```
 
-**Tag-to-Avatar Mappings:**
+**Example primary portraits**
 
 | Tag | Avatar |
 |-----|--------|
 | `docker`, `containers`, `kubernetes`, `podman` | docker.svg 🐳 |
-| `ai` | nerd.svg 🤓 |
+| `ai` | ai.svg |
 | `ansible` | ansible.svg |
 | `aws`, `cloud` | cloud.svg ☁️ |
 | `azure` | azure.svg |
 | `python` | python.svg 🐍 |
-| `linux`, `code`, `terraform` | terminal.svg 💻 |
+| `linux` | linux.svg |
+| `code`, `terraform` | terminal.svg 💻 |
 | `devops`, `automation` | devops.svg 🦾 |
 | `security` | hacker.svg 👾 |
 | `listened`, `vinyl` | headphones.svg / record-01.svg 🎧 |
@@ -200,7 +205,7 @@ The `/tags/` directory shows each topic’s avatar, post count and latest public
 
 Search matches the start of a word in the name, slug or aliases. For a glossary entry with the same slug, it also checks the term, abbreviation and aliases. Try `K8s`, `IaC` or `Amazon`. Searching for `AI` skips the letters inside “Containers”. Add extra search terms to `TAG_METADATA[slug].aliases`. These are search hints only and do not create another URL.
 
-On `/tags/docker/` and other first pages, the header shows the topic’s avatar, post count, first and latest publication months and a link to the topic RSS feed. The introduction comes from `TAG_METADATA[slug].intro`, with the plain-text description as a fallback.
+On `/tags/docker/` and other first pages, the header shows the topic’s 96–144px animated portrait, post count, first and latest publication months and a link to the topic RSS feed. The introduction comes from `TAG_METADATA[slug].intro`, with the plain-text description as a fallback.
 
 - **Also tagged** ranks other topics by the number of distinct posts they share with this one. The four strongest matches appear first. Open `+N` for the rest.
 - **Filter by year** shows publication counts across the whole topic. Select a bar to see all posts from that year, including posts normally on later pages. Copy the URL to share the selection, for example `/tags/docker/?year=2014`. Select the year again or use **Show all years** to restore page one.
@@ -240,18 +245,20 @@ The `colorLight` / `colorDark` fields are still required by the `TagMetadata` in
 ### 2. Add to TAG_AVATAR_MAP (optional)
 
 ```typescript
-export const TAG_AVATAR_MAP: Record<string, string> = {
-  // ... existing mappings ...
-
-  "your-new-tag": "your-avatar.svg"
-};
+export const TAG_AVATAR_MAP: Record<string, TagAvatars> = {
+  // Keep the other entries.
+  'your-new-tag': {
+    primary: 'cables',
+    variants: [[/network/i, 'network']]
+  }
+}
 ```
 
-### 3. Regenerate Types
+Use the bare name from the [gallery](https://www.russ.cloud/avatars/). Omit `variants` when a single portrait covers the topic.
 
-```bash
-pnpm run astro -- sync
-```
+### 3. Check the mapping
+
+Run `npx astro check` and preview the topic and a post locally.
 
 ### 4. Use in Posts
 
@@ -357,11 +364,11 @@ Check the normalised slug in `TAG_METADATA` in `src/consts.ts`. The directory an
 
 **Problem**: Post shows unexpected avatar
 
-**Solution**: Check first tag in array or specify avatar manually
+**Solution**: Check every mapped tag and its title patterns. Specify an avatar to keep it fixed.
 
 ```yaml
-# First tag determines avatar
-tags: ["linux", "docker"]  # Uses Linux terminal avatar
+# With JavaScript disabled the first mapped tag wins
+tags: ["linux", "docker"]  # Defaults to the Linux portrait
 
 # Or override
 tags: ["linux", "docker"]
@@ -376,7 +383,7 @@ Check that a published blog post uses the slug. A book, glossary entry or metada
 
 - **[Creating Posts](./creating-posts.md)** - How to write posts with tags
 - **[Frontmatter Fields](../reference/frontmatter-fields.md)** - Complete frontmatter reference
-- **[CLAUDE.md](../../CLAUDE.md)** - Avatar system details
+- **[Avatar review](../avatar-review/README.md)** - Portraits and generation history
 
 ## Tag Definition Source
 

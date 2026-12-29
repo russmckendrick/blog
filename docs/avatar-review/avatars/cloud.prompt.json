@@ -1,0 +1,61 @@
+{
+  "pose": "cloud",
+  "generator": "OpenAI image_gen",
+  "transparent_background": true,
+  "currentVersion": 1,
+  "generatedFile": "exec-ca0343fe-9ea1-4d9e-a5f8-912a84443c21.png",
+  "steps": [
+    {
+      "version": 1,
+      "prompt": "Make one square transparent portrait layer in the same illustrated series as images 1 and 2. Use those for this exact man’s face, colours and illustration style, ignore their props. Photo 3 for his likeness and age. Reference 4 is only a guide for composition, clothes and pose.\nCloud computing. Head and chest portrait as in last image, head occupying upper 57% of canvas. Wearing an unzipped near black charcoal hoodie with hood DOWN, cyan edge light, two pale grey drawstrings and a plain sky-blue crew neck T-shirt underneath. Open hoodie wide enough for a cloud symbol I will attach later. No logos, no text, no cloud or graphics yet. Arms by sides with hands out of crop. Thoughtful daydreaming expression with relaxed closed mouth and the pupils of both open eyes looking UP and a little to the viewer's left, as if thinking of an idea. Head straight forward, both ears visible. Neutral brows.\nIMPORTANT: Generate the base WITHOUT ANY GLASSES. I will add the shared black frames myself as a separate SVG layer later. No headphones or laptop. Centre Russ on the vertical axis facing straight ahead, both ears visible, level head and shoulders square to camera. Keep his high forehead, short receding brown hair, grey-green eyes, lightly stubbled rounded jaw, distinct cheek and chin shading, natural mouth, clear skin under the nose. Strong tapered near-black outlines, clean flat graphic blocks of warm burnt sienna shadows, peach midtones and cream highlights, delicate cyan edge light on shoulders. Keep it clean for vector tracing, no grain or gradients. Clear gap above hair, fit within square, straight crop along bottom, isolated on transparent alpha. No scenery, sticker outlines or text.",
+      "references": [
+        "laptop-01 v4 base",
+        "headphones-base v1",
+        "photo 2",
+        "cloud original blog pose"
+      ],
+      "output": "layers/cloud-base.svg"
+    }
+  ],
+  "vectoriser": "VTracer 1.0.0",
+  "systemPrompt": "../system-prompt.md",
+  "motion": {
+    "action": "An upward glance follows clouds reflected in the glasses",
+    "periodSeconds": 6,
+    "review": "The reflections move across the lenses below the eyes. The cloud print and hoodie stay still."
+  },
+  "layers": {
+    "drawing": "layers/cloud-base.svg",
+    "frames": "layers/frames.svg",
+    "placement": [
+      628,
+      361,
+      0,
+      0.258,
+      0.284
+    ]
+  },
+  "files": {
+    "animated": "cloud.svg",
+    "static": "static/cloud.svg",
+    "fallback": "cloud.png"
+  },
+  "wardrobe": {
+    "colour": "azure",
+    "base": "#599BD2",
+    "shadow": "#3674A1",
+    "deep": "#173F5F",
+    "stage": "SVG generation",
+    "options": [
+      "sky blue",
+      "azure",
+      "clear blue"
+    ]
+  },
+  "revision": {
+    "nextPrompt": "Look up thoughtfully, wearing an open dark hoodie over the shirt. Use a azure top. Keep the fabric and print still.",
+    "vectorEdits": "Draw a white cloud on the chest. Move the irises and drift reflections behind the black frames.",
+    "source": "../batch-two.mjs",
+    "framesPrompt": "layers/frames.prompt.json"
+  }
+}

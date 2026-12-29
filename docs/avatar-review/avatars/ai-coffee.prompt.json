@@ -1,0 +1,61 @@
+{
+  "pose": "ai-coffee",
+  "generator": "OpenAI image_gen",
+  "transparent_background": true,
+  "currentVersion": 1,
+  "generatedFile": "exec-bebfa32f-e2a7-47e5-8c89-40866fedb60c.png",
+  "steps": [
+    {
+      "version": 1,
+      "prompt": "Make one square transparent portrait layer in the same illustrated series as images 1 and 2. Use those for this exact man’s face, colours and illustration style, ignore their props. Photo 3 for his likeness and age. Reference 4 is only a guide for composition, clothes and pose.\nAI coffee break. Waist-up, smaller head occupying upper 44 percent of image. He looks at an upturned hand on the viewer's RIGHT with an amused curious closed-mouth half smile, slight natural brow lift. Wearing a plain dark navy long sleeve sweatshirt. His right hand at viewer LEFT holds a small warm tan ceramic mug by the handle at lower chest height, coffee visible at rim. His other hand at viewer RIGHT is palm up at lower chest height as if presenting a tiny object above his empty palm. Keep this palm well below the shoulder and leave space above it for a floating chip. Exactly five anatomically correct digits per hand including the thumb, with only naturally visible digits around handle. No steam, no lettering, no AI symbol yet, no objects above palm, will add separately.\nIMPORTANT: Generate the base WITHOUT ANY GLASSES. I will add the shared black frames myself as a separate SVG layer later. No headphones or laptop. Centre Russ on the vertical axis facing straight ahead, both ears visible, level head and shoulders square to camera. Keep his high forehead, short receding brown hair, grey-green eyes, lightly stubbled rounded jaw, distinct cheek and chin shading, natural mouth, clear skin under the nose. Strong tapered near-black outlines, clean flat graphic blocks of warm burnt sienna shadows, peach midtones and cream highlights, delicate cyan edge light on shoulders. Keep it clean for vector tracing, no grain or gradients. Clear gap above hair, fit within square, straight crop along bottom, isolated on transparent alpha. No scenery, sticker outlines or text.",
+      "references": [
+        "laptop-01 v4 base",
+        "headphones-base v1",
+        "photo 1",
+        "ai-coffee original blog pose"
+      ],
+      "output": "layers/ai-coffee-base.svg"
+    }
+  ],
+  "vectoriser": "VTracer 1.0.0",
+  "systemPrompt": "../system-prompt.md",
+  "motion": {
+    "action": "A curious glance at a hovering chip as the coffee steams",
+    "periodSeconds": 4.8,
+    "review": "The chip floats above the open palm. Check the gap above the fingers and the steam rising from the coffee."
+  },
+  "layers": {
+    "drawing": "layers/ai-coffee-base.svg",
+    "frames": "layers/frames.svg",
+    "placement": [
+      628,
+      334,
+      -3.2,
+      0.194,
+      0.211
+    ]
+  },
+  "files": {
+    "animated": "ai-coffee.svg",
+    "static": "static/ai-coffee.svg",
+    "fallback": "ai-coffee.png"
+  },
+  "wardrobe": {
+    "colour": "midnight indigo",
+    "base": "#33365D",
+    "shadow": "#1A1B39",
+    "deep": "#111329",
+    "stage": "SVG generation",
+    "options": [
+      "midnight indigo",
+      "deep teal",
+      "ink violet"
+    ]
+  },
+  "revision": {
+    "nextPrompt": "Look towards a floating AI processor above the upturned palm. Hold a tan mug in the other hand, with a curious half-smile. Use a midnight indigo top. Keep the fabric and print still.",
+    "vectorEdits": "Add the AI chip, contacts, indicator and two rising steam trails. Keep the cuff and shirt static.",
+    "source": "../batch-two.mjs",
+    "framesPrompt": "layers/frames.prompt.json"
+  }
+}

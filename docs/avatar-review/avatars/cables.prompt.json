@@ -1,0 +1,59 @@
+{
+  "pose": "cables",
+  "wardrobe": {
+    "colour": "mist grey",
+    "base": "#bec7cd",
+    "stage": "ImageGen prompt",
+    "options": [
+      "mist grey",
+      "light oatmeal",
+      "stone grey"
+    ]
+  },
+  "generator": "OpenAI image_gen",
+  "transparent_background": true,
+  "currentVersion": 1,
+  "generatedFile": "exec-2db93939-eed3-4891-afbf-c3cca4a5ea95.png",
+  "steps": [
+    {
+      "version": 1,
+      "prompt": "Generate ONE new square transparent portrait base layer for this series. Inputs 1 and 2 give the exact illustration style, lighting, and likeness to match. Ignore their props. Photo 3 shows the same man for identity and age. Input 4 guides the pose and outfit only. IMPORTANT: omit ALL eyeglasses for this layer, the shared black glasses will be fitted separately. No headphones, laptop or scenery.\nDraw Russ wearing a plain mist grey (#bec7cd) crew-neck T-shirt. This exact colour overrides all reference shirts. Trying to sort a tangle of network and USB cables. His two hands clutch one shared bundle of thick bright red, blue, golden yellow, green and dark patch cords at chest level. Right hand on viewer LEFT holds the top of the bundle near his shoulder with three visible, crisply drawn USB-A and RJ45 connectors protruding above the grip. Other hand on viewer RIGHT lower down, naturally grasping the hanging looped wires near bottom of frame. Keep fingers convincingly wrapped, thumbs across cables, curled fingers behind. Few simple clean continuous cable loops, not a scribble. Leave clear space at viewer LEFT alongside elbow for a separate loose dangling wire. Head occupies top half. Eyes look slightly down towards the cables. Mouth closed in a dry, rueful half-smirk of exasperation. Relaxed brows.\nComposition: centred dead straight towards the viewer, eyes open, level head, shoulders square to camera, one person. High forehead, short thinning brown hair, receding at temples, grey green eyes, clean upper lip, lightly stubbled rounded jaw, realistic natural nose and chin. Match his features. No exaggerated brows, no forced grin. Use the same tapered dark ink outlines, strong flat graphic blocks of burnt sienna shadow, peach midtone and cream highlights modelling the cheeks and chin, very thin cyan edge lighting on shoulders. Clean shapes for vector tracing, no grain, airbrush, shading gradients or tiny specks. Full head with a small clear gap above, straight crop along bottom of square canvas. No lettering, watermarks, logos or borders. Transparent background.",
+      "references": [
+        "laptop-01 v4 base",
+        "headphones-base v1",
+        "photo 2",
+        "cables original blog pose"
+      ],
+      "output": "layers/cables-base.svg"
+    }
+  ],
+  "vectoriser": "VTracer 1.0.0",
+  "systemPrompt": "../system-prompt.md",
+  "motion": {
+    "action": "Following the loose end of a tangle of cables",
+    "periodSeconds": 4.8,
+    "review": "The green USB-C lead swings from the upper grip and the eyes follow it. Check that the plug stays attached at both ends of the swing."
+  },
+  "layers": {
+    "drawing": "layers/cables-base.svg",
+    "frames": "layers/frames.svg",
+    "placement": [
+      641,
+      314,
+      -1.5,
+      0.201,
+      0.22
+    ]
+  },
+  "files": {
+    "animated": "cables.svg",
+    "static": "static/cables.svg",
+    "fallback": "cables.png"
+  },
+  "revision": {
+    "nextPrompt": "Keep the mist grey tee. Look down at a handful of colourful patch cables with a rueful half-smile. Wrap the fingers around the loops and keep the connectors distinct.",
+    "vectorEdits": "Add the loose green lead behind the top grip. Pivot its cable and USB-C plug together. Follow the swing with the eyes, keeping the grip still.",
+    "source": "../batch-five.mjs",
+    "framesPrompt": "layers/frames.prompt.json"
+  }
+}

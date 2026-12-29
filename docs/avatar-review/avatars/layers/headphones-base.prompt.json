@@ -1,0 +1,17 @@
+{
+  "pose": "headphones-base",
+  "generator": "OpenAI image_gen",
+  "transparent_background": true,
+  "currentVersion": 1,
+  "generatedFile": "exec-4aa59b66-ca5e-4ee8-8da9-b8bdee0bbd09.png",
+  "steps": [
+    {
+      "version": 1,
+      "prompt": "Create the base layer of this exact same avatar by removing ONLY the black eyeglasses and their shadows and reflections, revealing the skin and eyebrows beneath. Leave both open grey-green eyes in precisely the same positions. Keep everything else exactly as provided: identical age, hair, skin tones, nose, jaw, slight smile, slight stubble, head size, same silver AirPods Max, same clothing and colours, same crisp ink linework and warm vector style. It is vital that the portrait remains registered precisely in the same position and at the same scale on a 1:1 square transparent canvas, with the top of the headphones near the top edge and the coral shirt at bottom. No glasses at all. Transparent alpha background.",
+      "references": [
+        "headphones v2"
+      ]
+    }
+  ],
+  "vectoriser": "VTracer 1.0.0"
+}

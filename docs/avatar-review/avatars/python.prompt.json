@@ -1,0 +1,59 @@
+{
+  "pose": "python",
+  "wardrobe": {
+    "colour": "blackcurrant",
+    "base": "#412444",
+    "stage": "ImageGen prompt",
+    "options": [
+      "blackcurrant",
+      "dark slate blue",
+      "charcoal"
+    ]
+  },
+  "generator": "OpenAI image_gen",
+  "transparent_background": true,
+  "currentVersion": 1,
+  "generatedFile": "exec-4eb2c9e2-27eb-4bba-8ac7-c11fd2e86660.png",
+  "steps": [
+    {
+      "version": 1,
+      "prompt": "Generate ONE new square transparent portrait base layer for this series. Inputs 1 and 2 give the exact illustration style, lighting, and likeness to match. Ignore their props. Photo 3 shows the same man for identity and age. Input 4 guides the pose and outfit only. IMPORTANT: omit ALL eyeglasses for this layer, the shared black glasses will be fitted separately. No headphones, laptop or scenery.\nDraw Russ wearing a plain blackcurrant (#412444) crew-neck T-shirt. This exact colour overrides all reference shirts. Python programmer. Raised right hand on viewer LEFT palm towards viewer with thumb and index forming a delicate OK ring, three other fingers slightly spread and naturally bent. A tiny bright green coiled toy python rests on the thumb and index finger, in profile with its small friendly head raised and facing viewer RIGHT towards Russ. Show one tiny black eye and a short smooth rounded nose, closed mouth. Other hand, on viewer RIGHT, grips outer edge of a small upright translucent cyan glass tablet at bottom right as in reference. Tablet smooth, blank blue, NO marks or code yet. Leave centre of chest clear between the props for a Python logo to be added later. Head occupies top HALF, look towards the little snake with a fond amused smile. Keep all five fingers anatomically correct on each hand, realistically overlapping.\nComposition: centred dead straight towards the viewer, eyes open, level head, shoulders square to camera, one person. High forehead, short thinning brown hair, receding at temples, grey green eyes, clean upper lip, lightly stubbled rounded jaw, realistic natural nose and chin. Match his features. No exaggerated brows, no forced grin. Use the same tapered dark ink outlines, strong flat graphic blocks of burnt sienna shadow, peach midtone and cream highlights modelling the cheeks and chin, very thin cyan edge lighting on shoulders. Clean shapes for vector tracing, no grain, airbrush, shading gradients or tiny specks. Full head with a small clear gap above, straight crop along bottom of square canvas. No lettering, watermarks, logos or borders. Transparent background.",
+      "references": [
+        "laptop-01 v4 base",
+        "headphones-base v1",
+        "photo 1",
+        "python original blog pose"
+      ],
+      "output": "layers/python-base.svg"
+    }
+  ],
+  "vectoriser": "VTracer 1.0.0",
+  "systemPrompt": "../system-prompt.md",
+  "motion": {
+    "action": "Running a tiny Python program with a little help",
+    "periodSeconds": 5,
+    "review": "The snake leans forward and flicks its tongue as the output appears on the tablet. Check that its coils stay between the thumb and finger."
+  },
+  "layers": {
+    "drawing": "layers/python-base.svg",
+    "frames": "layers/frames.svg",
+    "placement": [
+      666,
+      333,
+      7.3,
+      0.203,
+      0.221
+    ]
+  },
+  "files": {
+    "animated": "python.svg",
+    "static": "static/python.svg",
+    "fallback": "python.png"
+  },
+  "revision": {
+    "nextPrompt": "Keep the blackcurrant shirt. Look fondly at a tiny green python perched between the thumb and forefinger. Keep its head clear of the face and the other hand on the lower side of the glass tablet.",
+    "vectorEdits": "Fit the frames at the angle of the eyes. Place the Python mark on the tee. Separate the upper neck from the coil to lean towards Russ and flick a forked tongue. Outline the code and time the tablet output to the tongue flick. Centre the Python mark under the neckline at x=669, clear of the tablet.",
+    "source": "../batch-five.mjs",
+    "framesPrompt": "layers/frames.prompt.json"
+  }
+}

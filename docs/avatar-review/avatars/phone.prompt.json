@@ -1,0 +1,59 @@
+{
+  "pose": "phone",
+  "wardrobe": {
+    "colour": "warm ochre",
+    "base": "#cc8733",
+    "stage": "ImageGen prompt",
+    "options": [
+      "warm ochre",
+      "raspberry",
+      "wine red"
+    ]
+  },
+  "generator": "OpenAI image_gen",
+  "transparent_background": true,
+  "currentVersion": 1,
+  "generatedFile": "exec-cc0ff619-8e0b-4bf7-b7f6-a0f1832ef9fc.png",
+  "steps": [
+    {
+      "version": 1,
+      "prompt": "Generate ONE new square transparent portrait base layer for this series. Inputs 1 and 2 give the exact illustration style, lighting, and likeness to match. Ignore their props. Photo 3 shows the same man for identity and age. Input 4 guides the pose and outfit only. IMPORTANT: omit ALL eyeglasses for this layer, the shared black glasses will be fitted separately. No scenery. Ignore equipment from inputs 1 and 2.\nDraw Russ wearing a warm ochre (#cc8733) crew-neck T-shirt. This exact colour overrides reference shirts. Centre any T-shirt graphic precisely below the midpoint of the neckline. Taking a landscape photo, clearly holding a dark blue smartphone horizontally with its back facing viewer. Triple camera at viewer right top corner, tiny pale LED flash, blank navy phone back. Hands gripping both ends low with index finger poised on the top edge over the shutter button. Looking straight ahead at the subject with a warm closed smile. Head upper half.\nComposition: centred dead straight towards the viewer, eyes open, level head, shoulders square to camera, one person. High forehead, short thinning brown hair, receding at temples, grey green eyes, clean upper lip, lightly stubbled rounded jaw, realistic natural nose and chin. Match his features. No exaggerated brows, no forced grin. Use the same tapered dark ink outlines, strong flat graphic blocks of burnt sienna shadow, peach midtone and cream highlights modelling the cheeks and chin, very thin cyan edge lighting on shoulders. Clean shapes for vector tracing, no grain, airbrush, shading gradients or tiny specks. Full head with a small clear gap above, straight crop along bottom of square canvas. No watermarks or borders. No text unless explicitly requested. Transparent background.",
+      "references": [
+        "laptop-01 v4 base",
+        "headphones-base v1",
+        "photo 1",
+        "phone original blog pose"
+      ],
+      "output": "layers/phone-base.svg"
+    }
+  ],
+  "vectoriser": "VTracer 1.0.0",
+  "revision": {
+    "nextPrompt": "Draw Russ wearing a warm ochre (#cc8733) crew-neck T-shirt. This exact colour overrides reference shirts. Centre any T-shirt graphic precisely below the midpoint of the neckline. Taking a landscape photo, clearly holding a dark blue smartphone horizontally with its back facing viewer. Triple camera at viewer right top corner, tiny pale LED flash, blank navy phone back. Hands gripping both ends low with index finger poised on the top edge over the shutter button. Looking straight ahead at the subject with a warm closed smile. Head upper half.",
+    "vectorEdits": "The focus ring contracts on the camera before the small flash fires.",
+    "source": "../batch-six.mjs",
+    "framesPrompt": "layers/frames.prompt.json"
+  },
+  "systemPrompt": "../system-prompt.md",
+  "motion": {
+    "action": "Focusing and taking a landscape photo",
+    "periodSeconds": 5,
+    "review": "The focus ring contracts on the camera before the small flash fires."
+  },
+  "layers": {
+    "drawing": "layers/phone-base.svg",
+    "frames": "layers/frames.svg",
+    "placement": [
+      630,
+      347,
+      0,
+      0.241,
+      0.26
+    ]
+  },
+  "files": {
+    "animated": "phone.svg",
+    "static": "static/phone.svg",
+    "fallback": "phone.png"
+  }
+}

@@ -3,7 +3,8 @@ import { getCollection } from 'astro:content';
 import type { CollectionEntry } from 'astro:content';
 import { getCFImageUrl, generateCFSrcSet, CF_IMAGE_PRESETS } from '../utils/cloudflare-images';
 import { tunesTocLabel } from '../utils/tunes-toc.js'
-import { getAvatarImageUrl } from '../utils/avatars';
+import { avatarPath, avatarUrl, getAvatarImageUrl, postAvatars } from '../utils/avatars'
+import AvatarPortrait from '../components/ui/AvatarPortrait.astro'
 import BaseHead from '../components/layout/BaseHead.astro';
 import RevealInit from '../components/layout/RevealInit.astro';
 import Footer from '../components/layout/Footer.astro';
@@ -21,7 +22,7 @@ import WatchTheWeek from '../components/tunes/WatchTheWeek.astro'
 import TagLinks from '../components/blog/TagLinks.astro'
 import SearchMeta from '../components/search/SearchMeta.astro';
 import { getTagUrl, getTagDisplayName, getTagName, normalizeTagSlug } from '../utils/tags';
-import { EDIT_POST, AUTHOR_NAME, AI_AUTHOR, AUTHOR_SLUG, TAG_AVATAR_MAP } from '../consts';
+import { EDIT_POST, AUTHOR_NAME, AI_AUTHOR, AUTHOR_SLUG } from '../consts'
 import { Schema } from 'astro-seo-schema';
 import { stripEmoji } from '../utils/seo';
 import { createBlogPostingSchema, createBreadcrumbSchema, createFAQSchema, createHowToSchema } from '../utils/schema';
@@ -113,35 +114,10 @@ const titleTransition = `post-title-${transitionKey}`;
 const authorName = isTune ? AI_AUTHOR.name : AUTHOR_NAME;
 const AUTHOR_PAGE_PATH = `/author/${AUTHOR_SLUG}/`;
 
-// Build avatar path - support both formats: "coffee" or "coffee.svg" or "coffee.png"
-const buildAvatarPath = (avatarName: string | undefined): string | undefined => {
-	if (!avatarName) return undefined;
-
-	// If it already has an extension, use as-is
-	if (avatarName.includes('.')) {
-		return `/images/avatars/${avatarName}`;
-	}
-
-	// Default to SVG format
-	return `/images/avatars/${avatarName}.svg`;
-};
-
-// Byline avatar. Tunes posts keep the AI attribution; human posts default to
-// the illustrated tag avatar (first mapped tag wins — TAG_AVATAR_MAP), so no
-// photo appears in the design. `avatar:` in frontmatter still overrides.
-const getDefaultAvatar = () => {
-	if (isTune) return AI_AUTHOR.avatar;
-	const mappedTag = (tags || []).map(normalizeTagSlug).find((slug) => TAG_AVATAR_MAP[slug]);
-	return mappedTag ? `/images/avatars/${TAG_AVATAR_MAP[mappedTag]}` : '/images/avatars/anon.svg';
-};
-
-const avatarPath = avatar
-	? buildAvatarPath(avatar)
-	: getDefaultAvatar();
-// Byline renders at 36px — serve the PNG twin through Cloudflare rather than the
-// full-weight illustration SVG, which otherwise outweighs the hero image.
-const avatarSrc = avatarPath ? getAvatarImageUrl(avatarPath, 40) : undefined;
-const avatarFallback = isTune ? AI_AUTHOR.avatarFallback : '/images/avatar-192x192.png';
+const portraits = avatar ? [avatarPath(avatar)] : isTune ? [AI_AUTHOR.avatar] : postAvatars(tags, title)
+const bylineSize = 128
+const avatarChoices = portraits.map(path => getAvatarImageUrl(path, bylineSize))
+const avatarFallback = avatarUrl(isTune ? AI_AUTHOR.avatarFallback : '/images/avatar-192x192.png')
 
 // Create BlogPosting schema for SEO
 const blogPostingSchema = createBlogPostingSchema({
@@ -152,7 +128,7 @@ const blogPostingSchema = createBlogPostingSchema({
 	dateModified: lastModified || updatedDate,
 	image: ogImage || new URL(defaultImage, Astro.site).toString(),
 	author: authorName,
-	authorAvatar: avatarPath,
+	authorAvatar: portraits[0],
 	keywords: tags,
 	siteUrl: Astro.site?.toString() || 'https://www.russ.cloud/',
 	wordCount,
@@ -265,12 +241,11 @@ const howToSchema = howto && howto.steps?.length > 0
 			<Header section={isTune ? '/tunes/' : '/'} />
 		</HeaderWrapper>
 		<main id="main-content" tabindex="-1" class="relative">
-			{/* Pagefind indexes only this article: the title, standfirst and prose.
+			{/* Pagefind indexes only this article: the title and prose.
 			    Chrome inside it (tags, hero, rails, byline, the close) is ignored. */}
 			<article class="relative pb-4" data-pagefind-body>
 				{/* Story header: tag pills and the title, spanning the 1320px frame
-				    and aligned to the hero's edges. The standfirst and byline sit
-				    under the hero, at the head of the text column. */}
+				    and aligned to the hero's edges. The byline sits above the tools. */}
 				<header class="post-header max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-10 pt-6 sm:pt-10 pb-6 sm:pb-10">
 					{tags.length > 0 && (
             <div class="post-header-tags" data-entrance data-pagefind-ignore>
@@ -341,36 +316,36 @@ const howToSchema = howto && howto.steps?.length > 0
 						rssHref={isTune ? '/tunes/rss.xml' : '/rss.xml'}
 					/>
 
-					<div class="post-main min-w-0">
-						<div class="post-lede">
-							{description && <p class="post-standfirst" data-entrance>{description}</p>}
-							<div class="post-byline" data-entrance data-pagefind-ignore>
-								<img
-									src={avatarSrc}
-									alt=""
-									width="40"
-									height="40"
-									class="w-10 h-10 rounded-full object-cover flex-none"
-									style="background-color: var(--paper-well);"
-									onerror={`this.onerror=null; this.src='${avatarFallback}';`}
-								/>
-								<p class="text-[15px] text-on-surface-variant leading-snug">
-									{isTune ? (
-										<span class="font-semibold text-on-surface">{authorName}</span>
-									) : (
-										<a href={AUTHOR_PAGE_PATH} class="font-semibold text-on-surface no-underline hover:text-[var(--color-secondary)]">{authorName}</a>
-									)}
-									{' '}&middot; <FormattedDate date={pubDate} />
-									{readingTime && (
-										<> &middot; <ReadingTime minutes={readingTime} /></>
-									)}
-									{updatedDate && (
-										<> &middot; Updated <FormattedDate date={updatedDate} /></>
-									)}
-								</p>
-							</div>
+					<div class="post-details" data-pagefind-ignore>
+						<div class="post-byline" data-entrance>
+							<AvatarPortrait choices={avatarChoices} fallback={avatarFallback} size={bylineSize} />
+							<p class="text-[15px] text-on-surface-variant leading-snug">
+								{isTune ? (
+									<span class="font-semibold text-on-surface">{authorName}</span>
+								) : (
+									<a href={AUTHOR_PAGE_PATH} class="font-semibold text-on-surface no-underline hover:text-[var(--color-secondary)]">{authorName}</a>
+								)}
+								<span class="post-byline-date">
+									<FormattedDate date={pubDate} />
+									{readingTime && <> &middot; <ReadingTime minutes={readingTime} /></>}
+								</span>
+								{updatedDate && (
+									<span class="post-byline-date">Updated <FormattedDate date={updatedDate} /></span>
+								)}
+							</p>
 						</div>
 
+						<ArticleRail
+							part="tools"
+							markdownHref={markdownHref}
+							pageUrl={canonicalUrl}
+							editUrl={filePath ? editUrl : undefined}
+							editTitle={`${EDIT_POST.text} on GitHub`}
+							rssHref={isTune ? '/tunes/rss.xml' : '/rss.xml'}
+						/>
+					</div>
+
+					<div class="post-main min-w-0">
 						<StoryBar
 							markdownHref={markdownHref}
 							pageUrl={canonicalUrl}
@@ -440,15 +415,6 @@ const howToSchema = howto && howto.steps?.length > 0
 							</div>
 						</div>
 					</div>
-
-					<ArticleRail
-						part="tools"
-						markdownHref={markdownHref}
-						pageUrl={canonicalUrl}
-						editUrl={filePath ? editUrl : undefined}
-						editTitle={`${EDIT_POST.text} on GitHub`}
-						rssHref={isTune ? '/tunes/rss.xml' : '/rss.xml'}
-					/>
 				</div>
 			</article>
 		</main>

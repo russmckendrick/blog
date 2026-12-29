@@ -483,39 +483,140 @@ export const EXCLUDED_AVATARS = [
   "record-02.svg",
 ];
 
-// Default avatar mappings for tags
-// Used when no avatar is specified in post frontmatter
-export const TAG_AVATAR_MAP: Record<string, string> = {
-  ai: "ai-coffee.svg",
-  ansible: "ansible.svg",
-  author: "book.svg",
-  automation: "devops.svg",
-  aws: "cloud.svg",
-  azure: "azure.svg",
-  blog: "coffee-02.svg",
-  book: "book.svg",
-  cloud: "cloud.svg",
-  code: "terminal.svg",
-  conference: "speaker.svg",
-  containers: "docker.svg",
-  devops: "devops.svg",
-  docker: "docker.svg",
-  github: "github.svg",
-  "infrastructure-as-code": "founder.svg",
-  kubernetes: "docker.svg",
-  life: "watch.svg",
-  linux: "linux.svg",
-  listened: "headphones.svg",
-  macos: "laptop-02.svg",
-  packer: "hoodie-down.svg",
-  podman: "docker.svg",
-  python: "python.svg",
-  security: "hacker.svg",
-  terraform: "terminal.svg",
-  tools: "cables.svg",
-  vinyl: "record-01.svg",
-  web: "keyboard.svg",
-};
+// Topic pages use the primary portrait. Each post tag contributes one
+// byline option, using the first matching title variant when available.
+type TagAvatars = {
+  primary: string
+  variants?: [topic: RegExp, portrait: string][]
+}
+
+export const TAG_AVATAR_MAP: Record<string, TagAvatars> = {
+  ai: {
+    primary: 'ai',
+    variants: [
+      [/doom|gaming/i, 'pixil'],
+      [/vinyl|album cover/i, 'record-03'],
+      [/cost|tokens?/i, 'nerd'],
+      [/memory|model|llm|flux|context/i, 'ai-02'],
+      [/blog|workflows?|n8n/i, 'ai-coffee']
+    ]
+  },
+  ansible: {
+    primary: 'ansible',
+    variants: [[/network|vnet/i, 'network-02'], [/quirk|troubleshoot/i, 'arms-folded-02']]
+  },
+  author: { primary: 'book' },
+  automation: { primary: 'devops', variants: [[/security/i, 'hoodie-up']] },
+  aws: { primary: 'cloud', variants: [[/summit|conference/i, 'pass']] },
+  azure: {
+    primary: 'azure',
+    variants: [
+      [/deploy/i, '3am'],
+      [/firewall|network/i, 'network'],
+      [/kql|analytics/i, 'data'],
+      [/money|cost/i, 'suit'],
+      [/recover|delete/i, 'arms-folded']
+    ]
+  },
+  blog: {
+    primary: 'coffee-02',
+    variants: [[/year|anniversary/i, 'avatar'], [/release|launch/i, 'thumbs-up']]
+  },
+  book: { primary: 'book', variants: [[/offer|off today|sale/i, 'thumbs-up']] },
+  cloud: { primary: 'cloud', variants: [[/tools/i, 'cables']] },
+  code: {
+    primary: 'terminal',
+    variants: [[/hacker|security/i, 'noir'], [/documentation/i, 'tablet'], [/logging/i, 'data']]
+  },
+  conference: { primary: 'speaker' },
+  containers: { primary: 'docker' },
+  devops: { primary: 'devops', variants: [[/deploy|release/i, '3am']] },
+  docker: {
+    primary: 'docker',
+    variants: [
+      [/network|load balanc/i, 'network'],
+      [/connect|prox(y|ies)/i, 'network-02'],
+      [/deploy/i, '3am'],
+      [/monitoring|beats/i, 'data'],
+      [/bootcamp|conference/i, 'pass'],
+      [/github/i, 'github'],
+      [/unix|shell/i, 'matrix']
+    ]
+  },
+  github: { primary: 'github' },
+  'infrastructure-as-code': { primary: 'founder' },
+  kubernetes: { primary: 'docker', variants: [[/cluster|managed/i, 'cloud']] },
+  life: {
+    primary: 'watch',
+    variants: [
+      [/documentar|rush/i, 'band-01'],
+      [/pink floyd|top 20/i, 'band-03'],
+      [/motörhead|top ten/i, 'band-04'],
+      [/ipod|playlist/i, 'band-05'],
+      [/headphones/i, 'headphones'],
+      [/hi-fi/i, 'hipster'],
+      [/deck|turntable/i, 'record-01'],
+      [/behind the scenes|background/i, 'snug'],
+      [/walk|travel/i, 'phone'],
+      [/book/i, 'book']
+    ]
+  },
+  linux: {
+    primary: 'linux',
+    variants: [
+      [/kernel/i, 'dark-mode'],
+      [/fail2ban|falco/i, 'hacker'],
+      [/sysdig/i, 'data'],
+      [/jenkins/i, 'devops'],
+      [/operating system/i, 'arms-to-side']
+    ]
+  },
+  listened: { primary: 'headphones', variants: [[/playlist/i, 'band-05']] },
+  macos: {
+    primary: 'laptop-02',
+    variants: [
+      [/bug|error/i, 'glitch'],
+      [/desktop|wallpaper/i, 'jobs'],
+      [/zsh|dotfiles/i, 'keyboard'],
+      [/starship|prompt/i, 'dark-mode'],
+      [/python/i, 'python'],
+      [/install|upgrade/i, 'laptop-01'],
+      [/backup/i, 'coffee']
+    ]
+  },
+  packer: { primary: 'hoodie-down' },
+  podman: { primary: 'docker' },
+  python: { primary: 'python' },
+  security: { primary: 'hacker', variants: [[/privacy|secrets?|anonymous/i, 'anon']] },
+  terraform: {
+    primary: 'terminal',
+    variants: [[/quirk|problem/i, 'thumbs-down'], [/pipeline/i, 'devops']]
+  },
+  tools: {
+    primary: 'cables',
+    variants: [
+      [/pixel|terminal-svg/i, 'pixil'],
+      [/on-device/i, 'phone'],
+      [/apple|native/i, 'jobs'],
+      [/token/i, 'data'],
+      [/ssl|certificate/i, 'hoodie-up'],
+      [/git/i, 'github'],
+      [/packer/i, 'hoodie-down'],
+      [/ai commit/i, 'ai-coffee']
+    ]
+  },
+  vinyl: {
+    primary: 'record-01',
+    variants: [
+      [/zeppelin|ones .*twos/i, 'record-02'],
+      [/metallica|top ten/i, 'band-02'],
+      [/shop|digging/i, 'record-03'],
+      [/roundup|top 20/i, 'headphones-off']
+    ]
+  },
+  web: { primary: 'keyboard', variants: [[/reading/i, 'tablet']] },
+  yearend: { primary: 'headphones-off' }
+}
 
 // Cloudflare Image Transformation Presets
 // Single source of truth for all image quality and size settings

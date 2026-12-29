@@ -1,0 +1,59 @@
+{
+  "pose": "jobs",
+  "wardrobe": {
+    "colour": "ink black",
+    "base": "#1d1b25",
+    "stage": "ImageGen prompt",
+    "options": [
+      "charcoal black",
+      "anthracite",
+      "ink black"
+    ]
+  },
+  "generator": "OpenAI image_gen",
+  "transparent_background": true,
+  "currentVersion": 1,
+  "generatedFile": "exec-ce7175e1-757c-4797-9d07-0c7a9cd73737.png",
+  "steps": [
+    {
+      "version": 1,
+      "prompt": "Generate ONE new square transparent portrait base layer for this series. Inputs 1 and 2 give the exact illustration style, lighting, and likeness to match. Ignore their props. Photo 3 shows the same man for identity and age. Input 4 guides the pose and outfit only. IMPORTANT: omit ALL eyeglasses for this layer, the shared black glasses will be fitted separately. No scenery. Ignore equipment from inputs 1 and 2.\nDraw Russ wearing a ink black (#1d1b25) fine knit turtleneck. This exact colour overrides reference shirts. Centre any T-shirt graphic precisely below the midpoint of the neckline. Russ as himself, wearing minimalist BLACK roll neck under a dark graphite tailored jacket. No tie, no computer. Serious attentive straight mouth and questioning side glance. Hands out of view. Head upper 65%.\nComposition: centred dead straight towards the viewer, eyes open, level head, shoulders square to camera, one person. High forehead, short thinning brown hair, receding at temples, grey green eyes, clean upper lip, lightly stubbled rounded jaw, realistic natural nose and chin. Match his features. No exaggerated brows, no forced grin. Use the same tapered dark ink outlines, strong flat graphic blocks of burnt sienna shadow, peach midtone and cream highlights modelling the cheeks and chin, very thin cyan edge lighting on shoulders. Clean shapes for vector tracing, no grain, airbrush, shading gradients or tiny specks. Full head with a small clear gap above, straight crop along bottom of square canvas. No watermarks or borders. No text unless explicitly requested. Transparent background.",
+      "references": [
+        "laptop-01 v4 base",
+        "headphones-base v1",
+        "photo 2",
+        "jobs original blog pose"
+      ],
+      "output": "layers/jobs-base.svg"
+    }
+  ],
+  "vectoriser": "VTracer 1.0.0",
+  "revision": {
+    "nextPrompt": "Draw Russ wearing a ink black (#1d1b25) fine knit turtleneck. This exact colour overrides reference shirts. Centre any T-shirt graphic precisely below the midpoint of the neckline. Russ as himself, wearing minimalist BLACK roll neck under a dark graphite tailored jacket. No tie, no computer. Serious attentive straight mouth and questioning side glance. Hands out of view. Head upper 65%.",
+    "vectorEdits": "The gaze shifts from the wings back to the audience. The jacket and collar stay still.",
+    "source": "../batch-ten.mjs",
+    "framesPrompt": "layers/frames.prompt.json"
+  },
+  "systemPrompt": "../system-prompt.md",
+  "motion": {
+    "action": "Checking the next slide offstage",
+    "periodSeconds": 5,
+    "review": "The gaze shifts from the wings back to the audience. The jacket and collar stay still."
+  },
+  "layers": {
+    "drawing": "layers/jobs-base.svg",
+    "frames": "layers/frames.svg",
+    "placement": [
+      630,
+      426,
+      0,
+      0.292,
+      0.315
+    ]
+  },
+  "files": {
+    "animated": "jobs.svg",
+    "static": "static/jobs.svg",
+    "fallback": "jobs.png"
+  }
+}

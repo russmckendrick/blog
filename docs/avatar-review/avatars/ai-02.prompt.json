@@ -1,0 +1,69 @@
+{
+  "pose": "ai-02",
+  "wardrobe": {
+    "colour": "denim blue",
+    "base": "#2c5585",
+    "stage": "ImageGen prompt",
+    "options": [
+      "royal purple",
+      "denim blue",
+      "violet"
+    ]
+  },
+  "generator": "OpenAI image_gen",
+  "transparent_background": true,
+  "currentVersion": 2,
+  "generatedFile": "exec-59e2ce2e-094d-4f9c-94dc-6477d56ab339.png",
+  "steps": [
+    {
+      "version": 1,
+      "prompt": "Generate ONE new square transparent portrait base layer for this series. Inputs 1 and 2 give the exact illustration style, lighting, and likeness to match. Ignore their props. Photo 3 shows the same man for identity and age. Input 4 guides the pose and outfit only. IMPORTANT: omit ALL eyeglasses for this layer, the shared black glasses will be fitted separately. No scenery. Ignore equipment from inputs 1 and 2.\nDraw Russ wearing a denim blue (#2c5585) crew-neck T-shirt. This exact colour overrides reference shirts. Centre any T-shirt graphic precisely below the midpoint of the neckline. Amazed by a floating glass sphere. Present with right hand cupped upwards low on viewer LEFT, fingers close together and palm level near 80% height and 22% across square. Keep region above palm completely empty for a separate vector sphere. A touch of cyan light on fingertips. Glance down towards palm, impressed small half smile. Other arm at side. Head occupies upper 52%.\nComposition: centred dead straight towards the viewer, eyes open, level head, shoulders square to camera, one person. High forehead, short thinning brown hair, receding at temples, grey green eyes, clean upper lip, lightly stubbled rounded jaw, realistic natural nose and chin. Match his features. No exaggerated brows, no forced grin. Use the same tapered dark ink outlines, strong flat graphic blocks of burnt sienna shadow, peach midtone and cream highlights modelling the cheeks and chin, very thin cyan edge lighting on shoulders. Clean shapes for vector tracing, no grain, airbrush, shading gradients or tiny specks. Full head with a small clear gap above, straight crop along bottom of square canvas. No watermarks or borders. No text unless explicitly requested. Transparent background.",
+      "references": [
+        "laptop-01 v4 base",
+        "headphones-base v1",
+        "photo 1",
+        "ai-02 original blog pose"
+      ],
+      "output": "exec-f07a16be-b882-44db-803c-bf59563ea114.png"
+    },
+    {
+      "version": 2,
+      "prompt": "Draw ONE new square transparent portrait base for an existing set. Match the line work, face and shading of illustrations 1 and 2 very closely. Photo 3 shows Russ for age and likeness. IMPORTANT: like references 1 and 2 OMIT ALL EYEGLASSES, as the thick black frames are a separate SVG layer added later. No headphones. Follow the new scene below. One front-facing man, facing the viewer squarely, symmetrical level shoulders, looking ONLY with his eyes. High forehead, thinning short brown hair, subtle stubble, grey-green eyes. Broad graphic blocks of peach, burnt sienna and cream highlights, fine black outlines with the thinnest cyan shoulder rim, solid flat ink shapes like screen-printed comic art. Well-defined cheeks and chin. No dots, no grain, no extra props. Chest-up crop across bottom. Clear margin above head and along sides. No slogans, panels, lettering, numbers, badges, backgrounds or scenery. Transparent background. Clean for vector tracing.\nAI neural network hologram projector. Russ looks down with intense fascination, relaxed lips slightly parted and open eyes looking down at his hands. Denim blue #2c5585 crew neck T-shirt. The top half is his face with chin no lower than 50% canvas height. In the foreground at the VERY BOTTOM CENTRE of the square, he holds a slim dark graphite oval hologram projector straight and level in both hands, gripped underneath at the left and right ENDS of the projector below it. It is a small shallow hockey puck shaped device, elliptical top surface seen from slightly above with a luminous thin cyan LED ring on its top. The device occupies the middle 44% of the canvas width and is very low down (at 88% canvas height), bottom of hands may crop out. Naturally proportioned thumbs at opposite outer edges of device and fingers curled underneath. TWO hands only. NO raised fingers. Leave a large clean uninterrupted area of blank denim blue shirt between his chin and the device for us to project the hologram later. Pale cyan light under the chin and on fingertips. NO light beams yet, no fog, NO hologram, NO sphere, no graphics, no screens, no letters.",
+      "references": [
+        "laptop-01 v4 base",
+        "headphones-base v1",
+        "photo 2"
+      ],
+      "output": "layers/ai-02-base.svg"
+    }
+  ],
+  "vectoriser": "VTracer 1.0.0",
+  "revision": {
+    "nextPrompt": "AI neural network hologram projector. Russ looks down with intense fascination, relaxed lips slightly parted and open eyes looking down at his hands. Denim blue #2c5585 crew neck T-shirt. The top half is his face with chin no lower than 50% canvas height. In the foreground at the VERY BOTTOM CENTRE of the square, he holds a slim dark graphite oval hologram projector straight and level in both hands, gripped underneath at the left and right ENDS of the projector below it. It is a small shallow hockey puck shaped device, elliptical top surface seen from slightly above with a luminous thin cyan LED ring on its top. The device occupies the middle 44% of the canvas width and is very low down (at 88% canvas height), bottom of hands may crop out. Naturally proportioned thumbs at opposite outer edges of device and fingers curled underneath. TWO hands only. NO raised fingers. Leave a large clean uninterrupted area of blank denim blue shirt between his chin and the device for us to project the hologram later. Pale cyan light under the chin and on fingertips. NO light beams yet, no fog, NO hologram, NO sphere, no graphics, no screens, no letters.",
+    "vectorEdits": "Light travels from the chip through both halves of a holographic brain. The projector stays level between the hands.",
+    "source": "../artificial-intelligence.mjs",
+    "framesPrompt": "layers/frames.prompt.json"
+  },
+  "systemPrompt": "../system-prompt.md",
+  "motion": {
+    "action": "Projecting a neural network from a handheld device",
+    "periodSeconds": 5,
+    "review": "Light travels from the chip through both halves of a holographic brain. The projector stays level between the hands."
+  },
+  "layers": {
+    "drawing": "layers/ai-02-base.svg",
+    "frames": "layers/frames.svg",
+    "placement": [
+      630,
+      355,
+      0,
+      0.224,
+      0.242
+    ]
+  },
+  "files": {
+    "animated": "ai-02.svg",
+    "static": "static/ai-02.svg",
+    "fallback": "ai-02.png"
+  }
+}

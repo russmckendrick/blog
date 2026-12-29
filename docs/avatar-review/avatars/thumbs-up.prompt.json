@@ -1,0 +1,60 @@
+{
+  "pose": "thumbs-up",
+  "wardrobe": {
+    "colour": "emerald green",
+    "base": "#098267",
+    "stage": "ImageGen prompt",
+    "options": [
+      "sky blue",
+      "emerald green",
+      "cornflower blue"
+    ]
+  },
+  "generator": "OpenAI image_gen",
+  "transparent_background": true,
+  "currentVersion": 1,
+  "generatedFile": "exec-ed6b3420-f716-44a9-85ad-cc76c5e304bd.png",
+  "steps": [
+    {
+      "version": 1,
+      "prompt": "Generate ONE new square transparent portrait base layer for this series. Inputs 1 and 2 give the exact illustration style, lighting, and likeness to match. Ignore their props. Photo 3 shows the same man for identity and age. Input 4 guides the pose and outfit only. IMPORTANT: omit ALL eyeglasses for this layer, the shared black glasses will be fitted separately. No scenery. Ignore equipment from inputs 1 and 2.\nDraw Russ wearing a emerald green (#098267) crew-neck T-shirt. This exact colour overrides reference shirts. Centre any T-shirt graphic precisely below the midpoint of the neckline. Positive broad closed smile, eyes bright. On viewer LEFT right hand raised in clear THUMBS UP beside shoulder with four naturally foreshortened curled fingers making a fist and one thumb extended straight upward. Show connection of bent forearm to short sleeve. Other arm down. Head upper 57%.\nComposition: centred dead straight towards the viewer, eyes open, level head, shoulders square to camera, one person. High forehead, short thinning brown hair, receding at temples, grey green eyes, clean upper lip, lightly stubbled rounded jaw, realistic natural nose and chin. Match his features. No exaggerated brows, no forced grin. Use the same tapered dark ink outlines, strong flat graphic blocks of burnt sienna shadow, peach midtone and cream highlights modelling the cheeks and chin, very thin cyan edge lighting on shoulders. Clean shapes for vector tracing, no grain, airbrush, shading gradients or tiny specks. Full head with a small clear gap above, straight crop along bottom of square canvas. No watermarks or borders. No text unless explicitly requested. Transparent background.",
+      "references": [
+        "laptop-01 v4 base",
+        "headphones-base v1",
+        "photo 1",
+        "thumbs-up original blog pose"
+      ],
+      "output": "layers/thumbs-up-base.svg"
+    }
+  ],
+  "vectoriser": "VTracer 1.0.0",
+  "revision": {
+    "nextPrompt": "Draw Russ wearing a emerald green (#098267) crew-neck T-shirt. This exact colour overrides reference shirts. Centre any T-shirt graphic precisely below the midpoint of the neckline. Positive broad closed smile, eyes bright. On viewer LEFT right hand raised in clear THUMBS UP beside shoulder with four naturally foreshortened curled fingers making a fist and one thumb extended straight upward. Show connection of bent forearm to short sleeve. Other arm down. Head upper 57%.",
+    "vectorEdits": "The forearm, fist and thumb swing together from the elbow. The sleeve stays still.",
+    "source": "../batch-nine.mjs",
+    "framesPrompt": "layers/frames.prompt.json"
+  },
+  "systemPrompt": "../system-prompt.md",
+  "motion": {
+    "action": "Giving the all-clear",
+    "periodSeconds": 5,
+    "review": "The forearm, fist and thumb swing together from the elbow. The sleeve stays still."
+  },
+  "layers": {
+    "drawing": "layers/thumbs-up-base.svg",
+    "frames": "layers/frames.svg",
+    "placement": [
+      633,
+      382,
+      0,
+      0.272,
+      0.293
+    ],
+    "arm": "layers/thumbs-up-arm.svg"
+  },
+  "files": {
+    "animated": "thumbs-up.svg",
+    "static": "static/thumbs-up.svg",
+    "fallback": "thumbs-up.png"
+  }
+}

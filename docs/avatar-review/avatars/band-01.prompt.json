@@ -1,0 +1,70 @@
+{
+  "pose": "band-01",
+  "wardrobe": {
+    "colour": "blackberry",
+    "base": "#362248",
+    "stage": "ImageGen prompt",
+    "options": [
+      "blackberry",
+      "night blue",
+      "charcoal"
+    ]
+  },
+  "generator": "OpenAI image_gen",
+  "transparent_background": true,
+  "currentVersion": 2,
+  "generatedFile": "exec-755b2d3a-8e9b-4778-81d3-c5851ba3dbb7.png",
+  "steps": [
+    {
+      "version": 1,
+      "prompt": "Generate ONE new square transparent portrait base layer for this series. Inputs 1 and 2 give the exact illustration style, lighting, and likeness to match. Ignore their props. Photo 3 shows the same man for identity and age. Input 4 guides the pose and outfit only. IMPORTANT: omit ALL eyeglasses for this layer, the shared black glasses will be fitted separately. No scenery. Ignore equipment from inputs 1 and 2.\nDraw Russ wearing a blackberry (#362248) crew-neck T-shirt. This exact colour overrides reference shirts. Centre any T-shirt graphic precisely below the midpoint of the neckline. Classic prog rock fan. Relaxed folded arms low at bottom edge, fingers tucked, natural confident almost grin. Head upper 46%. Leave space between neck and folded forearms on centre chest for a separate Rush logo. Shirt BLANK.\nComposition: centred dead straight towards the viewer, eyes open, level head, shoulders square to camera, one person. High forehead, short thinning brown hair, receding at temples, grey green eyes, clean upper lip, lightly stubbled rounded jaw, realistic natural nose and chin. Match his features. No exaggerated brows, no forced grin. Use the same tapered dark ink outlines, strong flat graphic blocks of burnt sienna shadow, peach midtone and cream highlights modelling the cheeks and chin, very thin cyan edge lighting on shoulders. Clean shapes for vector tracing, no grain, airbrush, shading gradients or tiny specks. Full head with a small clear gap above, straight crop along bottom of square canvas. No watermarks or borders. No text unless explicitly requested. Transparent background.",
+      "references": [
+        "laptop-01 v4 base",
+        "headphones-base v1",
+        "photo 1",
+        "band-01 original blog pose"
+      ],
+      "output": "exec-970a13f3-462a-4628-b2e9-2d3c3e7e1799.png"
+    },
+    {
+      "version": 2,
+      "prompt": "Generate ONE new square transparent portrait base layer for this series. Inputs 1 and 2 give the exact illustration style, lighting, and likeness to match. Ignore their props. Photo 3 shows the same man for identity and age. Input 4 is the old concept being replaced. Ignore its accessories. IMPORTANT: omit ALL eyeglasses for this layer, the shared black glasses will be fitted separately. No scenery. Ignore equipment from inputs 1 and 2.\nKeep the blackberry #362248 top. Prog rock fan wearing a plain blackberry crewneck tee. SHOULDERS RELAXED, BOTH ARMS DROP STRAIGHT DOWN ALONG SIDES. HANDS AND FOREARMS OUTSIDE FRAME. No crossed or folded arms. Blank fabric on chest open for a centred white Rush design added separately later. Chin at 55 percent of frame, eyes forward, relaxed smile.\nComposition: centred dead straight towards the viewer, eyes open, level head, shoulders square to camera, one person. High forehead, short thinning brown hair, receding at temples, grey green eyes, clean upper lip, lightly stubbled rounded jaw, realistic natural nose and chin. Match his features. No exaggerated brows, no forced grin. Use the same tapered dark ink outlines, strong flat graphic blocks of burnt sienna shadow, peach midtone and cream highlights modelling the cheeks and chin, very thin cyan edge lighting on shoulders. Clean shapes for vector tracing, no grain, airbrush, shading gradients or tiny specks. Full head with a small clear gap above, straight crop along bottom of square canvas. No watermarks or borders. No text unless explicitly requested. Transparent background.",
+      "references": [
+        "laptop-01 v4 base",
+        "headphones-base v1",
+        "photo 1",
+        "band-01 original blog pose"
+      ],
+      "output": "layers/band-01-base.svg"
+    }
+  ],
+  "vectoriser": "VTracer 1.0.0",
+  "revision": {
+    "nextPrompt": "Keep the blackberry #362248 top. Prog rock fan wearing a plain blackberry crewneck tee. SHOULDERS RELAXED, BOTH ARMS DROP STRAIGHT DOWN ALONG SIDES. HANDS AND FOREARMS OUTSIDE FRAME. No crossed or folded arms. Blank fabric on chest open for a centred white Rush design added separately later. Chin at 55 percent of frame, eyes forward, relaxed smile.",
+    "vectorEdits": "A red star catches each lens in turn. Both arms hang at the sides and the full Starman sits directly below the collar.",
+    "source": "../batch-eight.mjs",
+    "framesPrompt": "layers/frames.prompt.json"
+  },
+  "systemPrompt": "../system-prompt.md",
+  "motion": {
+    "action": "Catching the stage lights above the Starman tee",
+    "periodSeconds": 5,
+    "review": "A red star catches each lens in turn. Both arms hang at the sides and the full Starman sits directly below the collar."
+  },
+  "layers": {
+    "drawing": "layers/band-01-base.svg",
+    "frames": "layers/frames.svg",
+    "placement": [
+      628,
+      348,
+      0,
+      0.238,
+      0.257
+    ]
+  },
+  "files": {
+    "animated": "band-01.svg",
+    "static": "static/band-01.svg",
+    "fallback": "band-01.png"
+  }
+}
