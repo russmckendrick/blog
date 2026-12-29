@@ -1,0 +1,207 @@
+---
+title: "Going Native: Four GPUI Apps and a Token Use Catch-Up"
+description: "Russ.MD is new, azdocs dropped Tauri, and ssl-toolkit and terminal-svg gained desktop apps. All four now use GPUI. Token Use doesn't, but it's been busy too."
+date: 2026-12-29T13:38:21.419Z
+cover:
+  image: "../../assets/2026-12-29-going-native-four-gpui-apps-and-a-token-use-catch-up/blog-cover-2026-12-29-going-native-four-gpui-apps-and-a-token-use-catch-up.png"
+draft: false
+showToc: true
+tags:
+  - "tools"
+  - "macos"
+  - "code"
+  - "ai"
+  - "azure"
+---
+
+Some people wind down for Christmas. According to `git log`, I spent Christmas Day adding 50 commits to a notes app.
+
+That notes app is **Russ.MD**, which didn't exist before 19 December. In the same stretch **azdocs** hit 1.0.0 with a completely new desktop app, **ssl-toolkit** was rewritten and went from 0.0.7 to 1.1.0, and **terminal-svg** reached 1.0.0 with a Mac app of its own. All four are vibe-coded in Rust using Claude Code, and all four now draw their windows with the same UI framework, GPUI.
+
+The odd one out is **Token Use**, which is still on Tauri. It has had 13 releases since I [last wrote about it](/2026/07/19/token-use-coach-mode-and-a-week-of-releases/), so it gets a section too.
+
+## Why GPUI?
+
+This started with me reading a post about [Discord ditching Electron for Rust](https://windowsreport.com/discord-is-ditching-electron-for-rust-cutting-ram-usage-to-just-290mb/). The headline was the memory: an early build of the new Windows client was shown using about 290MB, where the current one can apparently go past 4GB. That's one screenshot of an unreleased app, so I wouldn't read too much into the number. What caught my eye was that they'd picked GPUI over Tauri, as Tauri was what I'd been using.
+
+[GPUI](https://gpui.rs/) is the Rust UI framework the Zed team built for their editor. There's no web view and no HTML: you describe the interface in Rust and it's drawn on the GPU. On top of that I'm using [GPUI Kit](https://gpui-kit.com) from Longbridge, which supplies the buttons, inputs, tables and code editor you'd otherwise be building yourself.
+
+<LinkPreview id="https://gpui.rs/" />
+
+The best illustration of what changes is azdocs, as it's the only one of the four that had a desktop app to replace. The old one was Tauri with a React front end, which meant Rust on one side, TypeScript on the other and a bridge between them. That was around 28,000 lines of TypeScript and CSS, plus another 7,000 of Rust to host it. The GPUI version in 1.0.0 is about 35,000 lines, so it's no smaller (it does do more), but it's all one language and the bridge is gone.
+
+It isn't all upside, and I'll come back to the rough edges after the tools.
+
+## Russ.MD
+
+Russ.MD is a native macOS app for keeping notes through the day and reading them back. The model is [Bear](https://bear.app/), cut down: open it, type, and the note is saved. Each note is an ordinary markdown file in a folder you choose, so there's no database, and the same notes open in any other editor.
+
+<LinkPreview id="https://russ.md/" />
+
+<Img src="/assets/2026-12-29-going-native-four-gpui-apps-and-a-token-use-catch-up/001.png" alt="Russ.MD in dark mode showing the sidebar, a list of daily notes for December 2026, and the note for Sunday 27 December with a todo list, two timestamped entries and a Rust code block" />
+
+It opens on today's note. From any other app `⌃⌥Space` brings up a small capture panel, and whatever you type lands in today's note under the current time. Todos can be written in any note and are gathered on one page, with due dates and repeats if you want them.
+
+There are three ways to look at a note: Source for the raw markdown, Inline for editing the formatted text, and Read for the finished page. Mermaid diagrams are drawn in the theme's colours, and in the Inline view you can edit the common kinds where they're drawn rather than going back to the source.
+
+It comes with two other ways in. `russmd` is a command for adding and searching notes, and running it on its own opens a full version of the app in your terminal. There's also an MCP server, so Claude Desktop or Claude Code can use the same folder. That's off until you turn it on, you choose whether an assistant can read, add or edit, and folders can be kept private.
+
+<Img src="/assets/2026-12-29-going-native-four-gpui-apps-and-a-token-use-catch-up/002.png" alt="The terminal version of Russ.MD, with the sidebar, the list of daily notes and the note for Monday 28 December side by side, and keyboard shortcuts along the bottom" />
+
+```bash frame="terminal" title="Installing - Russ.MD"
+brew install --cask russmckendrick/tap/russ-md
+```
+
+It needs macOS 15 or later on Apple silicon. It's also at 0.0.18, and that number is honest: the release notes carry a long list of things that have only been tried in tests. Keep a backup of anything you point it at.
+
+## azdocs 1.0.0
+
+I haven't written about azdocs here before, so a proper introduction is due. It reads an Azure estate using Reader access, saves what it finds as a snapshot on your computer, and then works from that copy. From a snapshot you can explore the estate, see what needs fixing, compare it with an earlier one, or produce the document somebody has asked you for.
+
+<LinkPreview id="https://azdocs.cloud/" />
+
+<Img src="/assets/2026-12-29-going-native-four-gpui-apps-and-a-token-use-catch-up/003.png" alt="The azdocs Overview for the made-up Contoso estate, showing 60 findings by severity, a regional map, 337 resources across 14 subscriptions, and what changed since the last snapshot" />
+
+That last part covers a lot of ground. Reports come out as PDF, Word, PowerPoint, Excel, HTML, Markdown or CSV, and diagrams as draw.io, Mermaid, SVG or PNG. It will also write starter Bicep, Terraform and Azure CLI from what it found, with the emphasis firmly on *starter*.
+
+<Img src="/assets/2026-12-29-going-native-four-gpui-apps-and-a-token-use-catch-up/011.png" alt="The azdocs Reports and IaC view, showing covers for the Full, Infrastructure and Findings reports, previews of the Excel and draw.io workbooks, and export options for format and scope" />
+
+The map is the bit to try first. Pick a resource and it lights up what it's connected to, how, and through which subnet, which is normally about nine tabs in the Azure Portal.
+
+<Img src="/assets/2026-12-29-going-native-four-gpui-apps-and-a-token-use-catch-up/004.png" alt="The azdocs estate map with an AKS cluster selected, showing the subnet it sits in, the managed identity it uses, the resource group it is attached to and the subscription it logs to" />
+
+Run it more than once and you get a history as well. Snapshots draws your resources and findings over time and lists what was added, changed or removed since the last one, while Review has everything that needs fixing, worst first.
+
+<LightGallery
+  layout={{
+    imgs: [
+      { src: "/assets/2026-12-29-going-native-four-gpui-apps-and-a-token-use-catch-up/012.png", alt: "The azdocs Snapshots timeline for Contoso, showing resources growing from 108 to 337 across six snapshots while findings fall from 142 to 60" },
+      { src: "/assets/2026-12-29-going-native-four-gpui-apps-and-a-token-use-catch-up/010.png", alt: "The azdocs Review view listing 60 findings with the seven high-severity ones first, beside charts of what needs attention and which resource groups it is in" }
+    ]
+  }}
+/>
+
+1.0.0 also folds everything into one program. `azdocs app` opens the window, `azdocs mcp` serves your snapshots to an AI assistant, and the commands work as they did. The MCP server can only see saved snapshots. It can't reach Azure or read your credentials, but whatever an assistant reads does go to whoever runs its model, so check that's allowed before pointing one at a real estate.
+
+You don't need an Azure subscription to have a look around. Open it with nothing configured and you get Contoso, a made-up estate of around 340 resources.
+
+```bash frame="terminal" title="Installing - azdocs"
+brew install --cask russmckendrick/tap/azdocs
+
+azdocs app        # have a look around Contoso
+
+azdocs init       # enter your service principal
+azdocs collect    # save a snapshot of your own estate
+```
+
+The Windows installer and the other options are in the [installation guide](https://azdocs.cloud/docs/usage/installation/).
+
+<WarningCallout title="Upgrading from 0.4?">
+Two high-severity checks were missing network rules open to the internet when the rule named a single address or port. That's fixed in 1.0.0, but saved snapshots keep the findings they were given, so collect a new one after you upgrade.
+</WarningCallout>
+
+## ssl-toolkit 1.1.0
+
+[ssl-toolkit](/2026/02/01/introducing-ssl-toolkit/) started in February as a replacement for my document of half-remembered OpenSSL incantations. It got a full rewrite on 23 December, with 1.0.0 going out mid-morning and 1.1.0 following about three hours later with a desktop app.
+
+<LinkPreview id="https://ssl-toolkit.dev/" />
+
+The first version told you what it negotiated with a server. This one tries everything from SSLv3 to TLS 1.3, with every cipher and key exchange group along the way, including post-quantum X25519MLKEM768. It checks revocation, security headers, CAA, DNSSEC and DANE, and it understands STARTTLS, so mail servers, LDAP and PostgreSQL work too.
+
+The useful part comes after the grade. You can switch fixes on and watch the grade move before touching the server, then copy the settings for nginx, Apache, Caddy or HAProxy. Before you drop an old cipher, it tells you which of 24 browsers and libraries would stop connecting, which is the question somebody always asks in the change meeting.
+
+<Img src="/assets/2026-12-29-going-native-four-gpui-apps-and-a-token-use-catch-up/005.png" alt="The ssl-toolkit desktop app grading github.com an A, 94 out of 100, with three suggested fixes ready to switch on and 20 of 24 clients able to connect" />
+
+The certificate gets a view of its own, with the chain of trust, when to renew, and whether every address is serving the same one. The pattern on the dial is drawn from the certificate's fingerprint, so a new certificate gets a new pattern.
+
+<Img src="/assets/2026-12-29-going-native-four-gpui-apps-and-a-token-use-catch-up/009.png" alt="The ssl-toolkit Certificate view for github.com, showing 88 days left inside a spirograph-style pattern, a trusted chain up to ISRG Root X2, the certificate details, and two addresses serving the same certificate" />
+
+```bash frame="terminal" title="Installing - ssl-toolkit"
+# The desktop app (macOS)
+brew install --cask russmckendrick/tap/ssl-toolkit
+
+# The command (macOS and Linux)
+brew install russmckendrick/tap/ssl-toolkit-cli
+ssl-toolkit-cli -d example.com
+```
+
+The desktop app runs on Windows and Linux as well, with downloads at [ssl-toolkit.dev](https://ssl-toolkit.dev/).
+
+<WarningCallout title="The command has a new name">
+`ssl-toolkit` is now the desktop app and the command is `ssl-toolkit-cli`. Homebrew moves the old formula across when you upgrade, but any script or pipeline that downloads or runs `ssl-toolkit` needs changing. That includes the install commands in my original post.
+</WarningCallout>
+
+## terminal-svg 1.0.0
+
+When I [introduced terminal-svg](/2026/07/12/a-catch-up-terminal-svg-and-token-use-v1/) in July it was a command that turned terminal output into an SVG, plus a browser-based editor I described as a rabbit hole for another post. This is that post, except on a Mac the editor is now a proper app.
+
+<LinkPreview id="https://terminal-svg.dev/" />
+
+<Img src="/assets/2026-12-29-going-native-four-gpui-apps-and-a-token-use-catch-up/006.png" alt="The Terminal SVG Mac app with an azdocs recording open, paused on seven high-severity findings, with three commands shown as blocks on the timeline and theme and window options on the right" />
+
+You record a shell or a full-screen program, and each command turns up as a block on a timeline. Click one to cut it out, skip the wait, or keep only that part. The preview uses the same layout and frames as the export, so what you see is the file you get. It also looks for anything resembling a password or key and masks it, although it only knows the common formats, so have a look yourself before you publish.
+
+The other addition is `terminal-svg mcp`, which gives an AI assistant a terminal it can record. Ask for a demo of your install steps and it types the commands, waits for each one and hands you the SVG. With the app open you can watch it happen, and there's a big red button marked "Stop it".
+
+<Img src="/assets/2026-12-29-going-native-four-gpui-apps-and-a-token-use-catch-up/007.png" alt="Terminal SVG showing an AI assistant recording a shell session live, with each step it typed, pressed and waited for listed on the left and a red Stop it button at the top right" />
+
+The recording in the first screenshot was made that way. I asked Claude for a proper azdocs session, and every key in it was typed through the MCP server: it creates the Contoso sample, lists the snapshots, then goes looking for whoever left SSH open to the internet.
+
+<Img src="/assets/2026-12-29-going-native-four-gpui-apps-and-a-token-use-catch-up/azdocs-contoso.svg" alt="An animated terminal session creating the azdocs Contoso sample, listing its six snapshots, then browsing the high-severity findings and jumping to the network security group that allows SSH from the internet" />
+
+That's the exported SVG, all 26 seconds and 152 KB of it, with the text still selectable if you open it on its own.
+
+```bash frame="terminal" title="Installing - terminal-svg"
+brew install --cask russmckendrick/tap/terminal-svg
+
+# Let Claude Code record for you
+claude mcp add --scope user terminal-svg -- terminal-svg mcp
+```
+
+The app needs macOS 15 on Apple silicon. Everywhere else you get the command, and the browser editor is still there. The [install guide](https://terminal-svg.dev/docs/install/) covers Linux and Windows.
+
+## Token Use 1.6.0
+
+Token Use was on 1.2.2 when I last covered it and 1.6.0 went out on 28 December. The desktop app was redesigned in 1.3.0, with light and dark themes and a much better route from "that was an expensive Tuesday" down to the individual calls behind it.
+
+It's also staying on Tauri for now. It has an install base to think about, including a few people I know are on Windows, and I'd rather not swap the whole app out from underneath them. It also leans on some JavaScript libraries, D3 and Three.js among them, for the charts and the 3D graph, and those would all need replacing first.
+
+<LinkPreview id="https://tokenuse.app/" />
+
+<Img src="/assets/2026-12-29-going-native-four-gpui-apps-and-a-token-use-catch-up/008.png" alt="The Token Use desktop app on its Overview with sample data, showing £3.13 of estimated spend over seven days as a landscape chart peaking at £1.88 on 29 December, with projects and plan limits below" />
+
+That's sample data (I wish my bill was £3.13), and there's a demo you can click around at [tokenuse.app](https://tokenuse.app/#dashboard) without installing anything.
+
+Two of the additions stand out. **Replay day** plays a day back minute by minute, so you can jump to the peak and open the session responsible. The **Model simulator** takes the calls you've already made, reprices them against other models, and plots the result against published coding benchmarks.
+
+Set a minimum score and it finds the cheapest model that clears it. Treat that as a conversation starter rather than an answer: it assumes a different model would have used exactly the same number of tokens, and it wouldn't.
+
+Elsewhere there's a Quick View in the menu bar, a projection of where your monthly spend is heading, and redaction for reports you want to share. 1.6.0 adds a social banner of your totals, in a release named Bragging Rights. Whether an AI bill is something to brag about is between you and your bank.
+
+```bash frame="terminal" title="Installing - Token Use"
+# The terminal UI
+brew install russmckendrick/tap/tokenuse
+
+# The macOS desktop app
+brew install --cask russmckendrick/tap/tokenuse-desktop
+```
+
+<NoteCallout title="Upgrade both together">
+If you use the terminal and desktop versions, update them at the same time. They share one archive, the first one you open upgrades it, and older versions can't open the result.
+</NoteCallout>
+
+Windows users can run `winget install --id RussMckendrick.TokenUse -e`, and Linux builds are at [tokenuse.app](https://tokenuse.app/#install).
+
+## The rough edges
+
+GPUI is still pre-1.0 and its API moves. azdocs, Russ.MD and terminal-svg all pin GPUI Kit to an exact version for that reason, and upgrading is something you sit down to do rather than something that happens to you.
+
+The bigger lesson was how much a web view gives you without mentioning it. I use LanguageTool, and in the first two releases of Russ.MD it couldn't see a word I'd typed. macOS writing tools find text through the accessibility APIs, and the editor wasn't telling them where each word was or letting them replace one. Getting it working took patched copies of two of the libraries underneath, which Russ.MD is still built from, and even now it only works in the Source view.
+
+If your app is mostly text and people will bring their own writing tools to it, that's one to test early.
+
+## Wrapping up
+
+Looking at the five together, they've ended up a similar shape without my really planning it: the actual work sits in a Rust core, with a window, a command and usually an MCP server on top. ssl-toolkit is the only one without an MCP server, and I give that about a fortnight.
+
+They're all open source, and they're all on [GitHub](https://github.com/russmckendrick). If you only try one, make it azdocs if you look after anything in Azure, or Russ.MD if you don't. Pull requests and issues are welcome, particularly for the one that didn't exist at the start of the month.

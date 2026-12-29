@@ -164,6 +164,8 @@ Get API keys:
 - Anthropic: https://console.anthropic.com/
 - Tavily: https://tavily.com/
 
+`.env` can also be a named pipe mounted by 1Password. That pipe can report a change when it is only being read, which can put `pnpm run dev` into a restart loop (`.env changed, restarting server...`), so `vite.server.watch.ignored` in `astro.config.mjs` excludes it. The file is still loaded at startup, but the dev server does not restart when it changes - stop and start it by hand to pick up new values. If a command hangs while reading `.env`, or the loop comes back, restart 1Password to remount the pipe, then run the command again.
+
 ## Development Workflow
 
 ### 1. Create a New Post

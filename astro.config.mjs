@@ -129,6 +129,15 @@ export default defineConfig({
 	},
 	vite: {
 		plugins: [tailwindcss()],
+		server: {
+			watch: {
+				// 1Password can mount .env as a named pipe, and that pipe can report a
+				// change when it is only being read. Vite reads .env on every start, so
+				// watching it as well can put the dev server in a restart loop. It is
+				// still loaded; restart `pnpm run dev` by hand after changing a value.
+				ignored: ['**/.env'],
+			},
+		},
 		build: {
 			// Note: dynamic imports (the lightgallery chunks, fetched on first
 			// interaction) are always wrapped in Vite's preload-helper on client
