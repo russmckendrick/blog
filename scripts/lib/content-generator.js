@@ -10,6 +10,27 @@ import { PerplexityMusicSearchTool } from './perplexity-tool.js'
 import { AlbumClassifier } from './album-classifier.js'
 import { QuestionComposer } from './question-composer.js'
 
+// Sent to the writer in place of results, so an error is never mistaken for research
+const SEARCH_FAILED_MESSAGE = `The search failed and returned no information. Do not search again.
+Write only from the release details, any earlier search results and facts you are certain of, and do not mention the failed search.`
+
+/**
+ * Warn about an album written without its full research. In GitHub Actions this becomes an
+ * annotation on the run's summary page.
+ */
+function reportFailedSearches(artist, album, errors, total) {
+  const reasons = [...new Set(errors)].join('; ')
+  const message = `${album} by ${artist}: ${errors.length} of ${total} searches failed (${reasons}). Check this section before publishing.`
+
+  if (process.env.GITHUB_ACTIONS === 'true') {
+    // Workflow commands end at a newline, so these characters have to be escaped
+    const escaped = message.replace(/%/g, '%25').replace(/\r/g, '%0D').replace(/\n/g, '%0A')
+    console.log(`::warning title=Album research failed::${escaped}`)
+  } else {
+    console.warn(`    ⚠ ${message}`)
+  }
+}
+
 export class ContentGenerator {
   constructor(config = null) {
     this.config = config
@@ -306,6 +327,9 @@ export class ContentGenerator {
         { role: 'user', content: userMessage }
       ]
 
+      let searchCount = 0
+      const searchErrors = []
+
       // First call - LLM should call the tool
       let response = await llmWithTools.invoke(messages)
 
@@ -323,8 +347,16 @@ export class ContentGenerator {
 
           const tool = this.tools.find(t => t.name === toolCall.name)
           if (tool) {
-            const toolResult = await tool._call(toolCall.args.query || toolCall.args.input || '')
-            console.log(`    → Found ${toolResult.split('\n\n---\n\n').length} sources`)
+            searchCount += 1
+            let toolResult
+            try {
+              toolResult = await tool._call(toolCall.args.query || toolCall.args.input || '')
+              console.log(`    → Search returned ${toolResult.length} characters`)
+            } catch (error) {
+              searchErrors.push(error.message)
+              console.error(`    ✗ Search failed: ${error.message}`)
+              toolResult = SEARCH_FAILED_MESSAGE
+            }
 
             messages.push({
               role: 'tool',
@@ -343,8 +375,10 @@ export class ContentGenerator {
 
       const finalContent = this.sanitizeOutput(response.content)
 
-      // Cache the result
-      if (finalContent) {
+      if (searchErrors.length > 0) {
+        // Left uncached so the next run researches the album again
+        reportFailedSearches(artist, album, searchErrors, searchCount)
+      } else if (finalContent) {
         await this.searchCache.set(artist, album, finalContent, cacheKey)
       }
 

@@ -16,6 +16,7 @@ const DEFAULT_DOMAINS = [
 
 /**
  * LangChain Tool wrapper for Exa AI search
+ * Throws if the search fails so the content generator can report it
  */
 export class ExaMusicSearchTool extends Tool {
   constructor(apiKey, config = null) {
@@ -36,33 +37,29 @@ export class ExaMusicSearchTool extends Tool {
   }
 
   async _call(query) {
-    try {
-      const searchResults = await this.exa.search(query, {
-        type: 'auto',
-        numResults: 5,
-        contents: {
-          text: {
-            maxCharacters: 3000
-          }
-        },
-        // Prioritize music journalism sites from config
-        includeDomains: this.domains
-      })
+    const searchResults = await this.exa.search(query, {
+      type: 'auto',
+      numResults: 5,
+      contents: {
+        text: {
+          maxCharacters: 3000
+        }
+      },
+      // Prioritize music journalism sites from config
+      includeDomains: this.domains
+    })
 
-      if (!searchResults.results || searchResults.results.length === 0) {
-        return 'No results found. Try a different search query.'
-      }
+    if (!searchResults.results || searchResults.results.length === 0) {
+      return 'No results found. Try a different search query.'
+    }
 
-      // Format results for LLM consumption
-      const formattedResults = searchResults.results.map((result, idx) => {
-        return `[Source ${idx + 1}]: ${result.title}
+    // Format results for LLM consumption
+    const formattedResults = searchResults.results.map((result, idx) => {
+      return `[Source ${idx + 1}]: ${result.title}
 URL: ${result.url}
 ${result.text || 'No content available'}`
-      }).join('\n\n---\n\n')
+    }).join('\n\n---\n\n')
 
-      return `Found ${searchResults.results.length} sources from music journalism:\n\n${formattedResults}`
-    } catch (error) {
-      return `Search error: ${error.message}`
-    }
+    return `Found ${searchResults.results.length} sources from music journalism:\n\n${formattedResults}`
   }
 }

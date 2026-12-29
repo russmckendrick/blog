@@ -539,6 +539,10 @@ agent:
 
 tools:
   perplexity:
+    # Agent API effort level: fast, low, medium, high, xhigh or ultra. Higher levels
+    # research more deeply, and cost more and take longer.
+    effort: fast
+
     description: |
       Searches for comprehensive information about music albums using Perplexity AI.
       This tool combines web search with AI analysis to provide detailed, factual

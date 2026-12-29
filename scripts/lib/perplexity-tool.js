@@ -1,9 +1,13 @@
 import { Tool } from '@langchain/core/tools'
-import { ChatOpenAI } from '@langchain/openai'
+import OpenAI from 'openai'
+
+// The Agent API's closest match for the retired `sonar-pro` chat model
+const DEFAULT_EFFORT = 'fast'
 
 /**
- * LangChain Tool wrapper for Perplexity AI
- * Uses Perplexity's search-augmented LLM to research music topics
+ * LangChain Tool wrapper for Perplexity's Agent API
+ * Returns a written, web-searched answer about a music topic, and throws if the search
+ * fails so the content generator can report it
  */
 export class PerplexityMusicSearchTool extends Tool {
   constructor(apiKey, config = null) {
@@ -20,14 +24,13 @@ export class PerplexityMusicSearchTool extends Tool {
     Input should be a query about an album or artist (e.g., "Around the World in a Day by Prince recording history and critical reception").
     Returns a comprehensive research summary from multiple sources.`
 
-    // Perplexity uses OpenAI-compatible API but needs proper configuration
-    this.perplexity = new ChatOpenAI({
-      modelName: 'sonar-pro', // Perplexity's advanced search model (supports complex queries)
-      apiKey: apiKey, // Use apiKey instead of openAIApiKey for custom base URLs
-      configuration: {
-        baseURL: 'https://api.perplexity.ai'
-      },
-      temperature: 0.2, // Lower temp for factual research
+    // An effort level bundles the model, search settings and limits, so none are set here
+    this.effort = config?.tools?.perplexity?.effort || DEFAULT_EFFORT
+
+    // The Agent API speaks the OpenAI Responses format
+    this.client = new OpenAI({
+      apiKey,
+      baseURL: 'https://api.perplexity.ai/v1'
     })
   }
 
@@ -40,19 +43,18 @@ export class PerplexityMusicSearchTool extends Tool {
   }
 
   async _call(query) {
-    try {
-      // Build prompt from config template or use default
-      const promptTemplate = this.config?.tools?.perplexity?.research_prompt
-      let researchPrompt
+    // Build prompt from config template or use default
+    const promptTemplate = this.config?.tools?.perplexity?.research_prompt
+    let researchPrompt
 
-      if (promptTemplate) {
-        // Use config-driven prompt with focus areas
-        researchPrompt = promptTemplate
-          .replace('{query}', query)
-          .replace('{focus_areas}', this.focusAreas || 'General album background and critical reception')
-      } else {
-        // Default prompt (backwards compatible)
-        researchPrompt = `Research the following music topic and provide comprehensive, factual information from authoritative music sources:
+    if (promptTemplate) {
+      // Use config-driven prompt with focus areas
+      researchPrompt = promptTemplate
+        .replace('{query}', query)
+        .replace('{focus_areas}', this.focusAreas || 'General album background and critical reception')
+    } else {
+      // Default prompt (backwards compatible)
+      researchPrompt = `Research the following music topic and provide comprehensive, factual information from authoritative music sources:
 
 ${query}
 
@@ -64,14 +66,23 @@ ${this.focusAreas ? `Focus areas based on album classification:\n${this.focusAre
 - Interesting facts and anecdotes
 
 Provide detailed, well-organized information suitable for writing an engaging music blog post. Include specific facts like release dates, producers, studios, chart performance, and critical quotes when available.`
-      }
-
-      const response = await this.perplexity.invoke(researchPrompt)
-
-      return response.content || 'No information found.'
-    } catch (error) {
-      console.error(`Perplexity search error: ${error.message}`)
-      return `Search error: ${error.message}`
     }
+
+    const response = await this.client.responses.create({
+      effort: this.effort,
+      input: researchPrompt
+    })
+
+    if (response.status === 'failed') {
+      throw new Error(response.error?.message || 'Perplexity reported a failed response')
+    }
+
+    const answer = response.output_text?.trim()
+    if (!answer) {
+      const reason = response.incomplete_details?.reason || response.status || 'unknown'
+      throw new Error(`Perplexity returned no answer (${reason})`)
+    }
+
+    return answer
   }
 }

@@ -225,7 +225,7 @@ For the full `scripts/` inventory, including helper modules, templates, and main
 - `lib/config-loader.js` - YAML configuration loader
 - `lib/image-handler.js` - Image downloading
 - `lib/blog-post-renderer.js` - MDX template renderer
-- `lib/perplexity-tool.js` - Perplexity AI search tool (config-driven)
+- `lib/perplexity-tool.js` - Perplexity Agent API search tool (config-driven); returns a written, web-searched answer
 - `lib/exa-tool.js` - Exa AI search tool (config-driven)
 - `fal-tunes-cover.js` - Source-blended AI tunes cover generator; selects artwork, orchestrates summary and art-direction passes, and delegates image calls to configurable backends (`lib/image-backends/`)
 - `fal-tunes-artists.js` - Group-portrait generator that selects photos, orchestrates factual summary and source-location-grounded casting/art-direction passes, and delegates the final photorealistic image call to the same configurable backends
@@ -249,7 +249,7 @@ For the full `scripts/` inventory, including helper modules, templates, and main
 - **Artist summary pass**: OpenAI GPT-5.4 via Responses API, recording factual appearance, physical setting, setting strength, and photographic observations for every candidate photo
 - **Artist art-direction pass**: OpenAI GPT-5.4 via Responses API, comparing the summaries and original candidate photos, selecting the strongest visible uploaded location, then choosing the cast, composition, lens, lighting, colour treatment, and final prompt around that location
 - **Image composition**: a swappable multi-reference backend (`scripts/lib/image-backends/`) — Google `google/nano-banana-3/edit`, FAL.ai `nano-banana-2/edit`, FAL.ai `nano-banana-pro/edit`, OpenAI `gpt-image-2/edit`, OpenAI `gpt-image-2.5/sunburst/edit`, or OpenAI `gpt-image-2.6/sunburst/edit` — selected by `settings.cover_backend` / `settings.artist_portrait_backend` in `scripts/tunes-config.yaml`
-- **Web search**: Tavily, Perplexity, or Exa API (optional, for factual album research)
+- **Web search**: Perplexity's Agent API, Exa, or Tavily (optional, for factual album research). The first one with an API key is used, in that order. See [Album Research](#album-research)
 
 ## Cover Image Generation
 
@@ -580,6 +580,7 @@ agent:
 # Tool Configuration
 tools:
   perplexity:
+    effort: fast  # fast, low, medium, high, xhigh or ultra
     description: "Searches for music album information..."
     research_prompt: "Research {query}. Focus areas: {focus_areas}"
   exa:
@@ -680,6 +681,23 @@ Behaviour worth knowing:
 Because this block changed what the writer sees, the research cache key is `-tool-v2` and the
 classification cache key is `classification-v2`. Sections and classifications cached under the
 old keys are ignored rather than reused.
+
+### Album Research
+
+Perplexity is called through its [Agent API](https://docs.perplexity.ai/docs/agent-api/quickstart.md),
+using the `openai` package pointed at `https://api.perplexity.ai/v1`. It replaced the `sonar-pro`
+chat model, which Perplexity stopped supporting on 27 September 2026.
+
+- **Effort level**: `tools.perplexity.effort` in `scripts/tunes-config.yaml` picks the model, search
+  settings and limits together, so none of those are set separately. `fast` is Perplexity's suggested
+  match for `sonar-pro`. Higher levels research more deeply, and cost more and take longer.
+- **Failed searches**: when a search fails, whichever provider is in use, the writer is told there are
+  no results rather than being handed the error text. The section is still written, and the log names
+  the album and the reason. In GitHub Actions this is also a warning on the run's summary page, though
+  not in the pull request. Check those sections before publishing.
+- **Caching**: finished sections are cached in `scripts/.research-cache/` for 30 days. A section with
+  any failed search is not cached, so the next run researches it again. Set
+  `ENABLE_SEARCH_CACHE=false` to bypass the cache.
 
 ### Compilations and "Various Artists"
 
@@ -804,7 +822,12 @@ The Tunes contents rail moves heading emojis to the front of each label. Weekly 
 ### AI generation fails
 - Ensure either `OPENAI_API_KEY` or `ANTHROPIC_API_KEY` is set
 - Check API key validity and rate limits
-- Web search (Tavily) is optional - script works without it
+- Web search is optional - without a search key, albums get the generic fallback section
+
+### "searches failed" warning
+- The named album was written without all of its research, so check its facts before publishing
+- The reason is in the warning: a `401` points to the search provider's API key, a `429` to its rate limit or credit
+- Run the generator again once it is fixed - see [Album Research](#album-research)
 
 ### Compilation has no sleeve or link
 - Confirm the release exists in the collection under the `Various` credit

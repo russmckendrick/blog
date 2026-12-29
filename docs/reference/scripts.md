@@ -331,7 +331,7 @@ These modules support the top-level CLIs and are not intended to be run directly
 | `scripts/lib/collection-manager.js` | Fetches and normalizes collection data from `russ.fm`, keeping each release's genres, styles, formats, labels, country, release year and per-release detail URL |
 | `scripts/lib/config-loader.js` | Loads and validates tunes generator configuration |
 | `scripts/lib/content-generator.js` | AI writing pipeline for tunes and wrapped sections; normalises each section's headings (collapses doubled markers like `### ###` to a single `###`) before embedding images |
-| `scripts/lib/exa-tool.js` | Exa search integration for research agents |
+| `scripts/lib/exa-tool.js` | Exa search integration for research agents; throws when a search fails so the generator can report it |
 | `scripts/lib/github-gist-client.js` | GitHub Gist publishing for Medium exports |
 | `scripts/lib/fal-content-policy.js` | Dependency-free `isContentPolicyViolation()` helper shared by the cover/artist generators and the image backends (avoids an import cycle) |
 | `scripts/lib/image-backends/index.js` | Registry of generic, swappable image-generation backends (`{ id, label, generate, maxInputImages }`); `getBackend()` / `normalizeBackendId()`. Shared by both the cover header and the artist portrait |
@@ -353,7 +353,7 @@ These modules support the top-level CLIs and are not intended to be run directly
 | `scripts/lib/lastfm-year-client.js` | Last.fm client for annual wrapped data |
 | `scripts/lib/mdx-to-medium.js` | Converts blog MDX into Medium-compatible HTML/markdown |
 | `scripts/lib/medium-client.js` | Medium API wrapper |
-| `scripts/lib/perplexity-tool.js` | Perplexity search integration for music research |
+| `scripts/lib/perplexity-tool.js` | Perplexity Agent API integration for music research; throws when a search fails so the generator can report it |
 | `scripts/lib/question-composer.js` | Builds contextual research questions for the tunes pipeline; promotes the artist-type questions ahead of the era/genre ones for `various-artists` releases so they survive the eight-question cap |
 | `scripts/lib/release-details.js` | Fetches the per-release JSON behind `json_detailed_release` and formats the prompt's Release Details block (labels, country, formats, Discogs link, and the tracklist with per-track performers for compilations). Best-effort, disk-cached in `scripts/.release-cache/` for 30 days |
 | `scripts/lib/search-cache.js` | Shared filesystem cache for research/classification results |

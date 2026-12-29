@@ -57,7 +57,7 @@ This workflow automates the creation of the "Weekly Listened To" blog posts by a
 3.  **Generation**:
     - Runs `pnpm run tunes`.
     - Queries Last.fm for the previous week's top albums.
-    - Uses Perplexity/Exa/Tavily/OpenAI to fetch album descriptions, genres, and context.
+    - Uses Perplexity/Exa/Tavily/OpenAI to fetch album descriptions, genres, and context. A failed search adds a warning to the run's summary page but does not stop the job.
     - Generates a new MDX blog post and refreshes the Tunes index and playlists. Last.fm plays and public YouTube metadata help choose one video per album. Include `src/data/tunes-playlists.json` in the weekly PR.
 4.  **Optimization**: Runs `pnpm run optimize` on the generated images for the week.
 5.  **Pull Request**:
