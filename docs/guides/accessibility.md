@@ -116,9 +116,9 @@ export default defineConfig({
 
 ### 4. Navigation Links
 
-The brand link wraps an assistive-technology-hidden SVG and the visually hidden text “Russ.Cloud home”. Every page uses the same six `MASTHEAD_ITEMS` links. Use `aria-current="page"` for an exact match and `aria-current="true"` for the containing section. The active section shows its name alongside the blue highlight, so colour alone never has to identify it.
+The brand link wraps an assistive-technology-hidden SVG and the visually hidden text “Russ.Cloud home”. Every page offers the same six `MASTHEAD_ITEMS` destinations. Use `aria-current="page"` for an exact match and `aria-current="true"` for the containing section. The current section and its parent disclosure have a tinted background and bold text.
 
-Other labels stay in the accessibility tree and appear on hover or keyboard focus. Escape dismisses them without moving focus. Reduced motion disables colour transitions and the logo blink. Below 768px the sections stay visible on a second row with 44px targets. Below 480px the active label sits under the icon.
+More uses native `details` and `summary`, so it works without scripts. Below 720px, the disclosure contains all six destinations and the inline copies are hidden with `display: none`. From 520px to 719px the summary pairs the current section’s name with a visually hidden “Menu” when a section matches. Smaller screens show “Menu” directly. With JavaScript, Escape closes the disclosure and returns focus to its summary. A click or focus outside closes it too. Reduced motion disables colour transitions and the logo blink.
 
 The “Search the archive” link works without scripts. The enhanced search dialog manages focus, keyboard navigation and Escape. The theme button has a text label and remains beside search at all widths.
 
@@ -137,8 +137,8 @@ On topic pages, each year button names the full year and post count. Empty years
 
 <!-- The text names the link at every width. -->
 <a href={item.url} class="nav-item" aria-current={current(item.url)}>
-  <Icon name={item.icon} size={20} aria-hidden="true" />
-  <span class="nav-label">{item.name}</span>
+  <Icon name={item.icon} size={21} aria-hidden="true" />
+  {item.name}
 </a>
 ```
 
@@ -164,7 +164,7 @@ A link whose only content is an SVG, or an overlay with no content at all, needs
 - A `sr-only` span is real text: identical accessible name, plus anchor text. It is not hidden-text spam — it repeats the adjacent visible heading or the destination's own name, never keywords the page doesn't show.
 - Use `aria-label` for buttons without text, such as the dialog close button, and for landmarks such as `<nav aria-label>`.
 
-In `Header.astro`, the masthead brand uses `sr-only`. The other links and theme button use `.nav-label` text. The footer's social links show their names and its logo link home uses `aria-label="Russ.Cloud home"`.
+In `Header.astro`, the brand, About and GitHub links use `sr-only` names. Search and theme keep their `.nav-label` text in the accessibility tree and show it on hover or keyboard focus. Escape dismisses these labels. The footer’s social links show their names and its logo link home uses `aria-label="Russ.Cloud home"`.
 
 **Image-only links** are the exception, and carry an `aria-label` as well as the image's `alt`. An `<img alt>` already names a link for assistive tech, but the dev WebVitals panel's "Missing Labels" check counts only `textContent` and `aria-label`, so these links were flagged. They are:
 - the About page’s book and record shelves

@@ -455,7 +455,7 @@ const blogSchema = z.object({
 
 - **[Creating Posts](../guides/creating-posts.md)** - How to create posts
 - **[SEO Implementation](../architecture/seo-implementation.md)** - How frontmatter affects SEO
-- **[CLAUDE.md](../../CLAUDE.md)** - Full development guide
+- **[AGENTS.md](../../AGENTS.md)** - Content conventions and required checks
 
 ---
 

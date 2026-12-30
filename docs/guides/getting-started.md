@@ -311,7 +311,7 @@ pnpm run dev -- --port 3000
 ## Getting Help
 
 - **Issues**: [GitHub Issues](https://github.com/russmckendrick/blog/issues)
-- **Docs**: Check [CLAUDE.md](../../CLAUDE.md) for detailed info
+- Check [AGENTS.md](../../AGENTS.md) for repository conventions and required checks.
 - **Examples**: See [2024-10-28-vinyl-scrobbling-app.mdx](../../src/content/blog/2024-10-28-vinyl-scrobbling-app.mdx) for a post exercising many embed components
 
 ---

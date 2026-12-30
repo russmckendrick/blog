@@ -107,7 +107,7 @@ layout:
   frame: 1320px
   gutters: "16px / 24px (sm) / 40px (lg)"
   text-column: 700px
-  masthead: "68px / 116px below 768px / 132px below 480px"
+  masthead: "72px / 62px below 720px"
   article-columns: "220px | 700px | 220px from 1200px"
   logo-lockup: "44px iMac box with the original 28px wordmark, scales down to fit the row"
 ---
@@ -185,18 +185,22 @@ left-aligned 760px `.page-frame--text` measure.
 
 Every page shares the same sticky **masthead**. The logo on the left combines
 the iMac mark, outlined wordmark and blinking cursor in one SVG. The iMac and
-favicon wear black frames on `#49647F` in light mode and silver frames on
-`#35495E` in dark mode. The dot and
-cursor use screen blue `#35495E` in light mode and base grey `#BDC3C7` in dark.
+favicon use the avatar’s frame outline with silver rivets and plain lenses.
+Light mode pairs black frames with a `#49647F` screen. Dark mode pairs
+charcoal frames with a `#435B74` screen. The dot and cursor use `#35495E`
+in light mode and `#BDC3C7` in dark mode.
 
-Writing, Tunes, Books, Reading list, Tags and Archive use 20px outline icons
-in mist. The current section pairs its icon with a bold label in a blue
-pill. Other labels appear below the icons on hover or keyboard focus without
-moving the row. A vertical rule separates About, Source, search and theme.
+The 72px row puts Writing, Tunes, Tags and More alongside the icon-only
+About, GitHub, search and theme controls. Use Phosphor duotone icons and
+the GitHub mark. More opens Reading list, Books and Archive. Active links
+and the disclosure containing the current link use `--accent` over a
+12% accent tint with a bold label where text is visible.
 
-The 68px row splits below 768px, with the six sections below the logo and
-utilities. Below 480px, the current label sits under its blue disc. Keep
-the sticky A–Z bar and anchor offsets aligned with `--masthead-height`.
+Below 720px, the 62px row groups the six sections in a single dropdown.
+Use the current section’s icon and name on the trigger from 520px to
+719px when available. Show Menu on smaller phones. Below 420px, the
+monitor alone links home. Keep the sticky A–Z bar and
+anchor offsets aligned with `--masthead-height`.
 
 The search icon opens the **search sheet** — a native dialog as a
 centred 720px panel (22px radius, hairline, no shadow; full screen on phones)

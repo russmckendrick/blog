@@ -11,7 +11,7 @@ This is the code for https://www.russ.cloud/
   - [Expressive Code](https://expressive-code.com/) for syntax highlighting
   - [astro-og-canvas](https://github.com/delucis/astro-og-canvas) for OpenGraph image generation
   - [Pagefind](https://pagefind.app/) for search
-  - Icons by [Tabler Icons](https://tabler.io/icons)
+  - Icons by [Phosphor](https://phosphoricons.com/), [Simple Icons](https://simpleicons.org/) and [Tabler Icons](https://tabler.io/icons)
   - [lightGallery](https://www.lightgalleryjs.com) for images and galleries
 
 ## Features
@@ -129,7 +129,7 @@ Comprehensive documentation is available in the [docs/](./docs/) folder:
 
 ### Quick Links
 
-- **[AGENTS.md](./AGENTS.md)** - Development guide for AI coding agents (detailed architecture and workflows)
+- **[AGENTS.md](./AGENTS.md)** - Repository conventions, checks and generated assets
 - **[docs/README.md](./docs/README.md)** - Documentation index and navigation
 
 ### User Guides

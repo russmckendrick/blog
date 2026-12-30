@@ -7,7 +7,7 @@ The site is styled as a clean workbench: a white page (light is the default), ne
 - **Tokens:** `src/styles/global.css` — CSS custom properties in `:root` (light, the default) and `.dark` (near-black, opt-in from the theme toggle).
 - **Theme selection** defaults to light. `BaseHead.astro` applies the stored preference before paint and preserves it across page swaps. It also handles clicks on the toggle in `Header.astro`, updating the SVG favicon, `.dark`, `data-theme` and `localStorage.theme` together.
 - **Fonts:** registered in `astro.config.mjs` via Astro's Fonts API (`fontProviders.local()`), woff2 files in `src/assets/fonts/`, `<Font>` tags in `src/components/layout/BaseHead.astro`, Tailwind mapping in the `@theme inline` block of `global.css`.
-- **Brand lockup:** `src/components/layout/Logo.astro` uses a 44px square for the iMac alongside the 28px wordmark. The iMac has black frames on a lighter blue screen in light mode and silver frames on the original blue screen in dark mode. `pnpm run generate-logo` embeds both marks in `src/data/logo-lockup.json` and generates the light favicon at `public/favicon.svg`. Dark mode uses `/images/logo-dark.svg` directly.
+- **Brand lockup:** `src/components/layout/Logo.astro` uses a 44px square for the iMac alongside the 28px wordmark. Both themes use the [avatar frame outline](../avatar-review/avatars/layers/frames.svg) with silver rivets and no cyan reflections. The screen is `#49647F` behind black frames in light mode and `#435B74` behind charcoal frames in dark mode. `pnpm run generate-logo` embeds both marks in `src/data/logo-lockup.json` and generates the light favicon at `public/favicon.svg`. Dark mode uses `/images/logo-dark.svg` directly.
 - **Homepage** uses `HomeLead` and six `PostCard` tiles in `src/pages/index.astro`.
 - **Scroll reveals:** `src/components/layout/RevealInit.astro` (inline IntersectionObserver + CSS transitions — no animation library, no React islands).
 - **Expressive Code theming:** `styleOverrides` in `astro.config.mjs` only; late CSS cannot override its build-time styles.
@@ -24,7 +24,7 @@ Primitives (preferred in new code). The `--paper*` names are kept from earlier e
 | `--ink-muted` | `#5E5E66` | `#A1A1A6` | "mist" — everything that is not content: deks, dates, read times, captions, inactive tabs |
 | `--rule` | `#E6E6E9` | `#26262A` | the hairline — always 1px |
 | `--rule-strong` | `#D4D4D8` | `#333338` | controls, search fields and hover borders |
-| `--accent-fill` | `#49647F` | `#35495E` | active navigation pill, buttons and circular portrait backgrounds |
+| `--accent-fill` | `#49647F` | `#35495E` | buttons and circular portrait backgrounds |
 | `--on-accent-fill` | `#FFFFFF` | same | labels and icons on filled controls |
 | `--accent` | `#49647F` | `#A1BEDB` | links, hovers, progress bar, dots, charts and underlines |
 | `--pill` / `--pill-hover` | `#F4F4F5` / `#E6E6E9` | `#151517` / `#1F1F22` | tag pill fill |
@@ -81,11 +81,11 @@ Use the same tiles for the paginated feed, tag and year archives, author posts a
 
 ## Masthead and footer
 
-**Masthead** uses the same `MASTHEAD_ITEMS` on every page. The six section links have 20px Tabler icons. The current link pairs its icon and label on blue. Other labels appear below the icons on hover or keyboard focus. About, Source, search and theme sit together after the divider. About and search have a short blue underline on their own pages.
+**Masthead** uses the first three `MASTHEAD_ITEMS` inline. Writing, Tunes and Tags lead into a native More disclosure for Reading list, Books and Archive. About, GitHub, search and theme are icon-only in the same row. Use Phosphor duotone icons from `@iconify-json/ph` and the Simple Icons GitHub mark. The current link and its disclosure use accent text, a 12% accent tint and bold labels.
 
-The homepage, paginated feed, author listing and blog posts belong to Writing. Tunes posts and subpages belong to Tunes. `BlogPost.astro` passes the section explicitly because both collections use dated URLs. Year listings belong to Archive. Pages outside these groups, such as Glossary, leave the six icons unselected.
+The homepage, paginated feed, author listing and blog posts belong to Writing. Tunes posts and subpages belong to Tunes. `BlogPost.astro` passes the section explicitly because both collections use dated URLs. Year listings belong to Archive. Glossary leaves the sections unselected.
 
-The sticky header is 68px tall. Below 768px, the six links move onto a second row and the header grows to 116px. Below 480px, the label sits beneath the blue disc and the header grows to 132px. `--masthead-height` sets the header height, page scroll padding and sticky offset for the Tunes alphabet bar. Anchor margins add only the extra space needed below them.
+The sticky header stays on one 72px row. Below 720px, the 62px row keeps the four utilities beside a single dropdown for all six sections. Its trigger displays the current section’s icon and label where available. Below 520px the trigger reads Menu and the dropdown switches from three columns to two. Below 420px, the monitor alone links home. `--masthead-height` sets the header height, page scroll padding and sticky offset for the Tunes alphabet bar. Anchor margins add only the extra space needed below them.
 
 **Search sheet** (`SearchOverlay.astro`, rendered by `Header.astro`): the search trigger is an `<a href="/search/">` that JS upgrades to a native `<dialog>` — a centred 720px panel 8vh from the top (22px radius, hairline border, no shadow) over a page veiled in 32% ink (66% black in dark); below 640px it fills the screen. It hosts `SearchPanel.astro` (`variant="sheet"`), which `/search/` also renders (`variant="page"`, with the input in a bordered 16px-radius field). The panel is built on Pagefind's JS API, not PagefindUI:
 

@@ -147,7 +147,7 @@ pnpm run dev
 
 - **Plugin Logic**: `src/components/embeds/LightGalleryNew.astro` (inline script)
 - **Standalone Module**: `src/utils/lightgallery-meta-plugin.ts` (for reference/future use)
-- **Documentation**: `docs/EMBED_USAGE.md` and `CLAUDE.md`
+- See [Using Embed Components](../guides/using-embeds.md) and [AGENTS.md](../../AGENTS.md).
 
 ### How It Loads
 

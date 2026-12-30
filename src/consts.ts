@@ -107,12 +107,12 @@ export const PROJECTS = [
 
 // Primary sections shared by every masthead.
 export const MASTHEAD_ITEMS = [
-  { name: 'Writing', url: '/', icon: 'tabler:edit' },
-  { name: 'Tunes', url: '/tunes/', icon: 'tabler:disc' },
-  { name: 'Books', url: '/books/', icon: 'tabler:books' },
-  { name: 'Reading list', url: '/reading/', icon: 'tabler:bookmark' },
-  { name: 'Tags', url: '/tags/', icon: 'tabler:tags' },
-  { name: 'Archive', url: '/archives/', icon: 'tabler:archive' },
+  { name: 'Writing', url: '/', icon: 'ph:pen-nib-duotone' },
+  { name: 'Tunes', url: '/tunes/', icon: 'ph:vinyl-record-duotone' },
+  { name: 'Tags', url: '/tags/', icon: 'ph:tag-duotone' },
+  { name: 'Reading list', url: '/reading/', icon: 'ph:bookmark-simple-duotone' },
+  { name: 'Books', url: '/books/', icon: 'ph:books-duotone' },
+  { name: 'Archive', url: '/archives/', icon: 'ph:archive-duotone' },
 ] as const
 
 // Display labels for SOCIAL_LINKS names (footer icon aria-labels/tooltips).

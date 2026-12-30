@@ -5,7 +5,7 @@ Welcome to the comprehensive documentation for the Russ.Cloud blog. This documen
 ## Quick Links
 
 - **Main README**: [../README.md](../README.md) - Project overview and quick start
-- **Development Guide**: [../CLAUDE.md](../CLAUDE.md) - Detailed development guidelines for Claude Code
+- [AGENTS.md](../AGENTS.md) covers repository conventions, checks and generated assets.
 
 ## Documentation Structure
 
@@ -58,12 +58,12 @@ Historical documents and migration notes:
 ## Getting Help
 
 - **Issues**: [GitHub Issues](https://github.com/russmckendrick/blog/issues)
-- **Questions**: Check [CLAUDE.md](../CLAUDE.md) for detailed development info
+- See [Getting Started](./guides/getting-started.md) for local development and troubleshooting.
 - **Examples**: See [src/content/blog/2024-10-28-vinyl-scrobbling-app.mdx](../src/content/blog/2024-10-28-vinyl-scrobbling-app.mdx) for a post exercising many embed components (YouTube, ChatMessage, LightGallery, LinkPreview, callouts, Audio)
 
 ## Contributing
 
-See the development guides in [architecture/](./architecture/) and [../CLAUDE.md](../CLAUDE.md) for contribution guidelines.
+See the [architecture overview](./architecture/overview.md) and [AGENTS.md](../AGENTS.md) for contribution guidelines.
 
 ## Quick Reference
 

@@ -27,11 +27,11 @@ This guide documents the visual and interaction conventions used across Russ.Clo
 
 ### Header (masthead)
 
-- Use one opaque 68px row inside the 1320px frame with a 1px bottom hairline. Place the `Logo.astro` lockup on the left, followed by the six `MASTHEAD_ITEMS` links and a separate group for About, Source, search and theme.
-- Keep section icons at 20px in mist. Pair the current icon with its label in a blue pill using `--on-accent-fill` for both. Show the other labels below their icons on hover or keyboard focus so the links stay put.
+- Keep the masthead on one 72px row in the 1320px frame with a 1px bottom hairline. Follow the logo with Writing, Tunes, Tags, More, About, GitHub, search and theme. The last four controls use icons at every width.
+- Pair the first three labels with 21px Phosphor duotone icons. Use the GitHub mark for the source link. More opens Reading list, Books and Archive. Show the current link and its parent disclosure in accent on a 12% accent tint. Use weight 700 for the active label.
 - The search trigger is an `<a href="/search/">` that JS upgrades to open the **search sheet** (`SearchOverlay.astro`) — a native `<dialog>` rendered as a centred 720px panel near the top of the viewport (full screen below 640px), with the rest of the page veiled in ink (`::backdrop`). Inside sits `SearchPanel.astro`: an autofocused input, type filter pills with live counts, and a results list that scrolls internally; the masthead itself contains no fake input. `/search/` renders the same panel and accepts `?q=` deep links (the homepage `SearchAction` points there).
 - The sheet opens on click, `⌘K`/`Ctrl+K`, or `/` (ignored while typing in a field), and closes on `Escape`, the X button, backdrop click, or `⌘K` again. Pagefind's JS lazy-loads the first time the panel takes focus, so pages cost nothing until search is used. On `/search/` itself the shortcuts focus the page's own input instead of opening the sheet.
-- Below 768px, keep the logo and utilities in the first row and show all six sections in a second row. Below 480px the label sits beneath the active icon. Use `--masthead-height` for sticky offsets.
+- Below 800px, tighten the spacing, use 19px icons and drop the More grid icon. Below 720px, reduce the row to 62px and collect all six sections in a three-column dropdown. Show the current section’s icon and name or use Menu if no section matches. Below 520px, use Menu and two columns. Below 420px, show just the monitor. Use `--masthead-height` for sticky offsets.
 
 ### Footer
 
@@ -43,7 +43,7 @@ This guide documents the visual and interaction conventions used across Russ.Clo
 - **Geist** is the one face for everything: UI, headings and article body. Headings are heavy and tight (h1 800 at −0.035em, h2 700 at −0.025em); meta is small (13px) and never tracked or uppercased. There is no serif.
 - Article body (`.prose`) is Geist 19px/1.75 (17px/1.7 on mobile), with in-body h2s at 30px/700.
 - **Geist Mono** is used for Expressive Code, inline code, terminal figures and project names on About.
-- Match the header and SVG favicon to the selected theme. Use black frames in light mode and silver frames in dark mode.
+- Match the header and SVG favicon to the selected theme. The avatar’s glasses have plain lenses and silver rivets on the logo. Use black frames in light mode and charcoal frames in dark mode.
 - The masthead wordmark is baked Poppins outlines inside the logo SVG (`scripts/generate-logo.js`) — Poppins is never loaded as a font, so the Geist + Geist Mono pair holds for all live text.
 - Use `.rubric` for datelines, read times, and meta lines; `getTagColorClasses()` (which returns `.tag-editorial`) for tag links, with labels from `getTagName()` (no emoji).
 - Dates render day-first ("13 Jun 2026") via `FormattedDate.astro`.

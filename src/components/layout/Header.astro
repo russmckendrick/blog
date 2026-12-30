@@ -8,6 +8,7 @@ interface Props {
   section?: (typeof MASTHEAD_ITEMS)[number]['url']
 }
 
+const primary = MASTHEAD_ITEMS.slice(0, 3)
 const path = Astro.url.pathname.replace(/\/?$/, '/')
 
 // Dated posts share a URL pattern, so BlogPost supplies their section.
@@ -18,6 +19,8 @@ function current(url: string) {
   if (url === '/archives/' && /^\/\d{4}\//.test(path)) return 'true'
   if (path.startsWith(url)) return 'true'
 }
+
+const activeSection = MASTHEAD_ITEMS.find(item => current(item.url))
 ---
 
 <header id="site-header" class="surface">
@@ -27,33 +30,50 @@ function current(url: string) {
       <span class="sr-only">Russ.Cloud home</span>
     </a>
 
-    <ul class="sections">
-      {MASTHEAD_ITEMS.map(item => (
-        <li>
-          <a href={item.url} class="nav-item" aria-current={current(item.url)}>
-            <Icon name={item.icon} size={20} aria-hidden="true" />
-            <span class="nav-label">{item.name}</span>
-          </a>
-        </li>
+    <div class="actions">
+      {primary.map(item => (
+        <a href={item.url} class="nav-item primary" aria-current={current(item.url)}>
+          <Icon name={item.icon} size={21} aria-hidden="true" />
+          {item.name}
+        </a>
       ))}
-    </ul>
 
-    <div class="utilities">
-      <a href="/about/" class="nav-item" aria-current={current('/about/')}>
-        <Icon name="tabler:user" size={18} aria-hidden="true" />
-        <span class="nav-label">About</span>
+      <details class="sections">
+        <summary class="nav-item">
+          <Icon name="ph:squares-four-duotone" size={21} class="grid-icon" aria-hidden="true" />
+          <span class="more">More</span>
+          <span class="menu">
+            <Icon name={activeSection?.icon ?? 'ph:squares-four-duotone'} size={21} aria-hidden="true" />
+            {activeSection && <span class="section-name">{activeSection.name}</span>}
+            <span class:list={{ 'menu-label': activeSection }}>Menu</span>
+          </span>
+          <Icon name="ph:caret-down-bold" size={13} class="caret" aria-hidden="true" />
+        </summary>
+        <div class="dropdown">
+          {MASTHEAD_ITEMS.map((item, index) => (
+            <a href={item.url} class:list={['nav-item', { 'mobile-only': index < primary.length }]} aria-current={current(item.url)}>
+              <Icon name={item.icon} size={21} aria-hidden="true" />
+              {item.name}
+            </a>
+          ))}
+        </div>
+      </details>
+
+      <a href="/about/" class="nav-item icon-only" aria-current={current('/about/')}>
+        <Icon name="ph:user-circle-duotone" size={21} aria-hidden="true" />
+        <span class="sr-only">About</span>
       </a>
-      <a href="https://github.com/russmckendrick/blog/" class="nav-item" target="_blank" rel="noopener noreferrer">
-        <Icon name="tabler:code" size={18} aria-hidden="true" />
-        <span class="nav-label">Source on GitHub</span>
+      <a href="https://github.com/russmckendrick/blog/" class="nav-item icon-only" target="_blank" rel="noopener noreferrer">
+        <Icon name="simple-icons:github" size={20} aria-hidden="true" />
+        <span class="sr-only">Source on GitHub</span>
       </a>
-      <a href="/search/" class="nav-item" data-search-trigger aria-keyshortcuts="Meta+K Control+K /" aria-current={current('/search/')}>
-        <Icon name="tabler:search" size={18} aria-hidden="true" />
+      <a href="/search/" class="nav-item icon-only" data-search-trigger aria-keyshortcuts="Meta+K Control+K /" aria-current={current('/search/')}>
+        <Icon name="ph:magnifying-glass-duotone" size={21} aria-hidden="true" />
         <span class="nav-label">Search the archive<span data-search-shortcut aria-hidden="true"></span></span>
       </a>
-      <button id="theme-toggle" class="nav-item" type="button">
-        <Icon name="tabler:sun" size={18} class="hidden dark:block" aria-hidden="true" />
-        <Icon name="tabler:moon" size={18} class="dark:hidden" aria-hidden="true" />
+      <button id="theme-toggle" class="nav-item icon-only" type="button">
+        <Icon name="ph:sun-duotone" size={21} class="hidden dark:block" aria-hidden="true" />
+        <Icon name="ph:moon-stars-duotone" size={21} class="dark:hidden" aria-hidden="true" />
         <span class="nav-label">Toggle theme</span>
       </button>
     </div>
@@ -68,14 +88,16 @@ function current(url: string) {
     border-bottom: 1px solid var(--rule);
   }
 
-  .masthead, .sections, .utilities, .nav-item {
+  .masthead, .actions, .nav-item {
     display: flex;
     align-items: center;
   }
 
   .masthead {
+    --active-tint: color-mix(in srgb, var(--accent) 12%, var(--paper));
     height: 100%;
-    gap: clamp(12px, 2vw, 26px);
+    position: relative;
+    gap: 16px;
   }
 
   .header-logo {
@@ -88,71 +110,82 @@ function current(url: string) {
     height: auto;
   }
 
-  .sections {
-    gap: clamp(2px, 0.6vw, 8px);
+  .actions {
+    flex: none;
+    gap: clamp(2px, 0.6vw, 9px);
+    margin-right: -10px;
   }
 
   .nav-item {
     position: relative;
     justify-content: center;
-    width: 44px;
-    height: 40px;
-    border-radius: 999px;
+    min-height: 44px;
+    padding-inline: 10px;
+    gap: 6px;
+    border-radius: 11px;
     color: var(--ink-muted);
     cursor: pointer;
     text-decoration: none;
     white-space: nowrap;
-    font-size: 0.875rem;
+    font-size: clamp(0.8125rem, 1.32vw, 0.9375rem);
+    font-weight: 560;
     transition: background-color var(--dur-quick) ease, color var(--dur-quick) ease;
   }
 
-  .nav-item:is(:hover, :focus-visible, [aria-current]) {
+  .icon-only {
+    width: 44px;
+    padding: 0;
+  }
+
+  .nav-item:is(:hover, :focus-visible), .sections[open] summary {
     background: var(--paper-well);
     color: var(--ink);
   }
 
-  .sections [aria-current] {
-    width: auto;
-    padding-inline: 13px 15px;
-    gap: 8px;
-    font-weight: 680;
-    color: var(--on-accent-fill);
-    background: var(--accent-fill);
+  .nav-item[aria-current], .sections:has([aria-current]:not(.mobile-only)) summary {
+    background: var(--active-tint);
+    color: var(--accent);
+    font-weight: 700;
   }
 
-  .utilities {
-    margin-right: -10px;
+  .sections {
+    position: relative;
   }
 
-  .utilities::before {
-    content: '';
-    height: 20px;
-    width: 1px;
-    background: var(--rule);
-    margin-right: 12px;
+  summary::-webkit-details-marker { display: none; }
+
+  .mobile-only, .menu {
+    display: none;
   }
 
-  .utilities .nav-item {
-    width: 40px;
-    border-radius: 10px;
+  .sections[open] :global(.caret) {
+    transform: rotate(180deg);
   }
 
-  .utilities [aria-current]::after {
-    content: '';
+  .dropdown {
     position: absolute;
-    bottom: 0;
-    width: 18px;
-    height: 3px;
-    background: var(--accent);
+    right: 0;
+    top: calc(100% + 10px);
+    width: 212px;
+    max-height: calc(100dvh - var(--masthead-height) - 10px);
+    overflow-y: auto;
+    padding: 6px;
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-radius: 15px;
   }
 
-  /* Keep the link text accessible without moving neighbours on hover. */
-  :where(.sections .nav-item:not([aria-current]), .utilities .nav-item) .nav-label {
+  .dropdown .nav-item {
+    justify-content: flex-start;
+    gap: 10px;
+    font-size: 0.875rem;
+  }
+
+  .nav-label {
     position: absolute;
     z-index: 1;
     top: 100%;
-    left: 50%;
-    translate: -50% 0;
+    right: 0;
     padding: 5px 10px;
     border-radius: 8px;
     background: var(--ink);
@@ -161,12 +194,6 @@ function current(url: string) {
     font-weight: 540;
     opacity: 0;
     pointer-events: none;
-  }
-
-  .utilities .nav-item:nth-last-child(-n + 2) .nav-label {
-    left: auto;
-    right: 0;
-    translate: none;
   }
 
   .nav-item:focus-visible:not([data-dismissed]) .nav-label {
@@ -180,73 +207,77 @@ function current(url: string) {
     }
   }
 
-  @media (pointer: coarse) {
-    .nav-item, .utilities .nav-item {
-      min-width: 44px;
-      height: 44px;
+  @media (width < 800px) {
+    .actions { gap: 0; }
+    .primary, summary.nav-item { padding-inline: 6px; }
+    .sections :global(.grid-icon) { display: none; }
+    .actions :global(svg:not(.caret)) { width: 19px; height: 19px; }
+  }
+
+  @media (width < 720px) {
+    .masthead { gap: 12px; }
+    .actions { gap: 3px; }
+    .primary, .more { display: none; }
+    .mobile-only { display: flex; }
+    .menu { display: flex; align-items: center; gap: 7px; }
+    .sections { position: static; }
+    summary.nav-item { font-size: 0.875rem; padding-inline: 12px; }
+
+    .sections:has(.mobile-only[aria-current]) summary {
+      background: var(--active-tint);
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .dropdown {
+      inset: calc(100% + 6px) 16px auto;
+      width: auto;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 4px;
+      padding: 8px;
     }
   }
 
-  @media (width < 768px) {
-    .masthead {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
-      grid-template-rows: 60px 1fr;
-      gap: 0 6px;
-    }
-
-    .utilities {
-      grid-area: 1 / 2;
-    }
-
-    .utilities::before {
-      display: none;
-    }
-
-    .sections {
-      grid-area: 2 / 1 / 3 / -1;
-      justify-self: center;
-      justify-content: space-between;
-      align-self: start;
-      width: min(100%, 430px);
-      gap: 0;
-    }
-
-    .nav-item, .utilities .nav-item {
-      width: 44px;
-      height: 44px;
-    }
-  }
-
-  @media (width < 480px) {
-    .sections {
-      display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      justify-items: center;
-    }
-
-    .sections [aria-current] {
-      width: 44px;
-      padding: 0;
-    }
-
-    .sections [aria-current] .nav-label {
+  @media (520px <= width < 720px) {
+    .menu-label {
       position: absolute;
-      top: calc(100% + 2px);
-      color: var(--ink);
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+  }
+
+  @media (width < 520px) {
+    .masthead { gap: 8px; }
+    .actions { gap: 0; }
+    .section-name, .menu :global(svg) { display: none; }
+    summary.nav-item { padding-inline: 8px; }
+
+    .dropdown {
+      inset-inline: 12px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .dropdown .nav-item {
+      gap: 6px;
+      padding-inline: 6px;
       font-size: 0.8125rem;
     }
+  }
 
-    .sections li:first-child .nav-item .nav-label {
-      left: 0;
-      translate: none;
-    }
+  @media (width < 420px) {
+    /* Crop the single SVG to its 44px monitor box. */
+    .masthead { gap: 6px; }
+    .actions { margin-right: -4px; }
+    .header-logo { flex: 0 0 44px; overflow: hidden; }
+    .header-logo :global(svg) { max-width: none; }
+  }
 
-    .sections li:last-child .nav-item .nav-label {
-      left: auto;
-      right: 0;
-      translate: none;
-    }
+  @media (width < 360px) {
+    .masthead { padding-inline: 8px; }
+    summary.nav-item { padding-inline: 5px; }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -255,9 +286,24 @@ function current(url: string) {
 </style>
 
 <script>
+  function closeSections(event: Event) {
+    const sections = document.querySelector<HTMLDetailsElement>('#site-header details[open]')
+    if (sections && event.target instanceof Node && !sections.contains(event.target)) {
+      sections.open = false
+    }
+  }
+
+  document.addEventListener('click', closeSections)
+  document.addEventListener('focusin', closeSections)
+
   document.addEventListener('keydown', event => {
     if (event.key !== 'Escape') return
-    document.querySelectorAll('#site-header .nav-item:is(:hover, :focus-visible):not([data-dismissed])').forEach(item => {
+    const sections = document.querySelector<HTMLDetailsElement>('#site-header details[open]')
+    if (sections) {
+      sections.open = false
+      sections.querySelector('summary')?.focus()
+    }
+    document.querySelectorAll('#site-header .nav-item:has(.nav-label):is(:hover, :focus-visible):not([data-dismissed])').forEach(item => {
       item.setAttribute('data-dismissed', '')
       const reset = () => {
         item.removeAttribute('data-dismissed')
