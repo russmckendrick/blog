@@ -8,7 +8,7 @@ The blog uses **Cloudflare Image Transformations** for on-demand image optimizat
 
 **SVG exception**: SVG files are never routed through Cloudflare Image Transformations. `getCFImageUrl()` returns the raw asset path for any `.svg` source and `generateCFSrcSet()` returns no responsive variants, so SVGs are delivered byte-for-byte as static assets with no compression, sanitization, or format conversion anywhere in the pipeline (`scripts/optimize-images.js` also excludes SVGs).
 
-**Illustrated avatars** ship as static SVGs, animated SVGs and PNG previews. About and the first page of each mapped topic load one animated SVG. The avatar gallery loads an SVG when a visitor presses Play. Small portraits use resized PNGs through Cloudflare to keep the full illustration out of the page’s critical loading path. See [Avatar delivery](#avatar-delivery).
+**Illustrated avatars** ship as static SVGs, animated SVGs and PNG previews. About, Books and the first page of each mapped topic load one animated SVG. The avatar gallery loads an SVG when a visitor presses Play. Small bylines and directory portraits use resized PNGs through Cloudflare. See [Avatar delivery](#avatar-delivery).
 
 ## Architecture Comparison
 
@@ -251,7 +251,7 @@ const avatarSrc = getAvatarImageUrl('/images/avatars/laptop-02.svg', 128)
 
 Public images have a one-year immutable cache lifetime. When replacing files in place, bump the query version in `avatarUrl()` in `src/utils/avatars.ts`. The gallery includes the version on download and copy links.
 
-`AvatarPortrait.astro` provides the blue circle on About, topic pages and post bylines. A circular mask clips the shoulders and arms to the blue background. A second, smaller circle exposes the top of the head. For [post bylines](../guides/using-tags.md#1-avatar-selection), the browser picks one of the distinct PNG URLs before the lazy image loads. The first option supplies the no-script image and its original path goes to the structured data.
+`AvatarPortrait.astro` provides the blue circle on About, Books, topic pages and post bylines. A circular mask clips the shoulders and arms to the blue background. A second, smaller circle exposes the top of the head. For [post bylines](../guides/using-tags.md#1-avatar-selection), the browser picks one of the distinct PNG URLs before the lazy image loads. The first option supplies the no-script image and its original path goes to the structured data.
 
 Current call sites:
 
@@ -260,6 +260,8 @@ Current call sites:
 | `src/layouts/BlogPost.astro` | 72px or 128px | The byline uses a 256px square above the right-hand tools from 1200px, or above the StoryBar on smaller screens. |
 | `src/layouts/BlogPost.astro` | 72px | Author card closing non-tunes posts (`arms-folded.png`; 56px below `sm`) |
 | `src/pages/about.astro` | Up to 360px | The image stores eligible SVG paths in `data-avatars`. The browser chooses one at random on load. Shuffle excludes the current portrait. Without JavaScript, About shows `arms-folded.svg`. |
+| `src/pages/books/index.astro` | 68–96px | The animated reading portrait uses `book.svg` with a 192px PNG fallback. |
+| `src/pages/books/[slug].astro` | 52–72px | The same reading portrait appears beside “About the book” with a 144px PNG fallback. |
 | `src/pages/tags/index.astro` | 44px | Directory rows lazy-load 88px squares for the mapped topics. |
 | `src/pages/tags/[tag]/[...page].astro` | 96–144px | First pages show the animated primary SVG with a 288px PNG fallback. Numbered pages omit the avatar. |
 
@@ -274,7 +276,11 @@ time of writing). `getAvatarImageUrl()` assumes the twin exists. The article byl
 
 Post grids use 16:10 covers and the **thumbnail** preset. For a Tunes entry without a hero, `PostCard` uses the first available album sleeve from `getTuneCovers()`. When a grid opens the page, the first two images use **thumbnailPriority**, eager loading and high fetch priority. Grids use one, two and three columns at the base, 640px and 1024px breakpoints. Compact article recommendations have two columns from 640px.
 
-The Books shelf uses uncropped covers with 160–640px candidates at quality 70.
+#### Books
+
+`bookCoverAttrs()` in `src/utils/book-cover.ts` supplies uncropped covers with 160–640px candidates at quality 70. The initial featured cover on the index and the individual book cover load eagerly at high priority with matching responsive preloads. The remaining index covers load lazily and use automatic sizing with a grid fallback. Filtering reuses the existing images. “More books” thumbnails request 144px at quality 75.
+
+#### Topic pages
 
 On topic pages the extra tiles for year filtering live in an inert `template`. Their images load only when the tiles enter the grid. `TagResources.astro` requests 96px book covers at quality 75 for the 42×54px thumbnails.
 

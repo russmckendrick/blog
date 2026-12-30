@@ -392,7 +392,7 @@ Warning: Tag "xyz" not found in TAG_METADATA
 
 ## Books collection
 
-Books live at `src/content/books/{slug}.mdx`, where `{slug}` becomes the URL at `/books/{slug}/`. Each entry powers a dated cover on `/books/` and a book detail page. The four newest published entries also appear on About.
+Books live at `src/content/books/{slug}.mdx`, where `{slug}` becomes the URL at `/books/{slug}/`. Each entry powers a linked cover on `/books/` and a book detail page. The newest book in the current selection features its description alongside the cover. The four newest published entries also appear on About.
 
 | Field | Type | Required | Notes |
 |-------|------|----------|-------|
@@ -400,16 +400,16 @@ Books live at `src/content/books/{slug}.mdx`, where `{slug}` becomes the URL at 
 | `description` | string | yes | One-sentence summary used for meta description, cards, and the OG image subtitle. |
 | `cover` | string | yes | Path to the cover image, e.g. `"/assets/about/images/12.jpg"` (served from `public/`). |
 | `alt` | string | yes | Alt text for the cover. |
-| `publisher` | string | yes | E.g. `"Packt Publishing"` or `"The New Stack"`. Appears in the metadata table and the buy button. |
+| `publisher` | string | yes | E.g. `"Packt Publishing"` or `"The New Stack"`. Appears in the banner and the default purchase link. |
 | `buyLink` | URL | no | External purchase link. Omit for out-of-print titles - the page renders "No longer in print." instead of a button. |
-| `year` | number | no | Publication year shown in the metadata table. |
-| `topic` | string | no | Free-form classification - `"Docker"`, `"Kubernetes"`, etc. Used in the breadcrumb sub-line. |
-| `tags` | string[] | no | Lowercase tags link the book to related blog posts and topic pages. Use the same slug as the blog, e.g. `infrastructure-as-code`. |
-| `pubDate` | date | yes | Used for sorting on the index and `datePublished` in the Book schema. |
+| `year` | number | no | Year shown in the grid and banner. Defaults to the year of `pubDate`. |
+| `topic` | string | no | Use a consistent label such as `"Docker"` or `"Kubernetes"`. The Books index groups and counts exact matches for the filter buttons. The grid and detail banner show this value. It also selects related books and prioritises posts on this topic. Books without a topic appear under All. |
+| `tags` | string[] | no | Lowercase tags link the book to related posts and topic pages. Use the same slug as the blog, e.g. `infrastructure-as-code`. The `ebook` tag changes the publisher link to “View ebook”. |
+| `pubDate` | date | yes | Determines which book leads each topic and the full index. Also sets `datePublished` on the detail page. |
 | `order` | number | yes | Still required by the schema, but no longer read: `/books/` and About sort books newest first by `pubDate`. |
 | `draft` | boolean | no | Defaults to `false`. Drafts are excluded from the index and detail routes in production. |
 
-The body of the file is rendered as MDX in the right column of the detail page. Each entry emits `Book` and `BreadcrumbList` JSON-LD, plus a per-book OG image at `/books/{slug}-og.png`.
+The detail page renders the MDX body under “About the book”, with related books beside it on wide screens. Each entry emits `Book` and `BreadcrumbList` JSON-LD, plus a per-book OG image at `/books/{slug}-og.png`.
 
 ## Glossary collection
 

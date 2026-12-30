@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content'
 import BaseLayout from '../../layouts/BaseLayout.astro'
+import AvatarPortrait from '../../components/ui/AvatarPortrait.astro'
 import { Schema } from 'astro-seo-schema'
 import {
   createBookSchema,
@@ -8,7 +9,9 @@ import {
   createBreadcrumbSchema
 } from '../../utils/schema'
 import { AUTHOR_NAME } from '../../consts'
-import { getCFImageUrl, generateCFSrcSet } from '../../utils/cloudflare-images'
+import BookCard from '../../components/books/BookCard.astro'
+import BookWaves from '../../components/books/BookWaves.astro'
+import { bookCoverAttrs } from '../../utils/book-cover'
 
 const siteUrl = Astro.site?.toString() || 'https://www.russ.cloud/'
 const pageUrl = new URL(Astro.url.pathname, Astro.site).toString()
@@ -16,6 +19,13 @@ const pageUrl = new URL(Astro.url.pathname, Astro.site).toString()
 const allBooks = await getCollection('books', ({ data }) => !data.draft)
 // Newest first
 const books = allBooks.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+const firstYear = books.at(-1)?.data.pubDate.getUTCFullYear()
+const counts = new Map<string, number>()
+for (const { data } of books) {
+  if (data.topic) counts.set(data.topic, (counts.get(data.topic) ?? 0) + 1)
+}
+const topics = [...counts].sort((a, b) => b[1] - a[1])
+const lead = books[0] && bookCoverAttrs(books[0].data.cover)
 const title = `Books by ${AUTHOR_NAME}`
 const description = `${books.length} technical books written or co-authored by ${AUTHOR_NAME} on Docker, Kubernetes, Ansible, Infrastructure as Code and serverless, for Packt and The New Stack.`
 
@@ -51,83 +61,204 @@ const bookSchemas = books.map((book) =>
 ---
 
 <BaseLayout indexPage title={title} description={description}>
+  {lead && (
+    <link
+      slot="head"
+      rel="preload"
+      as="image"
+      href={lead.src}
+      imagesrcset={lead.srcset}
+      imagesizes={lead.sizes}
+      fetchpriority="high"
+    />
+  )}
   <Schema slot="head" item={collectionSchema} />
   <Schema slot="head" item={breadcrumbSchema} />
   {bookSchemas.map((schema) => (
     <Schema slot="head" item={schema} />
   ))}
 
-  <section class="page-frame">
-    <header class="index-head"><h1>Books</h1></header>
-    <ul class="shelf" role="list">
-      {books.map((book, index) => (
-        <li>
-          <a class="book" href={`/books/${book.id}/`}>
-            <img
-              src={getCFImageUrl(book.data.cover, { width: 480, quality: 70, format: 'auto' })}
-              srcset={generateCFSrcSet(book.data.cover, [160, 240, 320, 480, 640], 70, 'auto')}
-              sizes="(min-width: 1320px) 222px, (min-width: 1200px) 17vw, (min-width: 900px) 21vw, (min-width: 640px) 29vw, 45vw"
-              alt=""
-              width="324"
-              height="400"
-              loading={index < 2 ? 'eager' : 'lazy'}
-            />
-            <span class="rubric">{book.data.year ?? book.data.pubDate.getFullYear()}</span>
-            <span>{book.data.title}</span>
-          </a>
-        </li>
-      ))}
+  <section class="page-frame" aria-labelledby="books-title">
+    <header class="index-head">
+      <div class="intro">
+        <AvatarPortrait src="/images/avatars/book.svg" size={96} alt="Russ McKendrick reading a book" />
+        <div>
+          <h1 id="books-title">Books</h1>
+          {firstYear && <p>I’ve written or contributed to {books.length} {books.length === 1 ? 'book' : 'books'} since {firstYear}.</p>}
+        </div>
+      </div>
+      {topics.length > 0 && (
+        <div class="topics" id="book-filters" role="group" aria-label="Filter books by topic" hidden>
+          <button type="button" aria-pressed="true" data-topic="">All <span>{books.length}</span></button>
+          {topics.map(([topic, count]) => (
+            <button type="button" aria-pressed="false" data-topic={topic}>{topic} <span>{count}</span></button>
+          ))}
+        </div>
+      )}
+    </header>
+
+    <BookWaves />
+    <p class="sr-only" role="status" id="books-status"></p>
+    <ul class="books" role="list">
+      {books.map((book, index) => <BookCard book={book} featured={index === 0} />)}
     </ul>
   </section>
 </BaseLayout>
 
+<script>
+  const filters = document.getElementById('book-filters')
+  const status = document.querySelector('#books-status')
+  const books = document.querySelectorAll<HTMLElement>('.books > li')
+
+  if (filters && status) {
+    const buttons = filters.querySelectorAll('button')
+    const motion = matchMedia('(prefers-reduced-motion: no-preference)')
+    filters.hidden = false
+    for (const button of buttons) {
+      button.addEventListener('click', () => {
+        if (button.getAttribute('aria-pressed') === 'true') return
+        const topic = button.dataset.topic
+        for (const option of buttons) option.setAttribute('aria-pressed', String(option === button))
+
+        let count = 0
+        for (const book of books) {
+          const wasFeatured = book.classList.contains('featured')
+          book.hidden = !!topic && book.dataset.topic !== topic
+          const featured = book.classList.toggle('featured', !book.hidden && count === 0)
+          if (book.hidden) continue
+
+          if (motion.matches && !(featured && wasFeatured)) {
+            book.animate(
+              [{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }],
+              { duration: 340, delay: Math.min(count, 5) * 35, easing: 'cubic-bezier(.22,.61,.36,1)', fill: 'backwards' }
+            )
+          }
+          count++
+        }
+        status.textContent = `${count} ${count === 1 ? 'book' : 'books'}${topic ? ` on ${topic}` : ''}`
+      })
+    }
+  }
+</script>
+
 <style>
-  .shelf {
+  .intro {
+    --portrait-size: clamp(68px, 8vw, 96px);
+    display: flex;
+    align-items: center;
+    gap: clamp(0.875rem, 1.6vw, 1.375rem);
+  }
+
+  .intro p {
+    margin-top: 0.25rem;
+    color: var(--ink-muted);
+    font-size: clamp(0.875rem, 1.35vw, 1.0625rem);
+    line-height: 1.4;
+    text-wrap: pretty;
+  }
+
+  .topics:where(:not([hidden])) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .topics button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border: 1px solid var(--rule);
+    border-radius: 9999px;
+    padding: 0.5rem 0.875rem;
+    font-size: 0.875rem;
+    line-height: 1.4;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .topics button[aria-pressed="false"]:hover {
+    border-color: var(--rule-strong);
+    background: var(--paper-well);
+  }
+
+  .topics span {
+    color: var(--ink-muted);
+    font-weight: 400;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .topics [aria-pressed="true"] {
+    border-color: var(--ink);
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .topics [aria-pressed="true"] span {
+    color: inherit;
+  }
+
+  .books {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: clamp(2rem, 4vw, 3rem) clamp(1rem, 2.5vw, 2rem);
+    gap: clamp(1.5rem, 3vw, 2.25rem) clamp(1rem, 2.5vw, 2rem);
   }
 
   @media (min-width: 640px) {
-    .shelf {
+    .books {
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }
   }
 
   @media (min-width: 900px) {
-    .shelf {
+    .books {
       grid-template-columns: repeat(4, minmax(0, 1fr));
     }
   }
 
   @media (min-width: 1200px) {
-    .shelf {
+    .books {
       grid-template-columns: repeat(5, minmax(0, 1fr));
     }
   }
 
-  .book {
-    display: grid;
-    gap: 0.375rem;
-    font-size: clamp(1rem, 1.5vw, 1.1875rem);
-    line-height: 1.25;
-    letter-spacing: -0.02em;
-    font-weight: 700;
-    color: var(--ink);
-    text-decoration: none;
+  .books > :global(.featured) {
+    grid-column: 1 / -1;
   }
 
-  .book:is(:hover, :focus-visible) {
-    color: var(--accent);
+  @media (prefers-reduced-motion: no-preference) {
+    .topics button {
+      transition: background-color 180ms, border-color 180ms, color 180ms, transform 160ms var(--ease-settle);
+    }
+
+    .topics button:active {
+      transform: scale(0.95);
+    }
+
+    .topics [aria-pressed="true"] span {
+      animation: roll-in 320ms var(--ease-settle);
+    }
+
+    @keyframes roll-in {
+      from { opacity: 0; transform: translateY(0.6em); }
+      to { opacity: 1; transform: translateY(0); }
+    }
   }
 
-  .book img {
-    width: 100%;
-    height: auto;
-    aspect-ratio: 81 / 100;
-    object-fit: contain;
-    margin-bottom: 0.625rem;
-    border-radius: 4px;
-    filter: drop-shadow(0 8px 6px rgb(0 0 0 / 0.1));
+  @media (max-width: 719px) {
+    .topics {
+      gap: 0.375rem;
+    }
+
+    .topics button {
+      padding: 0.5rem 0.625rem;
+      font-size: 0.8125rem;
+      gap: 0.375rem;
+    }
+  }
+
+  @media (pointer: coarse) {
+    .topics button {
+      min-height: 44px;
+    }
   }
 </style>

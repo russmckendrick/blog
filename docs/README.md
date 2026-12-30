@@ -120,7 +120,7 @@ blog/
 │   │   ├── blog/      # Blog posts (MDX)
 │   │   ├── tunes/     # Music posts (MDX)
 │   │   ├── glossary/  # Glossary terms (MDX)
-│   │   └── books/     # Bookshelf entries (MDX)
+│   │   └── books/     # Book entries (MDX)
 │   ├── layouts/       # Page layouts
 │   ├── pages/         # Route pages
 │   ├── styles/        # Global styles

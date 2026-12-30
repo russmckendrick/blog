@@ -1,0 +1,35 @@
+<svg width="0" height="0" aria-hidden="true">
+  <symbol id="book-waves" viewBox="0 0 1200 340" preserveAspectRatio="none">
+    {Array.from({ length: 26 }, (_, i) => (
+      <path
+        d={`M-5 338 C150 ${292 + i * 1.8} 355 ${369 - i * 0.8} 535 ${325 - i * 1.6}
+          S785 ${336 - i * 2.5} 930 ${151 + i * 2.8} S1090 ${129 + i * 2} 1220 ${-138 + i * 9}`}
+        style={`animation-delay: ${-i * 0.16}s`}
+      />
+    ))}
+  </symbol>
+  <symbol id="book-waves-mobile" viewBox="0 0 360 340" preserveAspectRatio="none">
+    {Array.from({ length: 14 }, (_, i) => (
+      <path
+        d={`M-5 337 C100 ${300 + i * 3} 275 ${382 - i * 2} 323 ${280 - i}
+          S${256 + i * 4} 75 370 ${-45 + i * 5}`}
+        style={`animation-delay: ${-i * 0.3}s`}
+      />
+    ))}
+  </symbol>
+</svg>
+
+<style>
+  @media (prefers-reduced-motion: no-preference) {
+    /* Keep the lower corner anchored as the ripple travels across the lines. */
+    symbol path {
+      transform-origin: left bottom;
+      animation: ripple 7s ease-in-out infinite;
+    }
+
+    @keyframes ripple {
+      0%, 100% { transform: skewX(-5deg) scaleY(0.9); }
+      50% { transform: skewY(-0.6deg) scaleY(1.02); }
+    }
+  }
+</style>

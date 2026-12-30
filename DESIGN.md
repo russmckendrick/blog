@@ -178,7 +178,7 @@ fonttools (~24 KB each):
 ## Layout
 
 The **1320px frame** uses 16 / 24 / 40px gutters and holds the masthead,
-post grids, book shelf, article and footer. Text indexes use a centred **960px** measure
+post grids, Books index, article and footer. Text indexes use a centred **960px** measure
 (`.index-frame`) with a short `.index-head` and hairlines between rows.
 Articles have a 700px reading column. Search and glossary terms use the
 left-aligned 760px `.page-frame--text` measure.
@@ -270,7 +270,13 @@ with seven posts and continue with nine per page.
 
 ## Hub pages
 
-- **Books** show covers, titles and years in a two to five column shelf, newest first.
+- **Books** pair the animated reading portrait with a short introduction and
+  counted topic filters. Feature the newest matching book on a blue tint
+  with a tilted cover and fine wave lines. The other books follow in a
+  two to five column grid with the year, topic and title below each cover.
+  Individual pages reuse the banner with the topic, publication year,
+  publisher and availability. Place the reading portrait beside “About the
+  book”, with related books alongside on wide screens and post tiles below.
 - **Tags and Glossary** share a filterable directory, two columns from
   640px. Tag rows pair a 44px illustration with the name, latest post date
   and count. Sort by post count, name or recent activity. Terms sort alphabetically.
@@ -288,7 +294,7 @@ with seven posts and continue with nine per page.
   with a blue bookmark fills the space when artwork is unavailable.
 - **About** pairs a short bio and contact links with a portrait on blue.
   Pick one at random on each load and let readers shuffle to another.
-  On About, topic pages and bylines, let the head rise
+  On About, Books, topic pages and bylines, let the head rise
   above the circle and clip arms and shoulders to its outline. Project tiles use
   cover art from the corresponding posts.
   Two shelves show recent books and records, followed by the remaining
@@ -330,6 +336,10 @@ change, or CI's cache keeps serving the old renders.
   `prefers-reduced-motion: no-preference`.
 - Masthead links change ink and background colour over 150ms. Labels stay in place.
 - The logo cursor blinks every 1.1s and stays steady under reduced motion.
+- On Books, the lines ripple from the bottom left of the banner to the
+  top right, behind the cover. A filter press compresses
+  the pill, rolls in the count and staggers the matching books into place.
+  Skip these effects when the reader prefers reduced motion.
 - Hovers are colour, border or tint shifts — no zooms, no lifts, no springs.
 
 ## Do's and don'ts

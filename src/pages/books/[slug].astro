@@ -4,6 +4,12 @@ import type { CollectionEntry } from 'astro:content'
 import type { GetStaticPaths } from 'astro'
 import SearchMeta from '../../components/search/SearchMeta.astro'
 import BaseLayout from '../../layouts/BaseLayout.astro'
+import BookCard from '../../components/books/BookCard.astro'
+import BookWaves from '../../components/books/BookWaves.astro'
+import AvatarPortrait from '../../components/ui/AvatarPortrait.astro'
+import Icon from '../../components/ui/Icon.astro'
+import { bookCoverAttrs } from '../../utils/book-cover'
+import { getCFImageUrl } from '../../utils/cloudflare-images'
 import PostCard from '../../components/blog/PostCard.astro'
 import { Schema } from 'astro-seo-schema'
 import { createBookSchema, createBreadcrumbSchema } from '../../utils/schema'
@@ -11,30 +17,56 @@ import { AUTHOR_NAME } from '../../consts'
 import { normalizeTagSlug } from '../../utils/tags'
 
 export const getStaticPaths = (async () => {
-  const entries = await getCollection('books', ({ data }) => !data.draft)
-  return entries.map((entry) => ({
-    params: { slug: entry.id },
-    props: { entry }
-  }))
+  const entries = (await getCollection('books', ({ data }) => !data.draft))
+    .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+
+  return entries.map((entry, index) => {
+    const others = entries.filter(book => book.id !== entry.id)
+    const sameTopic = others.filter(book => entry.data.topic && book.data.topic === entry.data.topic)
+    return {
+      params: { slug: entry.id },
+      props: {
+        entry,
+        index,
+        total: entries.length,
+        newer: entries[index - 1],
+        older: entries[index + 1],
+        moreBooks: (sameTopic.length ? sameTopic : others).slice(0, 3)
+      }
+    }
+  })
 }) satisfies GetStaticPaths
 
 interface Props {
   entry: CollectionEntry<'books'>
+  index: number
+  total: number
+  newer?: CollectionEntry<'books'>
+  older?: CollectionEntry<'books'>
+  moreBooks: CollectionEntry<'books'>[]
 }
 
-const { entry } = Astro.props
+const { entry, index, total, newer, older, moreBooks } = Astro.props
+const cover = bookCoverAttrs(entry.data.cover)
 const { Content } = await render(entry)
 
 const siteUrl = Astro.site?.toString() || 'https://www.russ.cloud/'
 const pageUrl = new URL(Astro.url.pathname, Astro.site).toString()
 
 const bookTagSlugs = new Set((entry.data.tags || []).map(normalizeTagSlug))
+const topicSlug = entry.data.topic && normalizeTagSlug(entry.data.topic)
+const matchesTopic = (post: CollectionEntry<'blog'>) =>
+  post.data.tags?.some(tag => normalizeTagSlug(tag) === topicSlug)
+
 const relatedPosts = bookTagSlugs.size === 0
   ? []
   : (await getCollection('blog'))
     .filter((post) => import.meta.env.DEV || !post.data.draft)
     .filter((post) => (post.data.tags || []).some((tag) => bookTagSlugs.has(normalizeTagSlug(tag))))
-    .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+    .sort((a, b) =>
+      Number(matchesTopic(b)) - Number(matchesTopic(a)) ||
+      b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+    )
     .slice(0, 6)
 
 const bookSchema = createBookSchema({
@@ -62,90 +94,205 @@ const breadcrumbSchema = createBreadcrumbSchema(
   description={entry.data.description}
   image={`/books/${entry.id}-og.png`}
 >
+  <link
+    slot="head"
+    rel="preload"
+    as="image"
+    href={cover.src}
+    imagesrcset={cover.srcset}
+    imagesizes={cover.sizes}
+    fetchpriority="high"
+  />
   <SearchMeta slot="head" type="Book" date={entry.data.year ? new Date(Date.UTC(entry.data.year, 0, 1)) : undefined} image={entry.data.cover} />
   <Schema slot="head" item={bookSchema} />
   <Schema slot="head" item={breadcrumbSchema} />
 
-  <article class="page-frame py-10">
-    <p class="text-sm uppercase tracking-wide text-on-surface-variant mb-4">
-      <a href="/books/" class="hover:text-[var(--color-secondary)] transition-colors">Books</a>
-      {entry.data.topic && (
-        <>
-          <span aria-hidden="true"> · </span>
-          {entry.data.topic}
-        </>
-      )}
-    </p>
-
-    <div class="grid grid-cols-1 lg:grid-cols-[280px_1fr] gap-8 lg:gap-12">
-      <aside class="lg:sticky lg:top-24 self-start">
-        <div class="border overflow-hidden aspect-[3/4]" style="border-color: var(--color-outline-variant);">
-          <img
-            src={entry.data.cover}
-            alt={entry.data.alt}
-            class="w-full h-full object-cover"
-            loading="eager"
-          />
-        </div>
-
-        {entry.data.buyLink ? (
-          <a
-            href={entry.data.buyLink}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="mt-5 inline-flex w-full items-center justify-center px-4 py-3 rubric no-underline transition-colors"
-            style="background: var(--color-primary); color: var(--color-on-primary);"
-          >
-            Buy from {entry.data.publisher}
-          </a>
-        ) : (
-          <p class="mt-5 text-sm text-on-surface-variant text-center">
-            No longer in print.
-          </p>
-        )}
-
-        <dl class="mt-6 text-sm space-y-2 text-on-surface-variant">
-          <div class="flex justify-between">
-            <dt>Published</dt>
-            <dd class="text-on-surface">{entry.data.year}</dd>
-          </div>
-          <div class="flex justify-between">
-            <dt>Publisher</dt>
-            <dd class="text-on-surface text-right">{entry.data.publisher}</dd>
-          </div>
-          {entry.data.topic && (
-            <div class="flex justify-between">
-              <dt>Topic</dt>
-              <dd class="text-on-surface text-right">{entry.data.topic}</dd>
-            </div>
+  <article class="page-frame book-page" data-pagefind-body>
+    <nav class="browse" aria-label="Browse books" data-pagefind-ignore>
+      <a class="back" href="/books/"><Icon name="arrowLongLeft" size={18} aria-hidden="true" /> All books</a>
+      {total > 1 && (
+        <div class="stepper">
+          <span class="rubric">{index + 1} of {total}</span>
+          {newer && (
+            <a href={`/books/${newer.id}/`} rel="prev" aria-label={`Newer book, ${newer.data.title}`} title={newer.data.title}>
+              <Icon name="arrowLongLeft" size={18} aria-hidden="true" />
+            </a>
           )}
-        </dl>
-      </aside>
+          {older && (
+            <a href={`/books/${older.id}/`} rel="next" aria-label={`Older book, ${older.data.title}`} title={older.data.title}>
+              <Icon name="arrowLongRight" size={18} aria-hidden="true" />
+            </a>
+          )}
+        </div>
+      )}
+    </nav>
 
-      <div data-pagefind-body>
-        <h1 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-on-surface mb-4">
-          {entry.data.title}
-        </h1>
+    <BookWaves />
+    <BookCard book={entry} detail />
 
-        <p class="text-lg text-on-surface-variant mb-8 leading-relaxed">
-          {entry.data.description}
-        </p>
-
+    <div class="overview">
+      <section aria-labelledby="about-book">
+        <div class="about-title" data-pagefind-ignore>
+          <AvatarPortrait src="/images/avatars/book.svg" size={72} alt="Russ McKendrick reading a book" />
+          <h2 id="about-book" class="home-section-title">About the book</h2>
+        </div>
         <div class="prose">
           <Content />
         </div>
+      </section>
 
-        {relatedPosts.length > 0 && (
-          <aside class="mt-12 pt-6 border-t border-[var(--color-outline-variant)]/40" data-pagefind-ignore>
-            <p class="text-xs text-on-surface-variant mb-4">Posts on this topic</p>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-              {relatedPosts.map((post) => (
-                <PostCard post={post} variant="grid" headingLevel="3" />
-              ))}
-            </div>
-          </aside>
-        )}
-      </div>
+      {moreBooks.length > 0 && (
+        <aside aria-labelledby="more-books" class="more" data-pagefind-ignore>
+          <h2 id="more-books">More books</h2>
+          {moreBooks.map(({ id, data }) => (
+            <a href={`/books/${id}/`}>
+              <img
+                src={getCFImageUrl(data.cover, { width: 144, quality: 75 })}
+                alt=""
+                width="64"
+                height="79"
+                loading="lazy"
+              />
+              <div>
+                <p class="rubric">{data.year ?? data.pubDate.getUTCFullYear()}{data.topic && ` · ${data.topic}`}</p>
+                <p>{data.title}</p>
+              </div>
+              <Icon name="arrowLongRight" size={18} aria-hidden="true" />
+            </a>
+          ))}
+        </aside>
+      )}
     </div>
+
+    {relatedPosts.length > 0 && (
+      <section class="related" aria-labelledby="related-posts" data-pagefind-ignore>
+        <h2 id="related-posts" class="home-section-title">Posts on this topic</h2>
+        <div class="post-grid">
+          {relatedPosts.map(post => <PostCard post={post} variant="tile" headingLevel="3" />)}
+        </div>
+      </section>
+    )}
   </article>
 </BaseLayout>
+
+<style>
+  .book-page {
+    --section-space: clamp(2rem, 4vw, 3.5rem);
+  }
+
+  .browse, .browse a, .stepper, .about-title {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .browse {
+    justify-content: space-between;
+    margin: -0.75rem 0 1.25rem;
+  }
+
+  .back {
+    min-height: 44px;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  .back:hover {
+    color: var(--ink);
+  }
+
+  .stepper a {
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid var(--rule);
+  }
+
+  .stepper a:is(:hover, :focus-visible) {
+    background: var(--paper-well);
+    border-color: var(--rule-strong);
+  }
+
+  .stepper .rubric {
+    margin-right: 0.375rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .overview {
+    display: grid;
+    gap: 2rem;
+    margin-block: var(--section-space);
+  }
+
+  .overview section {
+    max-width: 700px;
+  }
+
+  .about-title {
+    --portrait-size: clamp(52px, 6vw, 72px);
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .more {
+    align-self: start;
+    border-radius: 18px;
+    padding: clamp(1rem, 2.2vw, 1.75rem);
+    background: var(--paper-well);
+  }
+
+  .more h2 {
+    margin-bottom: 0.25rem;
+    font-size: 1.375rem;
+    letter-spacing: -0.025em;
+    line-height: 1.2;
+    font-weight: 700;
+  }
+
+  .more a {
+    display: grid;
+    grid-template-columns: 60px 1fr auto;
+    align-items: center;
+    gap: 1rem;
+    padding-block: 1rem;
+    font-weight: 650;
+    line-height: 1.3;
+    letter-spacing: -0.015em;
+  }
+
+  .more a + a {
+    border-top: 1px solid var(--rule-strong);
+  }
+
+  .more a:last-child {
+    padding-bottom: 0;
+  }
+
+  .more img {
+    width: 100%;
+    height: auto;
+    border-radius: 3px;
+  }
+
+  .more .rubric {
+    margin-bottom: 0.25rem;
+  }
+
+  .related {
+    padding-top: var(--section-space);
+    border-top: 1px solid var(--rule);
+  }
+
+  .related h2 {
+    margin-bottom: 1.5rem;
+  }
+
+  @media (min-width: 960px) {
+    .overview {
+      grid-template-columns: minmax(0, 700px) minmax(320px, 1fr);
+      gap: clamp(2.5rem, 6vw, 6rem);
+    }
+  }
+</style>

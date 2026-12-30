@@ -156,7 +156,7 @@ The site builds several taxonomy and browse hubs from the content collections an
 | `/tunes/artist/{slug}-og.png` and `/tunes/album/{slug}-og.png` | Per-entity OpenGraph card — sleeve and record, built from the index's album art and artist portraits | `src/data/tunes-index.json` + `TunesRecord.tsx` |
 | `/tunes/rss.xml` | Tunes-only RSS feed, with `blog:` namespace cover, OG image and album covers per week | `tunes` collection + `getTuneCovers()` |
 | `/glossary/` and `/glossary/{term}/` | Technical terminology across cloud, AI, automation, code, security, and tools with `DefinedTerm` schema | `glossary` collection |
-| `/books/` and `/books/{slug}/` | Bookshelf index and per-book detail pages with `Book` schema, related blog posts via tag overlap, and per-book OG images | `books` collection |
+| `/books/` and `/books/{slug}/` | Topic filters and a featured book on the index. Detail pages include `Book` schema, related posts via tag overlap and individual OG images | `books` collection |
 | `/author/russ-mckendrick/` | Person hub with recent posts and top tags | `blog` collection + `consts.ts` |
 
 The [Watch the week](../guides/tunes-generator.md#watch-the-week) player uses Top Albums and the russ.fm video catalogue. `BlogPost.astro` passes the weekly entry ID to `WatchTheWeek.astro` for lookup in `src/data/tunes-playlists.json`. Only that post’s queue reaches the browser. The player loads YouTube on demand.
@@ -169,7 +169,7 @@ The [Watch the week](../guides/tunes-generator.md#watch-the-week) player uses To
 |------|----------|----------|
 | **Source Images** | `src/assets/YYYY-MM-DD-slug/` | Via Cloudflare Image Transformations |
 | **Public Assets** | `public/assets/` | Direct CDN delivery |
-| **Avatars** | `public/images/avatars/` | Animated SVGs on About, first topic pages and gallery playback. Resized PNGs for previews, directory rows and [randomised bylines](../guides/using-tags.md#1-avatar-selection) |
+| **Avatars** | `public/images/avatars/` | Animated SVGs on About, Books, first topic pages and gallery playback. Resized PNGs for previews, directory rows and [randomised bylines](../guides/using-tags.md#1-avatar-selection) |
 | **Cover Images** | `src/assets/YYYY-MM-DD-slug/cover.jpg` | Via Cloudflare Image Transformations |
 | **LinkPreview Images** | `public/assets/link-previews/` | Via Cloudflare Image Transformations |
 
@@ -210,10 +210,12 @@ The [Watch the week](../guides/tunes-generator.md#watch-the-week) player uses To
 
 **Key Features**:
 - One MDX file per book; the file's id (filename without extension) becomes the URL slug at `/books/{slug}/`
-- The `/books/` shelf shows covers, titles and years in descending `pubDate` order. Each cover links to the book page. The schema still requires `order`.
-- Per-book detail page emits `Book` and `BreadcrumbList` JSON-LD, surfaces metadata (year, publisher, topic), and lists up to 6 related blog posts via tag-overlap (normalised through `normalizeTagSlug`)
+- `/books/` renders one linked entry per published book in descending `pubDate` order. The first entry gets the feature treatment. Client-side filters use the exact `topic` value and feature the first matching book. Without JavaScript the full list remains available. The schema still requires `order`.
+- The index and detail routes share `BookCard.astro` and `BookWaves.astro`. Each detail page emits `Book` and `BreadcrumbList` JSON-LD and shows the topic, year, publisher and availability in the banner.
+- Detail pages link to adjacent entries in publication order. “More books” shows up to three other titles on the same topic, falling back to recent books when the topic has no other titles.
+- Up to six related posts match by tag overlap through `normalizeTagSlug`. Posts matching the main topic come first, then other matches. Both groups show newest first.
 - Per-book OG image at `/books/{slug}-og.png` reusing the same generator pattern as glossary/blog OG images
-- Out-of-print titles omit `buyLink` and render "No longer in print." in place of the buy button
+- A `buyLink` gives the publisher button its destination. The `ebook` tag changes the label to “View ebook”. Out-of-print titles omit `buyLink` and display “No longer in print.”
 
 ## Component Architecture
 
@@ -332,7 +334,7 @@ graph TD
 | Template | Indexed region | `type` filter |
 |----------|----------------|---------------|
 | `BlogPost.astro` (posts and tunes) | the `<article>`; tag pills, hero, rails, StoryBar, byline, Watch the week and everything after the prose carry `data-pagefind-ignore` | `Post` / `Tunes` |
-| `books/[slug].astro` | the title, description and prose column (related posts ignored) | `Book` |
+| `books/[slug].astro` | the title, description and MDX body (navigation, metadata, availability and recommendations excluded) | `Book` |
 | `glossary/[term].astro` | the `<article>` (breadcrumb and related lists ignored) | `Glossary` |
 
 Each also renders `SearchMeta.astro` into `<head>`: `<meta>` tags carrying the `type` filter, `date` (metadata and the sort key behind "Newest"; books use 1 January of their year), `minutes` (read time) and `image` — a 240×150 Cloudflare-transformed cover thumbnail built at render time, so the client never constructs image URLs. The client is `SearchPanel.astro`, which imports `/pagefind/pagefind.js` directly (see [design-system.md](../guides/design-system.md) for the UI). Excerpts arrive as HTML with `<mark>` around matches; the panel parses them with `DOMParser` and rebuilds only text and `<mark>` nodes rather than injecting the HTML. Search has no index under `pnpm run dev` — test it with `pnpm run build && pnpm run preview`.

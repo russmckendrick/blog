@@ -671,16 +671,18 @@ alt: "Mastering Whatever, Fifth Edition"
 publisher: "Packt Publishing"
 buyLink: "https://www.packtpub.com/..."  # omit for out-of-print titles
 year: 2026
-topic: "Docker"                          # free-form: the breadcrumb, the /books/ lede and the shelf card meta
+topic: "Docker"                          # use consistent spelling for filters and related books
 tags: ["docker", "devops", "containers", "book"]   # lowercase; matches blog tags via normalizeTagSlug
-pubDate: 2026-05-01                      # sets the order: the newest book is featured on /books/
+pubDate: 2026-05-01                      # the newest book leads both All and its topic on /books/
 order: 15                                # required by the schema, but unused (books sort by pubDate)
 ---
 ```
 
 ### 3. Write the body
 
-The MDX body becomes the right-column content on the detail page. Aim for one to two short paragraphs covering what the book teaches and who it is for. The buy button, metadata table, and related-posts list are added automatically.
+The MDX body appears under “About the book”. Aim for one to two short paragraphs covering what the book teaches and who it is for. The banner shows the cover, title, description, topic, year and publisher. A title ending in a comma and an edition, such as `Learn Ansible, Second Edition`, displays the edition on its own line.
+
+The page adds navigation, related books and posts automatically. Use the `ebook` tag with a `buyLink` for a “View ebook” link. The default label is “Buy from” followed by the publisher.
 
 ### 4. Verify
 
