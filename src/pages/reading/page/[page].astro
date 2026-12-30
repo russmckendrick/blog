@@ -10,14 +10,6 @@ export const getStaticPaths = (() => {
   const itemsPerPage = 30
   const totalPages = Math.max(1, Math.ceil(readingData.length / itemsPerPage))
 
-  // Collect all unique tags with counts across the full dataset
-  const tagCounts = new Map<string, number>()
-  for (const item of readingData) {
-    for (const tag of (item as any).tags || []) {
-      tagCounts.set(tag, (tagCounts.get(tag) || 0) + 1)
-    }
-  }
-
   return Array.from({ length: Math.max(0, totalPages - 1) }, (_, i) => {
     const pageNum = i + 2
     const start = (pageNum - 1) * itemsPerPage
@@ -29,19 +21,18 @@ export const getStaticPaths = (() => {
         items: readingData.slice(start, end),
         currentPage: pageNum,
         totalPages,
-        tagCounts,
       },
     }
   })
 }) satisfies GetStaticPaths
 
-const { items, currentPage, totalPages, tagCounts } = Astro.props
+const { items, currentPage, totalPages } = Astro.props
 ---
 
 <BaseLayout indexPage title={`Reading list, page ${currentPage}`} description={`Page ${currentPage} of the articles I have saved on Instapaper this year, newest first, each linking to the original.`}>
   <section class="page-frame">
-    <ReadingHeader tagCounts={tagCounts} />
-    <ReadingList items={items} />
+    <ReadingHeader />
+    <ReadingList items={items} showLatest={false} />
 
     {totalPages > 1 && (
       <Pagination

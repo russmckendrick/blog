@@ -289,12 +289,15 @@ with seven posts and continue with nine per page.
   heading. The latest week pairs its feature image with linked album sleeves.
   Artists and albums use portrait and cover grids with sticky A–Z shortcuts.
   Years show artwork, week counts and review availability.
-- **Reading list** uses the wide post grid on every page and topic filter.
-  Each link shows a cached preview, domain, date and title. A publisher tile
-  with a blue bookmark fills the space when artwork is unavailable.
+- **Reading list** pairs the reading portrait and counted topic links
+  with a magazine layout. Feature the latest save on the first page and
+  each topic page. Keep older pages in the wide post grid. Each link shows
+  a preview, domain, date, title and up to three lines of publisher text.
+  Use a blue bookmark tile for missing artwork and three solid redaction
+  bars of different lengths for missing or title-only descriptions.
 - **About** pairs a short bio and contact links with a portrait on blue.
   Pick one at random on each load and let readers shuffle to another.
-  On About, Books, topic pages and bylines, let the head rise
+  On About, Books, Reading list, topic pages and bylines, let the head rise
   above the circle and clip arms and shoulders to its outline. Project tiles use
   cover art from the corresponding posts.
   Two shelves show recent books and records, followed by the remaining
@@ -336,9 +339,9 @@ change, or CI's cache keeps serving the old renders.
   `prefers-reduced-motion: no-preference`.
 - Masthead links change ink and background colour over 150ms. Labels stay in place.
 - The logo cursor blinks every 1.1s and stays steady under reduced motion.
-- On Books, the lines ripple from the bottom left of the banner to the
-  top right, behind the cover. A filter press compresses
-  the pill, rolls in the count and staggers the matching books into place.
+- On Books and Reading list, the lines ripple from the bottom left of the
+  banner to the top right. A filter press compresses the pill and the
+  active count rolls in. On Books, matching books stagger into place.
   Skip these effects when the reader prefers reduced motion.
 - Hovers are colour, border or tint shifts — no zooms, no lifts, no springs.
 

@@ -12,14 +12,6 @@ const ITEMS_PER_PAGE = 30
 const totalPages = Math.max(1, Math.ceil(readingData.length / ITEMS_PER_PAGE))
 const items = readingData.slice(0, ITEMS_PER_PAGE)
 
-// Collect all unique tags with counts across the full dataset
-const tagCounts = new Map<string, number>()
-for (const item of readingData) {
-  for (const tag of (item as any).tags || []) {
-    tagCounts.set(tag, (tagCounts.get(tag) || 0) + 1)
-  }
-}
-
 const title = 'Reading List'
 const description = 'Articles I have saved on Instapaper this year, newest first: AI, security, cloud and the odd essay, each linking to the original.'
 const collectionSchema = createCollectionPageSchema({
@@ -34,7 +26,7 @@ const collectionSchema = createCollectionPageSchema({
 <BaseLayout indexPage title={title} description={description}>
   <Schema slot="head" item={collectionSchema} />
   <section class="page-frame">
-    <ReadingHeader tagCounts={tagCounts} />
+    <ReadingHeader />
     <ReadingList items={items} />
 
     {totalPages > 1 && (

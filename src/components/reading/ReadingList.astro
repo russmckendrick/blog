@@ -1,12 +1,16 @@
 ---
 import FormattedDate from '../blog/FormattedDate.astro'
-import { getReadingPreviewImage, getReadingPreviewSrcSet } from '../../utils/reading-preview'
+import BookWaves from '../books/BookWaves.astro'
+import type { ReadingItem } from '../../data/reading-filtered'
+import { getReadingPreviewData, getReadingPreviewImage, getReadingPreviewSrcSet } from '../../utils/reading-preview'
+import { htmlToText } from '../../utils/seo'
 
 interface Props {
-  items: { title: string, time: string, url: string }[]
+  items: ReadingItem[]
+  showLatest?: boolean
 }
 
-const { items } = Astro.props
+const { items, showLatest = true } = Astro.props
 
 function domain(url: string) {
   try {
@@ -15,47 +19,74 @@ function domain(url: string) {
     return ''
   }
 }
+
+const leadSizes = '(min-width: 1320px) 510px, (min-width: 720px) 39vw, calc(100vw - 80px)'
+const gridSizes = '(min-width: 1320px) 392px, (min-width: 1024px) calc((100vw - 144px) / 3), (min-width: 640px) calc((100vw - 80px) / 2), calc(100vw - 32px)'
 ---
 
 {items.length === 0 ? (
   <p class="rubric">No articles yet.</p>
 ) : (
-  <ul class="post-grid" role="list">
-    {items.map((item, index) => {
-      const image = getReadingPreviewImage(item.url)
-      const publisher = domain(item.url)
-      return (
-        <li>
-          <a class="reading-card" href={item.url} target="_blank" rel="noopener noreferrer">
-            <div class="preview" aria-hidden="true">
-              <span class="publisher">{publisher}</span>
-              {image && (
-                <img
-                  src={image}
-                  srcset={getReadingPreviewSrcSet(item.url) ?? undefined}
-                  sizes="(min-width: 1320px) 392px, (min-width: 1024px) calc((100vw - 144px) / 3), (min-width: 640px) calc((100vw - 80px) / 2), calc(100vw - 32px)"
-                  alt=""
-                  width="640"
-                  height="336"
-                  loading={index < 3 ? 'eager' : 'lazy'}
-                  decoding="async"
-                  onerror="this.remove()"
-                />
+  <>
+    <BookWaves />
+    <ul class="post-grid" role="list">
+      {items.map((item, index) => {
+        const featured = showLatest && index === 0
+        const image = getReadingPreviewImage(item.url)
+        const publisher = domain(item.url)
+        const description = htmlToText(getReadingPreviewData(item.url)?.description ?? '').trim()
+        return (
+          <li id={`article-${item.bookmark_id}`} class:list={{ featured }}>
+            <a class="reading-card" href={item.url} target="_blank" rel="noopener noreferrer">
+              {featured && (
+                <svg class="waves" aria-hidden="true">
+                  <use href="#book-waves" />
+                  <use href="#book-waves-mobile" />
+                </svg>
               )}
-            </div>
-            <div class="meta rubric">
-              <span class="source">{publisher}</span>
-              <span aria-hidden="true">↗</span>
-              <FormattedDate date={new Date(item.time)} />
-            </div>
-            <h2>{item.title}</h2>
-          </a>
-        </li>
-      )
-    })}
-  </ul>
+              <div class="preview" aria-hidden="true">
+                <div class="publisher">
+                  <svg class="waves"><use href="#book-waves" /></svg>
+                  <span>{publisher}</span>
+                </div>
+                {image && (
+                  <img
+                    src={image}
+                    srcset={getReadingPreviewSrcSet(item.url) ?? undefined}
+                    sizes={featured ? leadSizes : gridSizes}
+                    alt=""
+                    width="640"
+                    height="336"
+                    loading={index < 3 ? 'eager' : 'lazy'}
+                    fetchpriority={featured ? 'high' : 'auto'}
+                    decoding="async"
+                    onerror="this.remove()"
+                  />
+                )}
+              </div>
+              <div class="copy">
+                <div class="meta rubric">
+                  {featured && <span class="latest">Latest save</span>}
+                  <span class="source">{publisher}{!featured && <span aria-hidden="true"> ↗</span>}</span>
+                  <FormattedDate date={new Date(item.time)} />
+                </div>
+                <h2>{item.title}</h2>
+                {description && description !== item.title.trim() ? (
+                  <p class="description">{description}</p>
+                ) : (
+                  <div class="description redacted" aria-hidden="true">
+                    <span></span><span></span><span></span>
+                  </div>
+                )}
+                {featured && <span class="read">Read article <span aria-hidden="true">↗</span></span>}
+              </div>
+            </a>
+          </li>
+        )
+      })}
+    </ul>
+  </>
 )}
-
 <style>
   .reading-card {
     display: block;
@@ -74,7 +105,7 @@ function domain(url: string) {
     container-type: inline-size;
   }
 
-  .preview img, .publisher {
+  .preview img, .publisher, .waves {
     position: absolute;
     inset: 0;
     width: 100%;
@@ -86,8 +117,8 @@ function domain(url: string) {
     display: grid;
     place-items: center;
     padding-inline: 6%;
-    background: var(--ink);
-    color: var(--paper);
+    background: var(--accent-fill);
+    color: var(--on-accent-fill);
     font-size: 6.5cqw;
     font-weight: 750;
     letter-spacing: -0.04em;
@@ -102,42 +133,193 @@ function domain(url: string) {
     right: 9%;
     width: 7%;
     height: 26%;
-    background: var(--accent);
+    background: color-mix(in srgb, currentColor 68%, var(--accent-fill));
     clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 75%, 0 100%);
   }
 
-  .preview:has(img) .publisher {
+  .waves {
+    fill: none;
+    stroke: currentColor;
+    opacity: 0.25;
+    pointer-events: none;
+  }
+
+  .preview:has(img) .publisher,
+  .waves use:nth-child(2) {
     display: none;
   }
 
   .meta {
     display: flex;
     align-items: baseline;
-    gap: 0.3rem;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.75rem;
     margin: 1rem 0 0.5rem;
   }
 
-  .source {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+  .source, .latest {
+    color: var(--accent);
+    font-weight: 650;
+    overflow-wrap: anywhere;
   }
 
   .meta :global(time) {
     margin-left: auto;
-    flex-shrink: 0;
   }
 
   h2 {
     margin: 0;
     font-size: clamp(1.1875rem, 1.65vw, 1.375rem);
-    line-height: 1.25;
-    letter-spacing: -0.025em;
+    line-height: 1.2;
+    letter-spacing: -0.03em;
     overflow-wrap: anywhere;
     text-wrap: pretty;
   }
 
   .reading-card:is(:hover, :focus-visible) h2 {
     color: var(--accent);
+  }
+
+  .description {
+    margin: 0.5rem 0 0;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--ink-muted);
+    overflow-wrap: anywhere;
+  }
+
+  p.description {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    overflow: hidden;
+  }
+
+  /* Match three lines of copy, including the leading between lines. */
+  .redacted {
+    display: grid;
+    grid-auto-rows: 1lh;
+    align-items: center;
+    color: color-mix(in srgb, var(--ink) 78%, var(--paper));
+  }
+
+  .redacted span {
+    height: 0.86em;
+    background: currentColor;
+    width: 96%;
+  }
+
+  .redacted span:nth-child(2) {
+    width: 88%;
+  }
+
+  .redacted span:last-child {
+    width: 57%;
+  }
+
+  .featured {
+    grid-column: 1 / -1;
+  }
+
+  .featured .reading-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 44%;
+    align-items: center;
+    gap: 4%;
+    position: relative;
+    overflow: hidden;
+    border-radius: 22px;
+    padding: clamp(1.5rem, 3vw, 2.5rem);
+    background: color-mix(in srgb, var(--accent) 10%, var(--paper));
+  }
+
+  .featured .preview {
+    grid-area: 1 / 2;
+  }
+
+  .reading-card > .waves {
+    stroke: var(--accent);
+  }
+
+  .featured .copy {
+    position: relative;
+  }
+
+  .featured .meta {
+    font-size: 0.875rem;
+    margin: 0 0 0.75rem;
+  }
+
+  .featured .meta :global(time) {
+    margin-left: 0;
+  }
+
+  .featured .source {
+    color: inherit;
+    font-weight: 400;
+  }
+
+  .latest::before {
+    content: '';
+    display: inline-block;
+    background: currentColor;
+    border-radius: 50%;
+    width: 8px;
+    height: 8px;
+    margin-right: 0.5rem;
+    vertical-align: 0.1em;
+  }
+
+  .featured h2 {
+    font-size: clamp(1.625rem, 3.2vw, 2.625rem);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1.08;
+  }
+
+  .featured .description {
+    margin-top: 0.875rem;
+    font-size: clamp(1rem, 1.4vw, 1.125rem);
+  }
+
+  .read {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.875rem;
+    padding: 0.625rem 1.25rem;
+    margin-top: 1.25rem;
+    background: var(--accent-fill);
+    color: var(--on-accent-fill);
+    border-radius: 9999px;
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    font-weight: 600;
+  }
+
+  @media (max-width: 719px) {
+    .featured .reading-card {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.125rem;
+      padding: 1.25rem;
+      border-radius: 16px;
+    }
+
+    .featured .preview {
+      grid-area: auto;
+    }
+
+    .reading-card > .waves use:first-child {
+      display: none;
+    }
+
+    .reading-card > .waves use:last-child {
+      display: inline;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    h2 {
+      transition: color 180ms;
+    }
   }
 </style>

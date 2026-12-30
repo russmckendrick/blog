@@ -8,7 +8,7 @@ The blog uses **Cloudflare Image Transformations** for on-demand image optimizat
 
 **SVG exception**: SVG files are never routed through Cloudflare Image Transformations. `getCFImageUrl()` returns the raw asset path for any `.svg` source and `generateCFSrcSet()` returns no responsive variants, so SVGs are delivered byte-for-byte as static assets with no compression, sanitization, or format conversion anywhere in the pipeline (`scripts/optimize-images.js` also excludes SVGs).
 
-**Illustrated avatars** ship as static SVGs, animated SVGs and PNG previews. About, Books and the first page of each mapped topic load one animated SVG. The avatar gallery loads an SVG when a visitor presses Play. Small bylines and directory portraits use resized PNGs through Cloudflare. See [Avatar delivery](#avatar-delivery).
+**Illustrated avatars** ship as static SVGs, animated SVGs and PNG previews. About, Books, Reading list and the first page of each mapped topic load one animated SVG. The avatar gallery loads an SVG when a visitor presses Play. Small bylines and directory portraits use resized PNGs through Cloudflare. See [Avatar delivery](#avatar-delivery).
 
 ## Architecture Comparison
 
@@ -251,7 +251,7 @@ const avatarSrc = getAvatarImageUrl('/images/avatars/laptop-02.svg', 128)
 
 Public images have a one-year immutable cache lifetime. When replacing files in place, bump the query version in `avatarUrl()` in `src/utils/avatars.ts`. The gallery includes the version on download and copy links.
 
-`AvatarPortrait.astro` provides the blue circle on About, Books, topic pages and post bylines. A circular mask clips the shoulders and arms to the blue background. A second, smaller circle exposes the top of the head. For [post bylines](../guides/using-tags.md#1-avatar-selection), the browser picks one of the distinct PNG URLs before the lazy image loads. The first option supplies the no-script image and its original path goes to the structured data.
+`AvatarPortrait.astro` provides the blue circle on About, Books, Reading list, topic pages and post bylines. A circular mask clips the shoulders and arms to the blue background. A second, smaller circle exposes the top of the head. For [post bylines](../guides/using-tags.md#1-avatar-selection), the browser picks one of the distinct PNG URLs before the lazy image loads. The first option supplies the no-script image and its original path goes to the structured data.
 
 Current call sites:
 
@@ -290,7 +290,7 @@ On topic pages the extra tiles for year filtering live in an inert `template`. T
 
 #### Reading list (ReadingList.astro)
 
-The Reading list and its topic pages use `src/utils/reading-preview.ts` to look up each bookmark URL in `src/data/reading-image-cache.json`. Cloudflare serves the cached JPEGs from `public/assets/reading-previews/` using the `linkPreview` preset. The first three cards load their previews eagerly, and the rest load lazily. A missing or failed preview shows the publisher domain and a blue bookmark in the same space.
+The Reading list and its topic pages use `src/utils/reading-preview.ts` to look up each bookmark URL in `src/data/reading-image-cache.json`. Cloudflare serves the cached JPEGs from `public/assets/reading-previews/` using the `linkPreview` preset. The first three cards load their previews eagerly, and the rest load lazily. The first page and topic pages give the featured preview high fetch priority and a wider responsive image size. A missing or failed preview shows the publisher domain on blue with a bookmark and the Books ripple. The cached publisher description remains available independently of the image.
 
 See [Reading List Image Refresh](./build-deployment.md#reading-list-image-refresh) for how the deploy and the local workflow fill this cache.
 

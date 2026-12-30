@@ -7,9 +7,9 @@ This guide documents the visual and interaction conventions used across Russ.Clo
 - Lead with cover art on the homepage and articles. Use small thumbnails for post indexes.
 - Two text colours only: ink for content, mist for everything that is not content. A second grey is a bug.
 - Separate content with 1px hairlines, the single `--paper-well` tint surface, or hairline-outlined tiles — never gradients, glass, coloured side bars or drop shadows. The exceptions are terminal figures and book covers, which carry a soft drop shadow.
-- Blue marks the reading-progress bar, Latest dot, active navigation, contents and prose links. It frames the animated portraits on About, Books and individual topic pages and the circular byline portrait. On desktop the byline sits above the right-hand tools and the centre column opens with the article body. Use the text-safe `--accent` for coloured text.
+- Blue marks the reading-progress bar, Latest dot, active navigation, contents and prose links. It frames the animated portraits on About, Books, Reading list and individual topic pages and the circular byline portrait. On desktop the byline sits above the right-hand tools and the centre column opens with the article body. Use the text-safe `--accent` for coloured text.
 - Use the 1320px frame for wide content, the 960px measure for compact listings and 760px for search and glossary terms.
-- Use a staggered entrance and colour or tint hovers. On Books, allow the feature lines to ripple, the pressed filter to compress and its count to roll in. Respect reduced motion throughout.
+- Use a staggered entrance and colour or tint hovers. On Books and Reading list, allow the feature lines to ripple, the pressed filter to compress and its count to roll in. Respect reduced motion throughout.
 - Light is the default theme. Dark is opt-in from the toggle (stored in `localStorage.theme`) — the system `prefers-color-scheme` is not consulted.
 - Visible copy is British English.
 
@@ -79,7 +79,7 @@ This guide documents the visual and interaction conventions used across Russ.Clo
 
 - Prefer stable image layout over purely decorative loading behaviour.
 - For inline post images, use `Img` with intrinsic dimensions where possible; when they cannot be inferred, provide `height` and/or `aspectRatio` to prevent CLS.
-- Post images sit on a flat `--paper-well` placeholder. Reading list cards reserve a 640 × 336 preview area with 16px corners and show a publisher tile if a preview is unavailable.
+- Post images sit on a flat `--paper-well` placeholder. Reading list cards reserve a 640 × 336 preview area with 16px corners and show a blue publisher tile if a preview is unavailable. The latest save pairs its preview with the headline and excerpt, stacking the preview above the text below 720px. Keep three static redaction bars in place of missing or duplicate excerpts, using theme ink and a shorter final line.
 - The LCP image is preloaded with exactly the attributes the `<img>` uses: the article hero shares `HERO_SIZES` in `BlogPost.astro`, and the homepage lead cover reads `leadImageAttrs()` from `src/utils/home-lead.ts` in both `index.astro` and `HomeLead.astro`.
 - Reserve space for deferred embeds such as comments or third-party widgets before they load.
 
