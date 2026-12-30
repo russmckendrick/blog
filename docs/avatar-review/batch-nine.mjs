@@ -1,9 +1,14 @@
 import { portrait, glance } from './portrait-tools.mjs'
 import { gesture } from './gestures.mjs'
 
+export const sideGaze = (x = 0, y = 0) => glance(
+  'M503 353Q550 323 585 356Q536 369 503 353ZM694 354Q741 318 764 346Q741 364 694 354Z',
+  [[556 + x, 350 + y], [741 + x, 347 + y]], -20
+)
+
 const side = portrait('Side glance', 'Spotting someone just out of frame',
   'The eyes turn from the right back to the viewer under the stationary frames.', [629, 350, 184], {
-    ...glance('M503 353Q550 323 585 356Q536 369 503 353ZM694 354Q741 318 764 346Q741 364 694 354Z', [[556, 350], [741, 347]], -20),
+    ...sideGaze(),
     eyes: [[495, 337, 96, 29], [680, 332, 92, 30]]
   })
 

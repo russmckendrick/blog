@@ -350,7 +350,7 @@ export const poses = { headphones: beat, coffee, 'arms-folded': folded, 'laptop-
 
 function draw(name, animated) {
   const pose = poses[name]
-  const base = contents(name + '-base')
+  const base = contents((pose.base ?? name) + '-base')
   const blink = name === 'record-01' ? '0%, 61.8%, 64.2%, 100% { opacity: 0 } 62.4%, 63.6% { opacity: 1 }' :
     name === 'coffee-02' ? '0%, 33%, 53%, 100% { opacity: 0 } 37%, 49% { opacity: 1 }' :
     name === 'coffee' ? '0%, 42%, 56%, 100% { opacity: 0 } 45%, 53% { opacity: 1 }' :
@@ -396,7 +396,7 @@ export async function exportPortraits(names = Object.keys(poses)) {
     }
     history.systemPrompt = '../system-prompt.md'
     history.motion = { action: pose.note, periodSeconds: pose.duration, review: pose.review }
-    history.layers = { drawing: 'layers/' + name + '-base.svg', ...(fit[name] && { frames: 'layers/frames.svg', placement: fit[name] }) }
+    history.layers = { drawing: 'layers/' + (pose.base ?? name) + '-base.svg', ...(fit[name] && { frames: 'layers/frames.svg', placement: fit[name] }) }
     if (name === 'thumbs-up' || name === 'thumbs-down') history.layers.arm = 'layers/' + name + '-arm.svg'
     history.files = { animated: name + '.svg', static: 'static/' + name + '.svg', fallback: name + '.png' }
     writeFileSync(file(name + '.prompt.json'), JSON.stringify(history, null, 2) + '\n')

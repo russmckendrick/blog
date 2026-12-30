@@ -260,6 +260,7 @@ Current call sites:
 | `src/layouts/BlogPost.astro` | 72px or 128px | The byline uses a 256px square above the right-hand tools from 1200px, or above the StoryBar on smaller screens. |
 | `src/layouts/BlogPost.astro` | 72px | Author card closing non-tunes posts (`arms-folded.png`; 56px below `sm`) |
 | `src/pages/about.astro` | Up to 360px | The image stores eligible SVG paths in `data-avatars`. The browser chooses one at random on load. Shuffle excludes the current portrait. Without JavaScript, About shows `arms-folded.svg`. |
+| `src/components/reading/ReadingHeader.astro` | 68–96px | The Daily Cloud uses `newspaper.svg` and a 192px PNG fallback on the index, older pages and topic filters. |
 | `src/pages/books/index.astro` | 68–96px | The animated reading portrait uses `book.svg` with a 192px PNG fallback. |
 | `src/pages/books/[slug].astro` | 52–72px | The same reading portrait appears beside “About the book” with a 144px PNG fallback. |
 | `src/pages/tags/index.astro` | 44px | Directory rows lazy-load 88px squares for the mapped topics. |
@@ -267,7 +268,7 @@ Current call sites:
 
 The gallery at `src/pages/avatars.astro` uses lazy-loaded 192px PNG previews through `getAvatarImageUrl()` and lists the classic portrait alongside the named avatars. Each card links to a static SVG in `public/images/avatars/static/`, the animated SVG and the PNG. Each link has a separate Copy button for the production URL and a size in decimal kB from the original file. Keep the static SVG free of animation markup. Play swaps the selected preview for its SVG. Stop or starting another preview restores the previous PNG. Each SVG honours `prefers-reduced-motion` internally. Export the matching transparent PNG at 1024 × 1024 with reduced motion enabled. The standalone `public/images/avatar.svg` uses `public/images/avatar-192x192.png` for its small fallback.
 
-Every `.svg` directly in `public/images/avatars/` must keep its same-name `.png` twin (58 of each at
+Every `.svg` directly in `public/images/avatars/` must keep its same-name `.png` twin (59 of each at
 time of writing). `getAvatarImageUrl()` assumes the twin exists. The article byline also supplies an `onerror` fallback.
 
 ### Component Usage

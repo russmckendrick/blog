@@ -289,8 +289,9 @@ with seven posts and continue with nine per page.
   heading. The latest week pairs its feature image with linked album sleeves.
   Artists and albums use portrait and cover grids with sticky A–Z shortcuts.
   Years show artwork, week counts and review availability.
-- **Reading list** pairs the reading portrait and counted topic links
-  with a magazine layout. Feature the latest save on the first page and
+- **Reading list** pairs the *Daily Cloud* newspaper portrait and counted
+  topic links with a magazine layout. The redacted headlines echo the bars on
+  articles without excerpts. Feature the latest save on the first page and
   each topic page. Keep older pages in the wide post grid. Each link shows
   a preview, domain, date, title and up to three lines of publisher text.
   Use a blue bookmark tile for missing artwork and three solid redaction

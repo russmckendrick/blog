@@ -1,0 +1,50 @@
+{
+  "pose": "newspaper",
+  "generator": "Hand-drawn SVG using the approved side-glance portrait",
+  "transparent_background": true,
+  "wardrobe": {
+    "colour": "heather grey",
+    "base": "#acb2b7",
+    "stage": "Reused from arms-to-side"
+  },
+  "currentVersion": 1,
+  "generatedFile": "newspaper.svg",
+  "steps": [
+    {
+      "prompt": "Animate the approved side-glance portrait reading The Daily Cloud. Draw the folded paper and both hands in SVG. Give the paper blacked-out headlines and a small weather illustration. Have Russ scan the lines, lower the paper and look up.",
+      "references": [
+        "layers/arms-to-side-base.svg",
+        "layers/frames.svg"
+      ],
+      "output": "newspaper.svg"
+    }
+  ],
+  "revision": {
+    "nextPrompt": "Keep the grey shirt and level glasses. Hold The Daily Cloud open with the blacked-out headlines facing the viewer.",
+    "vectorEdits": "The gaze scans two lines, then meets the viewer as the paper drops. Both grips move with the folded newspaper. The masthead, illustration and redactions stay fixed to the pages.",
+    "source": "../newspaper.mjs",
+    "framesPrompt": "layers/frames.prompt.json"
+  },
+  "systemPrompt": "../system-prompt.md",
+  "motion": {
+    "action": "Reading redacted headlines, then peeking over the paper",
+    "periodSeconds": 7,
+    "review": "The gaze scans two lines, then meets the viewer as the paper drops. Both grips move with the folded newspaper. The masthead, illustration and redactions stay fixed to the pages."
+  },
+  "layers": {
+    "drawing": "layers/arms-to-side-base.svg",
+    "frames": "layers/frames.svg",
+    "placement": [
+      629,
+      354,
+      0,
+      0.236,
+      0.254
+    ]
+  },
+  "files": {
+    "animated": "newspaper.svg",
+    "static": "static/newspaper.svg",
+    "fallback": "newspaper.png"
+  }
+}

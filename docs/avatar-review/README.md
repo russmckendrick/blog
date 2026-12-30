@@ -66,7 +66,7 @@ These five complete the distinct portraits in the blog’s original tag map. Eac
 
 ## Beyond the original tag map
 
-The original tag map used 22 of the 58 named avatars. Batch 01 includes three of the other 36 (Folded arms, Coffee and MacBook Pro). Batches 06–12 cover the remaining 33 and Classic. The [current tag map](../guides/using-tags.md#1-avatar-selection) includes all 59 portraits.
+The original tag map used 22 of the 58 named avatars. Batch 01 includes three of the other 36 (Folded arms, Coffee and MacBook Pro). Batches 06–12 cover the remaining 33 and Classic. The [current tag map](../guides/using-tags.md#1-avatar-selection) includes those 59 portraits. The Reading list uses a separate newspaper pose.
 
 The [gesture rig](./gestures.mjs) uses separately drawn [thumbs up](./avatars/layers/thumbs-up-arm.svg) and [thumbs down](./avatars/layers/thumbs-down-arm.svg) layers. Each forearm, hand and thumb turns as one piece around the elbow over a fixed sleeve. Check the shoulder outline and exposed fabric at full rotation.
 
@@ -138,6 +138,9 @@ The [gesture rig](./gestures.mjs) uses separately drawn [thumbs up](./avatars/la
 | [Record bin](./avatars/record-03.prompt.json) | wine red | Russ [flips two jackets](./record-browsing.mjs) towards the viewer while his other hand steadies the stack. Check the fingertips and the gap between the rows. |
 | [Doomguy](./avatars/pixil.prompt.json) | turquoise | Seven [pixel expressions](./pixel-faces.mjs) from the clean front views in the supplied sheet. Russ looks straight ahead, checks both sides, grits his teeth, shouts, grins and briefly gains golden eyes. The head stays square to the viewer. |
 | [Classic](./avatars/avatar.prompt.json) | blue black | The right eye winks as a small reflection crosses the opposite lens. |
+| [The Daily Cloud](./avatars/newspaper.prompt.json) | heather grey | Russ scans the blacked-out headlines, lowers the newspaper and looks up. The [paper and grips](./newspaper.mjs) move together over the Side glance base. Check the masthead and fingertips at both heights. |
+
+The newspaper is drawn directly in SVG over the approved Side glance portrait. Its original comparison is the static still. Set `base` on a pose to reuse another portrait’s traced layer. The exporter records the shared drawing in the pose history.
 
 The [night shift](./night-shift.mjs) and [AI portraits](./artificial-intelligence.mjs) contain the animated clock, assistant and hologram. The original AI sphere filename remains `ai-02` for compatibility.
 
@@ -153,4 +156,4 @@ Use the [shared system prompt](./system-prompt.md) for every portrait. Keep Russ
 4. From the repository root, run `node docs/avatar-review/refresh.mjs --pose=docker` to export just Docker or `node docs/avatar-review/refresh.mjs --batch=3` to export the third batch. Change the number to select another batch. Omit the flag to regenerate every portrait. The command writes the standalone animated SVG, [static SVG](./avatars/static/), transparent 1024 × 1024 PNG, pose metadata, [combined prompt histories](./prompts.json) and embedded page snapshot. The review page and combined history include every batch, even when only one is exported. The script uses the stored layers, opentype.js and Sharp. It requires no image generation or tracing service.
 5. Reload the page. Inspect the start, midpoint, reversals and return to rest. Compare the static version with the animated file under reduced motion and check the PNG against both backgrounds. After approval, copy the SVG, static SVG and PNG into the matching locations in `public/images/avatars/`. Classic uses `public/images/avatar.svg`, `public/images/avatars/static/avatar.svg` and a 192px `public/images/avatar-192x192.png`. Follow [Avatar delivery](../architecture/image-delivery.md#avatar-delivery) for cache versioning.
 
-The [shared frames](./avatars/layers/frames.svg) fit all 59 portraits. Each placement records centre x, centre y, rotation in degrees and horizontal and vertical scale. Use **Hide frames** in the viewer to check the underlying eyes. Generation records for the [front frames](./avatars/layers/frames.prompt.json) and [AirPods Max base](./avatars/layers/headphones-base.prompt.json) are included in the combined histories.
+The [shared frames](./avatars/layers/frames.svg) fit all 60 portraits. Each placement records centre x, centre y, rotation in degrees and horizontal and vertical scale. Use **Hide frames** in the viewer to check the underlying eyes. Generation records for the [front frames](./avatars/layers/frames.prompt.json) and [AirPods Max base](./avatars/layers/headphones-base.prompt.json) are included in the combined histories.
