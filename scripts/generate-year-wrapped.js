@@ -97,7 +97,7 @@ async function main() {
     if (!wrappedData) {
       // Fetch year-end data from Last.fm
       console.log('\n📊 Fetching Last.fm data for', year)
-      console.log('This may take a few minutes as we aggregate weekly charts...')
+      console.log('This may take a minute or two as we page through every scrobble...')
       wrappedData = await lastfm.getYearWrappedData(year)
 
       // Cache the data for potential re-runs
@@ -325,11 +325,13 @@ async function featuredContent(skipResearch, featuredAlbums, collectionInfo, con
 
       const collectionContext = {
         genres: albumData?.genres || [],
-        release_year: albumData?.release_year || null,
+        release_year: albumData?.original_year || null,
         biography: artistData?.biography || null
       }
 
-      const section = await contentGenerator.researchAlbum(artist, album, collectionContext)
+      const section = contentGenerator.normalizeHeadings(
+        await contentGenerator.researchAlbum(artist, album, collectionContext)
+      )
       const enrichedSection = addImagesAndLinksToSection(section, artist, album, media, playcount)
       sections.push(enrichedSection)
     } catch (error) {

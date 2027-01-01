@@ -912,10 +912,10 @@ pnpm run wrapped -- --year=2026 --cover-only
 
 **Insights:**
 - **Monthly Breakdown**: Visual activity chart showing listening patterns per month
-- **Listening Age**: Which decade resonates most (based on album release years from collection)
+- **Listening Age**: Which decade resonates most, and the average age of the albums (based on the years they first came out)
 - **Genre Breakdown**: Top 10 genres from collection metadata with percentages
 - **Hidden Gems**: Albums that "overperformed" - high play counts relative to their ranking
-- **New Discoveries**: Albums released in the target year that made it into rotation
+- **New Discoveries**: Up to ten albums that first came out in the target year, most played first. They must be in the top 100, or level with the 100th album. Reissues pressed that year don't count.
 
 **Featured Albums (Deep Dives):**
 - The first five albums get detailed sections by default
@@ -941,10 +941,11 @@ src/assets/2025-year-in-music/
 
 ### How It Works
 
-1. **Aggregate Weekly Charts**: Fetches all 48-52 weekly charts for the calendar year
-   - More accurate than Last.fm's `12month` rolling period
-   - Provides exact January 1 - December 31 data
-   - Builds monthly breakdown for listening patterns
+1. **Fetch Every Scrobble**: Pages through the individual plays from 1 January to 31 December, in the local time zone
+   - Artist, album and monthly counts all come from this one set of plays. An artist's count is their scrobbles. An album's count is the number of different days it was played.
+   - Last.fm's weekly charts are not used. They run Sunday to Sunday, so they bring in plays from the neighbouring years, miss the last days of December until that week's chart is published, and can only place a whole week in one month.
+   - A page that fails is tried three times. The run stops with an error if any plays are still missing, rather than publishing rankings from a partial year.
+   - A year in progress is counted up to the moment of the run.
 
 2. **Calculate Statistics**:
    - Total scrobbles, unique artists/albums
@@ -954,7 +955,7 @@ src/assets/2025-year-in-music/
 
 3. **Generate Insights**: Spotify Wrapped-style calculations
    - Artist/Album of the Year with dominant months
-   - Listening Age from collection release years
+   - Listening Age and New Discoveries from `year_original` in the russ.fm collection. `date_release_year` is the year of the pressing, which can be decades later. If the original year is later than the pressing, the pressing year is used.
    - Hidden Gems using overperformance scoring
    - Genre breakdown from collection metadata
 
@@ -964,6 +965,8 @@ src/assets/2025-year-in-music/
 
 5. **AI Research**: Uses existing ContentGenerator
    - Same two-phase classification + research pipeline
+   - Albums are classified by the year they first came out, not by the pressing in the collection
+   - Doubled heading markers are cleaned up, as in weekly posts
    - Search caching for efficiency
    - Fallback sections if research fails
 
@@ -983,14 +986,14 @@ src/assets/2025-year-in-music/
 - `scripts/lib/lastfm-year-client.js` - Extended Last.fm client
   - `getTopArtists(period, limit)` / `getTopAlbums(period, limit)` - Period-based queries
   - `getUserInfo()` - Total scrobbles, registration date
-  - `getWeeklyChartList()` - Available chart ranges
-  - `getYearlyArtistData(year)` / `getYearlyAlbumData(year)` - Aggregates weekly charts
+  - `getYearScrobbles(year)` - Every scrobble in the calendar year, or an error if any are missing
+  - `countArtists(scrobbles)` / `countAlbums(scrobbles)` - Yearly and monthly counts from those scrobbles
   - `getYearWrappedData(year)` - Comprehensive year-end data
 - `scripts/lib/year-stats-calculator.js` - Insights calculator
   - `getBasicStats()` - Total scrobbles, hours, averages
   - `getArtistOfTheYear()` / `getAlbumOfTheYear()` - Top items with analysis
   - `getListeningPatterns()` - Monthly/quarterly breakdown
-  - `getListeningAge()` - Decade analysis from release years
+  - `getListeningAge()` - Decade analysis from original release years
   - `getHiddenGems()` - Overperforming albums
   - `getGenreBreakdown()` - Genre statistics
   - `getNewDiscoveries()` - Albums released in target year
@@ -1024,7 +1027,7 @@ node scripts/regenerate-tunes-cover.js --year=2025 --record --debug
 
 ### Data Caching
 
-The script caches Last.fm data to avoid re-fetching 48+ weekly charts:
+The script caches the year's counts to avoid paging through every scrobble again. A cache made before January 2027 holds artist and monthly counts from the weekly charts, so fetch those years afresh:
 
 ```bash
 # Cache file location

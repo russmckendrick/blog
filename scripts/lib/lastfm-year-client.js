@@ -7,7 +7,7 @@ import { removeBracketedSuffix, normalizeText } from './text-utils.js'
  * Adds support for:
  * - Top artists/albums by period (12month, 6month, etc.)
  * - User info (total scrobbles, registration date)
- * - Weekly chart list for aggregating custom date ranges
+ * - Every scrobble in a calendar year, counted by artist, album and month
  */
 export class LastFMYearClient extends LastFMClient {
   constructor(username, apiKey) {
@@ -133,109 +133,89 @@ export class LastFMYearClient extends LastFMClient {
   }
 
   /**
-   * Get list of available weekly chart ranges
-   * Returns Unix timestamps for each available weekly chart
+   * Fetch every scrobble in a calendar year.
+   * Weekly charts run Sunday to Sunday, so they bring in plays from the neighbouring
+   * years and miss the last days of December until that week's chart is published.
+   * Throws rather than returning a partial year, which would quietly skew the rankings.
+   * @param {number} year - The year to fetch (e.g., 2025)
+   * @returns {Promise<Object[]>} Last.fm tracks, each with a date
    */
-  async getWeeklyChartList() {
-    try {
-      const params = {
-        method: 'user.getweeklychartlist',
-        user: this.username,
-        api_key: this.apiKey,
-        format: 'json'
+  async getYearScrobbles(year) {
+    const from = Math.floor(new Date(year, 0, 1).getTime() / 1000)
+    const yearEnd = Math.floor(new Date(year + 1, 0, 1).getTime() / 1000)
+    // Stop at the present so new plays can't shift the pages of a year in progress
+    const to = Math.min(yearEnd, Math.floor(Date.now() / 1000))
+
+    console.log(`Fetching all scrobbles for ${year}...`)
+    const scrobbles = []
+    let total = 0
+    let totalPages = 1
+
+    for (let page = 1; page <= totalPages; page++) {
+      const data = await this.getScrobblePage(from, to, page)
+
+      if (page === 1) {
+        total = parseInt(data?.['@attr']?.total) || 0
+        totalPages = parseInt(data?.['@attr']?.totalPages) || 1
+        console.log(`  Found ${total.toLocaleString('en-GB')} scrobbles across ${totalPages} pages`)
       }
 
-      const response = await axios.get(this.baseUrl, { params })
-      return response.data.weeklychartlist.chart
-    } catch (error) {
-      console.error(`Error fetching weekly chart list: ${error.message}`)
-      throw error
+      // A single result comes back as an object, and a playing track has no date
+      scrobbles.push(...[].concat(data?.track || []).filter(track => track.date))
+      process.stdout.write(`\r  Progress: page ${page}/${totalPages}`)
+      await this.delay(100)
+    }
+    console.log('')
+
+    if (scrobbles.length !== total) {
+      throw new Error(`Incomplete Last.fm data for ${year}: got ${scrobbles.length} of ${total} scrobbles`)
+    }
+    return scrobbles
+  }
+
+  /**
+   * Fetch one page of scrobbles, trying up to three times
+   */
+  async getScrobblePage(from, to, page) {
+    for (let attempt = 1; ; attempt++) {
+      try {
+        return await this.getRecentTracks(from, to, page, 200)
+      } catch (error) {
+        if (attempt === 3) {
+          throw new Error(`Could not fetch page ${page} of scrobbles: ${error.message}`, { cause: error })
+        }
+        await this.delay(1000 * attempt)
+      }
     }
   }
 
   /**
-   * Get all weekly charts for a specific calendar year
-   * This aggregates multiple weekly charts to get accurate year data
-   * @param {number} year - The year to get data for (e.g., 2025)
+   * Count plays per artist, for the year and for each month
+   * @param {Object[]} scrobbles - Tracks from getYearScrobbles
    */
-  async getYearChartRanges(year) {
-    const charts = await this.getWeeklyChartList()
-
-    const yearStart = new Date(year, 0, 1).getTime() / 1000
-    const yearEnd = new Date(year + 1, 0, 1).getTime() / 1000
-
-    return charts.filter(chart => {
-      const from = parseInt(chart.from)
-      const to = parseInt(chart.to)
-      // Include charts that overlap with the year
-      return from < yearEnd && to > yearStart
-    })
-  }
-
-  /**
-   * Aggregate all weekly artist charts for a specific year
-   * @param {number} year - The year to aggregate
-   * @param {function} progressCallback - Optional callback for progress updates
-   */
-  async getYearlyArtistData(year, progressCallback = null) {
-    const ranges = await this.getYearChartRanges(year)
+  countArtists(scrobbles) {
     const artistCounts = {}
     const monthlyData = {}
-
-    // Initialize monthly data
     for (let month = 0; month < 12; month++) {
       monthlyData[month] = { artists: {}, totalPlays: 0 }
     }
 
-    console.log(`Fetching ${ranges.length} weekly charts for ${year}...`)
-
-    for (let i = 0; i < ranges.length; i++) {
-      const range = ranges[i]
-      if (progressCallback) {
-        progressCallback(i + 1, ranges.length)
-      }
-
-      try {
-        const data = await this.getWeeklyArtistChart(range.from, range.to)
-        const artists = data.weeklyartistchart?.artist || []
-
-        // Determine which month this week falls into
-        const weekMidpoint = (parseInt(range.from) + parseInt(range.to)) / 2
-        const weekDate = new Date(weekMidpoint * 1000)
-        const month = weekDate.getMonth()
-
-        for (const artist of artists) {
-          const name = artist.name
-          const playcount = parseInt(artist.playcount) || 0
-
-          // Aggregate total
-          artistCounts[name] = (artistCounts[name] || 0) + playcount
-
-          // Aggregate monthly
-          if (monthlyData[month]) {
-            monthlyData[month].artists[name] = (monthlyData[month].artists[name] || 0) + playcount
-            monthlyData[month].totalPlays += playcount
-          }
-        }
-
-        // Small delay to avoid rate limiting
-        await this.delay(100)
-      } catch (error) {
-        console.warn(`Warning: Could not fetch chart for range ${range.from}-${range.to}`)
-      }
+    for (const track of scrobbles) {
+      const name = track.artist['#text']
+      const month = monthlyData[new Date(track.date.uts * 1000).getMonth()]
+      artistCounts[name] = (artistCounts[name] || 0) + 1
+      month.artists[name] = (month.artists[name] || 0) + 1
+      month.totalPlays++
     }
 
     return { artistCounts, monthlyData }
   }
 
   /**
-   * Aggregate album data by counting unique days each album was played
-   * Uses getRecentTracks to get individual scrobbles with timestamps
-   * @param {number} year - The year to aggregate
-   * @param {function} _progressCallback - Accepted for signature parity with
-   *   getYearlyArtistData, but never invoked: this method logs its own progress.
+   * Count the unique days each album was played, for the year and for each month
+   * @param {Object[]} scrobbles - Tracks from getYearScrobbles
    */
-  async getYearlyAlbumData(year, _progressCallback = null) {
+  countAlbums(scrobbles) {
     const albumData = {} // key -> { artist, album, days: Set, scrobbles, monthlyDays: { month: Set } }
     const monthlyData = {}
 
@@ -244,88 +224,46 @@ export class LastFMYearClient extends LastFMClient {
       monthlyData[month] = { albums: {}, totalPlays: 0 }
     }
 
-    // Define year boundaries
-    const yearStart = Math.floor(new Date(year, 0, 1).getTime() / 1000)
-    const yearEnd = Math.floor(new Date(year + 1, 0, 1).getTime() / 1000)
+    for (const track of scrobbles) {
+      const rawArtist = track.artist['#text']
+      const albumName = track.album['#text']
 
-    // Fetch all scrobbles for the year with pagination
-    console.log(`Fetching all scrobbles for ${year}...`)
-    let page = 1
-    let totalPages = 1
-    let totalTracks = 0
+      // Skip tracks with no album
+      if (!albumName) continue
 
-    while (page <= totalPages) {
-      try {
-        const data = await this.getRecentTracks(yearStart, yearEnd, page, 200)
-        const tracks = data?.track || []
-        const attrs = data?.['@attr'] || {}
+      // Normalize artist name (remove Last.fm disambiguation like "(3)")
+      const artist = removeBracketedSuffix(rawArtist)
+      // Normalize album name
+      const normalizedAlbum = removeBracketedSuffix(albumName)
+      const key = `${normalizeText(artist)}|||${normalizeText(normalizedAlbum)}`
 
-        totalPages = parseInt(attrs.totalPages) || 1
-        const total = parseInt(attrs.total) || 0
+      // Get the date (YYYY-MM-DD) from timestamp
+      const trackDate = new Date(track.date.uts * 1000)
+      const dateStr = trackDate.toISOString().split('T')[0]
+      const month = trackDate.getMonth()
 
-        if (page === 1) {
-          console.log(`  Found ${total.toLocaleString()} scrobbles across ${totalPages} pages`)
+      // Initialize album entry if needed
+      if (!albumData[key]) {
+        albumData[key] = {
+          artist,
+          album: normalizedAlbum,
+          days: new Set(),
+          scrobbles: 0,
+          monthlyDays: {}
         }
-
-        process.stdout.write(`\r  Progress: page ${page}/${totalPages}`)
-
-        for (const track of tracks) {
-          // Skip currently playing track (no date)
-          if (!track.date) continue
-
-          const rawArtist = track.artist['#text']
-          const albumName = track.album['#text']
-
-          // Skip tracks with no album
-          if (!albumName) continue
-
-          // Normalize artist name (remove Last.fm disambiguation like "(3)")
-          const artist = removeBracketedSuffix(rawArtist)
-          // Normalize album name
-          const normalizedAlbum = removeBracketedSuffix(albumName)
-          const key = `${normalizeText(artist)}|||${normalizeText(normalizedAlbum)}`
-
-          // Get the date (YYYY-MM-DD) from timestamp
-          const timestamp = parseInt(track.date.uts)
-          const trackDate = new Date(timestamp * 1000)
-          const dateStr = trackDate.toISOString().split('T')[0]
-          const month = trackDate.getMonth()
-
-          // Initialize album entry if needed
-          if (!albumData[key]) {
-            albumData[key] = {
-              artist,
-              album: normalizedAlbum,
-              days: new Set(),
-              scrobbles: 0,
-              monthlyDays: {}
-            }
-            for (let m = 0; m < 12; m++) {
-              albumData[key].monthlyDays[m] = new Set()
-            }
-          } else if (normalizedAlbum.length < albumData[key].album.length) {
-            // Prefer shorter album name
-            albumData[key].album = normalizedAlbum
-          }
-
-          // Track unique days and scrobbles
-          albumData[key].days.add(dateStr)
-          albumData[key].scrobbles++
-          albumData[key].monthlyDays[month].add(dateStr)
-
-          totalTracks++
+        for (let m = 0; m < 12; m++) {
+          albumData[key].monthlyDays[m] = new Set()
         }
-
-        // Rate limiting
-        await this.delay(100)
-        page++
-      } catch (error) {
-        console.warn(`\nWarning: Could not fetch page ${page}: ${error.message}`)
-        page++
+      } else if (normalizedAlbum.length < albumData[key].album.length) {
+        // Prefer shorter album name
+        albumData[key].album = normalizedAlbum
       }
-    }
 
-    console.log(`\n  Processed ${totalTracks.toLocaleString()} tracks`)
+      // Track unique days and scrobbles
+      albumData[key].days.add(dateStr)
+      albumData[key].scrobbles++
+      albumData[key].monthlyDays[month].add(dateStr)
+    }
 
     // Convert Sets to counts (playcount = unique days)
     const albumCounts = {}
@@ -366,18 +304,10 @@ export class LastFMYearClient extends LastFMClient {
     const userInfo = await this.getUserInfo()
     console.log(`User: ${userInfo.name} (${userInfo.playcount} total scrobbles)`)
 
-    // Get yearly aggregated data
-    console.log('\nAggregating artist data...')
-    const artistData = await this.getYearlyArtistData(year, (current, total) => {
-      process.stdout.write(`\r  Progress: ${current}/${total} weeks`)
-    })
-    console.log('')
-
-    console.log('Aggregating album data...')
-    const albumData = await this.getYearlyAlbumData(year, (current, total) => {
-      process.stdout.write(`\r  Progress: ${current}/${total} weeks`)
-    })
-    console.log('')
+    // Artists, albums and months all count the same scrobbles
+    const scrobbles = await this.getYearScrobbles(year)
+    const artistData = this.countArtists(scrobbles)
+    const albumData = this.countAlbums(scrobbles)
 
     // Sort and rank
     const topArtists = Object.entries(artistData.artistCounts)
@@ -396,7 +326,7 @@ export class LastFMYearClient extends LastFMClient {
       }))
 
     // Calculate statistics
-    const totalScrobbles = topArtists.reduce((sum, a) => sum + a.playcount, 0)
+    const totalScrobbles = scrobbles.length
     const uniqueArtists = topArtists.length
     const uniqueAlbums = topAlbums.length
 

@@ -70,7 +70,9 @@ export class CollectionManager {
         album_link: albumUri,
         // Rich metadata for classification and for the release-details prompt block
         genres: release.genre_names || [],
+        // The year of the pressing in the collection, which can be decades after the album
         release_year: this.extractYear(release.date_release_year),
+        original_year: this.originalYear(release),
         date_added: release.date_added || null,
         styles: release.styles || [],
         formats: release.formats || [],
@@ -121,6 +123,15 @@ export class CollectionManager {
         }
       }
     }
+  }
+
+  /**
+   * The year an album first came out. A few releases carry an original year later than
+   * their own pressing, which can't be right, so the earlier of the two wins.
+   */
+  originalYear(release) {
+    const years = [release.year_original, this.extractYear(release.date_release_year)].filter(Boolean)
+    return years.length > 0 ? Math.min(...years) : null
   }
 
   /**

@@ -328,7 +328,7 @@ These modules support the top-level CLIs and are not intended to be run directly
 |------|------|
 | `scripts/lib/album-classifier.js` | Classifies albums using collection metadata and LLM fallback |
 | `scripts/lib/blog-post-renderer.js` | Renders generated tunes content into MDX templates |
-| `scripts/lib/collection-manager.js` | Fetches and normalizes collection data from `russ.fm`, keeping each release's genres, styles, formats, labels, country, release year and per-release detail URL |
+| `scripts/lib/collection-manager.js` | Fetches and normalizes collection data from `russ.fm`, keeping each release's genres, styles, formats, labels, country, pressing year, original release year and per-release detail URL |
 | `scripts/lib/config-loader.js` | Loads and validates tunes generator configuration |
 | `scripts/lib/content-generator.js` | AI writing pipeline for tunes and wrapped sections; normalises each section's headings (collapses doubled markers like `### ###` to a single `###`) before embedding images |
 | `scripts/lib/exa-tool.js` | Exa search integration for research agents; throws when a search fails so the generator can report it |
@@ -350,7 +350,7 @@ These modules support the top-level CLIs and are not intended to be run directly
 | `scripts/lib/tunes-artist-usage.js` | Committed per-week record of who was cast in each artist portrait (`scripts/.tunes-artist-usage.json`); benches recently used artists before casting and relaxes least-recently-used first when a week runs thin |
 | `scripts/lib/image-handler.js` | Downloads, stores, and organizes album/artist images |
 | `scripts/lib/lastfm-client.js` | Last.fm client for weekly listening data |
-| `scripts/lib/lastfm-year-client.js` | Last.fm client for annual wrapped data |
+| `scripts/lib/lastfm-year-client.js` | Last.fm client for annual wrapped data; counts artists, albums and months from every scrobble in the calendar year |
 | `scripts/lib/mdx-to-medium.js` | Converts blog MDX into Medium-compatible HTML/markdown |
 | `scripts/lib/medium-client.js` | Medium API wrapper |
 | `scripts/lib/perplexity-tool.js` | Perplexity Agent API integration for music research; throws when a search fails so the generator can report it |

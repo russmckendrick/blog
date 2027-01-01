@@ -1,3 +1,5 @@
+import { lookupAlbumData, normalizeText } from './text-utils.js'
+
 /**
  * Year Statistics Calculator
  * Calculates Spotify Wrapped-style insights from Last.fm data
@@ -122,25 +124,32 @@ export class YearStatsCalculator {
   }
 
   /**
+   * Find an album in the collection. The exact name comes first, as the looser match
+   * used for links can land on another edition or an album with the same title.
+   */
+  findRelease({ artist, album }, collectionInfo) {
+    return collectionInfo[`${normalizeText(artist)}|||${normalizeText(album)}`] ||
+      lookupAlbumData(artist, album, collectionInfo)
+  }
+
+  /**
    * Calculate "Listening Age" - which decade resonates most
-   * Based on album release years in collection
+   * Based on the years albums first came out, not the pressings in the collection
    */
   getListeningAge(collectionInfo = {}) {
     const decadeCounts = {}
     const albumsWithYears = []
 
     for (const album of this.data.topAlbums.slice(0, 100)) {
-      // Try to find release year in collection
-      const key = `${album.artist.toLowerCase()}|||${album.album.toLowerCase()}`
-      const collectionData = collectionInfo[key]
+      const originalYear = this.findRelease(album, collectionInfo)?.original_year
 
-      if (collectionData?.release_year) {
-        const decade = Math.floor(collectionData.release_year / 10) * 10
+      if (originalYear) {
+        const decade = Math.floor(originalYear / 10) * 10
         decadeCounts[decade] = (decadeCounts[decade] || 0) + album.playcount
         albumsWithYears.push({
           album: album.album,
           artist: album.artist,
-          year: collectionData.release_year,
+          year: originalYear,
           playcount: album.playcount
         })
       }
@@ -230,26 +239,19 @@ export class YearStatsCalculator {
   }
 
   /**
-   * Find new discoveries - albums from artists not in previous year
-   * For now, we'll identify newer albums (released in the year)
+   * Find new discoveries - albums that first came out in the year, most played first
    */
   getNewDiscoveries(collectionInfo = {}) {
-    const discoveries = []
+    const { topAlbums } = this.data
+    // Play counts are small, so the 100th album is usually level with others below it
+    const cutoff = topAlbums[Math.min(topAlbums.length, 100) - 1]?.playcount
 
-    for (const album of this.data.topAlbums.slice(0, 100)) {
-      const key = `${album.artist.toLowerCase()}|||${album.album.toLowerCase()}`
-      const collectionData = collectionInfo[key]
-
-      if (collectionData?.release_year === this.year) {
-        discoveries.push({
-          ...album,
-          releaseYear: this.year,
-          isNew: true
-        })
-      }
-    }
-
-    return discoveries.slice(0, 10)
+    return topAlbums
+      .filter(album => album.playcount >= cutoff)
+      .filter(album => this.findRelease(album, collectionInfo)?.original_year === this.year)
+      .sort((a, b) => b.playcount - a.playcount || b.scrobbles - a.scrobbles)
+      .slice(0, 10)
+      .map(album => ({ ...album, releaseYear: this.year, isNew: true }))
   }
 
   /**
