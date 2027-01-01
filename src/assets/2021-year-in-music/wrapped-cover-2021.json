@@ -3,201 +3,381 @@
   "date": "2021-12-31",
   "type": "wrapped",
   "lane": null,
-  "lighting": "morning sun through skylights",
+  "setting": "exterior",
+  "lighting": "overcast daylight on salt flat",
+  "composition": "eye-level close portrait with broad backdrop",
+  "cast": [
+    1
+  ],
+  "closeUps": [],
+  "castCrops": [],
+  "peopleAudit": {
+    "expected": 2,
+    "counted": 1,
+    "retried": false
+  },
   "shootDirection": null,
   "colourTreatment": null,
-  "concept": "Rooftop crate year above a music rehearsal loft",
+  "concept": "Salt-flat year with shoreline portrait",
   "medium": "daylight location photography",
   "year": 2021,
-  "yearTreatment": "vinyl-crate digits on rooftop",
-  "creativeDirection": "Photorealistic daylight location photography of a rooftop rehearsal loft, using large physical \"2021\" digits built from vinyl crates as the lead subject and translating the album-cover motifs into real studio objects, painted surfaces, and carefully staged portraits.",
-  "scene": "A wide 16:9 view into and across the roof terrace of a converted industrial music rehearsal space, seen from a slightly elevated neighboring rooftop so the giant digits read clearly while the loft interior and terrace details spread around them.",
+  "yearTreatment": "white salt berm digits on shoreline",
+  "creativeDirection": "Daylight location photography in a real coastal salt-flat setting, using the year as a landform and one strong cast portrait anchored by a few physical album motifs.",
+  "scene": "A broad, barren coastal salt flat at low tide where raised white berms form huge legible digits reading 2021 across the middle distance, with shallow water channels and scattered utilitarian objects from the albums around the near ground. One of the two men from source 1 stands in front of the digits near camera, fully dressed, sharply lit by bright overcast daylight. The place feels open, spare, and physically plausible, with no other people present.",
   "elements": [
     {
       "source": 1,
-      "element": "the man from reference image 1 staged as a large centered chest-up portrait visible through a loft window, preserving his forward pose, closed eyes, glasses, bare shoulders, and vivid red background with blue light on his skin"
+      "role": "lead",
+      "element": "the man on the left from reference image 1, standing frontally at three-quarter length in the near ground"
     },
     {
       "source": 2,
-      "element": "a large painted sunburst mural on a rooftop wall: yellow radiating spikes on red with a blue center and two black oval eye-like forms"
-    },
-    {
-      "source": 3,
-      "element": "the terrace floor and a wall panel carry a smooth red-to-orange gradient field with faint dark stencil-like marks near the top edge"
-    },
-    {
-      "source": 4,
-      "element": "the two men from reference image 4 appear once together in a close black-and-white portrait on a freestanding rehearsal-room backdrop just inside the loft, preserving their tight framing and direct camera presence"
+      "role": "lead",
+      "element": "the barren monochrome badlands mood translated into a stark eroded salt-flat shoreline with distant low ridges"
     },
     {
       "source": 5,
-      "element": "the young man from reference image 5 appears once in a pale blue-framed black-and-white inset-style portrait mounted beside a pillar, preserving his turned-back pose and bare shoulders"
-    },
-    {
-      "source": 6,
-      "element": "a delicate translucent yellow mesh ribbon hangs diagonally between roof posts above the terrace"
+      "role": "support",
+      "element": "several metal-framed beds standing in shallow shoreline water off to one side"
     },
     {
       "source": 7,
-      "element": "blue, turquoise, copper, and gold painterly swirls become a glossy tarpaulin draped over equipment cases and a section of roof surface"
+      "role": "support",
+      "element": "a painted circular lifebuoy on the ground with a spiky yellow sun pattern and blue eye-like center"
     },
     {
       "source": 8,
-      "element": "a cutaway caravan parked on the terrace edge, packed with the eclectic interior details: chandelier, fireplace, red chair, the seated person hidden behind a newspaper, Dalmatian, tree, telephone with lizard, and other curios"
+      "role": "support",
+      "element": "a glossy red heart object with water droplets resting on a low concrete block near the foreground"
+    },
+    {
+      "source": 6,
+      "role": "colour",
+      "element": "pale blue cast in the sky and cool highlights"
     }
   ],
   "palette": [
-    "red",
-    "blue",
-    "yellow",
-    "pale blue",
     "white",
-    "black"
+    "grey",
+    "black",
+    "pale blue",
+    "red",
+    "yellow"
   ],
-  "mood": "bright, playful, curated, celebratory",
+  "mood": "stark, strange, windswept",
   "coverSummaries": [
     {
       "source": 1,
-      "filename": "To-the-Bone.jpg",
-      "album": "To the Bone",
+      "filename": "Songs-from-the-Big-Chair.jpg",
+      "album": "Songs from the Big Chair",
       "artist": "",
-      "description": "A studio portrait of one bare-shouldered man shown from the chest up against a vivid red background. His skin is lit in bright blue, creating a strong red-blue contrast. He has shoulder-length dark hair, closed eyes, light facial stubble, and dark rectangular glasses. The composition is centered and symmetrical, with the figure facing forward.",
-      "signatureMotif": "blue-lit portrait of a man with closed eyes and glasses",
-      "medium": "color studio photograph",
-      "people": "one man facing forward with closed eyes, shoulder-length dark hair, glasses, and bare shoulders",
+      "description": "A black-and-white close portrait of two young men filling the frame from shoulders up, one slightly forward on the left and one on the right, both looking toward the camera.",
+      "signatureMotif": "close two-man portrait",
+      "medium": "black-and-white photograph",
+      "people": "two young men in a close studio-style portrait",
+      "place": "",
+      "moderationRisk": "",
+      "peopleBox": [
+        0.03,
+        0.08,
+        0.98,
+        0.99
+      ],
+      "faceHeight": 0.43,
+      "faceBoxes": [
+        [
+          0.05,
+          0.12,
+          0.56,
+          0.72
+        ],
+        [
+          0.56,
+          0.24,
+          0.98,
+          0.82
+        ]
+      ],
+      "peopleCount": 2,
+      "minors": false,
+      "strength": 5,
       "palette": [
-        "red",
-        "blue",
         "black",
-        "white"
+        "white",
+        "grey"
       ]
     },
     {
       "source": 2,
+      "filename": "The-Joshua-Tree.jpg",
+      "album": "The Joshua Tree",
+      "artist": "",
+      "description": "A black-and-white panoramic desert landscape with four men grouped at the left foreground, rocky badlands stretching across the middle ground, and distant mountains under a cloudy sky.",
+      "signatureMotif": "band standing in desert badlands",
+      "medium": "black-and-white photograph",
+      "people": "four adult men standing together in the desert",
+      "place": "A barren desert badlands landscape with eroded rocky ridges, open ground, distant mountains, and a cloudy sky.",
+      "moderationRisk": "",
+      "peopleBox": [
+        0,
+        0.34,
+        0.49,
+        0.86
+      ],
+      "faceHeight": 0.18,
+      "faceBoxes": [
+        [
+          0,
+          0.36,
+          0.14,
+          0.61
+        ],
+        [
+          0.12,
+          0.42,
+          0.21,
+          0.62
+        ],
+        [
+          0.18,
+          0.35,
+          0.32,
+          0.63
+        ],
+        [
+          0.26,
+          0.33,
+          0.49,
+          0.72
+        ]
+      ],
+      "peopleCount": 4,
+      "minors": false,
+      "strength": 5,
+      "palette": [
+        "black",
+        "white",
+        "grey"
+      ]
+    },
+    {
+      "source": 3,
+      "filename": "Once-Upon-a-Time.jpg",
+      "album": "Once Upon a Time",
+      "artist": "",
+      "description": "A collage of black-and-white photographic fragments showing close-up portions of several men's faces arranged around a central tan rectangle.",
+      "signatureMotif": "collaged male face fragments",
+      "medium": "graphic collage with photographs",
+      "people": "five adult men shown as cropped portrait fragments",
+      "place": "",
+      "moderationRisk": "",
+      "peopleBox": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "faceHeight": 0.27,
+      "faceBoxes": [
+        [
+          0,
+          0.52,
+          0.28,
+          0.98
+        ],
+        [
+          0.26,
+          0,
+          0.52,
+          0.22
+        ],
+        [
+          0.53,
+          0.08,
+          0.83,
+          0.48
+        ],
+        [
+          0.3,
+          0.72,
+          0.67,
+          1
+        ],
+        [
+          0.82,
+          0.42,
+          1,
+          0.98
+        ]
+      ],
+      "peopleCount": 5,
+      "minors": false,
+      "strength": 4,
+      "palette": [
+        "black",
+        "white",
+        "grey",
+        "tan"
+      ]
+    },
+    {
+      "source": 4,
+      "filename": "Bricks-Are-Heavy.jpg",
+      "album": "Bricks Are Heavy",
+      "artist": "",
+      "description": "A night street photograph showing two people crouched apart while swinging flaming objects that trace bright looping fire patterns across the frame; dim buildings and pavement are visible behind them.",
+      "signatureMotif": "looping trails of fire",
+      "medium": "photograph",
+      "people": "two adults crouching and swinging flaming objects",
+      "place": "A dark outdoor street or paved area at night with cracked pavement and faint building facades in the background.",
+      "moderationRisk": "",
+      "peopleBox": [
+        0.08,
+        0.46,
+        0.95,
+        0.93
+      ],
+      "faceHeight": null,
+      "faceBoxes": [],
+      "peopleCount": 2,
+      "minors": false,
+      "strength": 4,
+      "palette": [
+        "yellow",
+        "black",
+        "olive green",
+        "white"
+      ]
+    },
+    {
+      "source": 5,
+      "filename": "A-Momentary-Lapse-of-Reason.jpg",
+      "album": "A Momentary Lapse of Reason",
+      "artist": "",
+      "description": "A surreal beach photograph with dozens of metal-framed beds arranged in rows in shallow water along the shoreline, two small people among the beds, and a small red-winged ultralight aircraft flying overhead.",
+      "signatureMotif": "rows of beds in shallow sea water",
+      "medium": "photograph",
+      "people": "two adults among the beds on the beach",
+      "place": "A wide sandy beach and shallow shoreline under a clear sky, filled with rows of metal beds extending into the distance beside the sea.",
+      "moderationRisk": "",
+      "peopleBox": [
+        0.24,
+        0.55,
+        0.66,
+        0.78
+      ],
+      "faceHeight": null,
+      "faceBoxes": [],
+      "peopleCount": 2,
+      "minors": false,
+      "strength": 5,
+      "palette": [
+        "blue",
+        "brown",
+        "white",
+        "red",
+        "black"
+      ]
+    },
+    {
+      "source": 6,
+      "filename": "Hatful-of-Hollow.jpg",
+      "album": "Hatful of Hollow",
+      "artist": "",
+      "description": "A pale blue cover with a centered black-and-white inset photo of a shirtless young man turned away and looking back over his shoulder beside a vertical wall or post.",
+      "signatureMotif": "black-and-white over-shoulder portrait inset",
+      "medium": "graphic layout with photograph",
+      "people": "one shirtless young man looking back over his shoulder",
+      "place": "A tight, indeterminate setting suggested only by a vertical wall or post beside the subject in the inset photograph.",
+      "moderationRisk": "",
+      "peopleBox": [
+        0.28,
+        0.18,
+        0.72,
+        0.78
+      ],
+      "faceHeight": 0.22,
+      "faceBoxes": [
+        [
+          0.37,
+          0.2,
+          0.63,
+          0.5
+        ]
+      ],
+      "peopleCount": 1,
+      "minors": false,
+      "strength": 4,
+      "palette": [
+        "light blue",
+        "white",
+        "black",
+        "grey"
+      ]
+    },
+    {
+      "source": 7,
       "filename": "Screamadelica.jpg",
       "album": "Screamadelica",
       "artist": "",
-      "description": "A bold abstract graphic on a red background featuring a large yellow sunburst-like shape with irregular radiating spikes. At the center is a rough blue oval containing two white outlined black oval forms that resemble eyes or openings. The image has a distressed, screen-printed look with thick flat colors.",
-      "signatureMotif": "yellow sunburst with a blue face-like center and two black oval eyes",
-      "medium": "abstract graphic illustration",
+      "description": "A bold graphic image of a yellow spiky sun-like shape on a red background, with a blue oval face-like center containing two large white-rimmed black eye shapes.",
+      "signatureMotif": "spiky yellow sun with face-like eyes",
+      "medium": "graphic illustration",
       "people": "none",
+      "place": "",
+      "moderationRisk": "",
+      "peopleBox": null,
+      "faceHeight": null,
+      "faceBoxes": [],
+      "peopleCount": null,
+      "minors": false,
+      "strength": 5,
       "palette": [
         "red",
         "yellow",
         "blue",
-        "black",
-        "white"
-      ]
-    },
-    {
-      "source": 3,
-      "filename": "Frames.jpg",
-      "album": "Frames",
-      "artist": "",
-      "description": "A minimal cover filled almost entirely by a smooth red-to-orange gradient field. Near the top center is a faint row of dark geometric stencil-like marks. The composition is sparse and flat, with no figures or objects besides the subtle marks.",
-      "signatureMotif": "red-orange gradient field",
-      "medium": "minimal graphic design",
-      "people": "none",
-      "palette": [
-        "red",
-        "orange",
-        "dark red"
-      ]
-    },
-    {
-      "source": 4,
-      "filename": "Songs-from-the-Big-Chair.jpg",
-      "album": "Songs from the Big Chair",
-      "artist": "",
-      "description": "A black-and-white close portrait of two young men filling most of the frame. One is on the left, slightly forward, with dark styled hair and an earring, wearing a dark zippered jacket. The other is on the right with curly dark hair and a knit sweater, facing the camera. The background is plain and softly lit, and the composition is tightly cropped around their faces and shoulders.",
-      "signatureMotif": "close black-and-white portrait of two men",
-      "medium": "black-and-white studio photograph",
-      "people": "two young men in a close portrait, one with styled dark hair and earring, one with curly hair and a knit sweater",
-      "palette": [
-        "black",
         "white",
-        "gray"
-      ]
-    },
-    {
-      "source": 5,
-      "filename": "Hatful-of-Hollow.jpg",
-      "album": "Hatful of Hollow",
-      "artist": "",
-      "description": "A pale blue cover with a centered black-and-white rectangular photograph. The photo shows one young man in profile or three-quarter back view, bare-shouldered, turning his head toward the camera beside a vertical wall or pillar. The layout uses large flat color areas around the inset image, with a horizontal pale band crossing the lower part of the photo.",
-      "signatureMotif": "black-and-white inset portrait of a bare-shouldered young man turning back",
-      "medium": "graphic layout with inset black-and-white photograph",
-      "people": "one young man shown bare-shouldered, turned partly away and looking back",
-      "palette": [
-        "light blue",
-        "black",
-        "white",
-        "gray",
-        "pale mint"
-      ]
-    },
-    {
-      "source": 6,
-      "filename": "Singles.jpg",
-      "album": "Singles",
-      "artist": "",
-      "description": "A very minimal white cover with a delicate yellow mesh or net-like form floating diagonally across the center. The shape is airy and translucent, made of many fine intersecting lines, tapering at both ends like a drifting fabric or wireframe ribbon. Large empty white space surrounds it.",
-      "signatureMotif": "floating yellow mesh-like ribbon form",
-      "medium": "minimal graphic illustration",
-      "people": "none",
-      "palette": [
-        "white",
-        "pale yellow",
-        "gray"
-      ]
-    },
-    {
-      "source": 7,
-      "filename": "Copper-Blue.jpg",
-      "album": "Copper Blue",
-      "artist": "",
-      "description": "An abstract cover divided visually into cool and warm zones, with sweeping painterly textures. The upper area is dominated by turquoise, cyan, and deep blue brush-like swirls, while the lower area glows with copper, gold, amber, and black. The composition feels glossy and layered, with broad gestural streaks and reflective surfaces.",
-      "signatureMotif": "abstract blue-and-copper painterly swirls",
-      "medium": "abstract painting or manipulated painterly image",
-      "people": "none",
-      "palette": [
-        "blue",
-        "turquoise",
-        "copper",
-        "gold",
         "black"
       ]
     },
     {
       "source": 8,
-      "filename": "The-Very-Very-Best-Of-Crowded-House.jpg",
-      "album": "The Very Very Best Of Crowded House",
+      "filename": "Last-Splash.jpg",
+      "album": "Last Splash",
       "artist": "",
-      "description": "A whimsical illustrated cutaway caravan or trailer interior packed with objects. Inside are patterned wallpaper, a chandelier, a fireplace with flames, a red upholstered chair, a person seated behind an open newspaper, and a Dalmatian dog beside the chair. Other visible items include a large tree growing through the room, autumn leaves, a cuckoo clock, framed pictures, a ladder, stacked chairs, a dress form, a pineapple, a red rotary telephone with a green lizard on it, a television, toy soldiers, a sailboat model, planets hanging near a window, buildings, a cake, and scattered leaves. The trailer sits on a single visible wheel above black grass silhouettes, with a warm sunset sky around it.",
-      "signatureMotif": "surreal cutaway caravan interior filled with eclectic objects",
-      "medium": "digital collage illustration",
-      "people": "one person seated in a red chair with face hidden behind an open newspaper",
+      "description": "A glossy red heart-shaped object covered with water droplets dominates the frame against a blurred, high-saturation background of green, black, and orange liquid-like forms.",
+      "signatureMotif": "wet red heart",
+      "medium": "photograph",
+      "people": "none",
+      "place": "",
+      "moderationRisk": "",
+      "peopleBox": null,
+      "faceHeight": null,
+      "faceBoxes": [],
+      "peopleCount": null,
+      "minors": false,
+      "strength": 5,
       "palette": [
         "red",
+        "green",
+        "black",
         "orange",
-        "gold",
-        "brown",
-        "cream"
+        "white"
       ]
     }
   ],
-  "hint": null,
-  "composeBackend": "gpt-image-2-5",
-  "model": "openai/gpt-image-2.5/sunburst/edit",
-  "prompt": "Huge physical digits \"2021\" built from stacked vinyl crates dominate the center and upper half of the frame on a sunlit industrial rooftop terrace, viewed from a slightly elevated neighboring roof so the numbers read flat and legible across at least half the image width; behind and around the digits sits a converted rehearsal loft with open windows and terrace details. The primary subject is the crate-built \"2021\", each number crisp, solid, and physically plausible, with the music-world setting arranged to support it without competing. Through one large loft window, the man from reference image 1 appears as a chest-up studio portrait inside the room, preserving his centered forward pose, closed eyes, shoulder-length dark hair, glasses, bare shoulders, vivid red background, and bright blue light on his skin; inside another area of the loft, the two men from reference image 4 appear once together on a close black-and-white studio backdrop, preserving their tight portrait framing; beside a vertical pillar, the young man from reference image 5 appears once in a pale blue-framed black-and-white inset-style portrait, preserving his turned-back pose. On a rooftop wall, paint a bold mural from reference image 2: yellow sunburst spikes on red with a blue center and two black oval eye-like forms. Translate reference image 3 into a smooth red-to-orange gradient painted across part of the terrace floor and a wall panel, with faint dark stencil-like marks near the top. Suspend the delicate yellow mesh ribbon from reference image 6 diagonally between roof posts. Use the blue-and-copper swirls from reference image 7 as a glossy tarp draped over equipment cases and roof surfaces. Park the surreal cutaway caravan from reference image 8 at the terrace edge, its interior visible and packed with chandelier, fireplace, red upholstered chair, the seated person hidden behind an open newspaper, Dalmatian, tree, cuckoo clock, telephone with lizard, model sailboat, hanging planets, and scattered objects. Photorealistic location photography, clean and crisp, deep enough focus for the year and supporting motifs to read clearly. Bright early morning sunlight enters from the side and through loft windows, giving clear shadows and saturated color without harsh midday overhead light. Palette of saturated reds and blues with yellow accents, pale blue, white, black, and copper-gold notes; celebratory, inventive, and airy. The year \"2021\" appears exactly once as vinyl-crate digits on rooftop, built into the scene and lit like the rest of the photograph. It is the dominant subject and the first thing the eye reads: the digits span at least half the width of the frame, sit high or centred rather than along the bottom edge, and read face-on and legibly at thumbnail size, with the album motifs and people arranged around it. Reference map for people (the album images are attached in this numbered order): reference image 1 shows one man facing forward with closed eyes, shoulder-length dark hair, glasses, and bare shoulders; reference image 4 shows two young men in a close portrait, one with styled dark hair and earring, one with curly hair and a knit sweater; reference image 5 shows one young man shown bare-shouldered, turned partly away and looking back; reference image 8 shows one person seated in a red chair with face hidden behind an open newspaper. Copy each of these faces directly from that numbered reference image - same face, hair, expression, and styling - rather than drawing a new person from the description. Hard constraints (override any conflicting source material): Create a single cohesive 16:9 image, not a grid, contact sheet, row of covers, or collage of separate panels. Do not reproduce the album sleeves as framed thumbnails; transform their non-text visual motifs into one original composition. The only lettering anywhere in the image is the year \"2021\": those four digits, spelled exactly 2 0 2 1, appearing once, large and legible, as a physical part of the scene rather than an overlay. Include no other readable text or lettering of any kind: no other words, letters, numbers, dates, code, glyphs, captions, titles, logos, watermarks, labels, or signage. Feature only adults and avoid gore, wounds, body horror, medical or anatomical imagery, blank or milky eyes, nudity, sexual content, weapons, and hate symbols; reinterpret any sensitive source motif abstractly. When a source includes a person, closely match their visible appearance and likeness to the reference image, preserving recognisable facial features, hair, skin tone, clothing, and styling. Keep each reference person in the pose, expression, and gaze the sleeve shows, and keep every identifiable face sharp, lit, unobscured, and in focus: no motion blur, long-exposure smearing, steam, fog, shadow, crowding, or shallow depth of field over a reference person's face. Expose the image brightly and cleanly: open, readable shadows and clear colour, with no murky underexposure, crushed blacks, heavy film grain, digital noise, or dust-and-scratches texture. Depict each identifiable reference person only once in the entire composition; do not repeat or clone them as another figure, reflection, mirror portrait, poster, billboard, screen, photograph, painting, silhouette, or background face. The only exception is repetition visibly intrinsic to one source cover: keep that repetition within that single source motif and do not echo the person elsewhere.",
+  "hint": "Anyone in the scene is fully dressed. Do not build the year as flip-board or split-flap digits, flight cases, marquee bulbs, neon tubing or painted studio flats, and do not set it in an empty hall: other years already use those.",
+  "composeBackend": "nano-banana-3",
+  "model": "google/nano-banana-3/edit",
+  "prompt": "Huge raised shoreline digits reading \"2021\" made from white salt berms span more than half the frame across a barren coastal salt flat at low tide, seen from eye level so the numbers read clearly against shallow water channels and distant low ridges. In the near ground, the man on the left from reference image 1 stands fully dressed at three-quarter length, close to camera, front-facing with the same direct gaze and recognisable black-and-white portrait character, placed in this open shoreline light rather than a studio. Build the location from the stark badlands emptiness of reference image 2, translated into an eroded monochrome salt-flat coast with open ground and far low mountains. Add as smaller supporting details several metal-framed beds from reference image 5 standing in shallow water to one side, a real glossy red heart object covered in water droplets from reference image 8 resting on a low concrete block in the foreground, and a grounded circular lifebuoy painted with the spiky yellow sun and blue eye motif from reference image 7 near the edge of frame. No other people anywhere. Photorealistic location photography, crisp and clean, no collage look, no poster or mural faces, no text. Compose as an eye-level environmental portrait with the cast figure in the near ground and the giant \"2021\" clearly dominant behind him, asymmetrical rather than centered, with bright overcast daylight giving soft even facial light and clean readable details. Palette of white, grey, black, pale blue, with sharp accents of red and yellow; mood stark, surreal, windswept, and cohesive. The year \"2021\" appears exactly once as white salt berm digits on shoreline, built into the scene and lit like the rest of the photograph. It is the dominant subject and the first thing the eye reads: the digits span at least half the width of the frame, sit high or centred rather than along the bottom edge, and read face-on and legibly at thumbnail size, with the album motifs and people arranged around it. Reference map for people (the album images are attached in this numbered order): reference image 1 shows two young men in a close studio-style portrait. Copy each of these faces directly from that numbered reference image - same face, bone structure, hair, expression, and styling - rather than drawing a new person from the description. Nobody from reference images 2, 3, 4, 5, 6 appears in the picture: use those images only for colour, setting, and objects, and add no figures, faces, or silhouettes from them. Hard constraints (override any conflicting source material): Create a single cohesive 16:9 image, not a grid, contact sheet, row of covers, or collage of separate panels. Do not reproduce the album sleeves as framed thumbnails, posters, record covers, or pictures on a screen, monitor, or television. A sleeve's abstract graphics, shapes, patterns, and colours may be painted onto the walls, doors, floor, or objects of the place as part of its decoration, without any lettering. Show no sleeve's faces, heads, or figures as a picture, mural, display, sign, relief, or silhouette anywhere; transform the sleeves' non-text visual motifs into one original composition. The only lettering anywhere in the image is the year \"2021\": those four digits, spelled exactly 2 0 2 1, appearing once, large and legible, as a physical part of the scene rather than an overlay. Include no other readable text or lettering of any kind: no other words, letters, numbers, dates, code, glyphs, captions, titles, logos, watermarks, labels, or signage. Feature only adults and avoid gore, wounds, body horror, medical or anatomical imagery, blank or milky eyes, nudity, sexual content, weapons, and hate symbols; reinterpret any sensitive source motif abstractly. When a source includes a person, closely match their visible appearance and likeness to the reference image, preserving recognisable facial features, hair, skin tone, clothing, and styling, and their apparent age: every person is shown as the adult they are on the sleeve, never younger, smoothed, or more boyish or girlish. Keep each reference person in the pose, expression, and gaze the sleeve shows, and keep every identifiable face sharp, lit, unobscured, and in focus: no motion blur, long-exposure smearing, steam, fog, shadow, crowding, or shallow depth of field over a reference person's face. Expose the image cleanly whatever the light: every person's face well lit and readable, shadows that hold detail, and clear colour, with no murky underexposure, crushed blacks, heavy film grain, digital noise, or dust-and-scratches texture. Add no incidental plants: no flowers, potted plants, planters, climbing vines, ivy, hanging foliage, hedges, lawns, flower beds, or greenery framing the edges or carpeting the floor, unless the description above explicitly asks for that plant as part of a source motif or the year treatment. Dress the scene with the materials of the place itself - stone, metal, concrete, wood, fabric, glass, water, equipment - rather than vegetation. Everyone in the picture is photographed in the same place, at the same moment, under the same light as the rest of the scene, in full colour and with the same lens and grain: do not carry over a sleeve's own backdrop, studio lighting, backlit flare, monochrome, colour cast, or print texture onto the person. Each person stands inside the scene at the scale of the space around them, never as an oversized cropped head or bust looming at the edge of the frame over a distant scene, and never washed in red, blue, or other coloured light. Depict each identifiable reference person only once in the entire composition; do not repeat or clone them as another figure, reflection, mirror portrait, poster, billboard, screen, photograph, painting, silhouette, or background face. The only exception is repetition visibly intrinsic to one source cover: keep that repetition within that single source motif and do not echo the person elsewhere. The only people anywhere in the image are the reference people named in the reference map, and of those only the ones whose faces are clearly visible in their reference. Add no one else: no extra band members, musicians, staff, bystanders, passers-by, crowd, audience, background or out-of-focus figures, and no hands, arms, legs, or shadows of unseen people. Never complete a person who is hidden, cropped, turned away, blurred, or only partly visible in a reference with an invented face or body - leave that person out entirely. Photograph the reference people from roughly eye level, at three-quarter length or closer, in the near or middle ground, so each of their faces is large, sharp, and clearly recognisable in the final frame: never from directly above, and never as small distant figures.",
   "inputs": [
-    "To-the-Bone.jpg",
-    "Screamadelica.jpg",
-    "Frames.jpg",
     "Songs-from-the-Big-Chair.jpg",
+    "The-Joshua-Tree.jpg",
+    "Once-Upon-a-Time.jpg",
+    "Bricks-Are-Heavy.jpg",
+    "A-Momentary-Lapse-of-Reason.jpg",
     "Hatful-of-Hollow.jpg",
-    "Singles.jpg",
-    "Copper-Blue.jpg",
-    "The-Very-Very-Best-Of-Crowded-House.jpg"
+    "Screamadelica.jpg",
+    "Last-Splash.jpg"
   ]
 }

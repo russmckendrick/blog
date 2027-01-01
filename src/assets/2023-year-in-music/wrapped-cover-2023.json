@@ -3,165 +3,305 @@
   "date": "2023-12-31",
   "type": "wrapped",
   "lane": null,
-  "lighting": "bright overcast atrium daylight",
-  "shootDirection": null,
-  "colourTreatment": null,
-  "concept": "Winter atrium with suspended year",
-  "medium": "daylight location photography",
-  "year": 2023,
-  "yearTreatment": "hanging greenhouse digits in conservatory",
-  "creativeDirection": "Daylight location photography in a real glass conservatory, using suspended plant-house structures as the dominant physical \"2023\" and staging the album motifs as tangible installations around them.",
-  "scene": "A large public conservatory or botanical glasshouse seen almost straight on from an elevated interior balcony, with four huge freestanding hanging greenhouse-frame digits spelling 2023 across the central void, surrounded by winter plant displays, shallow water basins, windows, and small artful installations derived from the album covers.",
-  "elements": [
-    {
-      "source": 1,
-      "element": "A life-size headless mannequin in a loose green outfit and yellow shoes stands below the digits between two open pink-painted window frames, backed by a flat blue panel with a small crescent moon and dotted stars."
-    },
-    {
-      "source": 2,
-      "element": "The two young men from reference image 2 appear once as a close shoulder-up black-and-white photographic portrait displayed inside a clean round conservatory lightbox, keeping their direct gaze and tight framing."
-    },
+  "setting": "interior",
+  "lighting": "sunlit terminal clerestory light",
+  "composition": "eye-level wide oblique interior",
+  "cast": [
+    3
+  ],
+  "closeUps": [
     {
       "source": 3,
-      "element": "A surrounding arrangement of monochrome cropped face fragments and one hand appears as mounted photographic panels around a central tan display block on a side wall."
-    },
+      "reference": 9
+    }
+  ],
+  "castCrops": [],
+  "peopleAudit": {
+    "expected": 1,
+    "counted": 1,
+    "retried": false
+  },
+  "shootDirection": null,
+  "colourTreatment": null,
+  "concept": "Airport arrivals board with caged bird",
+  "medium": "daylight location photography",
+  "year": 2023,
+  "yearTreatment": "split-flap digits over arrivals hall",
+  "creativeDirection": "Daylight location photography in a real airport interior, using the terminal as a plausible set for a crisp editorial-style Year in Music scene.",
+  "scene": "A bright mid-century-modern airport arrivals hall with sweeping rooflines and a broad open floor, seen from eye level at a slight angle so the architecture and the large year display read clearly. The hall is empty except for one cast figure and a few quiet album-motif objects placed naturally in the space.",
+  "elements": [
     {
-      "source": 4,
-      "element": "A bright yellow bird inside a geometric wire cage hangs among dry leaves, feathers, a moth, and small insects as a natural-history style installation near one of the digits."
-    },
-    {
-      "source": 5,
-      "element": "A shallow rectangular indoor reflecting pool contains the dark floating figure from reference image 5 with briefcase, seen from above enough to keep the water pattern readable."
-    },
-    {
-      "source": 6,
-      "element": "The long-haired person from reference image 6 appears once in a side room opening, leaning forward beside a tall sheer-curtained window, preserving the downward pose and silhouette."
+      "source": 3,
+      "role": "lead",
+      "element": "the airport terminal interior and the smiling uniformed man from reference image 3 holding two suitcases"
     },
     {
       "source": 7,
-      "element": "The five men from reference image 7 stand grouped together in the distance, visible through a large circular opening structure with one oversized foreground hand resting on the lower rim and another gripping the right rim."
+      "role": "support",
+      "element": "a real wire birdcage with a small bright yellow songbird perched inside, set on a luggage trolley near the foreground"
     },
     {
       "source": 8,
-      "element": "Layered jagged pale blue and white mountain forms with subtle digital-fracture edging become a large sculptural backdrop planted along the rear of the conservatory."
+      "role": "support",
+      "element": "a white egret motif rendered as a large airport wall mosaic or printed safety-glass panel along one side of the hall"
+    },
+    {
+      "source": 5,
+      "role": "support",
+      "element": "a circular baggage x-ray tunnel opening in the near foreground, its round rim echoing the sleeve's look"
+    },
+    {
+      "source": 1,
+      "role": "colour",
+      "element": "black-and-white tonal restraint in clothing and signage accents"
+    },
+    {
+      "source": 2,
+      "role": "colour",
+      "element": "subtle warm red-orange glow in parts of the split-flap board and small interior accents"
+    },
+    {
+      "source": 4,
+      "role": "colour",
+      "element": "monochrome graphic rhythm in wall panels and tiled surfaces"
+    },
+    {
+      "source": 6,
+      "role": "colour",
+      "element": "black-and-white roadside-documentary tonal mood in some architectural details"
     }
   ],
   "palette": [
-    "glass white",
-    "winter blue",
-    "leaf green",
-    "pink accents",
-    "yellow highlights",
-    "charcoal black"
+    "cream",
+    "tan",
+    "sky blue",
+    "brown",
+    "black",
+    "white"
   ],
-  "mood": "clear, spacious, curious",
+  "mood": "hopeful, quietly cinematic, travel-day anticipation",
   "coverSummaries": [
     {
       "source": 1,
-      "filename": "Duke.jpg",
-      "album": "Duke",
+      "filename": "Songs-from-the-Big-Chair.jpg",
+      "album": "Songs from the Big Chair",
       "artist": "",
-      "description": "A minimalist hand-drawn illustration on a white background shows a headless human figure in a loose green outfit standing front-facing between two open pink-framed windows. Behind the figure is a flat blue rectangular night sky with small black dots and a small yellow crescent moon. The figure has tiny visible hands and yellow shoes, with lots of empty white space around the scene.",
-      "signatureMotif": "headless figure in green between two open windows",
-      "medium": "illustration",
-      "people": "none",
+      "description": "A black-and-white close portrait shows two young men from the shoulders up against a plain light background. One face dominates the left foreground while the other is slightly behind on the right, both looking toward the camera.",
+      "signatureMotif": "close two-man black-and-white portrait",
+      "medium": "black-and-white photograph",
+      "people": "two men in a close shoulder-up portrait",
+      "place": "A plain studio-like backdrop with soft even lighting and no visible furnishings.",
+      "moderationRisk": "",
+      "peopleBox": [
+        0.02,
+        0.08,
+        0.98,
+        0.98
+      ],
+      "faceHeight": 0.47,
+      "faceBoxes": [
+        [
+          0.03,
+          0.13,
+          0.53,
+          0.6
+        ],
+        [
+          0.58,
+          0.29,
+          0.96,
+          0.76
+        ]
+      ],
+      "peopleCount": 2,
+      "minors": false,
+      "strength": 5,
       "palette": [
+        "black",
         "white",
-        "blue",
-        "green",
-        "pink",
-        "yellow"
+        "gray"
       ]
     },
     {
       "source": 2,
-      "filename": "Songs-from-the-Big-Chair.jpg",
-      "album": "Songs from the Big Chair",
+      "filename": "Core.jpg",
+      "album": "Core",
       "artist": "",
-      "description": "A black-and-white studio portrait tightly frames two young men from the shoulders up against a soft plain background. One is on the left, slightly forward, with dark swept-back hair and an earring; the other is on the right with curly dark hair. Both face the camera with neutral expressions, and the composition is close and symmetrical.",
-      "signatureMotif": "close-up black-and-white portrait of two men",
-      "medium": "black-and-white photograph",
-      "people": "two young men in a close shoulder-up portrait",
+      "description": "A red-and-black tinted photograph shows a slender bare-chested woman standing beneath a large dark tree, holding a glowing round orb at chest height. Twisted branches spread across the top against a red sky, with a dark ground and distant low horizon behind her.",
+      "signatureMotif": "woman holding a glowing orb beneath a tree",
+      "medium": "photograph with heavy red/black tinting",
+      "people": "one woman standing under a tree holding a glowing sphere",
+      "place": "An outdoor landscape at dusk or night with a large tree, open ground, and a distant low horizon under a glowing sky.",
+      "moderationRisk": "",
+      "peopleBox": [
+        0.39,
+        0.18,
+        0.62,
+        0.93
+      ],
+      "faceHeight": 0.12,
+      "faceBoxes": [
+        [
+          0.45,
+          0.2,
+          0.57,
+          0.32
+        ]
+      ],
+      "peopleCount": 1,
+      "minors": false,
+      "strength": 5,
       "palette": [
+        "red",
         "black",
-        "white",
-        "gray"
+        "dark brown",
+        "orange-pink"
       ]
     },
     {
       "source": 3,
-      "filename": "Once-Upon-a-Time.jpg",
-      "album": "Once Upon a Time",
+      "filename": "Right-on-Time.jpg",
+      "album": "Right on Time",
       "artist": "",
-      "description": "A collage-like black-and-white composition made of cropped photographic fragments shows multiple close-up views of male faces and one hand, arranged in rectangular blocks around a central tan rectangle. Visible features include partial eyes, mouths, profiles, cheeks, and hair, creating a layered montage with strong contrast.",
-      "signatureMotif": "collaged fragments of male faces around a central tan block",
-      "medium": "photographic collage",
-      "people": "multiple men shown as cropped facial fragments",
+      "description": "A smiling man in a brown uniform and cap bends slightly forward while holding two suitcases, one in each hand. Behind him is a futuristic airport terminal building with sweeping rooflines, a roadway, grass, and a blue sky with clouds.",
+      "signatureMotif": "uniformed man with two suitcases in front of an airport",
+      "medium": "colour photograph",
+      "people": "one man in a uniform holding two suitcases and smiling",
+      "place": "An airport forecourt with curving modern terminal buildings, roadway, grass, and bright daylight under a blue sky.",
+      "moderationRisk": "",
+      "peopleBox": [
+        0.1,
+        0.22,
+        0.52,
+        0.86
+      ],
+      "faceHeight": 0.14,
+      "faceBoxes": [
+        [
+          0.18,
+          0.27,
+          0.34,
+          0.41
+        ]
+      ],
+      "peopleCount": 1,
+      "minors": false,
+      "strength": 5,
       "palette": [
-        "black",
-        "white",
-        "gray",
-        "tan"
+        "brown",
+        "tan",
+        "blue",
+        "green",
+        "white"
       ]
     },
     {
       "source": 4,
-      "filename": "The-Very-Best-Of.jpg",
-      "album": "The Very Best Of",
+      "filename": "Once-Upon-a-Time.jpg",
+      "album": "Once Upon a Time",
       "artist": "",
-      "description": "A detailed painted image centers on a bright yellow bird perched inside a geometric wire cage. The cage sits against a dark brown textured background. Around the base are scattered dry leaves, feathers, caterpillars, a moth, and a small flying insect, all rendered with careful shading.",
-      "signatureMotif": "yellow bird inside a wire cage",
-      "medium": "painting",
-      "people": "none",
+      "description": "A collage of black-and-white photographic fragments shows close-up portions of several men's faces, eyes, mouths, hands, and profiles arranged in overlapping rectangular panels on a white background.",
+      "signatureMotif": "collage of cropped black-and-white male faces",
+      "medium": "photographic collage",
+      "people": "four men shown as cropped portrait fragments in a collage",
+      "place": "",
+      "moderationRisk": "",
+      "peopleBox": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "faceHeight": 0.27,
+      "faceBoxes": [
+        [
+          0,
+          0.55,
+          0.27,
+          0.95
+        ],
+        [
+          0.26,
+          0,
+          0.53,
+          0.24
+        ],
+        [
+          0.55,
+          0,
+          0.86,
+          0.42
+        ],
+        [
+          0.31,
+          0.69,
+          0.68,
+          0.99
+        ]
+      ],
+      "peopleCount": 4,
+      "minors": false,
+      "strength": 4,
       "palette": [
-        "brown",
-        "yellow",
+        "white",
+        "black",
         "gray",
-        "beige",
-        "black"
+        "beige"
       ]
     },
     {
       "source": 5,
-      "filename": "The-Sun-Is-Often-Out.jpg",
-      "album": "The Sun Is Often Out",
-      "artist": "",
-      "description": "A high-contrast image shows a dark human figure floating or drifting across a bright rippling water surface seen from above. The figure wears dark clothing and holds a rectangular briefcase in one hand. The head area is obscured by two large black circles, and the water fills the entire background with pale blue and white reflections.",
-      "signatureMotif": "dark floating figure with a briefcase over rippling water",
-      "medium": "stylized photograph",
-      "people": "one person floating in water holding a briefcase",
-      "palette": [
-        "light blue",
-        "white",
-        "black"
-      ]
-    },
-    {
-      "source": 6,
-      "filename": "Lost-in-the-Dream.jpg",
-      "album": "Lost in the Dream",
-      "artist": "",
-      "description": "A moody, grainy interior photograph shows a person with long dark hair leaning forward near a tall window covered by sheer curtains. The room is dim, with the bright window dominating the center and soft reflections or light leaks adding haze near the lower edges. The figure is partially silhouetted and turned downward.",
-      "signatureMotif": "shadowy person leaning by a curtained window",
-      "medium": "photograph",
-      "people": "one long-haired person leaning forward indoors by a window",
-      "palette": [
-        "green",
-        "brown",
-        "cream",
-        "black",
-        "gray"
-      ]
-    },
-    {
-      "source": 7,
       "filename": "Greatest-Hits.jpg",
       "album": "Greatest Hits",
       "artist": "",
-      "description": "A color photograph looks outward through a circular opening or frame, with a large hand in the foreground at the bottom and another hand gripping the rim on the right. Beyond the opening stand five men grouped together under a blue sky, slightly blurred by the perspective. One blond man is centered in front, with the others darker-haired and clustered behind him.",
-      "signatureMotif": "five men seen through a circular opening with hands on the rim",
+      "description": "A fisheye-style colour photograph looks through a circular opening toward five men grouped together under a blue sky. Large hands or fingers frame the foreground around the rim, making the band appear viewed from inside a round container or lens.",
+      "signatureMotif": "five men seen through a circular opening framed by hands",
       "medium": "photograph",
-      "people": "five men grouped together, viewed through a circular opening",
+      "people": "five men grouped together and looking into the camera",
+      "place": "An outdoor setting under open sky, viewed through a circular rim or opening with no other clear structures visible.",
+      "moderationRisk": "",
+      "peopleBox": [
+        0.17,
+        0.34,
+        0.84,
+        0.78
+      ],
+      "faceHeight": 0.18,
+      "faceBoxes": [
+        [
+          0.22,
+          0.4,
+          0.36,
+          0.58
+        ],
+        [
+          0.36,
+          0.43,
+          0.49,
+          0.61
+        ],
+        [
+          0.48,
+          0.47,
+          0.59,
+          0.64
+        ],
+        [
+          0.55,
+          0.35,
+          0.7,
+          0.53
+        ],
+        [
+          0.68,
+          0.38,
+          0.84,
+          0.58
+        ]
+      ],
+      "peopleCount": 5,
+      "minors": false,
+      "strength": 5,
       "palette": [
         "blue",
         "black",
@@ -171,35 +311,121 @@
       ]
     },
     {
-      "source": 8,
-      "filename": "KID-A-MNESIA.jpg",
-      "album": "KID A MNESIA",
+      "source": 6,
+      "filename": "Rotten-Apples-Greatest-Hits.jpg",
+      "album": "Rotten Apples Greatest Hits",
       "artist": "",
-      "description": "A stark graphic image shows a range of jagged white and pale blue mountains under a solid black sky. The lower portion includes horizontal glitch-like bands and angular black shapes, giving the landscape a digitally fractured appearance. The mountains are repeated in layered rows across the width of the cover.",
-      "signatureMotif": "jagged icy mountains with glitch-like distortions",
-      "medium": "digital illustration",
-      "people": "none",
+      "description": "A black-and-white band photograph shows four young people standing on a tree-lined roadside beneath a road sign. The image has a film-strip border, and the group faces the camera with one person centered in front and others staggered behind.",
+      "signatureMotif": "four young people beneath a roadside end sign",
+      "medium": "black-and-white photograph",
+      "people": "four young people standing together on a roadside",
+      "place": "A leafy roadside or path with overhanging trees, a road sign, and a receding street edge in daylight.",
+      "moderationRisk": "",
+      "peopleBox": [
+        0.07,
+        0.3,
+        0.88,
+        0.88
+      ],
+      "faceHeight": 0.18,
+      "faceBoxes": [
+        [
+          0.08,
+          0.39,
+          0.28,
+          0.63
+        ],
+        [
+          0.31,
+          0.46,
+          0.47,
+          0.67
+        ],
+        [
+          0.47,
+          0.34,
+          0.68,
+          0.58
+        ],
+        [
+          0.7,
+          0.42,
+          0.86,
+          0.66
+        ]
+      ],
+      "peopleCount": 4,
+      "minors": false,
+      "strength": 5,
       "palette": [
         "black",
         "white",
-        "light blue",
+        "gray"
+      ]
+    },
+    {
+      "source": 7,
+      "filename": "The-Very-Best-Of.jpg",
+      "album": "The Very Best Of",
+      "artist": "",
+      "description": "A detailed illustration shows a bright yellow songbird perched inside a geometric wire cage. Around the cage on a dark brown textured ground are scattered feathers, leaves, caterpillars, a moth, and a small fly.",
+      "signatureMotif": "yellow bird inside a wire cage",
+      "medium": "illustration",
+      "people": "none",
+      "place": "",
+      "moderationRisk": "",
+      "peopleBox": null,
+      "faceHeight": null,
+      "faceBoxes": [],
+      "peopleCount": null,
+      "minors": false,
+      "strength": 5,
+      "palette": [
+        "dark brown",
+        "yellow",
         "gray",
-        "red"
+        "beige",
+        "black"
+      ]
+    },
+    {
+      "source": 8,
+      "filename": "Angel-Dust.jpg",
+      "album": "Angel Dust",
+      "artist": "",
+      "description": "A luminous white egret or heron fills the center, its wings lowered and spread slightly, with a long yellow-orange beak pointing right. The bird is set against a dark blue to black watery or misty background.",
+      "signatureMotif": "white egret with long beak",
+      "medium": "photograph",
+      "people": "none",
+      "place": "An indistinct dark waterside or watery backdrop with soft blue light and no visible structures.",
+      "moderationRisk": "",
+      "peopleBox": null,
+      "faceHeight": null,
+      "faceBoxes": [],
+      "peopleCount": null,
+      "minors": false,
+      "strength": 5,
+      "palette": [
+        "black",
+        "deep blue",
+        "cyan",
+        "white",
+        "yellow-orange"
       ]
     }
   ],
   "hint": null,
-  "composeBackend": "gpt-image-2-5",
-  "model": "openai/gpt-image-2.5/sunburst/edit",
-  "prompt": "Huge suspended greenhouse-frame digits reading \"2023\" dominate the center of a bright glass conservatory, spanning more than half the frame width and hanging in the upper two-thirds of the image, photographed almost straight on from an elevated interior balcony so the year reads flat and instantly legible; beneath and around the digits, a winter botanical display turns the album motifs into real installations in the same space. Below the year, place the headless figure from reference image 1 as a life-size mannequin in a loose green outfit and yellow shoes standing front-facing between two open pink window frames, backed by a flat blue night-sky panel with a small yellow crescent moon and black dots; include the bright yellow bird from reference image 4 inside a geometric wire cage with dry leaves, feathers, caterpillars, a moth, and a tiny flying insect nearby; include a shallow rectangular reflecting pool with the dark floating figure from reference image 5 holding a briefcase, seen from above with pale rippling water. In the middle distance, stage the five men from reference image 7 grouped together beyond a large circular opening structure, with one oversized hand on the lower rim in the foreground and another hand gripping the right rim; place the two young men from reference image 2 once only as a tight black-and-white shoulder-up portrait in a clean circular lightbox display; arrange the cropped monochrome facial fragments and hand from reference image 3 as photographic wall panels around a central tan block; at one side, show the long-haired person from reference image 6 once only, leaning forward beside a tall sheer-curtained window in a dimmer side alcove; along the back, build layered jagged pale blue and white mountain forms from reference image 8 as a sculptural backdrop with slight glitch-like breaks in the edges. Photographic realism, crisp high-resolution daylight location photography, all objects physically plausible and lit consistently by bright overcast atrium daylight through the glass roof. Balanced wide 16:9 composition with the year as the unmistakable lead subject, clear visual hierarchy, clean lines, deep focus, no face obscured, no extra text. Palette of glassy whites, winter blues, greens, pink accents, yellow highlights, and black-and-white photographic notes; mood spacious, fresh, and quietly surreal. The year \"2023\" appears exactly once as hanging greenhouse digits in conservatory, built into the scene and lit like the rest of the photograph. It is the dominant subject and the first thing the eye reads: the digits span at least half the width of the frame, sit high or centred rather than along the bottom edge, and read face-on and legibly at thumbnail size, with the album motifs and people arranged around it. Reference map for people (the album images are attached in this numbered order): reference image 2 shows two young men in a close shoulder-up portrait; reference image 3 shows multiple men shown as cropped facial fragments; reference image 5 shows one person floating in water holding a briefcase; reference image 6 shows one long-haired person leaning forward indoors by a window; reference image 7 shows five men grouped together, viewed through a circular opening. Copy each of these faces directly from that numbered reference image - same face, hair, expression, and styling - rather than drawing a new person from the description. Hard constraints (override any conflicting source material): Create a single cohesive 16:9 image, not a grid, contact sheet, row of covers, or collage of separate panels. Do not reproduce the album sleeves as framed thumbnails; transform their non-text visual motifs into one original composition. The only lettering anywhere in the image is the year \"2023\": those four digits, spelled exactly 2 0 2 3, appearing once, large and legible, as a physical part of the scene rather than an overlay. Include no other readable text or lettering of any kind: no other words, letters, numbers, dates, code, glyphs, captions, titles, logos, watermarks, labels, or signage. Feature only adults and avoid gore, wounds, body horror, medical or anatomical imagery, blank or milky eyes, nudity, sexual content, weapons, and hate symbols; reinterpret any sensitive source motif abstractly. When a source includes a person, closely match their visible appearance and likeness to the reference image, preserving recognisable facial features, hair, skin tone, clothing, and styling. Keep each reference person in the pose, expression, and gaze the sleeve shows, and keep every identifiable face sharp, lit, unobscured, and in focus: no motion blur, long-exposure smearing, steam, fog, shadow, crowding, or shallow depth of field over a reference person's face. Expose the image brightly and cleanly: open, readable shadows and clear colour, with no murky underexposure, crushed blacks, heavy film grain, digital noise, or dust-and-scratches texture. Depict each identifiable reference person only once in the entire composition; do not repeat or clone them as another figure, reflection, mirror portrait, poster, billboard, screen, photograph, painting, silhouette, or background face. The only exception is repetition visibly intrinsic to one source cover: keep that repetition within that single source motif and do not echo the person elsewhere.",
+  "composeBackend": "nano-banana-3",
+  "model": "google/nano-banana-3/edit",
+  "prompt": "Large physical split-flap board digits reading \"2023\" dominate the upper central half of a spacious airport arrivals hall, mounted face-on above the concourse and spanning more than half the frame width; eye-level wide oblique view inside a bright mid-century-modern terminal with sweeping rooflines, open floor, and clean architectural lines. In the mid-ground stands the smiling uniformed man from reference image 3, holding two suitcases in the same bent-forward pose, properly lit by the terminal light and scaled naturally in the space. Build the place from reference image 3's airport world, but indoors in the arrivals hall rather than outside. Add a real wire birdcage with a small bright yellow songbird inside from reference image 7, placed on a luggage trolley in the near foreground off to one side. Include a white egret from reference image 8 as a large elegant wall mosaic or printed glass-panel image along the hall, secondary and quiet. Include a circular baggage-scanner tunnel opening in the foreground as a natural real object echoing reference image 5's circular view. Let reference images 1, 4, and 6 contribute monochrome tonal discipline in signage, wall panels, and clothing accents; let reference image 2 contribute a restrained red-orange warmth in parts of the split-flap board and small interior details only. Photorealistic editorial location photography, crisp and clean, no collage look. Strong clerestory daylight pours into the hall and rakes across the floor and architecture, with even readable light on the cast face and clear legibility of the digits. Balanced but not symmetrical composition, with the man below and offset from the giant \"2023\" board, open concourse space around him, and support details noticed on second look. Palette of cream, tan, sky blue, brown, black, white, yellow, and muted red-orange; airy, nostalgic, quietly cinematic mood. The year \"2023\" appears exactly once as split-flap digits over arrivals hall, built into the scene and lit like the rest of the photograph. It is the dominant subject and the first thing the eye reads: the digits span at least half the width of the frame, sit high or centred rather than along the bottom edge, and read face-on and legibly at thumbnail size, with the album motifs and people arranged around it. Reference map for people (the album images are attached in this numbered order): reference image 3 shows one man in a uniform holding two suitcases and smiling, and reference image 9 is an enlarged close-up of those same people - take their faces from reference image 9. Copy each of these faces directly from that numbered reference image - same face, bone structure, hair, expression, and styling - rather than drawing a new person from the description. Nobody from reference images 1, 2, 4, 5, 6 appears in the picture: use those images only for colour, setting, and objects, and add no figures, faces, or silhouettes from them. Hard constraints (override any conflicting source material): Create a single cohesive 16:9 image, not a grid, contact sheet, row of covers, or collage of separate panels. Do not reproduce the album sleeves as framed thumbnails, posters, record covers, or pictures on a screen, monitor, or television. A sleeve's abstract graphics, shapes, patterns, and colours may be painted onto the walls, doors, floor, or objects of the place as part of its decoration, without any lettering. Show no sleeve's faces, heads, or figures as a picture, mural, display, sign, relief, or silhouette anywhere; transform the sleeves' non-text visual motifs into one original composition. The only lettering anywhere in the image is the year \"2023\": those four digits, spelled exactly 2 0 2 3, appearing once, large and legible, as a physical part of the scene rather than an overlay. Include no other readable text or lettering of any kind: no other words, letters, numbers, dates, code, glyphs, captions, titles, logos, watermarks, labels, or signage. Feature only adults and avoid gore, wounds, body horror, medical or anatomical imagery, blank or milky eyes, nudity, sexual content, weapons, and hate symbols; reinterpret any sensitive source motif abstractly. When a source includes a person, closely match their visible appearance and likeness to the reference image, preserving recognisable facial features, hair, skin tone, clothing, and styling, and their apparent age: every person is shown as the adult they are on the sleeve, never younger, smoothed, or more boyish or girlish. Keep each reference person in the pose, expression, and gaze the sleeve shows, and keep every identifiable face sharp, lit, unobscured, and in focus: no motion blur, long-exposure smearing, steam, fog, shadow, crowding, or shallow depth of field over a reference person's face. Expose the image cleanly whatever the light: every person's face well lit and readable, shadows that hold detail, and clear colour, with no murky underexposure, crushed blacks, heavy film grain, digital noise, or dust-and-scratches texture. Add no incidental plants: no flowers, potted plants, planters, climbing vines, ivy, hanging foliage, hedges, lawns, flower beds, or greenery framing the edges or carpeting the floor, unless the description above explicitly asks for that plant as part of a source motif or the year treatment. Dress the scene with the materials of the place itself - stone, metal, concrete, wood, fabric, glass, water, equipment - rather than vegetation. Everyone in the picture is photographed in the same place, at the same moment, under the same light as the rest of the scene, in full colour and with the same lens and grain: do not carry over a sleeve's own backdrop, studio lighting, backlit flare, monochrome, colour cast, or print texture onto the person. Each person stands inside the scene at the scale of the space around them, never as an oversized cropped head or bust looming at the edge of the frame over a distant scene, and never washed in red, blue, or other coloured light. Depict each identifiable reference person only once in the entire composition; do not repeat or clone them as another figure, reflection, mirror portrait, poster, billboard, screen, photograph, painting, silhouette, or background face. The only exception is repetition visibly intrinsic to one source cover: keep that repetition within that single source motif and do not echo the person elsewhere. The only people anywhere in the image are the reference people named in the reference map, and of those only the ones whose faces are clearly visible in their reference. Add no one else: no extra band members, musicians, staff, bystanders, passers-by, crowd, audience, background or out-of-focus figures, and no hands, arms, legs, or shadows of unseen people. Never complete a person who is hidden, cropped, turned away, blurred, or only partly visible in a reference with an invented face or body - leave that person out entirely. Photograph the reference people from roughly eye level, at three-quarter length or closer, in the near or middle ground, so each of their faces is large, sharp, and clearly recognisable in the final frame: never from directly above, and never as small distant figures.",
   "inputs": [
-    "Duke.jpg",
     "Songs-from-the-Big-Chair.jpg",
+    "Core.jpg",
+    "Right-on-Time.jpg",
     "Once-Upon-a-Time.jpg",
-    "The-Very-Best-Of.jpg",
-    "The-Sun-Is-Often-Out.jpg",
-    "Lost-in-the-Dream.jpg",
     "Greatest-Hits.jpg",
-    "KID-A-MNESIA.jpg"
+    "Rotten-Apples-Greatest-Hits.jpg",
+    "The-Very-Best-Of.jpg",
+    "Angel-Dust.jpg"
   ]
 }

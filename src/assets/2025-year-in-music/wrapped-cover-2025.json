@@ -3,203 +3,342 @@
   "date": "2025-12-31",
   "type": "wrapped",
   "lane": null,
-  "lighting": "hard midday sun",
+  "setting": "studio",
+  "lighting": "warm spotlight and fill",
+  "composition": "eye-level portrait, off-centre year",
+  "cast": [
+    1
+  ],
+  "closeUps": [],
+  "castCrops": [],
+  "peopleAudit": {
+    "expected": 1,
+    "counted": 1,
+    "retried": false
+  },
   "shootDirection": null,
   "colourTreatment": null,
-  "concept": "Sculpture court with 2025 monoliths",
-  "medium": "daylight location photography",
+  "concept": "Studio year blocks with painted portrait",
+  "medium": "constructed studio photography",
   "year": 2025,
-  "yearTreatment": "concrete digits in a sculpture courtyard",
-  "creativeDirection": "Daylight location photography of a real modern sculpture courtyard, using large physical concrete year digits as the lead subject and translating the album-cover motifs into installed artworks, portraits, surfaces, and planted details around them.",
-  "scene": "A sun-struck modern museum sculpture courtyard seen almost face-on from a slightly elevated viewpoint, with huge freestanding concrete digits reading 2025 dominating the center of the frame. The courtyard is clean, geometric, and open to the sky, with white walls, pale paving, a few planted beds, and room for distinct art objects and portraits around the digits without crowding them.",
+  "yearTreatment": "freestanding painted studio flats",
+  "creativeDirection": "Constructed studio photography: a single editorial set built around large physical \"2025\" flats, with one cast portrait integrated realistically and the album motifs reduced to a few tangible set elements.",
+  "scene": "A purpose-built studio set with oversized freestanding digits spelling 2025, painted and weathered like scenic flats, occupies most of the frame. The woman from source 1 stands beside the digits in three-quarter length at eye level, her side-profile pose preserved and lit cleanly. Around the set are a few quieter physical references: lilac drapery pooled at the base, two calm dogs resting near it, skewed empty window frames leaning within the set, and two metallic head sculptures facing each other in the background. The whole image reads as one photographed set, not a collage.",
   "elements": [
     {
       "source": 1,
-      "element": "a large luminous blue glass lightbox or shallow reflecting panel set low behind part of the digits, with a single small star-like point of light above it"
+      "role": "lead",
+      "element": "the woman from reference image 1 in her left-facing side-profile pose, with vivid magenta and purple paint smeared across her face and hair, standing beside the year digits"
     },
     {
       "source": 2,
-      "element": "the woman from reference image 2 staged as a side-profile portrait installation at the left side of the courtyard, facing left, with the same smeared magenta and purple paint across her face and hair"
-    },
-    {
-      "source": 3,
-      "element": "the two young girls from reference image 3 posed closely together near a planted bed, smiling as in the source, with a white chair in the left foreground nearby and an orange patterned wall panel behind them"
+      "role": "colour",
+      "element": "clean black-and-white tonal restraint in parts of the set and wardrobe contrast"
     },
     {
       "source": 4,
-      "element": "a large sepia photographic mosaic mural on one courtyard wall, forming one central face from many overlapping image fragments"
+      "role": "support",
+      "element": "two skewed empty window frames built into the studio set behind the digits"
     },
     {
       "source": 5,
-      "element": "an orange crescent-like sculpture mounted or leaning near the digits, intersected by a thin horizontal light bar"
-    },
-    {
-      "source": 6,
-      "element": "the two young men from reference image 6 staged together as a black-and-white portrait within the courtyard, chest-up, looking directly at camera, preserving their original pose and styling"
+      "role": "support",
+      "element": "soft lilac drapery pooled at the foot of the digits with two large resting dogs beside it"
     },
     {
       "source": 7,
-      "element": "the man from reference image 7 standing frontally near an orange architectural wall with skewed window frames, his face partly obscured by white, red, and black painterly marks carried into nearby surface treatments"
+      "role": "colour",
+      "element": "muted olive shadow tones in the studio backdrop"
     },
     {
       "source": 8,
-      "element": "a stark white wall area with a short horizontal black line rendered as a minimal installed mark"
+      "role": "support",
+      "element": "a pair of metallic human-head sculptures facing each other in the rear of the set"
     }
   ],
   "palette": [
-    "white",
-    "concrete gray",
-    "sunlit beige",
-    "electric blue",
-    "orange",
-    "magenta"
+    "black",
+    "magenta",
+    "purple",
+    "lilac",
+    "silver",
+    "warm white"
   ],
-  "mood": "crisp, graphic, confident",
+  "mood": "dramatic, poised, art-directed",
   "coverSummaries": [
     {
       "source": 1,
-      "filename": "Distant-Satellites.jpg",
-      "album": "Distant Satellites",
+      "filename": "Hand-Cannot-Erase.jpg",
+      "album": "Hand Cannot Erase",
       "artist": "",
-      "description": "A dark, nearly black image with a large soft-edged glowing blue rectangular form filling most of the lower and central area. Near the upper right of the glow is a small bright star-like point with a cross-shaped flare. The composition is minimal and abstract, with the blue light fading into deep navy and black around the edges.",
-      "signatureMotif": "small star-like light over a glowing blue field",
-      "medium": "abstract digital photograph or light-based image",
-      "people": "none",
+      "description": "A close side-profile portrait of a woman facing left, partially obscured by thick smeared paint in vivid magenta and purple across the upper half and right side of the image, set against a black background.",
+      "signatureMotif": "woman's profile covered with bright paint smears",
+      "medium": "photograph with painted overlay",
+      "people": "one woman in close side profile",
+      "place": "",
+      "moderationRisk": "",
+      "peopleBox": [
+        0,
+        0.08,
+        0.63,
+        0.98
+      ],
+      "faceHeight": 0.58,
+      "faceBoxes": [
+        [
+          0,
+          0.14,
+          0.34,
+          0.72
+        ]
+      ],
+      "peopleCount": 1,
+      "minors": false,
+      "strength": 4,
       "palette": [
         "black",
-        "navy",
-        "electric blue",
-        "cyan",
-        "white"
+        "magenta",
+        "hot pink",
+        "purple",
+        "grey"
       ]
     },
     {
       "source": 2,
-      "filename": "Hand-Cannot-Erase.jpg",
-      "album": "Hand Cannot Erase",
+      "filename": "Songs-from-the-Big-Chair.jpg",
+      "album": "Songs from the Big Chair",
       "artist": "",
-      "description": "A close side-profile portrait of one woman facing left against a black background. Thick smeared paint in vivid magenta and purple is dragged across her face and hair, partially obscuring her features and extending horizontally across the image. The skin is rendered in muted gray-green tones beneath the glossy paint texture.",
-      "signatureMotif": "woman's profile covered in smeared neon paint",
-      "medium": "photograph with heavy painted overlay",
-      "people": "one woman in side profile facing left",
+      "description": "A black-and-white studio portrait of two young men shown from the shoulders up, facing the camera closely side by side, one slightly in front of the other.",
+      "signatureMotif": "close black-and-white portrait of two men",
+      "medium": "studio photograph",
+      "people": "two young men in a close portrait",
+      "place": "a plain studio backdrop with soft even lighting and no visible furnishings.",
+      "moderationRisk": "",
+      "peopleBox": [
+        0,
+        0.03,
+        1,
+        1
+      ],
+      "faceHeight": 0.46,
+      "faceBoxes": [
+        [
+          0.05,
+          0.08,
+          0.56,
+          0.54
+        ],
+        [
+          0.58,
+          0.18,
+          0.98,
+          0.64
+        ]
+      ],
+      "peopleCount": 2,
+      "minors": false,
+      "strength": 4,
       "palette": [
         "black",
-        "magenta",
-        "purple",
-        "gray",
-        "pink"
+        "white",
+        "grey"
       ]
     },
     {
       "source": 3,
-      "filename": "Siamese-Dream.jpg",
-      "album": "Siamese Dream",
+      "filename": "Metropolis-Pt-2-Scenes-From-a-Memory.jpg",
+      "album": "Metropolis Pt 2 Scenes From a Memory",
       "artist": "",
-      "description": "A stylized image of two young girls close together, smiling, tinted in pink and purple. A white chair occupies the left foreground, cropped large. The upper background is a flat orange field filled with a repeating floral or radial pattern, while darker foliage appears behind the girls.",
-      "signatureMotif": "two young girls posed closely together",
-      "medium": "tinted photograph with graphic patterned background",
-      "people": "two young girls smiling close together",
+      "description": "A sepia-toned collage dominated by a large central human face built from many overlapping photographs and fragments, including smaller portraits, figures, and scenes layered across a dark background.",
+      "signatureMotif": "large face formed from a collage of photographs",
+      "medium": "photomontage collage",
+      "people": "many people in a layered collage of portraits and small scenes",
+      "place": "",
+      "moderationRisk": "",
+      "peopleBox": [
+        0.08,
+        0.05,
+        0.95,
+        0.95
+      ],
+      "faceHeight": 0.18,
+      "faceBoxes": [],
+      "peopleCount": 20,
+      "minors": false,
+      "strength": 5,
       "palette": [
-        "orange",
-        "pink",
-        "purple",
-        "white",
-        "dark violet"
+        "black",
+        "dark brown",
+        "sepia",
+        "amber",
+        "tan"
       ]
     },
     {
       "source": 4,
-      "filename": "Metropolis-Pt-2-Scenes-From-a-Memory.jpg",
-      "album": "Metropolis Pt 2 Scenes From a Memory",
+      "filename": "Everyone-Into-Position.jpg",
+      "album": "Everyone Into Position",
       "artist": "",
-      "description": "A sepia-toned collage dominated by a large central human face built from many overlapping photographs and fragments. Smaller images of faces, figures, interiors, and objects are layered throughout, creating a dense mosaic. The overall composition is dark around the edges with warm amber highlights concentrated in the center.",
-      "signatureMotif": "large face formed from a collage of many photographs",
-      "medium": "photographic collage",
-      "people": "many people shown in overlapping photographic fragments, centered on one large face",
+      "description": "A collage-style image centered on a man in a dark suit and tie whose head dissolves into splashes, smoke-like textures, and clipped paper elements, with skewed window frames on both sides against an orange and white background marked like a design board.",
+      "signatureMotif": "suited man with head breaking into abstract fragments",
+      "medium": "digital collage / graphic design",
+      "people": "one man in a suit with an abstract fragmented head",
+      "place": "",
+      "moderationRisk": "",
+      "peopleBox": [
+        0.28,
+        0.28,
+        0.72,
+        0.98
+      ],
+      "faceHeight": null,
+      "faceBoxes": [],
+      "peopleCount": 1,
+      "minors": false,
+      "strength": 5,
       "palette": [
+        "orange",
+        "white",
         "black",
         "brown",
-        "sepia",
-        "amber",
-        "gold"
+        "red"
       ]
     },
     {
       "source": 5,
-      "filename": "Mer-de-noms.jpg",
-      "album": "Mer de noms",
+      "filename": "Hounds-of-Love.jpg",
+      "album": "Hounds of Love",
       "artist": "",
-      "description": "A dark textured background in black and deep red with a large orange crescent-like circular symbol centered vertically. Behind and around it are decorative curling calligraphic forms in darker red. A thin glowing horizontal line cuts across the middle, intersecting the central symbol.",
-      "signatureMotif": "large orange crescent-like circular symbol",
-      "medium": "digital graphic design",
-      "people": "none",
+      "description": "A soft-focus portrait of a woman reclining on lilac fabric with voluminous dark hair spread around her head, embraced by two large dogs resting against her chest and shoulder.",
+      "signatureMotif": "reclining woman with two dogs",
+      "medium": "soft-focus studio photograph",
+      "people": "one woman reclining with two dogs",
+      "place": "a soft studio setup with draped translucent lilac fabric filling the frame as a dreamy backdrop and surface.",
+      "moderationRisk": "",
+      "peopleBox": [
+        0.14,
+        0.22,
+        0.88,
+        0.98
+      ],
+      "faceHeight": 0.24,
+      "faceBoxes": [
+        [
+          0.39,
+          0.34,
+          0.67,
+          0.58
+        ]
+      ],
+      "peopleCount": 1,
+      "minors": false,
+      "strength": 5,
       "palette": [
-        "black",
-        "dark red",
-        "crimson",
-        "orange",
+        "lavender",
+        "purple",
+        "pink",
+        "brown",
         "white"
       ]
     },
     {
       "source": 6,
-      "filename": "Songs-from-the-Big-Chair.jpg",
-      "album": "Songs from the Big Chair",
+      "filename": "The-Unforgettable-Fire.jpg",
+      "album": "The Unforgettable Fire",
       "artist": "",
-      "description": "A black-and-white studio portrait of two young men shown from the chest up against a plain light background. One stands slightly behind on the left with dark voluminous hair and an earring, wearing a dark zippered jacket. The other is in front on the right with curly dark hair, wearing a textured knit sweater. Both look directly at the camera with neutral expressions.",
-      "signatureMotif": "close black-and-white portrait of two men",
-      "medium": "black-and-white photograph",
-      "people": "two young men in a close studio portrait",
+      "description": "A high-contrast monochrome photograph of a large ivy-covered ruined building or castle under dramatic streaked clouds, with two small standing figures in the grass near the front and scattered outdoor objects nearby.",
+      "signatureMotif": "ivy-covered ruined castle under dramatic sky",
+      "medium": "photograph",
+      "people": "two small people standing in front of the ruin",
+      "place": "a grassy open area before a large ivy-covered ruin or castle with towers, under a dramatic cloud-filled sky, with a few scattered benches or equipment in front.",
+      "moderationRisk": "",
+      "peopleBox": [
+        0.36,
+        0.66,
+        0.52,
+        0.93
+      ],
+      "faceHeight": null,
+      "faceBoxes": [],
+      "peopleCount": 2,
+      "minors": false,
+      "strength": 5,
       "palette": [
         "black",
         "white",
-        "gray"
+        "grey",
+        "sepia",
+        "burgundy"
       ]
     },
     {
       "source": 7,
-      "filename": "Everyone-Into-Position.jpg",
-      "album": "Everyone Into Position",
+      "filename": "Lost-in-the-Dream.jpg",
+      "album": "Lost in the Dream",
       "artist": "",
-      "description": "A graphic collage featuring a man in a black suit and tie centered against an orange architectural backdrop with skewed window frames on both sides. His face is partly obscured and fragmented by white, red, and black painterly marks and smoke-like textures. The top portion is white with scattered paper scraps, stamps, and diagram-like markings, giving the whole image a mixed-media poster feel.",
-      "signatureMotif": "suited man with face obscured by abstract paint and collage",
-      "medium": "mixed-media digital collage",
-      "people": "one man in a suit standing frontally",
+      "description": "A dim, grainy interior scene with a bright window covered by sheer curtains, and a dark-haired person bent forward in front of it, partially silhouetted in a moody greenish room.",
+      "signatureMotif": "figure bent before a bright curtained window",
+      "medium": "photograph",
+      "people": "one person with long dark hair bending forward near a window",
+      "place": "a dim room with a large window, sheer curtains, dark walls, and soft daylight filtering through from outside.",
+      "moderationRisk": "",
+      "peopleBox": [
+        0.47,
+        0.52,
+        0.88,
+        0.98
+      ],
+      "faceHeight": null,
+      "faceBoxes": [],
+      "peopleCount": 1,
+      "minors": false,
+      "strength": 4,
       "palette": [
-        "orange",
+        "olive green",
+        "brown",
+        "cream",
         "black",
-        "white",
-        "red",
-        "brown"
+        "muted purple"
       ]
     },
     {
       "source": 8,
-      "filename": "Substance.jpg",
-      "album": "Substance",
+      "filename": "The-Division-Bell.jpg",
+      "album": "The Division Bell",
       "artist": "",
-      "description": "A stark minimalist white cover with only centered black typographic elements and a short horizontal line. There are no pictorial objects, figures, or scenery, just empty white space and simple black marks.",
-      "signatureMotif": "short horizontal black line in a blank white field",
-      "medium": "minimal typographic graphic design",
+      "description": "Two enormous metallic human-like heads face each other in an open field, their mouths aligned around the distant horizon, with cloudy sky, red markers, and a small building far behind them.",
+      "signatureMotif": "two giant metal heads facing each other",
+      "medium": "photograph of outdoor sculpture",
       "people": "none",
+      "place": "an open grassy field under a cloudy blue sky with distant trees, small red markers, and a far-off building on the horizon.",
+      "moderationRisk": "",
+      "peopleBox": null,
+      "faceHeight": null,
+      "faceBoxes": [],
+      "peopleCount": null,
+      "minors": false,
+      "strength": 5,
       "palette": [
-        "white",
-        "black"
+        "silver",
+        "blue",
+        "grey",
+        "brown",
+        "red"
       ]
     }
   ],
   "hint": null,
-  "composeBackend": "gpt-image-2-5",
-  "model": "openai/gpt-image-2.5/sunburst/edit",
-  "prompt": "Huge freestanding concrete digits reading \"2025\" dominate the center of a modern open-air sculpture courtyard, seen almost face-on from a slightly elevated viewpoint so the year reads clearly and spans most of the frame; around and behind the digits, build a bright realistic museum-like setting with pale paving, white walls, clean planted beds, and carefully staged art objects and portraits. Behind part of the year, place a large glowing blue glass light field with a single small star-like point above it from reference image 1; at the left side of the courtyard stage the woman from reference image 2 exactly in her left-facing side profile with the same hair, expression, and smeared neon magenta-purple paint across her face and hair; near an orange patterned wall panel place the two young girls from reference image 3 smiling close together, with a large white chair cropped into the left foreground; on a rear wall create a sepia mural from reference image 4, one large face formed from many overlapping photographic fragments; add the large orange crescent-like symbol from reference image 5 as a physical sculpture intersected by a thin horizontal light bar; stage the two young men from reference image 6 together chest-up, preserving their direct gaze, pose, hair, and clothing like a black-and-white portrait brought into the courtyard; place the man from reference image 7 standing frontally by an orange architectural section with skewed window frames, with white, red, and black painterly fragmentation obscuring his face as in the source; include reference image 8 as a stark white wall with a short horizontal black line. Photographic realism, daylight location photography, crisp lens rendering, no haze, no fog, no wet surfaces, no text overlays. Strong visual hierarchy with the concrete year first, album motifs as supporting installations around it. Hard midday sun with sharp shadows, clean saturated color, bright white architecture, concrete gray, electric blue, orange, magenta, sepia, black, graphic and celebratory mood. The year \"2025\" appears exactly once as concrete digits in a sculpture courtyard, built into the scene and lit like the rest of the photograph. It is the dominant subject and the first thing the eye reads: the digits span at least half the width of the frame, sit high or centred rather than along the bottom edge, and read face-on and legibly at thumbnail size, with the album motifs and people arranged around it. Reference map for people (the album images are attached in this numbered order): reference image 2 shows one woman in side profile facing left; reference image 3 shows two young girls smiling close together; reference image 4 shows many people shown in overlapping photographic fragments, centered on one large face; reference image 6 shows two young men in a close studio portrait; reference image 7 shows one man in a suit standing frontally. Copy each of these faces directly from that numbered reference image - same face, hair, expression, and styling - rather than drawing a new person from the description. Hard constraints (override any conflicting source material): Create a single cohesive 16:9 image, not a grid, contact sheet, row of covers, or collage of separate panels. Do not reproduce the album sleeves as framed thumbnails; transform their non-text visual motifs into one original composition. The only lettering anywhere in the image is the year \"2025\": those four digits, spelled exactly 2 0 2 5, appearing once, large and legible, as a physical part of the scene rather than an overlay. Include no other readable text or lettering of any kind: no other words, letters, numbers, dates, code, glyphs, captions, titles, logos, watermarks, labels, or signage. Feature only adults and avoid gore, wounds, body horror, medical or anatomical imagery, blank or milky eyes, nudity, sexual content, weapons, and hate symbols; reinterpret any sensitive source motif abstractly. When a source includes a person, closely match their visible appearance and likeness to the reference image, preserving recognisable facial features, hair, skin tone, clothing, and styling. Keep each reference person in the pose, expression, and gaze the sleeve shows, and keep every identifiable face sharp, lit, unobscured, and in focus: no motion blur, long-exposure smearing, steam, fog, shadow, crowding, or shallow depth of field over a reference person's face. Expose the image brightly and cleanly: open, readable shadows and clear colour, with no murky underexposure, crushed blacks, heavy film grain, digital noise, or dust-and-scratches texture. Depict each identifiable reference person only once in the entire composition; do not repeat or clone them as another figure, reflection, mirror portrait, poster, billboard, screen, photograph, painting, silhouette, or background face. The only exception is repetition visibly intrinsic to one source cover: keep that repetition within that single source motif and do not echo the person elsewhere.",
+  "composeBackend": "nano-banana-3",
+  "model": "google/nano-banana-3/edit",
+  "prompt": "Large freestanding physical digits reading \"2025\" dominate a purpose-built studio set, spanning over half the frame, made from tall scenic flats with painted black, grey, magenta and purple surfaces, photographed from eye level in a 16:9 frame. Beside the digits stands the woman from reference image 1 at three-quarter length, preserving her left-facing side-profile pose and recognisable styling, with vivid magenta and purple paint smeared across her face and hair, lit clearly in the set's own light. At the base of the digits, soft lilac fabric from reference image 5 is draped across the floor and two large calm dogs from reference image 5 rest against it. Behind and partly around the digits, include two skewed empty window frames from reference image 4 as part of the set construction, and farther back place two metallic human-like head sculptures from reference image 8 facing each other as quiet background objects. Keep all other album people absent. Constructed studio photography, crisp and realistic, like a high-end editorial set shoot. Off-centre composition with the year as the first read and the cast woman as the secondary focus, no symmetry, no distant view, no haze, no text. Warm spotlight with soft fill, clean separation, readable faces and surfaces. Palette of black, magenta, hot pink, purple, lilac, silver, and controlled neutral greys; mood dramatic, tactile, and cohesive. The year \"2025\" appears exactly once as freestanding painted studio flats, built into the scene and lit like the rest of the photograph. It is the dominant subject and the first thing the eye reads: the digits span at least half the width of the frame, sit high or centred rather than along the bottom edge, and read face-on and legibly at thumbnail size, with the album motifs and people arranged around it. Reference map for people (the album images are attached in this numbered order): reference image 1 shows one woman in close side profile. Copy each of these faces directly from that numbered reference image - same face, bone structure, hair, expression, and styling - rather than drawing a new person from the description. Nobody from reference images 2, 3, 4, 5, 6, 7 appears in the picture: use those images only for colour, setting, and objects, and add no figures, faces, or silhouettes from them. Hard constraints (override any conflicting source material): Create a single cohesive 16:9 image, not a grid, contact sheet, row of covers, or collage of separate panels. Do not reproduce the album sleeves as framed thumbnails, posters, record covers, or pictures on a screen, monitor, or television. A sleeve's abstract graphics, shapes, patterns, and colours may be painted onto the walls, doors, floor, or objects of the place as part of its decoration, without any lettering. Show no sleeve's faces, heads, or figures as a picture, mural, display, sign, relief, or silhouette anywhere; transform the sleeves' non-text visual motifs into one original composition. The only lettering anywhere in the image is the year \"2025\": those four digits, spelled exactly 2 0 2 5, appearing once, large and legible, as a physical part of the scene rather than an overlay. Include no other readable text or lettering of any kind: no other words, letters, numbers, dates, code, glyphs, captions, titles, logos, watermarks, labels, or signage. Feature only adults and avoid gore, wounds, body horror, medical or anatomical imagery, blank or milky eyes, nudity, sexual content, weapons, and hate symbols; reinterpret any sensitive source motif abstractly. When a source includes a person, closely match their visible appearance and likeness to the reference image, preserving recognisable facial features, hair, skin tone, clothing, and styling, and their apparent age: every person is shown as the adult they are on the sleeve, never younger, smoothed, or more boyish or girlish. Keep each reference person in the pose, expression, and gaze the sleeve shows, and keep every identifiable face sharp, lit, unobscured, and in focus: no motion blur, long-exposure smearing, steam, fog, shadow, crowding, or shallow depth of field over a reference person's face. Expose the image cleanly whatever the light: every person's face well lit and readable, shadows that hold detail, and clear colour, with no murky underexposure, crushed blacks, heavy film grain, digital noise, or dust-and-scratches texture. Add no incidental plants: no flowers, potted plants, planters, climbing vines, ivy, hanging foliage, hedges, lawns, flower beds, or greenery framing the edges or carpeting the floor, unless the description above explicitly asks for that plant as part of a source motif or the year treatment. Dress the scene with the materials of the place itself - stone, metal, concrete, wood, fabric, glass, water, equipment - rather than vegetation. Everyone in the picture is photographed in the same place, at the same moment, under the same light as the rest of the scene, in full colour and with the same lens and grain: do not carry over a sleeve's own backdrop, studio lighting, backlit flare, monochrome, colour cast, or print texture onto the person. Each person stands inside the scene at the scale of the space around them, never as an oversized cropped head or bust looming at the edge of the frame over a distant scene, and never washed in red, blue, or other coloured light. Depict each identifiable reference person only once in the entire composition; do not repeat or clone them as another figure, reflection, mirror portrait, poster, billboard, screen, photograph, painting, silhouette, or background face. The only exception is repetition visibly intrinsic to one source cover: keep that repetition within that single source motif and do not echo the person elsewhere. The only people anywhere in the image are the reference people named in the reference map, and of those only the ones whose faces are clearly visible in their reference. Add no one else: no extra band members, musicians, staff, bystanders, passers-by, crowd, audience, background or out-of-focus figures, and no hands, arms, legs, or shadows of unseen people. Never complete a person who is hidden, cropped, turned away, blurred, or only partly visible in a reference with an invented face or body - leave that person out entirely. Photograph the reference people from roughly eye level, at three-quarter length or closer, in the near or middle ground, so each of their faces is large, sharp, and clearly recognisable in the final frame: never from directly above, and never as small distant figures.",
   "inputs": [
-    "Distant-Satellites.jpg",
     "Hand-Cannot-Erase.jpg",
-    "Siamese-Dream.jpg",
-    "Metropolis-Pt-2-Scenes-From-a-Memory.jpg",
-    "Mer-de-noms.jpg",
     "Songs-from-the-Big-Chair.jpg",
+    "Metropolis-Pt-2-Scenes-From-a-Memory.jpg",
     "Everyone-Into-Position.jpg",
-    "Substance.jpg"
+    "Hounds-of-Love.jpg",
+    "The-Unforgettable-Fire.jpg",
+    "Lost-in-the-Dream.jpg",
+    "The-Division-Bell.jpg"
   ]
 }

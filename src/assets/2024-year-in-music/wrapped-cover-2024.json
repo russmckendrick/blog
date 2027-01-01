@@ -3,68 +3,108 @@
   "date": "2024-12-31",
   "type": "wrapped",
   "lane": null,
-  "lighting": "open shade on sunny day",
+  "setting": "interior",
+  "lighting": "overcast skylight in warehouse",
+  "composition": "eye-level close environmental portrait",
+  "cast": [
+    1
+  ],
+  "closeUps": [],
+  "castCrops": [],
+  "peopleAudit": {
+    "expected": 1,
+    "counted": 1,
+    "retried": false
+  },
   "shootDirection": null,
   "colourTreatment": null,
-  "concept": "Gallery forecourt with prism year",
+  "concept": "Warehouse lightbox year with shadowed portrait",
   "medium": "daylight location photography",
   "year": 2024,
-  "yearTreatment": "prism-glass digits in plaza",
-  "creativeDirection": "Daylight location photography of a real contemporary gallery forecourt, using large sculptural glass digits as the lead subject and staging the album portraits as physically present figures and art interventions around them.",
-  "scene": "A wide 16:9 view of a contemporary museum or gallery forecourt, seen nearly face-on from a slightly elevated position so the year reads clearly across the center. Large freestanding transparent sculptural digits form 2024 in the plaza, with clean architectural walls behind and enough open space to stage multiple portrait-based references without crowding the frame.",
+  "yearTreatment": "stacked translucent crates as digits",
+  "creativeDirection": "Daylight location photography in a real industrial interior, using the year as a physically built installation and one strong cast portrait anchored in a believable space.",
+  "scene": "An empty brick warehouse loading room under a broad sawtooth skylight, with large translucent storage crates stacked into the huge freestanding digits 2024 across the middle of the room; a sharply dressed man stands near the digits in the same cool daylight, with a few album-derived details quietly embedded around the space.",
   "elements": [
     {
       "source": 1,
-      "element": "the person from reference image 1 stands beside one digit in the same close-up pose and styling, half the face lit and half shaded, with horizontal blue light bars installed behind them as part of the plaza display"
-    },
-    {
-      "source": 2,
-      "element": "the woman from reference image 2 reclines on a lavender daybed at the base of the digits with the two large dogs pressed against her in the same arrangement"
-    },
-    {
-      "source": 3,
-      "element": "the two men from reference image 3 appear as a close, shoulders-up portrait staged together behind glass at one side of the forecourt, maintaining their direct gaze and tight pairing"
-    },
-    {
-      "source": 4,
-      "element": "the man from reference image 4 is placed against a white gallery wall with strong negative space preserved around him, turned slightly sideways but looking toward camera"
-    },
-    {
-      "source": 5,
-      "element": "the transparent year digits are made of prism-like glass that throws thin white beams and restrained rainbow bands across the paving"
-    },
-    {
-      "source": 6,
-      "element": "a large circular metal sculpture in the foreground frames the five men from reference image 6 looking inward through it, with the prominent hand intruding at the edge exactly as in the source"
-    },
-    {
-      "source": 7,
-      "element": "the woman from reference image 7 appears in side profile on a dark glossy panel installation, partially obscured by physical magenta and violet paint smears across the surface"
+      "role": "lead",
+      "element": "the man from reference image 1, posed front-on with hand under chin, half his face in shadow, standing beside the year installation; blue horizontal light bars mounted on the back wall"
     },
     {
       "source": 8,
-      "element": "a single short black horizontal line appears as a minimalist wall mark on a white architectural surface"
+      "role": "lead",
+      "element": "the warehouse location borrows the gritty brick, stacked boxes, and urban service-area feel of reference image 8, translated into an indoor loading room with no people from that source"
+    },
+    {
+      "source": 6,
+      "role": "support",
+      "element": "thin white beams and faint diagonal rainbow refractions crossing a few of the translucent crate faces and a section of wall"
+    },
+    {
+      "source": 2,
+      "role": "support",
+      "element": "a swath of lavender-purple draped fabric lying over one low pallet near the foreground"
+    },
+    {
+      "source": 7,
+      "role": "support",
+      "element": "a painted jagged white-and-blue mountain mural on a side wall with two small orange-lit peak tips"
+    },
+    {
+      "source": 5,
+      "role": "colour",
+      "element": "stone, cream, and weathered grey tones in the warehouse masonry"
+    },
+    {
+      "source": 3,
+      "role": "colour",
+      "element": "stark black-and-white tonal restraint in the portrait styling"
+    },
+    {
+      "source": 4,
+      "role": "colour",
+      "element": "additional monochrome portrait discipline in wardrobe and contrast"
     }
   ],
   "palette": [
-    "white",
     "black",
-    "glass blue",
+    "cool grey",
+    "brick brown",
+    "electric blue",
     "lavender",
-    "magenta",
     "rainbow accents"
   ],
-  "mood": "clean, bright, curated, celebratory",
+  "mood": "crisp, sculptural, urban, self-possessed",
   "coverSummaries": [
     {
       "source": 1,
       "filename": "Premier-Hits.jpg",
       "album": "Premier Hits",
       "artist": "",
-      "description": "A close-up colour portrait of one person fills the left half of the frame, with only half of the face strongly lit and the other half in deep shadow. The person wears a dark hat, a suit jacket, a white shirt, and a decorative cluster of pearl-like beads at the collar. One hand is raised near the chin. The background is black with several horizontal glowing blue bars, giving a sleek, synthetic look.",
-      "signatureMotif": "half-lit close-up face against blue horizontal light bars",
-      "medium": "studio photograph",
-      "people": "one person in close-up wearing a hat and suit with a hand near the chin",
+      "description": "A close-up colour portrait shows one man in a dark hat and suit, his face dramatically split by shadow so only the left half is lit. His hand is raised under his chin, and a decorative cluster of pearl-like beads sits at his collar. The background is dark with several horizontal blue light bars.",
+      "signatureMotif": "half-lit close-up face with blue horizontal light bars",
+      "medium": "photograph",
+      "people": "one man in close-up portrait with hand under chin",
+      "place": "A dark studio-like setting with a black backdrop interrupted by horizontal blue illuminated bars.",
+      "moderationRisk": "",
+      "peopleBox": [
+        0.01,
+        0.02,
+        0.72,
+        0.98
+      ],
+      "faceHeight": 0.63,
+      "faceBoxes": [
+        [
+          0,
+          0.03,
+          0.47,
+          0.66
+        ]
+      ],
+      "peopleCount": 1,
+      "minors": false,
+      "strength": 5,
       "palette": [
         "black",
         "blue",
@@ -78,42 +118,67 @@
       "filename": "Hounds-of-Love.jpg",
       "album": "Hounds of Love",
       "artist": "",
-      "description": "A soft-focus colour photograph framed within a wide white border shows a woman reclining on lavender fabric. Her long dark hair spreads out around her head, and two large dogs press against her, one on each side, with one dog's muzzle resting near her neck. The whole image has a dreamy, misty purple cast.",
-      "signatureMotif": "reclining woman embraced by two large dogs",
-      "medium": "soft-focus studio photograph",
+      "description": "A soft-focus colour photograph framed by a wide white border shows one woman reclining on purple fabric with two large dogs pressed against her. Her dark hair spreads out around her head, and the whole image has a dreamy lavender haze.",
+      "signatureMotif": "woman reclining with two dogs on purple fabric",
+      "medium": "photograph",
       "people": "one woman reclining with two dogs",
+      "place": "A soft studio setup with draped translucent purple fabric and no distinct room features.",
+      "moderationRisk": "",
+      "peopleBox": [
+        0.18,
+        0.28,
+        0.84,
+        0.86
+      ],
+      "faceHeight": 0.22,
+      "faceBoxes": [
+        [
+          0.42,
+          0.37,
+          0.66,
+          0.59
+        ]
+      ],
+      "peopleCount": 1,
+      "minors": false,
+      "strength": 5,
       "palette": [
+        "white",
         "lavender",
         "purple",
-        "white",
         "brown",
         "pink"
       ]
     },
     {
       "source": 3,
-      "filename": "Songs-from-the-Big-Chair.jpg",
-      "album": "Songs from the Big Chair",
-      "artist": "",
-      "description": "A black-and-white studio portrait of two young men shown from the shoulders up against a plain light background. One stands slightly forward on the left with dark styled hair and an earring, while the other is on the right with curly hair and a knitted sweater. Both look directly at the camera with neutral expressions.",
-      "signatureMotif": "two men in a close black-and-white portrait",
-      "medium": "black-and-white studio photograph",
-      "people": "two young men in close portrait facing the camera",
-      "palette": [
-        "black",
-        "white",
-        "grey"
-      ]
-    },
-    {
-      "source": 4,
       "filename": "So.jpg",
       "album": "So",
       "artist": "",
-      "description": "A high-contrast black-and-white portrait on a mostly white background shows one man from the chest up, turned slightly sideways but looking toward the camera. He wears a dark jacket, and his face occupies the right side of the composition, leaving large negative space on the left.",
-      "signatureMotif": "single black-and-white head-and-shoulders portrait with large white negative space",
-      "medium": "black-and-white studio photograph",
-      "people": "one man in a head-and-shoulders portrait",
+      "description": "A high-contrast black-and-white portrait shows one man from chest up against a white background. He wears a dark jacket and faces forward, with his head and shoulders filling the right side of the image.",
+      "signatureMotif": "single black-and-white head-and-shoulders portrait",
+      "medium": "photograph",
+      "people": "one man in a black-and-white head-and-shoulders portrait",
+      "place": "A plain white studio backdrop with no visible environmental details.",
+      "moderationRisk": "",
+      "peopleBox": [
+        0.39,
+        0,
+        1,
+        0.99
+      ],
+      "faceHeight": 0.44,
+      "faceBoxes": [
+        [
+          0.54,
+          0.05,
+          0.95,
+          0.49
+        ]
+      ],
+      "peopleCount": 1,
+      "minors": false,
+      "strength": 4,
       "palette": [
         "white",
         "black",
@@ -122,14 +187,93 @@
       ]
     },
     {
+      "source": 4,
+      "filename": "Songs-from-the-Big-Chair.jpg",
+      "album": "Songs from the Big Chair",
+      "artist": "",
+      "description": "A black-and-white studio portrait shows two young men from the shoulders up against a plain light background. One stands slightly behind on the left in a dark jacket, and the other is closer on the right in a textured sweater; both look directly at the camera.",
+      "signatureMotif": "two-man black-and-white close portrait",
+      "medium": "photograph",
+      "people": "two men in a close black-and-white portrait",
+      "place": "A plain studio backdrop with even lighting and no visible furnishings.",
+      "moderationRisk": "",
+      "peopleBox": [
+        0,
+        0.08,
+        0.99,
+        0.98
+      ],
+      "faceHeight": 0.39,
+      "faceBoxes": [
+        [
+          0.06,
+          0.12,
+          0.53,
+          0.62
+        ],
+        [
+          0.56,
+          0.26,
+          0.97,
+          0.65
+        ]
+      ],
+      "peopleCount": 2,
+      "minors": false,
+      "strength": 4,
+      "palette": [
+        "black",
+        "white",
+        "grey"
+      ]
+    },
+    {
       "source": 5,
+      "filename": "The-Unforgettable-Fire.jpg",
+      "album": "The Unforgettable Fire",
+      "artist": "",
+      "description": "A monochrome photograph shows a large ivy-covered castle or manor ruin under a dramatic streaked sky. Two small people stand in the grassy foreground near picnic tables or wooden benches, dwarfed by the building.",
+      "signatureMotif": "ivy-covered castle ruin beneath a dramatic sky",
+      "medium": "photograph",
+      "people": "two small people standing in front of a large ruin",
+      "place": "An open grassy area in front of a large ivy-covered stone ruin with towers, under a bright cloud-streaked sky.",
+      "moderationRisk": "",
+      "peopleBox": [
+        0.36,
+        0.68,
+        0.57,
+        0.96
+      ],
+      "faceHeight": null,
+      "faceBoxes": [],
+      "peopleCount": 2,
+      "minors": false,
+      "strength": 5,
+      "palette": [
+        "cream",
+        "grey",
+        "black",
+        "white",
+        "brown"
+      ]
+    },
+    {
+      "source": 6,
       "filename": "The-Dark-Side-of-the-Moon.jpg",
       "album": "The Dark Side of the Moon",
       "artist": "",
-      "description": "An abstract graphic design on a black background features multiple translucent triangular prism shapes clustered near the center. Thin white light beams cross diagonally through the image, and several broad rainbow bands radiate outward from the central area toward the edges.",
-      "signatureMotif": "rainbow light beams crossing through central prism triangles",
-      "medium": "graphic illustration",
+      "description": "An abstract graphic on a black background features a central dark triangular prism-like shape surrounded by translucent overlapping triangles. Thin white beams cross the image, and multiple rainbow bands radiate diagonally outward from the center.",
+      "signatureMotif": "radiating rainbow beams around a central triangle",
+      "medium": "graphic design",
       "people": "none",
+      "place": "",
+      "moderationRisk": "",
+      "peopleBox": null,
+      "faceHeight": null,
+      "faceBoxes": [],
+      "peopleCount": null,
+      "minors": false,
+      "strength": 5,
       "palette": [
         "black",
         "white",
@@ -139,66 +283,80 @@
       ]
     },
     {
-      "source": 6,
-      "filename": "Greatest-Hits.jpg",
-      "album": "Greatest Hits",
-      "artist": "",
-      "description": "A colour photograph appears to be shot from inside a circular opening or metal ring, whose rim frames the image. Five men stand outside looking inward toward the viewer under a blue sky. A large hand or fingers intrude prominently in the foreground at the bottom and right edge, creating a distorted, fisheye perspective.",
-      "signatureMotif": "five men seen through a circular opening with a large foreground hand",
-      "medium": "colour photograph",
-      "people": "five men looking into a circular opening",
-      "palette": [
-        "blue",
-        "black",
-        "yellow",
-        "red",
-        "pink"
-      ]
-    },
-    {
       "source": 7,
-      "filename": "Hand-Cannot-Erase.jpg",
-      "album": "Hand Cannot Erase",
+      "filename": "Kid-A.jpg",
+      "album": "Kid A",
       "artist": "",
-      "description": "A dark, moody image shows the side profile of a woman's face on the left, partially obscured and overlaid with thick smeared paint-like streaks. Bright magenta and violet brush textures sweep horizontally across the upper and right portions of the image, with glossy highlights and a black background.",
-      "signatureMotif": "side-profile face obscured by vivid magenta paint smears",
-      "medium": "digitally composited photograph with painted overlay",
-      "people": "one woman in side profile partially covered by paint-like streaks",
+      "description": "A stylised illustrated mountain range of jagged white and blue peaks fills the image beneath a dark smoky sky. Two peaks near the left emit orange flames, and the lower area breaks into glitch-like horizontal bands and black angular marks.",
+      "signatureMotif": "jagged snowy mountains with burning peaks",
+      "medium": "digital illustration",
+      "people": "none",
+      "place": "",
+      "moderationRisk": "",
+      "peopleBox": null,
+      "faceHeight": null,
+      "faceBoxes": [],
+      "peopleCount": null,
+      "minors": false,
+      "strength": 5,
       "palette": [
-        "black",
-        "magenta",
-        "purple",
+        "white",
         "blue",
-        "grey"
+        "black",
+        "brown",
+        "orange"
       ]
     },
     {
       "source": 8,
-      "filename": "Substance.jpg",
-      "album": "Substance",
+      "filename": "The-Rise-and-Fall-of-Ziggy-Stardust-and-the-Spiders-From-Mars.jpg",
+      "album": "The Rise and Fall of Ziggy Stardust and the Spiders From Mars",
       "artist": "",
-      "description": "A stark minimalist cover with a plain white background and centered black typographic elements only. There are no figures, objects, or pictorial imagery besides a short horizontal line.",
-      "signatureMotif": "single short horizontal line on a blank white field",
-      "medium": "minimalist typographic design",
-      "people": "none",
+      "description": "A nighttime street scene shows one person standing on a wet pavement beside stacked cardboard boxes and brick buildings. Parked cars line the left side, a glowing streetlamp hangs above, and the figure wears a bright patterned outfit that stands out against the dark alley.",
+      "signatureMotif": "solitary figure in a bright outfit on a wet night street",
+      "medium": "photograph",
+      "people": "one person standing on a wet city street at night",
+      "place": "A narrow urban street at night with wet pavement, brick facades, parked cars, stacked boxes, and a glowing overhead streetlamp.",
+      "moderationRisk": "",
+      "peopleBox": [
+        0.42,
+        0.48,
+        0.59,
+        0.86
+      ],
+      "faceHeight": 0.08,
+      "faceBoxes": [
+        [
+          0.46,
+          0.56,
+          0.53,
+          0.64
+        ]
+      ],
+      "peopleCount": 1,
+      "minors": false,
+      "strength": 5,
       "palette": [
-        "white",
-        "black"
+        "black",
+        "brown",
+        "yellow",
+        "green",
+        "blue"
       ]
     }
   ],
   "hint": null,
-  "composeBackend": "gpt-image-2-5",
-  "model": "openai/gpt-image-2.5/sunburst/edit",
-  "prompt": "Large freestanding transparent prism-glass digits spelling \"2024\" dominate the center of a contemporary gallery forecourt, spanning over half the frame width and standing upright in the upper two-thirds, viewed almost straight on from a slightly elevated camera so the year reads clearly at once; around and behind the digits, the person from reference image 1 stands beside one number in the same close-up pose with hand near the chin, wearing the same hat, suit jacket, white shirt, and pearl-like collar detail, with several horizontal blue light bars mounted behind them; the woman from reference image 2 reclines on lavender fabric on a low daybed at the base of the digits with the two large dogs pressed against her on either side in the same arrangement; the two men from reference image 3 are staged together in a tight shoulders-up portrait behind glass at the left side, facing the camera directly; the man from reference image 4 stands against a stark white gallery wall on the right with large negative space preserved, turned slightly sideways but looking toward camera; a circular metal sculpture near the foreground frames the five men from reference image 6 looking inward through the opening, with the large foreground hand intruding at the lower edge; the woman from reference image 7 appears in side profile on a dark vertical panel with real thick magenta and violet paint smears dragged across the surface; the minimalist contribution from reference image 8 is a single short black horizontal line on a blank white wall. Photographic realism, crisp daylight location photography. Compose the digits as the unmistakable lead subject, with the portraits and motifs arranged as supporting installations and figures around them, keeping every identifiable face sharp and unobscured. Use bright open shade on a sunny day for clean saturated color, soft architectural shadows, and subtle prism refractions from the glass digits casting thin white beams and restrained rainbow bands across pale paving. Palette of white, black, blue, lavender, magenta, clear glass, and small rainbow accents; mood clean, bright, artful, and celebratory. The year \"2024\" appears exactly once as prism-glass digits in plaza, built into the scene and lit like the rest of the photograph. It is the dominant subject and the first thing the eye reads: the digits span at least half the width of the frame, sit high or centred rather than along the bottom edge, and read face-on and legibly at thumbnail size, with the album motifs and people arranged around it. Reference map for people (the album images are attached in this numbered order): reference image 1 shows one person in close-up wearing a hat and suit with a hand near the chin; reference image 2 shows one woman reclining with two dogs; reference image 3 shows two young men in close portrait facing the camera; reference image 4 shows one man in a head-and-shoulders portrait; reference image 6 shows five men looking into a circular opening; reference image 7 shows one woman in side profile partially covered by paint-like streaks. Copy each of these faces directly from that numbered reference image - same face, hair, expression, and styling - rather than drawing a new person from the description. Hard constraints (override any conflicting source material): Create a single cohesive 16:9 image, not a grid, contact sheet, row of covers, or collage of separate panels. Do not reproduce the album sleeves as framed thumbnails; transform their non-text visual motifs into one original composition. The only lettering anywhere in the image is the year \"2024\": those four digits, spelled exactly 2 0 2 4, appearing once, large and legible, as a physical part of the scene rather than an overlay. Include no other readable text or lettering of any kind: no other words, letters, numbers, dates, code, glyphs, captions, titles, logos, watermarks, labels, or signage. Feature only adults and avoid gore, wounds, body horror, medical or anatomical imagery, blank or milky eyes, nudity, sexual content, weapons, and hate symbols; reinterpret any sensitive source motif abstractly. When a source includes a person, closely match their visible appearance and likeness to the reference image, preserving recognisable facial features, hair, skin tone, clothing, and styling. Keep each reference person in the pose, expression, and gaze the sleeve shows, and keep every identifiable face sharp, lit, unobscured, and in focus: no motion blur, long-exposure smearing, steam, fog, shadow, crowding, or shallow depth of field over a reference person's face. Expose the image brightly and cleanly: open, readable shadows and clear colour, with no murky underexposure, crushed blacks, heavy film grain, digital noise, or dust-and-scratches texture. Depict each identifiable reference person only once in the entire composition; do not repeat or clone them as another figure, reflection, mirror portrait, poster, billboard, screen, photograph, painting, silhouette, or background face. The only exception is repetition visibly intrinsic to one source cover: keep that repetition within that single source motif and do not echo the person elsewhere.",
+  "composeBackend": "nano-banana-3",
+  "model": "google/nano-banana-3/edit",
+  "prompt": "Large legible digits \"2024\" built from stacked translucent industrial storage crates span more than half the frame across the middle of an empty brick warehouse loading room, seen from eye level in a close environmental portrait view. Beside the digits stands the man from reference image 1, three-quarter length and front-on, wearing his dark hat and suit with the pearl-like detail at his collar, his hand raised under his chin, his pose and expression matching the reference; his face is dramatically half lit and half in shadow, but still clearly readable. The room takes its place cues from reference image 8 without any people from that source: brick walls, a service-door warehouse feel, stacked cardboard boxes at one side, and a gritty urban loading-room atmosphere. On the back wall behind the man, install several horizontal blue light bars from reference image 1. Add a low pallet in the foreground with a real drape of lavender-purple fabric from reference image 2. Add subtle thin white beams and small diagonal rainbow refractions from reference image 6 crossing some crate faces and a patch of wall. On one side wall, a modest painted mural from reference image 7 shows jagged white-and-blue mountain peaks with two small orange glowing summit tips. Shoot as clean, realistic daylight location photography with crisp detail and no haze. Compose with the year centered and dominant in the upper middle, the man offset beside it at close enough range for his face to read clearly, no other people present. Light with cool overcast skylight from above, softened by the warehouse interior, plus enough ambient bounce to keep the cast face properly lit. Palette of black, cool grey, brick brown, electric blue, lavender, and restrained rainbow accents; mood crisp, sculptural, urban, and quietly dramatic. The year \"2024\" appears exactly once as stacked translucent crates as digits, built into the scene and lit like the rest of the photograph. It is the dominant subject and the first thing the eye reads: the digits span at least half the width of the frame, sit high or centred rather than along the bottom edge, and read face-on and legibly at thumbnail size, with the album motifs and people arranged around it. Reference map for people (the album images are attached in this numbered order): reference image 1 shows one man in close-up portrait with hand under chin. Copy each of these faces directly from that numbered reference image - same face, bone structure, hair, expression, and styling - rather than drawing a new person from the description. Nobody from reference images 2, 3, 4, 5, 8 appears in the picture: use those images only for colour, setting, and objects, and add no figures, faces, or silhouettes from them. Hard constraints (override any conflicting source material): Create a single cohesive 16:9 image, not a grid, contact sheet, row of covers, or collage of separate panels. Do not reproduce the album sleeves as framed thumbnails, posters, record covers, or pictures on a screen, monitor, or television. A sleeve's abstract graphics, shapes, patterns, and colours may be painted onto the walls, doors, floor, or objects of the place as part of its decoration, without any lettering. Show no sleeve's faces, heads, or figures as a picture, mural, display, sign, relief, or silhouette anywhere; transform the sleeves' non-text visual motifs into one original composition. The only lettering anywhere in the image is the year \"2024\": those four digits, spelled exactly 2 0 2 4, appearing once, large and legible, as a physical part of the scene rather than an overlay. Include no other readable text or lettering of any kind: no other words, letters, numbers, dates, code, glyphs, captions, titles, logos, watermarks, labels, or signage. Feature only adults and avoid gore, wounds, body horror, medical or anatomical imagery, blank or milky eyes, nudity, sexual content, weapons, and hate symbols; reinterpret any sensitive source motif abstractly. When a source includes a person, closely match their visible appearance and likeness to the reference image, preserving recognisable facial features, hair, skin tone, clothing, and styling, and their apparent age: every person is shown as the adult they are on the sleeve, never younger, smoothed, or more boyish or girlish. Keep each reference person in the pose, expression, and gaze the sleeve shows, and keep every identifiable face sharp, lit, unobscured, and in focus: no motion blur, long-exposure smearing, steam, fog, shadow, crowding, or shallow depth of field over a reference person's face. Expose the image cleanly whatever the light: every person's face well lit and readable, shadows that hold detail, and clear colour, with no murky underexposure, crushed blacks, heavy film grain, digital noise, or dust-and-scratches texture. Add no incidental plants: no flowers, potted plants, planters, climbing vines, ivy, hanging foliage, hedges, lawns, flower beds, or greenery framing the edges or carpeting the floor, unless the description above explicitly asks for that plant as part of a source motif or the year treatment. Dress the scene with the materials of the place itself - stone, metal, concrete, wood, fabric, glass, water, equipment - rather than vegetation. Everyone in the picture is photographed in the same place, at the same moment, under the same light as the rest of the scene, in full colour and with the same lens and grain: do not carry over a sleeve's own backdrop, studio lighting, backlit flare, monochrome, colour cast, or print texture onto the person. Each person stands inside the scene at the scale of the space around them, never as an oversized cropped head or bust looming at the edge of the frame over a distant scene, and never washed in red, blue, or other coloured light. Depict each identifiable reference person only once in the entire composition; do not repeat or clone them as another figure, reflection, mirror portrait, poster, billboard, screen, photograph, painting, silhouette, or background face. The only exception is repetition visibly intrinsic to one source cover: keep that repetition within that single source motif and do not echo the person elsewhere. The only people anywhere in the image are the reference people named in the reference map, and of those only the ones whose faces are clearly visible in their reference. Add no one else: no extra band members, musicians, staff, bystanders, passers-by, crowd, audience, background or out-of-focus figures, and no hands, arms, legs, or shadows of unseen people. Never complete a person who is hidden, cropped, turned away, blurred, or only partly visible in a reference with an invented face or body - leave that person out entirely. Photograph the reference people from roughly eye level, at three-quarter length or closer, in the near or middle ground, so each of their faces is large, sharp, and clearly recognisable in the final frame: never from directly above, and never as small distant figures.",
   "inputs": [
     "Premier-Hits.jpg",
     "Hounds-of-Love.jpg",
-    "Songs-from-the-Big-Chair.jpg",
     "So.jpg",
+    "Songs-from-the-Big-Chair.jpg",
+    "The-Unforgettable-Fire.jpg",
     "The-Dark-Side-of-the-Moon.jpg",
-    "Greatest-Hits.jpg",
-    "Hand-Cannot-Erase.jpg",
-    "Substance.jpg"
+    "Kid-A.jpg",
+    "The-Rise-and-Fall-of-Ziggy-Stardust-and-the-Spiders-From-Mars.jpg"
   ]
 }
